@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/1",
-  "exportedAt": "2026-12-01T16:55:59.999Z",
+  "exportedAt": "2026-12-01T20:50:53.490Z",
   "progress": {
     "anim-02": {
       "read": true,
@@ -188,8 +188,8 @@
       "read": true,
       "readAt": "2026-12-01T16:49:29.114Z",
       "firstOpened": "2026-10-26T14:59:54.906Z",
-      "lastOpened": "2026-12-01T16:49:22.066Z",
-      "opens": 86
+      "lastOpened": "2026-12-01T20:47:32.233Z",
+      "opens": 87
     },
     "sh-1.1": {
       "read": false,
@@ -321,8 +321,8 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-11-05T18:11:52.480Z",
-      "lastOpened": "2026-12-01T16:55:40.669Z",
-      "opens": 19
+      "lastOpened": "2026-12-01T19:06:32.478Z",
+      "opens": 20
     },
     "cy-3": {
       "read": false,
@@ -365,6 +365,132 @@
       "firstOpened": "2026-11-18T17:17:33.618Z",
       "lastOpened": "2026-11-18T21:40:04.463Z",
       "opens": 14
+    },
+    "gty-1": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:19.903Z",
+      "lastOpened": "2026-12-01T20:49:08.461Z",
+      "opens": 6
+    },
+    "gty-2": {
+      "read": true,
+      "readAt": "2026-12-01T20:48:24.927Z",
+      "firstOpened": "2026-12-01T20:45:22.029Z",
+      "lastOpened": "2026-12-01T20:49:10.087Z",
+      "opens": 5
+    },
+    "gty-3": {
+      "read": true,
+      "readAt": "2026-12-01T20:49:14.018Z",
+      "firstOpened": "2026-12-01T20:45:24.047Z",
+      "lastOpened": "2026-12-01T20:49:12.089Z",
+      "opens": 5
+    },
+    "gty-4": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:26.054Z",
+      "lastOpened": "2026-12-01T20:49:14.123Z",
+      "opens": 5
+    },
+    "gty-5": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:28.128Z",
+      "lastOpened": "2026-12-01T20:49:16.076Z",
+      "opens": 5
+    },
+    "sep-1": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:30.055Z",
+      "lastOpened": "2026-12-01T20:49:18.106Z",
+      "opens": 5
+    },
+    "sep-2": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:32.048Z",
+      "lastOpened": "2026-12-01T20:49:20.143Z",
+      "opens": 5
+    },
+    "sep-3": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:34.055Z",
+      "lastOpened": "2026-12-01T20:49:22.111Z",
+      "opens": 5
+    },
+    "sep-4": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:36.053Z",
+      "lastOpened": "2026-12-01T20:49:24.095Z",
+      "opens": 5
+    },
+    "sep-5": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:37.980Z",
+      "lastOpened": "2026-12-01T20:49:29.388Z",
+      "opens": 5
+    },
+    "pyr-1": {
+      "read": true,
+      "readAt": "2026-12-01T20:49:51.922Z",
+      "firstOpened": "2026-12-01T20:45:39.991Z",
+      "lastOpened": "2026-12-01T20:49:49.912Z",
+      "opens": 7
+    },
+    "pyr-2": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:42.030Z",
+      "lastOpened": "2026-12-01T20:49:33.125Z",
+      "opens": 5
+    },
+    "pyr-3": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:44.068Z",
+      "lastOpened": "2026-12-01T20:49:35.119Z",
+      "opens": 5
+    },
+    "pyr-4": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:46.042Z",
+      "lastOpened": "2026-12-01T20:49:37.121Z",
+      "opens": 5
+    },
+    "mis-1": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:48.061Z",
+      "lastOpened": "2026-12-01T20:49:39.112Z",
+      "opens": 6
+    },
+    "mis-2": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:50.058Z",
+      "lastOpened": "2026-12-01T20:50:53.114Z",
+      "opens": 7
+    },
+    "mis-3": {
+      "read": true,
+      "readAt": "2026-12-01T20:49:45.020Z",
+      "firstOpened": "2026-12-01T20:45:52.055Z",
+      "lastOpened": "2026-12-01T20:49:43.105Z",
+      "opens": 5
+    },
+    "mis-4": {
+      "read": false,
+      "readAt": null,
+      "firstOpened": "2026-12-01T20:45:54.009Z",
+      "lastOpened": "2026-12-01T20:49:45.127Z",
+      "opens": 5
     }
   },
   "annotations": {
