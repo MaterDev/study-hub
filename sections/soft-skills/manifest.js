@@ -457,13 +457,35 @@
         {
           "date": "2026-12-01",
           "note": "Built all 5 lessons with a compiled study text as the module's reading"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Rebuilt the study text from many independent reports on the book (reviews, talks, blogs, study guides, papers), with a claim-by-source table, and updated every lesson to match"
         }
       ],
       "rebuild": {
-        "brief": "Module of 5 lessons built in order from Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022). Lessons cite the attached study text (compiled from public sources, not the book) with [[p. N]] markers.",
+        "brief": "Module of 5 lessons built from a study text compiled from many independent public reports on the book (not the book itself). Lessons cite the study text with [[p. N]] markers.",
         "basis": [
-          "Study text: The Staff Engineer's Path (compiled from public sources): sections/soft-skills/readings/sep-study-text.pdf",
-          "Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022)"
+          "Google Books listing (table of contents): https://books.google.com/books/about/The_Staff_Engineer_s_Path.html?id=e4iKEAAAQBAJ",
+          "Reilly, The Staff Engineer's Path page on noidea.dog: https://noidea.dog/staff",
+          "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
+          "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+          "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
+          "Diana Darie, reading notes (chapters 1-2): https://dianadarie.gitbook.io/engineering-books-notes/career-growth/page-1.md",
+          "Study notes with glossary: https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme",
+          "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+          "The Summarist, Three Maps summary: https://www.thesummarist.net/summary/the-staff-engineers-path/three-maps/",
+          "Stuart Urback, review: https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path",
+          "Will Larson, Drawing your three maps: https://lethain.com/exercise-draw-three-maps/",
+          "StaffEng.com, Staff archetypes: https://staffeng.com/guides/staff-archetypes/",
+          "LeadDev Bookmarked conversation with the author (summary): https://youtubesummary.com/summary/QfzVCLP7JBo",
+          "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
+          "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf",
+          "Saraf, InfoQ talk (strategy kernel after Rumelt): https://www.infoq.com/presentations/staff-strategic-thinking",
+          "Reilly, Being Glue: https://noidea.dog/glue",
+          "Goodreads highlights page: https://www.goodreads.com/notes/62675348-the-staff-engineer-s-path/4069156-frederic",
+          "Garcia Gil, QCon talk (recommends Being Glue): https://www.infoq.com/presentations/5-behaviours-staff-plus",
+          "Pragmatic Engineer, book excerpt: You're a Role Model Now (Sorry): https://newsletter.pragmaticengineer.com/p/the-staff-engineers-path"
         ]
       },
       "source": "Tanya Reilly, The Staff Engineer's Path (O'Reilly, 2022)",
@@ -513,20 +535,27 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Built the lesson: the three pillars of the staff role, scope and the four disciplines, and the locator, topographical and treasure maps, with a layered agency map, a scope slider and a discipline mix. Built from public sources, not the book."
+              "note": "Built the lesson: the three pillars of the staff role, scope and the four disciplines, and the locator, topographical and treasure maps, with a layered agency map, a scope slider and a discipline mix. Rebuilt on a study text compiled from many independent public sources that report on the book, with each claim counted across sources; not built from the book itself."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book). Replace with a lesson built from the book's own text once a copy is attached.",
+            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book), counting where independent sources agree. Replace with a lesson built from the book's own text once a copy is attached.",
             "basis": [
+              "Google Books listing (table of contents): https://books.google.com/books/about/The_Staff_Engineer_s_Path.html?id=e4iKEAAAQBAJ",
               "Reilly, The Staff Engineer's Path page on noidea.dog: https://noidea.dog/staff",
               "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
               "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+              "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
+              "Diana Darie, reading notes (chapters 1-2): https://dianadarie.gitbook.io/engineering-books-notes/career-growth/page-1.md",
+              "Study notes with glossary: https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme",
+              "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+              "The Summarist, Three Maps summary: https://www.thesummarist.net/summary/the-staff-engineers-path/three-maps/",
+              "Stuart Urback, review: https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path",
               "Will Larson, Drawing your three maps: https://lethain.com/exercise-draw-three-maps/",
               "StaffEng.com, Staff archetypes: https://staffeng.com/guides/staff-archetypes/",
-              "Stuart Urback, review: https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path",
+              "LeadDev Bookmarked conversation with the author (summary): https://youtubesummary.com/summary/QfzVCLP7JBo",
               "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
-              "Compiled study text for this module (written from the public sources above, not the book): sections/soft-skills/readings/sep-study-text.pdf"
+              "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf"
             ]
           },
           "standard": "v1"
@@ -576,17 +605,20 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Built the lesson: technical vision versus strategy, the diagnosis, guiding policy and coherent actions, and the sponsor and core-group process, with a sorting exercise, a strategy builder and a process stepper. Built from public sources, not the book."
+              "note": "Built the lesson: technical vision versus strategy, the diagnosis, guiding policy and coherent actions, and the sponsor and core-group process, with a sorting exercise, a strategy builder and a process stepper. Rebuilt on a study text compiled from many independent public sources that report on the book, with each claim counted across sources; not built from the book itself."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book). Replace with a lesson built from the book's own text once a copy is attached.",
+            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book), counting where independent sources agree. Replace with a lesson built from the book's own text once a copy is attached.",
             "basis": [
               "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
               "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+              "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
               "Study notes with glossary: https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme",
+              "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+              "Saraf, InfoQ talk (strategy kernel after Rumelt): https://www.infoq.com/presentations/staff-strategic-thinking",
               "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
-              "Compiled study text for this module (written from the public sources above, not the book): sections/soft-skills/readings/sep-study-text.pdf"
+              "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf"
             ]
           },
           "standard": "v1"
@@ -636,18 +668,23 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Built the lesson: finite time, the five resources (energy, quality of life, credibility, social capital, skills), a weekly budget and glue work, with a project check, a budget widget and a glue triage. Built from public sources, not the book."
+              "note": "Built the lesson: finite time, the five resources (energy, quality of life, credibility, social capital, skills), a weekly budget and glue work, with a project check, a budget widget and a glue triage. Rebuilt on a study text compiled from many independent public sources that report on the book, with each claim counted across sources; not built from the book itself."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book). Replace with a lesson built from the book's own text once a copy is attached.",
+            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book), counting where independent sources agree. Replace with a lesson built from the book's own text once a copy is attached.",
             "basis": [
               "Reilly, Being Glue: https://noidea.dog/glue",
               "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
               "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+              "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
+              "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+              "LeadDev Bookmarked conversation with the author (summary): https://youtubesummary.com/summary/QfzVCLP7JBo",
+              "Goodreads highlights page: https://www.goodreads.com/notes/62675348-the-staff-engineer-s-path/4069156-frederic",
               "Stuart Urback, review: https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path",
+              "Garcia Gil, QCon talk (recommends Being Glue): https://www.infoq.com/presentations/5-behaviours-staff-plus",
               "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
-              "Compiled study text for this module (written from the public sources above, not the book): sections/soft-skills/readings/sep-study-text.pdf"
+              "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf"
             ]
           },
           "standard": "v1"
@@ -697,17 +734,21 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Built the lesson: starting a big project, structure and driving the work, why projects stall and how to unstick them, and landing or stopping well, with a context checklist, a stage explorer and a stalled-project clinic. Built from public sources, not the book."
+              "note": "Built the lesson: starting a big project, structure and driving the work, why projects stall and how to unstick them, and landing or stopping well, with a context checklist, a stage explorer and a stalled-project clinic. Rebuilt on a study text compiled from many independent public sources that report on the book, with each claim counted across sources; not built from the book itself."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book). Replace with a lesson built from the book's own text once a copy is attached.",
+            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book), counting where independent sources agree. Replace with a lesson built from the book's own text once a copy is attached.",
             "basis": [
               "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
               "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+              "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
+              "Study notes with glossary: https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme",
+              "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+              "Goodreads highlights page: https://www.goodreads.com/notes/62675348-the-staff-engineer-s-path/4069156-frederic",
               "Stuart Urback, review: https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path",
               "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
-              "Compiled study text for this module (written from the public sources above, not the book): sections/soft-skills/readings/sep-study-text.pdf"
+              "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf"
             ]
           },
           "standard": "v1"
@@ -757,17 +798,22 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Built the lesson: the role-model attributes, the influence grid of advice, teaching, guardrails and opportunity, matching mentoring, coaching and sponsoring to a situation, and a job-health check, with a grid, a scenario deck and a health check. Built from public sources, not the book."
+              "note": "Built the lesson: the role-model attributes, the influence grid of advice, teaching, guardrails and opportunity, matching mentoring, coaching and sponsoring to a situation, and a job-health check, with a grid, a scenario deck and a health check. Rebuilt on a study text compiled from many independent public sources that report on the book, with each claim counted across sources; not built from the book itself."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book). Replace with a lesson built from the book's own text once a copy is attached.",
+            "brief": "Rebuild from public sources: short and teaching-first, 2 to 3 interactive widgets, citations to the compiled study text (not the book), counting where independent sources agree. Replace with a lesson built from the book's own text once a copy is attached.",
             "basis": [
               "Pragmatic Engineer, book excerpt: You're a Role Model Now (Sorry): https://newsletter.pragmaticengineer.com/p/the-staff-engineers-path",
+              "LeadDev Bookmarked conversation with the author (summary): https://youtubesummary.com/summary/QfzVCLP7JBo",
               "Dan Lebrero, book notes: https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/",
               "Christopher Junius, book notes: https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html",
+              "Software Philosopher, reading notes: https://softwarephilosopher.com/2024/10/27/the-staff-engineers-path-my-reading-notes/",
+              "Study notes with glossary: https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme",
+              "SoBrief, book summary: https://sobrief.com/books/the-staff-engineers-path",
+              "Reilly, The Staff Engineer's Path page on noidea.dog: https://noidea.dog/staff",
               "O'Reilly book listing (chapter titles): https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/",
-              "Compiled study text for this module (written from the public sources above, not the book): sections/soft-skills/readings/sep-study-text.pdf"
+              "Compiled study text for this module (second edition, 17 pages, written from 22 public sources, not the book): sections/soft-skills/readings/sep-study-text.pdf"
             ]
           },
           "standard": "v1"
@@ -780,7 +826,7 @@
           "tab": "Study text",
           "title": "Study text: The Staff Engineer's Path (compiled from public sources)",
           "file": "sections/soft-skills/readings/sep-study-text.pdf",
-          "credit": "Compiled 2026-12-01 from the public sources cited in the document (the author's site and talk, a book excerpt, reviews and readers' notes). It is not the book and paraphrases it only; page numbers are this file's pages."
+          "credit": "Compiled 2026-12-01 (second edition) from 22 public sources that report on the book: catalogue listings, the author's site and talk, a newsletter excerpt, a summary of a recorded conversation, readers' notes, summaries, a review and practitioner write-ups. It is not the book; it paraphrases and marks where sources agree, differ or stand alone. Page numbers are this file's pages."
         }
       ]
     },
@@ -1012,13 +1058,99 @@
         {
           "date": "2026-12-01",
           "note": "Built all 5 lessons with a compiled study text as the module's reading"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Rebuilt the study text from many independent reports on the book (reviews, talks, blogs, study guides, papers), with a claim-by-source table, and updated every lesson to match"
         }
       ],
       "rebuild": {
-        "brief": "Module of 5 lessons built in order from Roger Fisher, William Ury and Bruce Patton, Getting to Yes, 3rd edition (Penguin, 2011). Lessons cite the attached study text (compiled from public sources, not the book) with [[p. N]] markers.",
+        "brief": "Module of 5 lessons built from a study text compiled from many independent public reports on the book (not the book itself). Lessons cite the study text with [[p. N]] markers.",
         "basis": [
-          "Study text: Getting to Yes (compiled from public sources): sections/soft-skills/readings/gty-study-text.pdf",
-          "Roger Fisher, William Ury and Bruce Patton, Getting to Yes, 3rd edition (Penguin, 2011)"
+          {
+            "title": "Penguin Random House, product page for Getting to Yes (3rd ed.) (publisher page)",
+            "url": "https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury-and-bruce-patton/"
+          },
+          {
+            "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
+            "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
+          },
+          {
+            "title": "Harvard Program on Negotiation, Six guidelines for Getting to Yes (institutional article)",
+            "url": "https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes"
+          },
+          {
+            "title": "Harvard Program on Negotiation, History of the Harvard Negotiation Project (institutional history)",
+            "url": "https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/"
+          },
+          {
+            "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
+            "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
+          },
+          {
+            "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
+            "url": "https://www.beyondintractability.org/bksum/fisher-getting"
+          },
+          {
+            "title": "Beyond Intractability, Summary of McCarthy, The role of power and principle in Getting to Yes (scholarly chapter (summary))",
+            "url": "https://www.beyondintractability.org/artsum/mccarthy-role"
+          },
+          {
+            "title": "Wikipedia, Getting to Yes (reference page)",
+            "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
+          },
+          {
+            "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+            "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+          },
+          {
+            "title": "Yevgeniy Brikman blog, Getting to Yes (2021) (practitioner blog)",
+            "url": "https://www.ybrikman.com/blog/2021/03/30/getting-to-yes/"
+          },
+          {
+            "title": "Horia Coman on DEV Community, Getting to Yes (practitioner blog)",
+            "url": "https://dev.to/horia141/getting-to-yes-3omi"
+          },
+          {
+            "title": "Dianne Glavas book notes (Substack), Business book review: Getting to Yes (practitioner review)",
+            "url": "https://dianneglavasbooknotes.substack.com/p/business-book-review-getting-to-yes"
+          },
+          {
+            "title": "Vanderbilt University Medical Center, Edge for Scholars, Like it or not, you're a negotiator (university staff blog)",
+            "url": "https://edgeforscholars.vumc.org/like-it-or-not-youre-a-negotiator-getting-to-yes/"
+          },
+          {
+            "title": "Understanding in Conflict, review by Katherine Miller (book review)",
+            "url": "https://understandinginconflict.org/?p=13693"
+          },
+          {
+            "title": "Mike Bourgon, Getting to Yes abbreviated notes (Slideshare) (slide deck)",
+            "url": "https://www.slideshare.net/slideshow/20289469-gettingtoyesabbreviatednotes/18562363"
+          },
+          {
+            "title": "The Investor's Podcast Network, Getting to Yes executive summary (show notes) (podcast show notes)",
+            "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/getting-to-yes/"
+          },
+          {
+            "title": "Farnam Street, Roger Fisher on negotiation, part 2 (interview-based blog article)",
+            "url": "https://fs.blog/roger-fisher-negotiation-part-2/"
+          },
+          {
+            "title": "University at Buffalo, Negotiation & Conflict Resolution course, Reading Questions 39 (course reading guide)",
+            "url": "https://www.acsu.buffalo.edu/~degray/NCR25/ReadingQuestions39.pdf"
+          },
+          {
+            "title": "A study outline of the book, 11 pages, hosted at pwsausa.org; file author field Rikka Bos, 2021 (provenance unclear) (unofficial study outline)",
+            "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
+          },
+          {
+            "title": "Utah State University DigitalCommons, catalogue record for the 2nd edition (1991) (library catalogue record)",
+            "url": "https://digitalcommons.usu.edu/unf_research/47"
+          },
+          {
+            "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
+            "url": "sections/soft-skills/readings/gty-study-text.pdf"
+          }
         ]
       },
       "source": "Roger Fisher, William Ury and Bruce Patton, Getting to Yes, 3rd edition (Penguin, 2011)",
@@ -1069,41 +1201,97 @@
             {
               "date": "2026-12-01",
               "note": "Teaches what a position is, why haggling over positions locks people in and misses interests, the three tests of a good negotiating method, soft versus hard versus principled negotiation, and the four points. Includes a haggling replay, a style comparison and a practice check."
+            },
+            {
+              "date": "2026-12-01",
+              "note": "Rebuilt from 20 mixed-type public sources with corroboration noted; single-source details flagged or dropped"
             }
           ],
           "rebuild": {
-            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from public sources: Harvard PON articles, a published chapter outline and reference summaries. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text.",
+            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from 20 public sources of mixed types (institutional articles, a scholarly chapter summary, study guides, blogs, a slide deck, podcast notes, a course reading guide and others), treating a point as the book's only where at least three sources agree. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text, which has a table of how the sources line up.",
             "basis": [
               {
-                "title": "Harvard Program on Negotiation: Principled negotiation, focus on interests to create value",
+                "title": "Penguin Random House, product page for Getting to Yes (3rd ed.) (publisher page)",
+                "url": "https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury-and-bruce-patton/"
+              },
+              {
+                "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
               },
               {
-                "title": "Beyond Intractability: Summary of Getting to Yes",
-                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
-              },
-              {
-                "title": "Harvard Program on Negotiation: Six guidelines for Getting to Yes",
+                "title": "Harvard Program on Negotiation, Six guidelines for Getting to Yes (institutional article)",
                 "url": "https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes"
               },
               {
-                "title": "Wikipedia: Getting to Yes",
-                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
-              },
-              {
-                "title": "A study outline of Getting to Yes (11 pages, pwsausa.org, file author Rikka Bos, 2021)",
-                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
-              },
-              {
-                "title": "Harvard Program on Negotiation: History of the Harvard Negotiation Project",
+                "title": "Harvard Program on Negotiation, History of the Harvard Negotiation Project (institutional history)",
                 "url": "https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/"
               },
               {
-                "title": "Harvard Program on Negotiation: What is BATNA",
+                "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
               },
               {
-                "title": "Study text: Getting to Yes (compiled from public sources), sections/soft-skills/readings/gty-study-text.pdf",
+                "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
+                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
+              },
+              {
+                "title": "Beyond Intractability, Summary of McCarthy, The role of power and principle in Getting to Yes (scholarly chapter (summary))",
+                "url": "https://www.beyondintractability.org/artsum/mccarthy-role"
+              },
+              {
+                "title": "Wikipedia, Getting to Yes (reference page)",
+                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
+              },
+              {
+                "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+                "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+              },
+              {
+                "title": "Yevgeniy Brikman blog, Getting to Yes (2021) (practitioner blog)",
+                "url": "https://www.ybrikman.com/blog/2021/03/30/getting-to-yes/"
+              },
+              {
+                "title": "Horia Coman on DEV Community, Getting to Yes (practitioner blog)",
+                "url": "https://dev.to/horia141/getting-to-yes-3omi"
+              },
+              {
+                "title": "Dianne Glavas book notes (Substack), Business book review: Getting to Yes (practitioner review)",
+                "url": "https://dianneglavasbooknotes.substack.com/p/business-book-review-getting-to-yes"
+              },
+              {
+                "title": "Vanderbilt University Medical Center, Edge for Scholars, Like it or not, you're a negotiator (university staff blog)",
+                "url": "https://edgeforscholars.vumc.org/like-it-or-not-youre-a-negotiator-getting-to-yes/"
+              },
+              {
+                "title": "Understanding in Conflict, review by Katherine Miller (book review)",
+                "url": "https://understandinginconflict.org/?p=13693"
+              },
+              {
+                "title": "Mike Bourgon, Getting to Yes abbreviated notes (Slideshare) (slide deck)",
+                "url": "https://www.slideshare.net/slideshow/20289469-gettingtoyesabbreviatednotes/18562363"
+              },
+              {
+                "title": "The Investor's Podcast Network, Getting to Yes executive summary (show notes) (podcast show notes)",
+                "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/getting-to-yes/"
+              },
+              {
+                "title": "Farnam Street, Roger Fisher on negotiation, part 2 (interview-based blog article)",
+                "url": "https://fs.blog/roger-fisher-negotiation-part-2/"
+              },
+              {
+                "title": "University at Buffalo, Negotiation & Conflict Resolution course, Reading Questions 39 (course reading guide)",
+                "url": "https://www.acsu.buffalo.edu/~degray/NCR25/ReadingQuestions39.pdf"
+              },
+              {
+                "title": "A study outline of the book, 11 pages, hosted at pwsausa.org; file author field Rikka Bos, 2021 (provenance unclear) (unofficial study outline)",
+                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
+              },
+              {
+                "title": "Utah State University DigitalCommons, catalogue record for the 2nd edition (1991) (library catalogue record)",
+                "url": "https://digitalcommons.usu.edu/unf_research/47"
+              },
+              {
+                "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
                 "url": "sections/soft-skills/readings/gty-study-text.pdf"
               }
             ]
@@ -1156,41 +1344,97 @@
             {
               "date": "2026-12-01",
               "note": "Teaches the people problems of perception, emotion and communication, the difference between positions and interests with the Sinai and restaurant examples, and how to find interests by asking why and why not. Includes a perception toggle, an interest finder and a position-or-interest practice."
+            },
+            {
+              "date": "2026-12-01",
+              "note": "Rebuilt from 20 mixed-type public sources with corroboration noted; single-source details flagged or dropped"
             }
           ],
           "rebuild": {
-            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from public sources: Harvard PON articles, a published chapter outline and reference summaries. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text.",
+            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from 20 public sources of mixed types (institutional articles, a scholarly chapter summary, study guides, blogs, a slide deck, podcast notes, a course reading guide and others), treating a point as the book's only where at least three sources agree. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text, which has a table of how the sources line up.",
             "basis": [
               {
-                "title": "Harvard Program on Negotiation: Principled negotiation, focus on interests to create value",
+                "title": "Penguin Random House, product page for Getting to Yes (3rd ed.) (publisher page)",
+                "url": "https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury-and-bruce-patton/"
+              },
+              {
+                "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
               },
               {
-                "title": "Beyond Intractability: Summary of Getting to Yes",
-                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
-              },
-              {
-                "title": "Harvard Program on Negotiation: Six guidelines for Getting to Yes",
+                "title": "Harvard Program on Negotiation, Six guidelines for Getting to Yes (institutional article)",
                 "url": "https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes"
               },
               {
-                "title": "Wikipedia: Getting to Yes",
-                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
-              },
-              {
-                "title": "A study outline of Getting to Yes (11 pages, pwsausa.org, file author Rikka Bos, 2021)",
-                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
-              },
-              {
-                "title": "Harvard Program on Negotiation: History of the Harvard Negotiation Project",
+                "title": "Harvard Program on Negotiation, History of the Harvard Negotiation Project (institutional history)",
                 "url": "https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/"
               },
               {
-                "title": "Harvard Program on Negotiation: What is BATNA",
+                "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
               },
               {
-                "title": "Study text: Getting to Yes (compiled from public sources), sections/soft-skills/readings/gty-study-text.pdf",
+                "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
+                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
+              },
+              {
+                "title": "Beyond Intractability, Summary of McCarthy, The role of power and principle in Getting to Yes (scholarly chapter (summary))",
+                "url": "https://www.beyondintractability.org/artsum/mccarthy-role"
+              },
+              {
+                "title": "Wikipedia, Getting to Yes (reference page)",
+                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
+              },
+              {
+                "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+                "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+              },
+              {
+                "title": "Yevgeniy Brikman blog, Getting to Yes (2021) (practitioner blog)",
+                "url": "https://www.ybrikman.com/blog/2021/03/30/getting-to-yes/"
+              },
+              {
+                "title": "Horia Coman on DEV Community, Getting to Yes (practitioner blog)",
+                "url": "https://dev.to/horia141/getting-to-yes-3omi"
+              },
+              {
+                "title": "Dianne Glavas book notes (Substack), Business book review: Getting to Yes (practitioner review)",
+                "url": "https://dianneglavasbooknotes.substack.com/p/business-book-review-getting-to-yes"
+              },
+              {
+                "title": "Vanderbilt University Medical Center, Edge for Scholars, Like it or not, you're a negotiator (university staff blog)",
+                "url": "https://edgeforscholars.vumc.org/like-it-or-not-youre-a-negotiator-getting-to-yes/"
+              },
+              {
+                "title": "Understanding in Conflict, review by Katherine Miller (book review)",
+                "url": "https://understandinginconflict.org/?p=13693"
+              },
+              {
+                "title": "Mike Bourgon, Getting to Yes abbreviated notes (Slideshare) (slide deck)",
+                "url": "https://www.slideshare.net/slideshow/20289469-gettingtoyesabbreviatednotes/18562363"
+              },
+              {
+                "title": "The Investor's Podcast Network, Getting to Yes executive summary (show notes) (podcast show notes)",
+                "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/getting-to-yes/"
+              },
+              {
+                "title": "Farnam Street, Roger Fisher on negotiation, part 2 (interview-based blog article)",
+                "url": "https://fs.blog/roger-fisher-negotiation-part-2/"
+              },
+              {
+                "title": "University at Buffalo, Negotiation & Conflict Resolution course, Reading Questions 39 (course reading guide)",
+                "url": "https://www.acsu.buffalo.edu/~degray/NCR25/ReadingQuestions39.pdf"
+              },
+              {
+                "title": "A study outline of the book, 11 pages, hosted at pwsausa.org; file author field Rikka Bos, 2021 (provenance unclear) (unofficial study outline)",
+                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
+              },
+              {
+                "title": "Utah State University DigitalCommons, catalogue record for the 2nd edition (1991) (library catalogue record)",
+                "url": "https://digitalcommons.usu.edu/unf_research/47"
+              },
+              {
+                "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
                 "url": "sections/soft-skills/readings/gty-study-text.pdf"
               }
             ]
@@ -1243,41 +1487,97 @@
             {
               "date": "2026-12-01",
               "note": "Teaches the four obstacles to inventing options, inventing before judging, dovetailing differing interests, and objective criteria and fair procedures. Includes a two-phase options board, a dovetail trade builder and an objective-or-not practice."
+            },
+            {
+              "date": "2026-12-01",
+              "note": "Rebuilt from 20 mixed-type public sources with corroboration noted; single-source details flagged or dropped"
             }
           ],
           "rebuild": {
-            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from public sources: Harvard PON articles, a published chapter outline and reference summaries. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text.",
+            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from 20 public sources of mixed types (institutional articles, a scholarly chapter summary, study guides, blogs, a slide deck, podcast notes, a course reading guide and others), treating a point as the book's only where at least three sources agree. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text, which has a table of how the sources line up.",
             "basis": [
               {
-                "title": "Harvard Program on Negotiation: Principled negotiation, focus on interests to create value",
+                "title": "Penguin Random House, product page for Getting to Yes (3rd ed.) (publisher page)",
+                "url": "https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury-and-bruce-patton/"
+              },
+              {
+                "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
               },
               {
-                "title": "Beyond Intractability: Summary of Getting to Yes",
-                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
-              },
-              {
-                "title": "Harvard Program on Negotiation: Six guidelines for Getting to Yes",
+                "title": "Harvard Program on Negotiation, Six guidelines for Getting to Yes (institutional article)",
                 "url": "https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes"
               },
               {
-                "title": "Wikipedia: Getting to Yes",
-                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
-              },
-              {
-                "title": "A study outline of Getting to Yes (11 pages, pwsausa.org, file author Rikka Bos, 2021)",
-                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
-              },
-              {
-                "title": "Harvard Program on Negotiation: History of the Harvard Negotiation Project",
+                "title": "Harvard Program on Negotiation, History of the Harvard Negotiation Project (institutional history)",
                 "url": "https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/"
               },
               {
-                "title": "Harvard Program on Negotiation: What is BATNA",
+                "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
               },
               {
-                "title": "Study text: Getting to Yes (compiled from public sources), sections/soft-skills/readings/gty-study-text.pdf",
+                "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
+                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
+              },
+              {
+                "title": "Beyond Intractability, Summary of McCarthy, The role of power and principle in Getting to Yes (scholarly chapter (summary))",
+                "url": "https://www.beyondintractability.org/artsum/mccarthy-role"
+              },
+              {
+                "title": "Wikipedia, Getting to Yes (reference page)",
+                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
+              },
+              {
+                "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+                "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+              },
+              {
+                "title": "Yevgeniy Brikman blog, Getting to Yes (2021) (practitioner blog)",
+                "url": "https://www.ybrikman.com/blog/2021/03/30/getting-to-yes/"
+              },
+              {
+                "title": "Horia Coman on DEV Community, Getting to Yes (practitioner blog)",
+                "url": "https://dev.to/horia141/getting-to-yes-3omi"
+              },
+              {
+                "title": "Dianne Glavas book notes (Substack), Business book review: Getting to Yes (practitioner review)",
+                "url": "https://dianneglavasbooknotes.substack.com/p/business-book-review-getting-to-yes"
+              },
+              {
+                "title": "Vanderbilt University Medical Center, Edge for Scholars, Like it or not, you're a negotiator (university staff blog)",
+                "url": "https://edgeforscholars.vumc.org/like-it-or-not-youre-a-negotiator-getting-to-yes/"
+              },
+              {
+                "title": "Understanding in Conflict, review by Katherine Miller (book review)",
+                "url": "https://understandinginconflict.org/?p=13693"
+              },
+              {
+                "title": "Mike Bourgon, Getting to Yes abbreviated notes (Slideshare) (slide deck)",
+                "url": "https://www.slideshare.net/slideshow/20289469-gettingtoyesabbreviatednotes/18562363"
+              },
+              {
+                "title": "The Investor's Podcast Network, Getting to Yes executive summary (show notes) (podcast show notes)",
+                "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/getting-to-yes/"
+              },
+              {
+                "title": "Farnam Street, Roger Fisher on negotiation, part 2 (interview-based blog article)",
+                "url": "https://fs.blog/roger-fisher-negotiation-part-2/"
+              },
+              {
+                "title": "University at Buffalo, Negotiation & Conflict Resolution course, Reading Questions 39 (course reading guide)",
+                "url": "https://www.acsu.buffalo.edu/~degray/NCR25/ReadingQuestions39.pdf"
+              },
+              {
+                "title": "A study outline of the book, 11 pages, hosted at pwsausa.org; file author field Rikka Bos, 2021 (provenance unclear) (unofficial study outline)",
+                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
+              },
+              {
+                "title": "Utah State University DigitalCommons, catalogue record for the 2nd edition (1991) (library catalogue record)",
+                "url": "https://digitalcommons.usu.edu/unf_research/47"
+              },
+              {
+                "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
                 "url": "sections/soft-skills/readings/gty-study-text.pdf"
               }
             ]
@@ -1330,41 +1630,97 @@
             {
               "date": "2026-12-01",
               "note": "Teaches why a BATNA beats a bottom line as protection against a stronger counterpart, how to develop one, negotiation jujitsu, the one-text procedure, and responding to dirty tricks. Includes a BATNA calculator, a jujitsu reply practice and a tactic lookup."
+            },
+            {
+              "date": "2026-12-01",
+              "note": "Rebuilt from 20 mixed-type public sources with corroboration noted; single-source details flagged or dropped"
             }
           ],
           "rebuild": {
-            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from public sources: Harvard PON articles, a published chapter outline and reference summaries. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text.",
+            "brief": "Teach this part of Getting to Yes (Fisher, Ury and Patton, 3rd edition) from 20 public sources of mixed types (institutional articles, a scholarly chapter summary, study guides, blogs, a slide deck, podcast notes, a course reading guide and others), treating a point as the book's only where at least three sources agree. Not built from the book's text, so quotations and page numbers need checking against the book. Page citations point to this module's compiled study text, which has a table of how the sources line up.",
             "basis": [
               {
-                "title": "Harvard Program on Negotiation: Principled negotiation, focus on interests to create value",
+                "title": "Penguin Random House, product page for Getting to Yes (3rd ed.) (publisher page)",
+                "url": "https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury-and-bruce-patton/"
+              },
+              {
+                "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
               },
               {
-                "title": "Beyond Intractability: Summary of Getting to Yes",
-                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
-              },
-              {
-                "title": "Harvard Program on Negotiation: Six guidelines for Getting to Yes",
+                "title": "Harvard Program on Negotiation, Six guidelines for Getting to Yes (institutional article)",
                 "url": "https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes"
               },
               {
-                "title": "Wikipedia: Getting to Yes",
-                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
-              },
-              {
-                "title": "A study outline of Getting to Yes (11 pages, pwsausa.org, file author Rikka Bos, 2021)",
-                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
-              },
-              {
-                "title": "Harvard Program on Negotiation: History of the Harvard Negotiation Project",
+                "title": "Harvard Program on Negotiation, History of the Harvard Negotiation Project (institutional history)",
                 "url": "https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/"
               },
               {
-                "title": "Harvard Program on Negotiation: What is BATNA",
+                "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
               },
               {
-                "title": "Study text: Getting to Yes (compiled from public sources), sections/soft-skills/readings/gty-study-text.pdf",
+                "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
+                "url": "https://www.beyondintractability.org/bksum/fisher-getting"
+              },
+              {
+                "title": "Beyond Intractability, Summary of McCarthy, The role of power and principle in Getting to Yes (scholarly chapter (summary))",
+                "url": "https://www.beyondintractability.org/artsum/mccarthy-role"
+              },
+              {
+                "title": "Wikipedia, Getting to Yes (reference page)",
+                "url": "https://en.wikipedia.org/wiki/Getting_to_Yes"
+              },
+              {
+                "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+                "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+              },
+              {
+                "title": "Yevgeniy Brikman blog, Getting to Yes (2021) (practitioner blog)",
+                "url": "https://www.ybrikman.com/blog/2021/03/30/getting-to-yes/"
+              },
+              {
+                "title": "Horia Coman on DEV Community, Getting to Yes (practitioner blog)",
+                "url": "https://dev.to/horia141/getting-to-yes-3omi"
+              },
+              {
+                "title": "Dianne Glavas book notes (Substack), Business book review: Getting to Yes (practitioner review)",
+                "url": "https://dianneglavasbooknotes.substack.com/p/business-book-review-getting-to-yes"
+              },
+              {
+                "title": "Vanderbilt University Medical Center, Edge for Scholars, Like it or not, you're a negotiator (university staff blog)",
+                "url": "https://edgeforscholars.vumc.org/like-it-or-not-youre-a-negotiator-getting-to-yes/"
+              },
+              {
+                "title": "Understanding in Conflict, review by Katherine Miller (book review)",
+                "url": "https://understandinginconflict.org/?p=13693"
+              },
+              {
+                "title": "Mike Bourgon, Getting to Yes abbreviated notes (Slideshare) (slide deck)",
+                "url": "https://www.slideshare.net/slideshow/20289469-gettingtoyesabbreviatednotes/18562363"
+              },
+              {
+                "title": "The Investor's Podcast Network, Getting to Yes executive summary (show notes) (podcast show notes)",
+                "url": "https://www.theinvestorspodcast.com/billionaire-book-club-executive-summary/getting-to-yes/"
+              },
+              {
+                "title": "Farnam Street, Roger Fisher on negotiation, part 2 (interview-based blog article)",
+                "url": "https://fs.blog/roger-fisher-negotiation-part-2/"
+              },
+              {
+                "title": "University at Buffalo, Negotiation & Conflict Resolution course, Reading Questions 39 (course reading guide)",
+                "url": "https://www.acsu.buffalo.edu/~degray/NCR25/ReadingQuestions39.pdf"
+              },
+              {
+                "title": "A study outline of the book, 11 pages, hosted at pwsausa.org; file author field Rikka Bos, 2021 (provenance unclear) (unofficial study outline)",
+                "url": "https://www.pwsausa.org/wp-content/uploads/2021/08/Getting-to-Yes-Branded.pdf"
+              },
+              {
+                "title": "Utah State University DigitalCommons, catalogue record for the 2nd edition (1991) (library catalogue record)",
+                "url": "https://digitalcommons.usu.edu/unf_research/47"
+              },
+              {
+                "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
                 "url": "sections/soft-skills/readings/gty-study-text.pdf"
               }
             ]
@@ -1422,25 +1778,33 @@
             {
               "date": "2026-12-01",
               "note": "Applies the four points and the BATNA to agency change requests: interests of sponsor, project manager and developer, scope criteria and options, a scope BATNA, a role-play and a preparation checklist. Largely the author's own synthesis."
+            },
+            {
+              "date": "2026-12-01",
+              "note": "Rebuilt from 20 mixed-type public sources with corroboration noted; single-source details flagged or dropped"
             }
           ],
           "rebuild": {
-            "brief": "Apply the four points of principled negotiation and the BATNA to agency scope, budget and timeline talks. Mostly the author's own synthesis (the book does not cover this setting), with invented examples and no client details. Built from the public sources in basis, not the book's text; revisit once a copy of the book is available.",
+            "brief": "Apply the four points of principled negotiation and the BATNA to agency scope, budget and timeline talks. Mostly the author's own synthesis (the book does not cover this setting), with invented examples and no client details. Built on the earlier lessons, which rest on the public sources in basis, not the book's text; revisit once a copy of the book is available.",
             "basis": [
               {
-                "title": "Study text: Getting to Yes (compiled from public sources), sections/soft-skills/readings/gty-study-text.pdf",
+                "title": "Study text: Getting to Yes (compiled from public sources), 17 pages",
                 "url": "sections/soft-skills/readings/gty-study-text.pdf"
               },
               {
-                "title": "Harvard Program on Negotiation: Principled negotiation, focus on interests to create value",
+                "title": "Harvard Program on Negotiation, Principled negotiation: focus on interests to create value (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
               },
               {
-                "title": "Beyond Intractability: Summary of Getting to Yes",
+                "title": "Beyond Intractability, Summary of Getting to Yes (academic project book summary)",
                 "url": "https://www.beyondintractability.org/bksum/fisher-getting"
               },
               {
-                "title": "Harvard Program on Negotiation: What is BATNA",
+                "title": "LitCharts, Getting to Yes: summary, and chapter pages on options (ch. 4), criteria (ch. 5) and dirty tricks (ch. 8) (study guide)",
+                "url": "https://www.litcharts.com/lit/getting-to-yes/summary"
+              },
+              {
+                "title": "Harvard Program on Negotiation, What is BATNA (institutional article)",
                 "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
               }
             ]
@@ -1455,7 +1819,7 @@
           "tab": "Study text",
           "title": "Study text: Getting to Yes (compiled from public sources)",
           "file": "sections/soft-skills/readings/gty-study-text.pdf",
-          "credit": "Compiled 2026-12-01 from public sources (Harvard Program on Negotiation articles, Beyond Intractability, a published chapter outline and reference summaries, all listed in the file). It is not the book and paraphrases rather than quotes. Page numbers are this file's pages."
+          "credit": "Compiled 2026-12-01 from 20 public sources of mixed types (institutional articles, a scholarly chapter summary, study guides, reader blogs, a slide deck, podcast notes, a course reading guide and others), all listed in the file with a table of how they line up. It is not the book and paraphrases rather than quotes. Page numbers are this file's pages."
         }
       ]
     },
@@ -1482,13 +1846,40 @@
         {
           "date": "2026-12-01",
           "note": "Built all 4 lessons with a compiled study text as the module's reading"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Rebuilt the study text from many independent reports on the book (reviews, talks, blogs, study guides, papers), with a claim-by-source table, and updated every lesson to match"
         }
       ],
       "rebuild": {
-        "brief": "Module of 4 lessons built in order from Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009). Lessons cite the attached study text (compiled from public sources, not the book) with [[p. N]] markers.",
+        "brief": "Module of 4 lessons built from a study text compiled from many independent public reports on the book (not the book itself). Lessons cite the study text with [[p. N]] markers.",
         "basis": [
-          "Study text: The Pyramid Principle (compiled from public sources): sections/soft-skills/readings/pyramid-study-text.pdf",
-          "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009)"
+          "Barbara Minto, The Minto Pyramid Principle (author's site), https://barbaraminto.com/concept",
+          "McKinsey alumni profile of Minto and MECE, https://karriere.mckinsey.de/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it",
+          "Wikipedia, Barbara Minto, https://en.wikipedia.org/wiki/Barbara_Minto",
+          "StrategyU, Structure your ideas: the Pyramid Principle, part 1, https://strategyu.co/structure-your-ideas-pyramid-principle-part-1/",
+          "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
+          "Paul Rule, book summary of The Pyramid Principle, https://prule.github.io/pauls-blog/page/booksummaries/the-pyramid-principle/",
+          "To Summarise, book summary of The Pyramid Principle, https://www.tosummarise.com/book-summary-the-pyramid-principle-by-barbara-minto/",
+          "Sebastien Phlix, The Pyramid Principle book summary, https://www.sebastienphlix.com/book-summaries/minto-pyramid-principle",
+          "Study notes on The Pyramid Principle, chapter 1, https://study-notes-dge.pages.dev/soft-skills/the-pyramid-principle/chapters/ch01-why-a-pyramid-structure",
+          "SlideShare, The Pyramid Principle by Barbara Minto (slide summary), https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582",
+          "Wolfgang Gatterbauer, The Minto Pyramid Principle (university course slides), https://www.slideshare.net/slideshow/051104themintopyramidprinciplepdf/257526291",
+          "Aibrary, podcast summary of The Pyramid Principle, https://www.aibrary.ai/podcasts/the-pyramid-principle/summary-the-pyramid-principle",
+          "Study text compiled for this module (sections/soft-skills/readings/pyramid-study-text.pdf), which compares about thirty sources and marks each claim corroborated, mixed or single-source",
+          "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009), not available when built; check quotations and page numbers against it",
+          "BetterUp, How the Minto Pyramid Principle can enhance your communication skills, https://www.betterup.com/blog/minto-pyramid",
+          "Archbee, Book review: The Pyramid Principle, https://www.archbee.com/blog/book-review-the-pyramid-principle-logic-in-writing-and-thinking-by-barbara-minto",
+          "Actionable Books, summary of The Pyramid Principle, https://actionablebooks.com/summaries/the-pyramid-principle",
+          "Antoine Buteau, Lessons from Barbara Minto, https://www.antoinebuteau.com/lessons-from-barbara-minto/",
+          "cafebedouin, Minto Pyramid Principle for writing (one-page summary), https://cafebedouin.org/2018/11/12/barbara-mintos-minto-pyramid-principle-for-writing/",
+          "BYU Management Consulting course, assessments page, https://byu-strategy.github.io/management-consulting/00-assessments.html",
+          "think-cell, Using the Pyramid Principle to build better PowerPoint presentations, https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations",
+          "ThinkInsights, Pyramid Principle, https://thinkinsights.net/strategy/pyramid-principle",
+          "Product Mindset newsletter, McKinsey's Pyramid Principle, https://productmindset.substack.com/p/mckinseys-pyramid-principle?open=false",
+          "Leaders Loop, Structured communication: the Pyramid Principle, https://leadersloop.com/toolkit/structured-communication/",
+          "Compiler's own synthesis for the application to client messages (no source discusses them)"
         ]
       },
       "source": "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009)",
@@ -1538,18 +1929,25 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches why top-down order helps readers (memory limits, busy readers), the parts of a pyramid (governing thought, key line, summary ideas), the question-and-answer dialogue between levels, and building bottom-up but presenting top-down, with a working pyramid builder, an answer-first skim demo and a pyramid walker."
+              "note": "Teaches why top-down order helps readers (busy readers, reader memory limits, with the sources' disagreement on the number), the parts of a pyramid (governing thought, key line, summary ideas and the three rules), the question-and-answer dialogue between levels, and building bottom-up but presenting top-down, with a working pyramid builder, an answer-first skim demo and a pyramid walker. Rebuilt from about thirty compared sources and cited to the compiled study text."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from the earlier lessons in this module and the compiled study text. Short and teaching-first, built from public summaries and not the book's text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers. If a copy of the book is supplied later, check quotations and page numbers against it.",
+            "brief": "Rebuild from the compiled study text and the sources in basis. Short and teaching-first, built from public sources that report on the book and not from its text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers and re-check each cited page if the study text is regenerated. If a copy of the book is supplied later, check quotations, names of patterns and page numbers against it.",
             "basis": [
               "Barbara Minto, The Minto Pyramid Principle (author's site), https://barbaraminto.com/concept",
+              "McKinsey alumni profile of Minto and MECE, https://karriere.mckinsey.de/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it",
+              "Wikipedia, Barbara Minto, https://en.wikipedia.org/wiki/Barbara_Minto",
               "StrategyU, Structure your ideas: the Pyramid Principle, part 1, https://strategyu.co/structure-your-ideas-pyramid-principle-part-1/",
               "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
               "Paul Rule, book summary of The Pyramid Principle, https://prule.github.io/pauls-blog/page/booksummaries/the-pyramid-principle/",
+              "To Summarise, book summary of The Pyramid Principle, https://www.tosummarise.com/book-summary-the-pyramid-principle-by-barbara-minto/",
+              "Sebastien Phlix, The Pyramid Principle book summary, https://www.sebastienphlix.com/book-summaries/minto-pyramid-principle",
+              "Study notes on The Pyramid Principle, chapter 1, https://study-notes-dge.pages.dev/soft-skills/the-pyramid-principle/chapters/ch01-why-a-pyramid-structure",
               "SlideShare, The Pyramid Principle by Barbara Minto (slide summary), https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582",
-              "Compiled study text for this module: sections/soft-skills/readings/pyramid-study-text.pdf, Part 1, pp. 3-5",
+              "Wolfgang Gatterbauer, The Minto Pyramid Principle (university course slides), https://www.slideshare.net/slideshow/051104themintopyramidprinciplepdf/257526291",
+              "Aibrary, podcast summary of The Pyramid Principle, https://www.aibrary.ai/podcasts/the-pyramid-principle/summary-the-pyramid-principle",
+              "Study text compiled for this module (sections/soft-skills/readings/pyramid-study-text.pdf), which compares about thirty sources and marks each claim corroborated, mixed or single-source",
               "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009), not available when built; check quotations and page numbers against it"
             ]
           },
@@ -1605,18 +2003,26 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches the situation-complication-question introduction, how the complication decides the question, four common introduction patterns, and how long an introduction should be, with a working SCQ email rewriter."
+              "note": "Teaches the situation-complication-question introduction (widely corroborated), how the complication decides the question, the two unconfirmed reports of introduction patterns, and the thinly sourced length guidance, with a working SCQ email rewriter. Rebuilt from compared sources and cited to the compiled study text."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from the earlier lessons in this module and the compiled study text. Short and teaching-first, built from public summaries and not the book's text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers. If a copy of the book is supplied later, check quotations and page numbers against it.",
+            "brief": "Rebuild from the compiled study text and the sources in basis. Short and teaching-first, built from public sources that report on the book and not from its text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers and re-check each cited page if the study text is regenerated. If a copy of the book is supplied later, check quotations, names of patterns and page numbers against it.",
             "basis": [
+              "Barbara Minto, The Minto Pyramid Principle (author's site), https://barbaraminto.com/concept",
               "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
               "BetterUp, How the Minto Pyramid Principle can enhance your communication skills, https://www.betterup.com/blog/minto-pyramid",
-              "think-cell, Using the Pyramid Principle to build better PowerPoint presentations, https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations",
+              "Archbee, Book review: The Pyramid Principle, https://www.archbee.com/blog/book-review-the-pyramid-principle-logic-in-writing-and-thinking-by-barbara-minto",
+              "Actionable Books, summary of The Pyramid Principle, https://actionablebooks.com/summaries/the-pyramid-principle",
+              "To Summarise, book summary of The Pyramid Principle, https://www.tosummarise.com/book-summary-the-pyramid-principle-by-barbara-minto/",
+              "Sebastien Phlix, The Pyramid Principle book summary, https://www.sebastienphlix.com/book-summaries/minto-pyramid-principle",
+              "Antoine Buteau, Lessons from Barbara Minto, https://www.antoinebuteau.com/lessons-from-barbara-minto/",
+              "cafebedouin, Minto Pyramid Principle for writing (one-page summary), https://cafebedouin.org/2018/11/12/barbara-mintos-minto-pyramid-principle-for-writing/",
               "SlideShare, The Pyramid Principle by Barbara Minto (slide summary), https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582",
-              "Barbara Minto, The Minto Pyramid Principle (author's site), https://barbaraminto.com/concept",
-              "Compiled study text for this module: sections/soft-skills/readings/pyramid-study-text.pdf, Part 2, pp. 6-7",
+              "BYU Management Consulting course, assessments page, https://byu-strategy.github.io/management-consulting/00-assessments.html",
+              "Aibrary, podcast summary of The Pyramid Principle, https://www.aibrary.ai/podcasts/the-pyramid-principle/summary-the-pyramid-principle",
+              "think-cell, Using the Pyramid Principle to build better PowerPoint presentations, https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations",
+              "Study text compiled for this module (sections/soft-skills/readings/pyramid-study-text.pdf), which compares about thirty sources and marks each claim corroborated, mixed or single-source",
               "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009), not available when built; check quotations and page numbers against it"
             ]
           },
@@ -1672,18 +2078,26 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches vertical and horizontal logic, deductive chains versus inductive fans, ordering by time, structure or degree, and MECE grouping, with a deduction-versus-induction demo, an ordering demo and a working grouping checker for overlaps and gaps."
+              "note": "Teaches vertical and horizontal logic, deductive chains versus inductive fans (including the sources' mixed reports on Minto's preference), the four orders (time, structure, degree and argument), and MECE with Minto's reported credit for the term, with a deduction-versus-induction demo, an ordering demo and a working grouping checker for overlaps and gaps. Rebuilt from compared sources and cited to the compiled study text."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from the earlier lessons in this module and the compiled study text. Short and teaching-first, built from public summaries and not the book's text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers. If a copy of the book is supplied later, check quotations and page numbers against it.",
+            "brief": "Rebuild from the compiled study text and the sources in basis. Short and teaching-first, built from public sources that report on the book and not from its text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers and re-check each cited page if the study text is regenerated. If a copy of the book is supplied later, check quotations, names of patterns and page numbers against it.",
             "basis": [
+              "McKinsey alumni profile of Minto and MECE, https://karriere.mckinsey.de/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it",
+              "Wikipedia, Barbara Minto, https://en.wikipedia.org/wiki/Barbara_Minto",
               "ThinkInsights, Pyramid Principle, https://thinkinsights.net/strategy/pyramid-principle",
-              "StrategyU, Structure your ideas: the Pyramid Principle, part 1, https://strategyu.co/structure-your-ideas-pyramid-principle-part-1/",
               "Archbee, Book review: The Pyramid Principle, https://www.archbee.com/blog/book-review-the-pyramid-principle-logic-in-writing-and-thinking-by-barbara-minto",
               "Paul Rule, book summary of The Pyramid Principle, https://prule.github.io/pauls-blog/page/booksummaries/the-pyramid-principle/",
-              "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
-              "Compiled study text for this module: sections/soft-skills/readings/pyramid-study-text.pdf, Part 3, pp. 8-9",
+              "To Summarise, book summary of The Pyramid Principle, https://www.tosummarise.com/book-summary-the-pyramid-principle-by-barbara-minto/",
+              "Sebastien Phlix, The Pyramid Principle book summary, https://www.sebastienphlix.com/book-summaries/minto-pyramid-principle",
+              "Study notes on The Pyramid Principle, chapter 1, https://study-notes-dge.pages.dev/soft-skills/the-pyramid-principle/chapters/ch01-why-a-pyramid-structure",
+              "SlideShare, The Pyramid Principle by Barbara Minto (slide summary), https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582",
+              "Wolfgang Gatterbauer, The Minto Pyramid Principle (university course slides), https://www.slideshare.net/slideshow/051104themintopyramidprinciplepdf/257526291",
+              "Aibrary, podcast summary of The Pyramid Principle, https://www.aibrary.ai/podcasts/the-pyramid-principle/summary-the-pyramid-principle",
+              "Product Mindset newsletter, McKinsey's Pyramid Principle, https://productmindset.substack.com/p/mckinseys-pyramid-principle?open=false",
+              "Leaders Loop, Structured communication: the Pyramid Principle, https://leadersloop.com/toolkit/structured-communication/",
+              "Study text compiled for this module (sections/soft-skills/readings/pyramid-study-text.pdf), which compares about thirty sources and marks each claim corroborated, mixed or single-source",
               "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009), not available when built; check quotations and page numbers against it"
             ]
           },
@@ -1734,17 +2148,19 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Applies the method to status updates, change requests, proposals, tickets and handoff notes, and prompts for agents, with before-and-after examples, a status-update builder with mechanical checks and a pre-send checklist. Mostly the compiler's own synthesis."
+              "note": "Applies the method to status updates, change requests, proposals, tickets and handoff notes, and prompts for agents, with before-and-after examples, a status-update builder with mechanical checks and a pre-send checklist. Mostly the compiler's own synthesis, labelled as such, resting on the compared sources for the method."
             }
           ],
           "rebuild": {
-            "brief": "Rebuild from the earlier lessons in this module and the compiled study text. Short and teaching-first, built from public summaries and not the book's text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers. If a copy of the book is supplied later, check quotations and page numbers against it.",
+            "brief": "Rebuild from the compiled study text and the sources in basis. Short and teaching-first, built from public sources that report on the book and not from its text; one collapsed 'How solid is this' note; interactive widgets as described in the history note; cite the study text with [[p. N]] markers and re-check each cited page if the study text is regenerated. If a copy of the book is supplied later, check quotations, names of patterns and page numbers against it.",
             "basis": [
-              "BetterUp, How the Minto Pyramid Principle can enhance your communication skills, https://www.betterup.com/blog/minto-pyramid",
-              "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
               "Barbara Minto, The Minto Pyramid Principle (author's site), https://barbaraminto.com/concept",
+              "lethain.com, pyramid principle, https://lethain.com/pyramid-principle/",
+              "BetterUp, How the Minto Pyramid Principle can enhance your communication skills, https://www.betterup.com/blog/minto-pyramid",
               "think-cell, Using the Pyramid Principle to build better PowerPoint presentations, https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations",
-              "Compiled study text for this module: sections/soft-skills/readings/pyramid-study-text.pdf, Parts 1 and 4, pp. 3-4 and 10-11",
+              "Leaders Loop, Structured communication: the Pyramid Principle, https://leadersloop.com/toolkit/structured-communication/",
+              "Study text compiled for this module (sections/soft-skills/readings/pyramid-study-text.pdf), which compares about thirty sources and marks each claim corroborated, mixed or single-source",
+              "Compiler's own synthesis for the application to client messages (no source discusses them)",
               "Barbara Minto, The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd edition 2009), not available when built; check quotations and page numbers against it"
             ]
           },
@@ -1758,7 +2174,7 @@
           "tab": "Study text",
           "title": "Study text: The Pyramid Principle (compiled from public sources)",
           "file": "sections/soft-skills/readings/pyramid-study-text.pdf",
-          "credit": "Compiled 2026-12-01 from the public sources it cites (Minto's site, consulting and writing guides, book summaries and reviews). It is not the book and paraphrases rather than quotes. Page numbers cited in lessons are this file's own pages, and its printed numbers equal its PDF pages."
+          "credit": "Compiled 2026-12-01 by comparing about thirty public sources that report on the book (author's site, a McKinsey alumni profile, reviews and summaries, readers' notes, slide decks, a course page, a podcast summary, practitioner guides); it marks each claim corroborated, mixed or single-source. It is not the book, it paraphrases rather than quotes, and its printed page numbers equal this file's pages."
         }
       ]
     },
@@ -1785,14 +2201,33 @@
         {
           "date": "2026-12-01",
           "note": "Built all 4 lessons with a compiled study text as the module's reading"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Rebuilt the study text from many independent reports on the book (reviews, talks, blogs, study guides, papers), with a claim-by-source table, and updated every lesson to match"
         }
       ],
       "rebuild": {
-        "brief": "Module of 4 lessons built in order from Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014); Dunlosky et al., 2013. Lessons cite the attached study text (compiled from public sources, not the book) with [[p. N]] markers.",
+        "brief": "Module of 4 lessons built from a study text compiled from many independent public reports on the book (not the book itself). Lessons cite the study text with [[p. N]] markers.",
         "basis": [
-          "Study text: Make It Stick (compiled from public sources): sections/soft-skills/readings/mis-study-text.pdf",
-          "Dunlosky et al. (2013): Improving Students' Learning With Effective Learning Techniques: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf",
-          "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014); Dunlosky et al., 2013"
+          "Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 4-58: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf (read directly)",
+          "Compiled study text for this module (compiled 2026-12-01 from the sources below; not the book): sections/soft-skills/readings/mis-study-text.pdf",
+          "Reports on the book (each read via the fetch tool, 2026-12-01): companion site https://www.retrievalpractice.org/make-it-stick and https://www.retrievalpractice.org/gallery-make-it-stick; authors' published end notes https://makeitstick.com/_files/ugd/99359a_b68cc695ab0b42cbaea9e8afe6d7e282.pdf; WashU news https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/; Cult of Pedagogy episode 21 https://www.cultofpedagogy.com/episode-21/; Art of Manliness episode 385 https://www.artofmanliness.com/character/self-improvement/podcast-385-make-stick/; Times Higher Education review https://www.timeshighereducation.com/node/120878; Sleister review, J Microbiol Biol Educ 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4278520; Warren review, Education Review 2016 https://edrev.asu.edu/index.php/ER/article/view/1970; Touro CETL https://www.touro.edu/departments/cetl/resources/workshops/list/make-it-stick-action-plan.php; Albany CATLOE https://www.albany.edu/teaching-and-learning/teaching-resources/how-make-lesson-stick; Eton CIRL blog https://cirl.etoncollege.com/?p=1136; Adil Shamim notes https://adilshamim8.github.io/books/Learn_Anything/make-it-stick.html; Shortform preview https://www.shortform.com/pdf/make-it-stick-pdf-peter-c-brown-henry-roediger-mark-mcdaniel; getAbstract https://getabstract.com/free-summaries/direct/23200; Wabash Center https://wabashcenter.wabash.edu/resources/scholarship/make-it-stick-the-science-of-successful-learning; RESOLVE 2016 outline https://rsrg.resolve.isense-fau.org/research/resolve_ws/RESOLVE-2016/talks/Hollingsworth.pdf",
+          "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Belknap Press of Harvard University Press, 2014): NOT read; check book-specific claims against it",
+          "Roediger and Karpicke (2006), Test-enhanced learning (full text): https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+          "Dunlosky review DOI: https://doi.org/10.1177/1529100612453266",
+          "Roediger and Karpicke (2006) (full text): https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+          "Kornell and Bjork (2008), spacing and induction (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/07/Kornell_Bjork_2008_PsychScience.pdf",
+          "Karpicke and Smith (2012), retrieval versus elaborative encoding (full text): https://learninglab.psych.purdue.edu/downloads/2012/2012_Karpicke_Smith_JML.pdf",
+          "Murre and Dros (2015), replication of Ebbinghaus' forgetting curve (abstract only): https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644",
+          "Bjork and Bjork (2011), Making things hard on yourself, but in a good way (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf",
+          "Pashler, McDaniel, Rohrer and Bjork (2008), learning styles (abstract only): https://digitalcommons.usf.edu/psy_facpub/1765",
+          "Sisk et al. (2018), growth mind-set meta-analyses (read in large part): https://hhs.purdue.edu/skill-learning-and-performance-lab/wp-content/uploads/sites/43/2024/08/sisk-et-al-2018-to-what-extent-and-under-which-circumstances-are-growth-mind-sets-important-to-academic-achievement-two.pdf",
+          "Yeager et al. (2019), national growth-mindset experiment (text via Europe PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC6786290/",
+          "Macnamara and Burgoyne (2023), mindset interventions review (preprint abstract): https://artscimedia.case.edu/wp-content/uploads/sites/141/2022/11/15112145/Macnamara-Burgoyne-2022-Preprint.pdf",
+          "docs/HUB-STRUCTURE.md (the hub's features), read 2026-12-01",
+          "The Learning Scientists, six-strategy materials: https://www.learningscientists.org/downloadable-materials",
+          "Bjork and Bjork (2011) (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
         ]
       },
       "source": "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014); Dunlosky et al., 2013",
@@ -1842,17 +2277,17 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches the illusion of knowing (fluency versus recall), why practice performance is a poor guide to learning, and the Dunlosky review's low, moderate and high ratings of ten study techniques, with a rating-guess widget, a practice-versus-later chart and a highlighting exercise."
+              "note": "Rebuilt from sixteen independent reports on the book plus the Dunlosky review: teaches the illusion of knowing (fluency versus recall), why practice performance is a poor guide to learning, and the Dunlosky review's low, moderate and high ratings of ten study techniques, with a rating-guess widget, a practice-versus-later chart and a highlighting exercise."
             }
           ],
           "rebuild": {
             "brief": "A short lesson on why learning feels wrong: fluency and the illusion of knowing, learning versus performance (blocked versus interleaved results), the ten Dunlosky et al. (2013) techniques and their ratings, and a close look at rereading and highlighting. Cites the attached review and the compiled study text; Make It Stick is described only from public summaries.",
             "basis": [
               "Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 4-58: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf (read directly)",
-              "Compiled study text for this module (compiled 2026-12-01 from public sources, not the book): sections/soft-skills/readings/mis-study-text.pdf",
-              "The authors' public summary of Make It Stick: https://www.retrievalpractice.org/make-it-stick",
-              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014): NOT read; check book-specific claims against it",
-              "Roediger and Karpicke (2006), Test-enhanced learning: https://pubmed.ncbi.nlm.nih.gov/16507066/",
+              "Compiled study text for this module (compiled 2026-12-01 from the sources below; not the book): sections/soft-skills/readings/mis-study-text.pdf",
+              "Reports on the book (each read via the fetch tool, 2026-12-01): companion site https://www.retrievalpractice.org/make-it-stick and https://www.retrievalpractice.org/gallery-make-it-stick; authors' published end notes https://makeitstick.com/_files/ugd/99359a_b68cc695ab0b42cbaea9e8afe6d7e282.pdf; WashU news https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/; Cult of Pedagogy episode 21 https://www.cultofpedagogy.com/episode-21/; Art of Manliness episode 385 https://www.artofmanliness.com/character/self-improvement/podcast-385-make-stick/; Times Higher Education review https://www.timeshighereducation.com/node/120878; Sleister review, J Microbiol Biol Educ 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4278520; Warren review, Education Review 2016 https://edrev.asu.edu/index.php/ER/article/view/1970; Touro CETL https://www.touro.edu/departments/cetl/resources/workshops/list/make-it-stick-action-plan.php; Albany CATLOE https://www.albany.edu/teaching-and-learning/teaching-resources/how-make-lesson-stick; Eton CIRL blog https://cirl.etoncollege.com/?p=1136; Adil Shamim notes https://adilshamim8.github.io/books/Learn_Anything/make-it-stick.html; Shortform preview https://www.shortform.com/pdf/make-it-stick-pdf-peter-c-brown-henry-roediger-mark-mcdaniel; getAbstract https://getabstract.com/free-summaries/direct/23200; Wabash Center https://wabashcenter.wabash.edu/resources/scholarship/make-it-stick-the-science-of-successful-learning; RESOLVE 2016 outline https://rsrg.resolve.isense-fau.org/research/resolve_ws/RESOLVE-2016/talks/Hollingsworth.pdf",
+              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Belknap Press of Harvard University Press, 2014): NOT read; check book-specific claims against it",
+              "Roediger and Karpicke (2006), Test-enhanced learning (full text): https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
               "Dunlosky review DOI: https://doi.org/10.1177/1529100612453266"
             ]
           },
@@ -1903,19 +2338,20 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches retrieval practice, spacing and interleaving from the Dunlosky review, with a working spacing planner (10 to 20 percent lag rule of thumb plus a toy memory model labelled illustrative), retrieval-versus-restudy results and a blocked versus interleaved sequence builder."
+              "note": "Rebuilt from sixteen independent reports on the book plus the Dunlosky review: teaches retrieval practice, spacing and interleaving from the Dunlosky review, with a working spacing planner (10 to 20 percent lag rule of thumb plus a toy memory model labelled illustrative), retrieval-versus-restudy results and a blocked versus interleaved sequence builder."
             }
           ],
           "rebuild": {
             "brief": "A short lesson on practice testing, distributed practice and interleaved practice as rated by Dunlosky et al. (2013): the evidence, the explanations, the practical details, a spacing scheduler using the review's 10 to 20 percent rule of thumb, and how the three combine. The memory curve is a toy model, not a finding.",
             "basis": [
               "Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 4-58: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf (read directly)",
-              "Compiled study text for this module (compiled 2026-12-01 from public sources, not the book): sections/soft-skills/readings/mis-study-text.pdf",
-              "The authors' public summary of Make It Stick: https://www.retrievalpractice.org/make-it-stick",
-              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014): NOT read; check book-specific claims against it",
-              "Roediger and Karpicke (2006): https://pubmed.ncbi.nlm.nih.gov/16507066/",
-              "Kornell and Bjork (2008), spacing and induction: https://pubmed.ncbi.nlm.nih.gov/18578849/",
-              "Murre and Dros (2015), replication of Ebbinghaus' forgetting curve: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644"
+              "Compiled study text for this module (compiled 2026-12-01 from the sources below; not the book): sections/soft-skills/readings/mis-study-text.pdf",
+              "Reports on the book (each read via the fetch tool, 2026-12-01): companion site https://www.retrievalpractice.org/make-it-stick and https://www.retrievalpractice.org/gallery-make-it-stick; authors' published end notes https://makeitstick.com/_files/ugd/99359a_b68cc695ab0b42cbaea9e8afe6d7e282.pdf; WashU news https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/; Cult of Pedagogy episode 21 https://www.cultofpedagogy.com/episode-21/; Art of Manliness episode 385 https://www.artofmanliness.com/character/self-improvement/podcast-385-make-stick/; Times Higher Education review https://www.timeshighereducation.com/node/120878; Sleister review, J Microbiol Biol Educ 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4278520; Warren review, Education Review 2016 https://edrev.asu.edu/index.php/ER/article/view/1970; Touro CETL https://www.touro.edu/departments/cetl/resources/workshops/list/make-it-stick-action-plan.php; Albany CATLOE https://www.albany.edu/teaching-and-learning/teaching-resources/how-make-lesson-stick; Eton CIRL blog https://cirl.etoncollege.com/?p=1136; Adil Shamim notes https://adilshamim8.github.io/books/Learn_Anything/make-it-stick.html; Shortform preview https://www.shortform.com/pdf/make-it-stick-pdf-peter-c-brown-henry-roediger-mark-mcdaniel; getAbstract https://getabstract.com/free-summaries/direct/23200; Wabash Center https://wabashcenter.wabash.edu/resources/scholarship/make-it-stick-the-science-of-successful-learning; RESOLVE 2016 outline https://rsrg.resolve.isense-fau.org/research/resolve_ws/RESOLVE-2016/talks/Hollingsworth.pdf",
+              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Belknap Press of Harvard University Press, 2014): NOT read; check book-specific claims against it",
+              "Roediger and Karpicke (2006) (full text): https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+              "Kornell and Bjork (2008), spacing and induction (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/07/Kornell_Bjork_2008_PsychScience.pdf",
+              "Karpicke and Smith (2012), retrieval versus elaborative encoding (full text): https://learninglab.psych.purdue.edu/downloads/2012/2012_Karpicke_Smith_JML.pdf",
+              "Murre and Dros (2015), replication of Ebbinghaus' forgetting curve (abstract only): https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644"
             ]
           },
           "standard": "v1"
@@ -1965,21 +2401,21 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Teaches what makes a difficulty desirable, generation, elaborative interrogation and self-explanation, calibration and illusions of competence (with a working eight-question calibration check), and what later research says about learning styles and growth mindset."
+              "note": "Rebuilt from sixteen independent reports on the book plus the Dunlosky review: teaches what makes a difficulty desirable, generation, elaborative interrogation and self-explanation, calibration and illusions of competence (with a working eight-question calibration check), and what later research says about learning styles and growth mindset."
             }
           ],
           "rebuild": {
             "brief": "A short lesson on desirable difficulties (Bjork), generation and elaboration from Dunlosky et al. (2013), reflection (flagged as unverified against the book), calibration with a confidence-versus-accuracy check, and the later evidence on learning styles and growth mindset (Pashler et al. 2008; Sisk et al. 2018; Yeager et al. 2019; Macnamara and Burgoyne 2023).",
             "basis": [
               "Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 4-58: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf (read directly)",
-              "Compiled study text for this module (compiled 2026-12-01 from public sources, not the book): sections/soft-skills/readings/mis-study-text.pdf",
-              "The authors' public summary of Make It Stick: https://www.retrievalpractice.org/make-it-stick",
-              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014): NOT read; check book-specific claims against it",
-              "Bjork, Dunlosky and Kornell (2013), Self-regulated learning: beliefs, techniques, and illusions: https://pubmed.ncbi.nlm.nih.gov/23020639/",
-              "Pashler, McDaniel, Rohrer and Bjork (2008), Learning styles: concepts and evidence: https://pubmed.ncbi.nlm.nih.gov/26162104/",
-              "Sisk et al. (2018), growth mind-set meta-analyses: https://pubmed.ncbi.nlm.nih.gov/29505339/",
-              "Yeager et al. (2019), national growth-mindset experiment: https://pubmed.ncbi.nlm.nih.gov/31391586/",
-              "Macnamara and Burgoyne (2023), mindset interventions review: https://pubmed.ncbi.nlm.nih.gov/36326645/"
+              "Compiled study text for this module (compiled 2026-12-01 from the sources below; not the book): sections/soft-skills/readings/mis-study-text.pdf",
+              "Reports on the book (each read via the fetch tool, 2026-12-01): companion site https://www.retrievalpractice.org/make-it-stick and https://www.retrievalpractice.org/gallery-make-it-stick; authors' published end notes https://makeitstick.com/_files/ugd/99359a_b68cc695ab0b42cbaea9e8afe6d7e282.pdf; WashU news https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/; Cult of Pedagogy episode 21 https://www.cultofpedagogy.com/episode-21/; Art of Manliness episode 385 https://www.artofmanliness.com/character/self-improvement/podcast-385-make-stick/; Times Higher Education review https://www.timeshighereducation.com/node/120878; Sleister review, J Microbiol Biol Educ 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4278520; Warren review, Education Review 2016 https://edrev.asu.edu/index.php/ER/article/view/1970; Touro CETL https://www.touro.edu/departments/cetl/resources/workshops/list/make-it-stick-action-plan.php; Albany CATLOE https://www.albany.edu/teaching-and-learning/teaching-resources/how-make-lesson-stick; Eton CIRL blog https://cirl.etoncollege.com/?p=1136; Adil Shamim notes https://adilshamim8.github.io/books/Learn_Anything/make-it-stick.html; Shortform preview https://www.shortform.com/pdf/make-it-stick-pdf-peter-c-brown-henry-roediger-mark-mcdaniel; getAbstract https://getabstract.com/free-summaries/direct/23200; Wabash Center https://wabashcenter.wabash.edu/resources/scholarship/make-it-stick-the-science-of-successful-learning; RESOLVE 2016 outline https://rsrg.resolve.isense-fau.org/research/resolve_ws/RESOLVE-2016/talks/Hollingsworth.pdf",
+              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Belknap Press of Harvard University Press, 2014): NOT read; check book-specific claims against it",
+              "Bjork and Bjork (2011), Making things hard on yourself, but in a good way (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf",
+              "Pashler, McDaniel, Rohrer and Bjork (2008), learning styles (abstract only): https://digitalcommons.usf.edu/psy_facpub/1765",
+              "Sisk et al. (2018), growth mind-set meta-analyses (read in large part): https://hhs.purdue.edu/skill-learning-and-performance-lab/wp-content/uploads/sites/43/2024/08/sisk-et-al-2018-to-what-extent-and-under-which-circumstances-are-growth-mind-sets-important-to-academic-achievement-two.pdf",
+              "Yeager et al. (2019), national growth-mindset experiment (text via Europe PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC6786290/",
+              "Macnamara and Burgoyne (2023), mindset interventions review (preprint abstract): https://artscimedia.case.edu/wp-content/uploads/sites/141/2022/11/15112145/Macnamara-Burgoyne-2022-Preprint.pdf"
             ]
           },
           "standard": "v1"
@@ -2029,19 +2465,19 @@
           "history": [
             {
               "date": "2026-12-01",
-              "note": "Applies the module to learning a new technology and to the hub itself: a study-plan builder with recall, spacing and mixed sets, a map of hub features to the research, and a tool that turns highlights into retrieval prompts. Largely the author's own synthesis."
+              "note": "Applies the module to learning a new technology and to the hub itself: a study-plan builder with recall, spacing and mixed sets, a map of hub features to the research, and a tool that turns highlights into retrieval prompts. Largely the author's own synthesis; cites the study text for the habits."
             }
           ],
           "rebuild": {
             "brief": "A short applied lesson, largely synthesis: techniques turned into habits, a plan builder for a sample technology (Git, SQL, Docker, a UI framework), the hub's features (from docs/HUB-STRUCTURE.md) mapped against the review, and highlights versus retrieval. Plans and feature mapping are the author's own; the hub's features may change.",
             "basis": [
               "Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 4-58: the attached PDF, sections/soft-skills/readings/dunlosky-2013.pdf (read directly)",
-              "Compiled study text for this module (compiled 2026-12-01 from public sources, not the book): sections/soft-skills/readings/mis-study-text.pdf",
-              "The authors' public summary of Make It Stick: https://www.retrievalpractice.org/make-it-stick",
-              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Harvard University Press, 2014): NOT read; check book-specific claims against it",
+              "Compiled study text for this module (compiled 2026-12-01 from the sources below; not the book): sections/soft-skills/readings/mis-study-text.pdf",
+              "Reports on the book (each read via the fetch tool, 2026-12-01): companion site https://www.retrievalpractice.org/make-it-stick and https://www.retrievalpractice.org/gallery-make-it-stick; authors' published end notes https://makeitstick.com/_files/ugd/99359a_b68cc695ab0b42cbaea9e8afe6d7e282.pdf; WashU news https://source.washu.edu/2014/04/science-of-learning-book-offers-tips-to-make-it-stick/; Cult of Pedagogy episode 21 https://www.cultofpedagogy.com/episode-21/; Art of Manliness episode 385 https://www.artofmanliness.com/character/self-improvement/podcast-385-make-stick/; Times Higher Education review https://www.timeshighereducation.com/node/120878; Sleister review, J Microbiol Biol Educ 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4278520; Warren review, Education Review 2016 https://edrev.asu.edu/index.php/ER/article/view/1970; Touro CETL https://www.touro.edu/departments/cetl/resources/workshops/list/make-it-stick-action-plan.php; Albany CATLOE https://www.albany.edu/teaching-and-learning/teaching-resources/how-make-lesson-stick; Eton CIRL blog https://cirl.etoncollege.com/?p=1136; Adil Shamim notes https://adilshamim8.github.io/books/Learn_Anything/make-it-stick.html; Shortform preview https://www.shortform.com/pdf/make-it-stick-pdf-peter-c-brown-henry-roediger-mark-mcdaniel; getAbstract https://getabstract.com/free-summaries/direct/23200; Wabash Center https://wabashcenter.wabash.edu/resources/scholarship/make-it-stick-the-science-of-successful-learning; RESOLVE 2016 outline https://rsrg.resolve.isense-fau.org/research/resolve_ws/RESOLVE-2016/talks/Hollingsworth.pdf",
+              "Brown, Roediger and McDaniel, Make It Stick: The Science of Successful Learning (Belknap Press of Harvard University Press, 2014): NOT read; check book-specific claims against it",
               "docs/HUB-STRUCTURE.md (the hub's features), read 2026-12-01",
               "The Learning Scientists, six-strategy materials: https://www.learningscientists.org/downloadable-materials",
-              "Bjork, Dunlosky and Kornell (2013): https://pubmed.ncbi.nlm.nih.gov/23020639/"
+              "Bjork and Bjork (2011) (full text): https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
             ]
           },
           "standard": "v1"
@@ -2066,7 +2502,7 @@
           "tab": "Study text",
           "title": "Study text: Make It Stick (compiled from public sources)",
           "file": "sections/soft-skills/readings/mis-study-text.pdf",
-          "credit": "Compiled 2026-12-01 from the cited public sources (including the Dunlosky et al. 2013 review and the authors' public summary of Make It Stick). Not the book and not a reproduction of it; paraphrased, with almost nothing quoted. Page numbers are this file's pages."
+          "credit": "Compiled 2026-12-01 from sixteen independent public reports on the book (reviews, interviews, teaching-centre guides, notes, summaries and the authors' published end notes), the Dunlosky et al. 2013 review and primary papers, all listed in the file. Not the book and not a reproduction of it; paraphrased, with almost nothing quoted. Page numbers are this file's pages."
         }
       ]
     }
