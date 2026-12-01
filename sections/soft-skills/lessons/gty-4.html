@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATNA and Difficult Counterparts</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .gty4-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .gty4-stage div{min-width:0;}
+  .gty4-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .gty4-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .gty4-opt:hover{border-color:var(--cobalt);}
+  .gty4-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .gty4-opt:disabled{opacity:.55; cursor:not-allowed;}
+  .gty4-opt:focus-visible,.gty4-in:focus-visible,.gty4-rng:focus-visible,.gty4-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .gty4-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.92rem; color:var(--ink); overflow-wrap:anywhere;}
+  .gty4-panel p{margin:0 0 8px; max-width:none;} .gty4-panel p:last-child{margin-bottom:0;}
+  .gty4-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.gty4-two{grid-template-columns:minmax(0,1fr);}}
+  .gty4-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.gty4-three{grid-template-columns:minmax(0,1fr);}}
+  .gty4-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty4-tile b{display:block; margin-bottom:3px;}
+  .gty4-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .gty4-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .gty4-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .gty4-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute); margin:8px 0;}
+  .gty4-rng{width:100%; accent-color:var(--cobalt);}
+  .gty4-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .gty4-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.92rem;}
+  .gty4-big{font-family:var(--font-ui); font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.2;}
+  .gty4-good{border-left:6px solid var(--good);} .gty4-bad{border-left:6px solid var(--bad);} .gty4-warn{border-left:6px solid var(--warn);}
+  .gty4-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .gty4-meter i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .25s;}
+  details.gty4-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.gty4-solid summary{cursor:pointer; font-weight:800;}
+  details.gty4-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+
+  .gty4-q1{border-top:1px solid var(--line); padding:10px 0;} .gty4-q1:first-child{border-top:0;}
+  .gty4-q1 p{margin:0 0 6px; font:700 .92rem var(--font-ui); color:var(--ink); max-width:none;}
+  .gty4-q1 .gty4-opt{display:block; width:100%; font-weight:600;}
+  .gty4-q1 .gty4-opts{flex-direction:column;}
+  .gty4-v{display:inline; font-weight:800; color:var(--ink);}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BATNA and Difficult Counterparts</h1>
+  <p class="subtitle">The last three chapters of Getting to Yes ask three hard questions. What if the other side is stronger? What if they will not negotiate on principle? What if they use tricks? This lesson covers the book's answers: know your best alternative, redirect force toward the problem, and negotiate about the process. It is built from public summaries, not the book's text.</p>
+
+  <div class="toc" data-testid="gty4-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">When the other side is stronger</a></li>
+      <li><a href="#sec2">Working out your BATNA</a></li>
+      <li><a href="#sec3">When they won't play: negotiation jujitsu</a></li>
+      <li><a href="#sec4">One text, and dirty tricks</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> When the other side is stronger</h2>
+  <p class="lead">What use is talking about interests and criteria if the other side has more money, more contacts or more influence? The authors say no method can remove power, but a method can do two things: protect you from an agreement you should refuse, and help you make the most of the assets you have ([[p. 9]]).</p>
+  <p>The usual protection is a <b>bottom line</b>, the worst outcome you will accept. It makes pressure easier to resist, but the authors point to two costs. It cannot respond to anything you learn during the talks, and it discourages the invention of better solutions. A bottom line may protect you from a bad deal and also keep you from a wise one ([[p. 9]]).</p>
+  <p>The proposed replacement is your <b>BATNA</b>, your <b>best alternative to a negotiated agreement</b>: what you will do if you do not reach a deal ([[p. 9]]). Compare any proposal with it. Because a proposal and an alternative differ in many ways at once, this is more flexible than passing or failing a single number ([[p. 9]]).</p>
+  <p>The book's central claim about power follows. How strong you are depends mainly on how attractive the option of not agreeing is to each side. The outline's illustration is a job interview: you feel and bargain differently with no other offers than with two in your pocket ([[p. 9]]). So the best answer to a stronger counterpart is to develop your BATNA. Doing so tends to raise the minimum you would accept ([[p. 9]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> Working out your BATNA</h2>
+  <p class="lead">To develop a BATNA you list the actions you could take if no agreement is reached, improve the most promising into practical options, and keep the best ([[p. 9]]). Harvard adds three habits: use realistic alternatives, compare on equivalent terms, and reassess as you learn. Its example is an insurance policy priced 30 percent lower that looked like a strong alternative until differences in coverage showed it was weaker ([[p. 9]]).</p>
+  <p>The calculator below is my own illustration, not from the book. Set the value of the offer and of your alternatives on any scale you like, and subtract a discount for how much weaker each alternative is on equivalent terms. Then compare with the old way of thinking, a fixed bottom line.</p>
+  <div class="gty4-stage" data-testid="gty4-calc">
+    <div class="gty4-two">
+      <div>
+        <label class="gty4-ctl">Offer on the table: <span id="gty4-o-v"></span> <input class="gty4-rng" id="gty4-o" type="range" min="0" max="100" value="58" data-testid="gty4-offer-slider"></label>
+        <label class="gty4-ctl">Alternative A, the existing prospect: <span id="gty4-a-v"></span> <input class="gty4-rng" id="gty4-a" type="range" min="0" max="100" value="50" data-testid="gty4-alt-a-slider"></label>
+        <label class="gty4-ctl">Alternative B, a smaller deal: <span id="gty4-b-v"></span> <input class="gty4-rng" id="gty4-b" type="range" min="0" max="100" value="42" data-testid="gty4-alt-b-slider"></label>
+        <label class="gty4-ctl">Discount for not being comparable: <span id="gty4-d-v"></span> <input class="gty4-rng" id="gty4-d" type="range" min="0" max="30" value="8" data-testid="gty4-discount-slider"></label>
+        <label class="gty4-ctl">A fixed bottom line set earlier: <span id="gty4-f-v"></span> <input class="gty4-rng" id="gty4-f" type="range" min="0" max="100" value="65" data-testid="gty4-bottom-slider"></label>
+        <div class="gty4-opts"><button class="gty4-opt" type="button" id="gty4-boost" data-testid="gty4-boost">Improve alternative A by 10</button></div>
+      </div>
+      <div class="gty4-out" id="gty4-calc-out" aria-live="polite" data-testid="gty4-calc-out"></div>
+    </div>
+  </div>
+  <p>Should you tell the other side your BATNA? The outline says it depends. If yours is strong and they do not know it, tell them. If it is weaker than they think, saying so weakens you ([[p. 9]]). Estimate their BATNA too. If both sides have attractive alternatives, the best result for both may be no deal ([[p. 9]]). A BATNA is private homework, not a bluff or a threat. That framing is mine.</p>
+
+  <h2 id="sec3"><span class="num">3</span> When they won't play: negotiation jujitsu</h2>
+  <p class="lead">Suppose the other side keeps bargaining over positions, pushing and attacking. The authors suggest <b>negotiation jujitsu</b>: do not push back against their force, but step aside and redirect it toward the merits ([[p. 9]]). The moves ([[pp. 9-10]]):</p>
+  <ul>
+    <li><b>Don't attack their position; look behind it.</b> Neither accept nor reject it. Assume it is an attempt to address real concerns, and ask how it does.</li>
+    <li><b>Don't defend your ideas; invite criticism.</b> Ask what is wrong with them. Objections reveal interests.</li>
+    <li><b>Recast an attack on you as an attack on the problem.</b></li>
+    <li><b>Ask questions and pause.</b> Questions let them make their case. Silence puts pressure on an unreasonable proposal.</li>
+  </ul>
+  <p>Pick the best reply to each line. The lines and replies are my own practice material.</p>
+  <div class="gty4-stage" data-testid="gty4-jitsu">
+    <div id="gty4-j"></div>
+    <div class="gty4-panel" id="gty4-j-out" aria-live="polite" data-testid="gty4-jitsu-out">Choose a reply for each line.</div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> One text, and dirty tricks</h2>
+  <p class="lead">When many parties or a deep disagreement make direct bargaining hard, the <b>one-text procedure</b> helps. A third party interviews each side, drafts a single proposal based on their interests, and revises it through rounds of comment until no further improvement seems possible. The parties then accept or reject it ([[p. 10]]). It works because everyone criticises one draft and not each other's positions. The sources link it to the Camp David talks ([[p. 10]]).</p>
+  <p>Tricky tactics are, in effect, one-sided proposals about how the negotiation will be run. The answer is to negotiate about the process using the same method: recognize the tactic, raise it openly, and question whether it is legitimate and desirable ([[p. 10]]). Choose a tactic from the outline's list to see a suggested response.</p>
+  <div class="gty4-stage" data-testid="gty4-tricks">
+    <div class="gty4-opts" role="group" aria-label="Tactic" id="gty4-trick-btns"></div>
+    <div class="gty4-panel" id="gty4-trick-out" aria-live="polite" data-testid="gty4-trick-out"></div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Your power comes mainly from the attractiveness of your alternative to a deal.</li>
+    <li>Measure offers against your BATNA, on equivalent terms. A fixed bottom line can reject a good deal or hide a better one.</li>
+    <li>Don't attack their position; look behind it. Invite criticism and ask questions.</li>
+    <li>Treat tricks as proposals about process. Name them, raise them and discuss them.</li>
+  </ul>
+  <details class="gty4-solid" data-testid="gty4-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries, author talks and commentary, not from the book's text. Quotations and page numbers should be checked against the book. The calculator, its numbers and the practice lines are my own illustrations. The page references above point to this module's study text, not to the book.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text for this module, Part 4, in the reading tab: [[pp. 9-10]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/" target="_blank" rel="noopener">Harvard PON on BATNA</a> &middot; <a href="https://www.beyondintractability.org/bksum/fisher-getting" target="_blank" rel="noopener">Beyond Intractability summary</a> &middot; <a href="https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes" target="_blank" rel="noopener">Harvard PON: six guidelines</a> &middot; <a href="https://en.wikipedia.org/wiki/Getting_to_Yes" target="_blank" rel="noopener">Wikipedia: Getting to Yes</a>.</p>
+
+<script>
+(function(){
+  function g(id){ return document.getElementById(id); }
+  var ids = ["o", "a", "b", "d", "f"];
+  function calc(){
+    var o = +g("gty4-o").value, a = +g("gty4-a").value, b = +g("gty4-b").value, d = +g("gty4-d").value, f = +g("gty4-f").value;
+    ids.forEach(function(k){ g("gty4-" + k + "-v").textContent = g("gty4-" + k).value; });
+    var best = Math.max(a, b), eff = Math.max(0, best - d), which = a >= b ? "A" : "B";
+    var viaB = o > eff ? "better than walking away, so it is worth accepting or improving" : "no better than walking away, so decline or counter";
+    var viaF = o >= f ? "accepted" : "rejected";
+    var note = "";
+    if(o > eff && o < f) note = "<p><b>The bottom line costs you here:</b> it would reject an offer that beats your real alternative.</p>";
+    else if(o <= eff && o >= f) note = "<p><b>The bottom line misleads you here:</b> it would accept an offer that is worse than your real alternative.</p>";
+    g("gty4-calc-out").innerHTML = "<p>Your BATNA is alternative " + which + ", worth " + best + " less " + d + " for comparability: <span class='gty4-big'>" + eff + "</span></p><p>By the BATNA: an offer of " + o + " is " + viaB + ".</p><p>By the fixed bottom line of " + f + ": the offer would be " + viaF + ".</p>" + note;
+  }
+  ids.forEach(function(k){ g("gty4-" + k).addEventListener("input", calc); });
+  g("gty4-boost").addEventListener("click", function(){ var a = g("gty4-a"); a.value = Math.min(100, +a.value + 10); calc(); });
+  calc();
+
+  var J = [
+    ["Your estimate is ridiculous. A competitor quoted half.", [
+      ["That is because they do not understand the work you are asking for.", "A counterattack. It defends your side and attacks theirs, which makes the talk personal."],
+      ["Our estimate is fair and I am not changing it.", "A defence of a position. It invites the same back."],
+      ["Thanks for telling me. Help me see what their quote includes, so we can compare like with like.", "Jujitsu: it looks behind the position, invites information and heads toward a comparable standard."]]],
+    ["You people always miss deadlines.", [
+      ["That is not true. Last month's delay was your content.", "A counterattack, and it starts a contest over blame."],
+      ["I hear that late delivery has hurt you. Which deadline matters most from here, and what went wrong last time?", "Jujitsu: it acknowledges the feeling, recasts the attack as a problem to solve and asks a question."],
+      ["We will try harder.", "A soft yield: it ends the moment without solving anything."]]],
+    ["Forty thousand, take it or leave it.", [
+      ["Fine, we will leave it.", "A reaction in kind. It may be right in the end, but only after you have compared it with your BATNA."],
+      ["Can you tell me how you arrived at forty thousand? If it covers the scope we discussed, let us see what fits.", "Jujitsu: it asks for the reasoning and keeps the door open. Treat the demand as a proposal to be judged on its merits."],
+      ["That is no way to negotiate.", "An attack on the person. It is likely to harden them."]]]
+  ];
+  var h = "";
+  J.forEach(function(s, i){
+    h += "<div class='gty4-q1'><p>&ldquo;" + s[0] + "&rdquo;</p><div class='gty4-opts' role='group' aria-label='Replies to line " + (i + 1) + "'>";
+    s[1].forEach(function(r, j){ h += "<button type='button' class='gty4-opt' data-j='" + i + "' data-r='" + j + "' aria-pressed='false' data-testid='gty4-jitsu-" + (i + 1) + "-" + (j + 1) + "'>" + r[0] + "</button>"; });
+    h += "</div></div>";
+  });
+  g("gty4-j").innerHTML = h;
+  document.querySelectorAll("[data-j]").forEach(function(b){ b.addEventListener("click", function(){
+    var i = +b.dataset.j, r = +b.dataset.r;
+    document.querySelectorAll("[data-j='" + i + "']").forEach(function(x){ x.setAttribute("aria-pressed", String(+x.dataset.r === r)); });
+    g("gty4-j-out").innerHTML = "<p><b>Line " + (i + 1) + ".</b> " + J[i][1][r][1] + "</p>";
+  }); });
+
+  var T = [
+    ["False facts", "Someone states something untrue as fact.", "Verify it, ask for clarification, and ask for written confirmation, without calling anyone a liar."],
+    ["Unclear authority", "They let you think they can decide, then announce they must check with someone else after you have agreed.", "Ask early who decides. If it happens, treat the result as a joint draft that neither side is bound to until both have checked."],
+    ["Stressful setting", "The room, the time or the seating is arranged to hurry or unsettle you.", "Notice it, say so politely, and propose fairer conditions such as a break or a different place."],
+    ["Calculated delay", "They put off a decision until a time that suits them.", "Raise the delay as a process question and ask what timing would be fair for both."],
+    ["Good guy, bad guy", "One person is harsh and another seems kind, to soften you up.", "Recognise the routine, and answer both with the same calm focus on the problem."],
+    ["Take it or leave it", "An ultimatum.", "Consider ignoring it at first and carrying on. If you raise it, say what they stand to lose without a deal, and give them a way to step back without losing face. Treat the demand as a proposal and judge it on the merits."]
+  ];
+  var tb = "";
+  T.forEach(function(t, i){ tb += "<button type='button' class='gty4-opt' data-k='" + i + "' aria-pressed='false' data-testid='gty4-trick-" + i + "'>" + t[0] + "</button>"; });
+  g("gty4-trick-btns").innerHTML = tb;
+  function showK(i){
+    g("gty4-trick-out").innerHTML = "<p><b>" + T[i][0] + ".</b> " + T[i][1] + "</p><p><b>Response.</b> " + T[i][2] + "</p><p class='gty4-note'>Steps: recognize it, raise it openly, question whether it is legitimate. The responses to false facts, unclear authority, stressful settings and take-it-or-leave-it are paraphrased from a chapter outline; the ones for delay and good guy, bad guy are my own suggestions.</p>";
+    document.querySelectorAll("[data-k]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.k === i)); });
+  }
+  document.querySelectorAll("[data-k]").forEach(function(b){ b.addEventListener("click", function(){ showK(+b.dataset.k); }); });
+  showK(0);
+})();
+</script>
+
+  <footer>BATNA and Difficult Counterparts &middot; The Getting to Yes module &middot; part of your Study Hub</footer>
+</div>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

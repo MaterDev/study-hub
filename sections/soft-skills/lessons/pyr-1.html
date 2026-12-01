@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer First: Why a Pyramid</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .pyr1-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui); font-size:.9rem;}
+  .pyr1-stage div{min-width:0;}
+  .pyr1-title{font-weight:800; margin:0 0 8px;}
+  .pyr1-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.pyr1-two{grid-template-columns:minmax(0,1fr);}}
+  .pyr1-box{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink);}
+  .pyr1-box h4{margin:0 0 6px; font:800 .75rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .pyr1-line{padding:6px 8px; margin:0 0 4px; border-radius:8px; background:var(--paper-2); color:var(--ink); font-size:.85rem; overflow-wrap:anywhere;}
+  .pyr1-line.ans{background:var(--forest-soft); border:2px solid var(--forest); font-weight:700;}
+  .pyr1-line.off{opacity:.35;}
+  .pyr1-rng{width:100%; accent-color:var(--cobalt);}
+  .pyr1-verdict{margin-top:8px; font-weight:800; font-size:.82rem;}
+  .pyr1-yes{color:var(--ink); border-left:5px solid var(--forest); padding-left:8px;} .pyr1-no{color:var(--ink); border-left:5px solid var(--vermil); padding-left:8px;}
+  .pyr1-opts{display:grid; gap:6px; margin:6px 0 10px;}
+  .pyr1-opt{display:block; width:100%; text-align:left; border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer;}
+  .pyr1-opt:hover{border-color:var(--cobalt);}
+  .pyr1-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .pyr1-opt:focus-visible,.pyr1-rng:focus-visible,.pyr1-sel:focus-visible,.pyr1-btn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .pyr1-pt{display:grid; grid-template-columns:minmax(0,1fr) 8.5rem; gap:8px; align-items:center; padding:5px 0; border-bottom:1px dashed var(--line);}
+  @media(max-width:520px){.pyr1-pt{grid-template-columns:minmax(0,1fr);}}
+  .pyr1-sel{font:600 .82rem var(--font-ui); background:var(--paper); color:var(--ink); border:2px solid var(--line-strong); border-radius:8px; padding:4px 6px; max-width:100%;}
+  .pyr1-pt.ok .pyr1-sel{border-color:var(--forest);} .pyr1-pt.bad .pyr1-sel{border-color:var(--vermil);}
+  .pyr1-btn{border:2px solid var(--outline); border-radius:10px; padding:7px 14px; background:var(--cobalt-soft); color:var(--ink); font:800 .82rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .pyr1-top{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--ochre-soft); color:var(--ink); text-align:center; font-weight:800;}
+  .pyr1-groups{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px;} @media(max-width:700px){.pyr1-groups{grid-template-columns:minmax(0,1fr);}}
+  .pyr1-grp{border:2px solid var(--outline); border-radius:10px; padding:8px; background:var(--paper); color:var(--ink); min-height:3rem;}
+  .pyr1-grp b{display:block; margin-bottom:4px; font-size:.82rem;}
+  .pyr1-grp .pyr1-line{font-size:.78rem;}
+  .pyr1-fb{margin-top:10px; border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0;}
+  .pyr1-walk-q{font-style:italic; color:var(--ink-mute); margin:6px 0;}
+  .pyr1-crumbs{display:flex; flex-wrap:wrap; gap:4px; margin:0 0 8px; font-size:.78rem; color:var(--ink-mute);}
+  .pyr1-kids{display:grid; gap:6px; margin-top:8px;}
+  .pyr1-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .pyr1-terms div{border-left:4px solid var(--plum); background:var(--plum-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr1-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr1-solid summary{cursor:pointer; font-weight:800;}
+  details.pyr1-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Answer First: Why a Pyramid</h1>
+  <p class="subtitle">Barbara Minto's central idea is that a reader should get your main point first and the proof afterwards, with every idea arranged in a tidy tree. This lesson explains why that order helps the reader, what the tree is made of, and how to build one from a loose set of points.</p>
+
+  <div class="toc" data-testid="pyr1-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Why the reader needs the answer first</a></li>
+      <li><a href="#sec2">What a pyramid is made of</a></li>
+      <li><a href="#sec3">The conversation between levels</a></li>
+      <li><a href="#sec4">Think bottom-up, write top-down</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Why the reader needs the answer first</h2>
+  <p class="lead">The <b>Pyramid Principle</b> is a method for organising a message, from an email to a report, so that a busy reader can take it in easily. It comes from Barbara Minto, a former McKinsey consultant, and her book <em>The Pyramid Principle: Logic in Writing and Thinking</em>. This lesson is built from public summaries of that book, not from the book itself, so see the note near the end.</p>
+  <p>Most writing is chronological. The writer lists what they did, what they found, and finally what they conclude. The reader has to carry every fact without knowing why it matters, then work out how the facts fit. Minto's reported answer is to do that work for the reader: settle the thinking first, then present the conclusion at the top ([[p. 3]]).</p>
+  <p>Summaries of the book give two reasons. The first is a limit of memory. People can hold only a handful of separate items at once (accounts disagree on the number, from about three or four up to roughly seven), so a long unsorted list overloads them, and they start grouping it for themselves. The second is that business readers usually care more about the conclusion than the route to it. A reader who already agrees can stop early; one who disagrees can see which reasoning to challenge ([[p. 3]]).</p>
+  <p>Try it. The same message about a delayed project is shown in two orders. Slide to decide where the reader stops reading, then check whether they have what they need. The message itself is my own example.</p>
+  <div class="pyr1-stage" data-testid="pyr1-skim">
+    <div class="pyr1-title">Where the reader stops</div>
+    <label>Reader reads this many sentences: <b id="pyr1-n">2</b>
+      <input class="pyr1-rng" id="pyr1-skim-rng" type="range" min="1" max="6" value="2" data-testid="pyr1-skim-slider"></label>
+    <div class="pyr1-two" style="margin-top:10px">
+      <div class="pyr1-box"><h4>Bottom-up (story order)</h4><div id="pyr1-bu"></div><div class="pyr1-verdict" id="pyr1-bu-v" aria-live="polite" data-testid="pyr1-bu-verdict"></div></div>
+      <div class="pyr1-box"><h4>Top-down (answer first)</h4><div id="pyr1-td"></div><div class="pyr1-verdict" id="pyr1-td-v" aria-live="polite" data-testid="pyr1-td-verdict"></div></div>
+    </div>
+  </div>
+  <p>A <b>top-down</b> message starts with the answer and then gives the support. A <b>bottom-up</b> message starts with the evidence and arrives at the answer last. Both contain the same facts; only the order differs.</p>
+
+  <h2 id="sec2"><span class="num">2</span> What a pyramid is made of</h2>
+  <p class="lead">A pyramid is a tree of ideas with one idea at the top, a few supporting ideas below it, and detail below those ([[p. 3]]).</p>
+  <div class="pyr1-terms" data-testid="pyr1-terms">
+    <div><b>Governing thought.</b> The single message you want the reader to leave with: an answer, a recommendation or a conclusion. It sits at the top.</div>
+    <div><b>Key line.</b> The few main points directly under it that together support it.</div>
+    <div><b>Summary idea.</b> An idea that says what the ideas beneath it add up to. It is a claim, not a topic label: "Costs are falling" rather than "Costs".</div>
+  </div>
+  <p>Two rules hold it together. An idea at any level must summarise the ideas grouped under it, and the ideas in each group must be the same kind of thing, in a logical order ([[p. 3]]). Part 3 of this module adds a third rule about grouping.</p>
+  <p>Now build one. This is a worked exercise using my own scenario: an agency wants to recommend moving a client's monthly PDF reports to a live dashboard. Pick the best governing thought, then sort the nine points under the three groups. One point does not support anything and should be left out.</p>
+  <div class="pyr1-stage" data-testid="pyr1-builder">
+    <div class="pyr1-title">Pyramid builder</div>
+    <div><b>Step 1.</b> Which sentence belongs at the top?</div>
+    <div class="pyr1-opts" id="pyr1-tops" role="group" aria-label="Candidate governing thoughts"></div>
+    <div><b>Step 2.</b> Place each point under the group it supports.</div>
+    <div id="pyr1-pts"></div>
+    <button class="pyr1-btn" id="pyr1-check" type="button" data-testid="pyr1-check">Check my pyramid</button>
+    <button class="pyr1-btn" id="pyr1-reset" type="button" data-testid="pyr1-reset">Start again</button>
+    <div class="pyr1-fb" id="pyr1-fb" aria-live="polite" data-testid="pyr1-feedback">Choose a top sentence and place the points, then check.</div>
+    <div style="margin-top:12px"><div class="pyr1-top" id="pyr1-ptop" data-testid="pyr1-pyramid-top">?</div><div class="pyr1-groups" id="pyr1-pgroups" data-testid="pyr1-pyramid-groups"></div></div>
+  </div>
+  <p>Notice what the top sentence has to do. A topic ("Client reporting") or a description of your work ("We looked at three options") is not a governing thought, because it gives the reader nothing to agree or disagree with. A good one is an answer.</p>
+
+  <h2 id="sec3"><span class="num">3</span> The conversation between levels</h2>
+  <p class="lead">Minto describes the links between levels as a dialogue ([[p. 4]]). Each idea raises a question in the reader's mind, usually why or how, and the ideas directly below it answer.</p>
+  <p>That gives you a test. Read an idea aloud, ask the question a sceptical reader would ask, and check that the next level answers it. If it answers a different question, or none, the structure is broken at that point. Going the other way, each group of points should lead to a "therefore", which is the idea above them. Use the walker to read the pyramid as the reader would.</p>
+  <div class="pyr1-stage" data-testid="pyr1-walker">
+    <div class="pyr1-title">Read it as the reader does</div>
+    <div class="pyr1-crumbs" id="pyr1-crumbs"></div>
+    <div class="pyr1-top" id="pyr1-wnode" style="text-align:left"></div>
+    <div class="pyr1-walk-q" id="pyr1-wq"></div>
+    <div class="pyr1-kids" id="pyr1-kids"></div>
+    <button class="pyr1-btn" id="pyr1-up" type="button" data-testid="pyr1-walker-up">Back up one level</button>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Think bottom-up, write top-down</h2>
+  <p class="lead">You can build a pyramid in two directions, and the method accepts that you may discover your message either way ([[p. 4]]).</p>
+  <p>Working <b>top-down</b>, you state the subject and the question the reader needs answered, give your best answer, and then work out what supports it. Working <b>bottom-up</b>, you gather the points you have, group the ones that belong together, name what each group shows, and then find the single idea that sits over all of them. The builder above is the bottom-up route. What the method insists on is the presentation: whichever way you built it, the reader gets it top-down.</p>
+  <p>One practical tip from a practitioner guide: settle the structure while it is still an outline, because rearranging a few lines costs minutes and rewriting a drafted page costs hours ([[p. 5]]).</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Start with the answer, then support it. The reader should never have to wait for the point.</li>
+    <li>A pyramid has a governing thought on top, a key line beneath it, and detail beneath that.</li>
+    <li>Each level summarises the one below, as a claim and not a label.</li>
+    <li>Ideas in a group are the same kind, in a visible order.</li>
+    <li>Each level answers the question the level above raises. Build bottom-up if you must, present top-down.</li>
+  </ul>
+  <details class="pyr1-solid" data-testid="pyr1-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries of the book, Minto's own website, and commentary from consulting and professional-writing guides, not from the book's text. Quotations and page numbers should be checked against the book. The page citations here point to a study text compiled from those same sources in this module's reading tab. The numbers on short-term memory vary between sources. The scenario in the builder and the delayed-project message are my own illustrations.</p>
+  </details>
+  <p class="src"><b>Study text.</b> This module's compiled study text, Part 1, [[pp. 3-5]]. It paraphrases the sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://barbaraminto.com/concept" target="_blank" rel="noopener">Minto's site on the concept</a> &middot; <a href="https://strategyu.co/structure-your-ideas-pyramid-principle-part-1/" target="_blank" rel="noopener">StrategyU, the pyramid, part 1</a> &middot; <a href="https://lethain.com/pyramid-principle/" target="_blank" rel="noopener">lethain.com on the pyramid principle</a> &middot; <a href="https://prule.github.io/pauls-blog/page/booksummaries/the-pyramid-principle/" target="_blank" rel="noopener">A reader's book summary</a> &middot; <a href="https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582" target="_blank" rel="noopener">A slide summary of the book</a>.</p>
+
+  <footer>Answer First: Why a Pyramid &middot; The Pyramid Principle module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  /* Widget A: where the reader stops */
+  var BU = ["Hours logged on the build rose 30 percent in March.","Two vendors changed their sample files after we started.","The test site was down for four days.","We reworked the import twice.","Content review is still waiting on the client.","So launch moves from 6 June to 20 June; please approve the new date by Friday."];
+  var TD = [BU[5],"The launch moves because the data import was reworked twice.","Two vendors changed their sample files after we started.","The test site was down for four days.","Hours logged on the build rose 30 percent in March.","Content review is still waiting on the client."];
+  var rng = document.getElementById("pyr1-skim-rng");
+  function lines(arr, n, ansIdx){
+    var h = "";
+    arr.forEach(function(s, i){ h += "<div class='pyr1-line" + (i === ansIdx ? " ans" : "") + (i >= n ? " off" : "") + "'>" + (i + 1) + ". " + s + "</div>"; });
+    return h;
+  }
+  function draw(){
+    var n = +rng.value;
+    document.getElementById("pyr1-n").textContent = n;
+    document.getElementById("pyr1-bu").innerHTML = lines(BU, n, 5);
+    document.getElementById("pyr1-td").innerHTML = lines(TD, n, 0);
+    var b = document.getElementById("pyr1-bu-v"), t = document.getElementById("pyr1-td-v");
+    b.className = "pyr1-verdict " + (n >= 6 ? "pyr1-yes" : "pyr1-no");
+    b.textContent = n >= 6 ? "Reader has the decision." : "Reader has facts but no decision yet.";
+    t.className = "pyr1-verdict pyr1-yes";
+    t.textContent = "Reader has the decision, and the reason starts in sentence 2.";
+  }
+  rng.addEventListener("input", draw); draw();
+
+  /* Widget B: builder */
+  var TOPS = [
+    ["Client reporting matters to every account.", false, "That is a topic with a verdict-shaped hat. A reader cannot agree or disagree with it, and it does not say what to do."],
+    ["Move client reporting to a live dashboard this quarter.", true, "A recommendation. The reader can ask why, and the groups answer."],
+    ["We compared PDFs, spreadsheets and dashboards.", false, "That describes your work, not your conclusion."]
+  ];
+  var GROUPS = ["Saves staff time","Clients get answers sooner","The change is low risk"];
+  var PTS = [
+    ["Building each PDF takes about two days.", 0],
+    ["Data is pulled automatically, with no copy and paste.", 0],
+    ["One template replaces five client-specific ones.", 0],
+    ["Clients can check numbers any day, not once a month.", 1],
+    ["Questions about last week no longer wait for the next report.", 1],
+    ["Problems show up while they can still be fixed.", 1],
+    ["The old PDFs can run alongside the dashboard for two months.", 2],
+    ["The dashboard tool is already licensed.", 2],
+    ["Our logo is blue.", -1]
+  ];
+  var topSel = -1, place = [];
+  function resetB(){ topSel = -1; place = PTS.map(function(){ return -2; }); renderB(); document.getElementById("pyr1-fb").textContent = "Choose a top sentence and place the points, then check."; }
+  function renderB(mark){
+    var o = "";
+    TOPS.forEach(function(t, i){ o += "<button type='button' class='pyr1-opt' data-i='" + i + "' aria-pressed='" + (topSel === i) + "' data-testid='pyr1-top-option-" + (i + 1) + "'>" + t[0] + "</button>"; });
+    document.getElementById("pyr1-tops").innerHTML = o;
+    var p = "";
+    PTS.forEach(function(pt, i){
+      var cls = "pyr1-pt" + (mark ? (place[i] === pt[1] ? " ok" : " bad") : "");
+      p += "<div class='" + cls + "'><span>" + pt[0] + "</span><select class='pyr1-sel' data-i='" + i + "' data-testid='pyr1-point-" + (i + 1) + "-select' aria-label='Place: " + pt[0] + "'><option value='-2'>Choose...</option>";
+      GROUPS.forEach(function(g, j){ p += "<option value='" + j + "'" + (place[i] === j ? " selected" : "") + ">" + g + "</option>"; });
+      p += "<option value='-1'" + (place[i] === -1 ? " selected" : "") + ">Leave out</option></select></div>";
+    });
+    document.getElementById("pyr1-pts").innerHTML = p;
+    document.getElementById("pyr1-ptop").textContent = topSel >= 0 ? TOPS[topSel][0] : "?";
+    var g = "";
+    GROUPS.forEach(function(name, j){
+      g += "<div class='pyr1-grp'><b>" + name + "</b>";
+      PTS.forEach(function(pt, i){ if(place[i] === j) g += "<div class='pyr1-line'>" + pt[0] + "</div>"; });
+      g += "</div>";
+    });
+    document.getElementById("pyr1-pgroups").innerHTML = g;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr1-tops .pyr1-opt"), function(b){ b.addEventListener("click", function(){ topSel = +b.dataset.i; renderB(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr1-pts .pyr1-sel"), function(s){ s.addEventListener("change", function(){ place[+s.dataset.i] = +s.value; renderB(); }); });
+  }
+  document.getElementById("pyr1-check").addEventListener("click", function(){
+    var msgs = [], wrong = 0, unplaced = 0;
+    PTS.forEach(function(pt, i){ if(place[i] === -2) unplaced++; else if(place[i] !== pt[1]) wrong++; });
+    if(topSel < 0) msgs.push("Pick a top sentence first.");
+    else msgs.push((TOPS[topSel][1] ? "Top: good. " : "Top: not quite. ") + TOPS[topSel][2]);
+    if(unplaced) msgs.push(unplaced + " point" + (unplaced > 1 ? "s are" : " is") + " still unplaced.");
+    else if(wrong === 0) msgs.push("All points sit under the group they support, and the stray one is out. Each group now answers \"why?\" for the top.");
+    else { msgs.push(wrong + " point" + (wrong > 1 ? "s" : "") + " in the wrong place (outlined in red above). Ask of each: which group does it prove?"); }
+    renderB(true);
+    document.getElementById("pyr1-fb").textContent = msgs.join(" ");
+  });
+  document.getElementById("pyr1-reset").addEventListener("click", resetB);
+  resetB();
+
+  /* Widget C: walker */
+  var TREE = {t:"Move client reporting to a live dashboard this quarter.", q:"Why should we do this?", k:[
+    {t:"It saves staff time.", q:"How does it save time?", k:[{t:"Building each PDF takes about two days."},{t:"Data is pulled automatically."},{t:"One template replaces five."}]},
+    {t:"Clients get answers sooner.", q:"How do they get answers sooner?", k:[{t:"They can check numbers any day."},{t:"Questions do not wait for the next report."},{t:"Problems show up while fixable."}]},
+    {t:"The change is low risk.", q:"How do you know it is low risk?", k:[{t:"Old PDFs run alongside for two months."},{t:"The tool is already licensed."}]}
+  ]};
+  var path = [];
+  function nodeAt(){ var n = TREE; path.forEach(function(i){ n = n.k[i]; }); return n; }
+  function drawW(){
+    var n = nodeAt(), c = "Top";
+    var crumbs = ["<span>Top</span>"], cur = TREE;
+    path.forEach(function(i){ cur = cur.k[i]; crumbs.push("<span>&rsaquo; " + cur.t + "</span>"); });
+    document.getElementById("pyr1-crumbs").innerHTML = crumbs.join(" ");
+    document.getElementById("pyr1-wnode").textContent = n.t;
+    document.getElementById("pyr1-wq").textContent = n.k ? "The reader asks: " + n.q : "This is evidence, the base of the pyramid. A reader who doubts it asks for the source.";
+    var h = "";
+    (n.k || []).forEach(function(k, i){ h += "<button type='button' class='pyr1-opt' data-i='" + i + "' data-testid='pyr1-walker-child-" + (i + 1) + "'>" + k.t + "</button>"; });
+    document.getElementById("pyr1-kids").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr1-kids .pyr1-opt"), function(b){ b.addEventListener("click", function(){ path.push(+b.dataset.i); drawW(); }); });
+    document.getElementById("pyr1-up").disabled = path.length === 0;
+  }
+  document.getElementById("pyr1-up").addEventListener("click", function(){ path.pop(); drawW(); });
+  drawW();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

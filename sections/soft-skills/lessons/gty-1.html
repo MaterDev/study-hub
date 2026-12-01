@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Positional Bargaining Fails</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .gty1-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .gty1-stage div{min-width:0;}
+  .gty1-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .gty1-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .gty1-opt:hover{border-color:var(--cobalt);}
+  .gty1-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .gty1-opt:disabled{opacity:.55; cursor:not-allowed;}
+  .gty1-opt:focus-visible,.gty1-in:focus-visible,.gty1-rng:focus-visible,.gty1-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .gty1-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.92rem; color:var(--ink); overflow-wrap:anywhere;}
+  .gty1-panel p{margin:0 0 8px; max-width:none;} .gty1-panel p:last-child{margin-bottom:0;}
+  .gty1-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.gty1-two{grid-template-columns:minmax(0,1fr);}}
+  .gty1-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.gty1-three{grid-template-columns:minmax(0,1fr);}}
+  .gty1-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty1-tile b{display:block; margin-bottom:3px;}
+  .gty1-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .gty1-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .gty1-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .gty1-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute); margin:8px 0;}
+  .gty1-rng{width:100%; accent-color:var(--cobalt);}
+  .gty1-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .gty1-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.92rem;}
+  .gty1-big{font-family:var(--font-ui); font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.2;}
+  .gty1-good{border-left:6px solid var(--good);} .gty1-bad{border-left:6px solid var(--bad);} .gty1-warn{border-left:6px solid var(--warn);}
+  .gty1-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .gty1-meter i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .25s;}
+  details.gty1-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.gty1-solid summary{cursor:pointer; font-weight:800;}
+  details.gty1-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+
+  .gty1-rounds{display:grid; gap:6px; margin-bottom:10px;}
+  .gty1-row{display:grid; grid-template-columns:5.5rem minmax(0,1fr) 7rem; gap:8px; align-items:center; font:700 .8rem var(--font-ui); color:var(--ink);}
+  .gty1-track{position:relative; height:16px; border:2px solid var(--outline); border-radius:8px; background:var(--paper);}
+  .gty1-span{position:absolute; top:0; bottom:0; background:var(--ochre-soft); border-left:4px solid var(--cobalt); border-right:4px solid var(--vermil);}
+  @media(max-width:560px){.gty1-row{grid-template-columns:4rem minmax(0,1fr);} .gty1-row span:last-child{grid-column:1 / -1;}}
+  .gty1-q1{border-top:1px solid var(--line); padding:10px 0;} .gty1-q1:first-child{border-top:0;}
+  .gty1-q1 p{margin:0 0 6px; font:700 .92rem var(--font-ui); color:var(--ink); max-width:none;}
+  .gty1-tile{font-weight:600;}
+  .gty1-three{grid-template-columns:repeat(2,minmax(0,1fr));} @media(max-width:700px){.gty1-three{grid-template-columns:minmax(0,1fr);}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Why Positional Bargaining Fails</h1>
+  <p class="subtitle">Most people negotiate by naming a number and defending it. Fisher, Ury and Patton argue in Getting to Yes that this common habit produces poor deals, strains relationships and wastes time, and that there is a better way. This lesson covers the problem and the four-point alternative. It is built from public summaries, not the book's text.</p>
+
+  <div class="toc" data-testid="gty1-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">What a position is, and what haggling looks like</a></li>
+      <li><a href="#sec2">Three tests for any way of negotiating</a></li>
+      <li><a href="#sec3">Soft, hard, and the third way</a></li>
+      <li><a href="#sec4">The four points of principled negotiation</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> What a position is, and what haggling looks like</h2>
+  <p class="lead">A <b>position</b> is a stated demand: a price, a date, a number of features. <b>Positional bargaining</b> is negotiating by opening with a position, defending it, and giving ground in small steps until the two sides meet somewhere in the middle ([[p. 3]]).</p>
+  <p>Here is an invented example, not from the book. A client wants a website rebuilt in eight weeks for 40,000. The agency says twelve weeks and 70,000. Neither says why. Step through the exchange and watch the gap close.</p>
+  <div class="gty1-stage" data-testid="gty1-haggle">
+    <div id="gty1-rounds" class="gty1-rounds" aria-live="polite" data-testid="gty1-haggle-rounds"></div>
+    <div class="gty1-opts">
+      <button class="gty1-opt" type="button" id="gty1-next" data-testid="gty1-haggle-next">Next round</button>
+      <button class="gty1-opt" type="button" id="gty1-reset" data-testid="gty1-haggle-reset">Start again</button>
+      <button class="gty1-opt" type="button" id="gty1-reveal" data-testid="gty1-haggle-reveal" disabled>What was never asked</button>
+    </div>
+    <div class="gty1-panel" id="gty1-haggle-out" aria-live="polite" data-testid="gty1-haggle-out">Each bar spans the gap between the client's offer and the agency's offer. Press Next round.</div>
+  </div>
+  <p>The two sides did reach a deal, and every move was a concession. But notice what is missing. Nobody asked what the client needs the launch date for, or what the work actually involves. The result is a number, not a plan. The sources list several costs of this style ([[p. 3]]):</p>
+  <ul>
+    <li><b>People lock in.</b> The more you explain and defend a position, the more your ego attaches to it, and the harder it is to move.</li>
+    <li><b>Pushing makes compromise harder.</b> Efforts to convince the other side of your position tend to dig both sides in.</li>
+    <li><b>Opening extreme drags things out.</b> If both sides start far apart and concede only to keep the talks alive, the more extreme the openings, the longer it takes.</li>
+  </ul>
+
+  <h2 id="sec2"><span class="num">2</span> Three tests for any way of negotiating</h2>
+  <p class="lead">The authors do not just say haggling feels bad. They offer a yardstick. A method of negotiating, they say, can be judged by three tests ([[p. 3]]).</p>
+  <div class="gty1-terms" data-testid="gty1-tests">
+    <div><b>Wise.</b> It should produce a <b>wise agreement</b> if agreement is possible: one that meets each side's legitimate interests as far as it can, settles conflicts fairly, lasts, and takes account of the wider community.</div>
+    <div><b>Efficient.</b> It should not burn time and energy on needless rounds of offer and counter-offer.</div>
+    <div><b>Relationship.</b> It should leave the relationship no worse, and ideally better.</div>
+  </div>
+  <p>In the website example, the final 11 weeks and 55,000 may be wise or may be neither: no one tested the deal against what either side needs. That is the first problem with positions. They are a poor proxy for what matters.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Soft, hard, and the third way</h2>
+  <p class="lead">If haggling is a problem, the obvious fix is to be nicer. The authors say that fix fails. They describe two styles, and a third that they propose ([[p. 3]]).</p>
+  <p>A <b>soft</b> negotiator treats the other side as a friend, makes offers readily and yields to protect the relationship. A <b>hard</b> negotiator treats the other side as an opponent and holds positions as a test of will. The trouble is that a soft negotiator is exposed against a hard one. Answering sustained hard bargaining with soft bargaining tends to end badly for the soft side. Choose a style to compare.</p>
+  <div class="gty1-stage" data-testid="gty1-styles">
+    <div class="gty1-opts" role="group" aria-label="Negotiating style">
+      <button class="gty1-opt" type="button" data-s="0" aria-pressed="true" data-testid="gty1-style-soft">Soft</button>
+      <button class="gty1-opt" type="button" data-s="1" aria-pressed="false" data-testid="gty1-style-hard">Hard</button>
+      <button class="gty1-opt" type="button" data-s="2" aria-pressed="false" data-testid="gty1-style-principled">Principled</button>
+    </div>
+    <div class="gty1-panel" id="gty1-style-out" aria-live="polite" data-testid="gty1-style-out"></div>
+  </div>
+  <p>Now test yourself. Each line below is something a negotiator might say. Which style is it? (The lines are my own, written for practice.)</p>
+  <div class="gty1-stage" data-testid="gty1-quiz">
+    <div id="gty1-q"></div>
+    <div class="gty1-panel" id="gty1-q-out" aria-live="polite" data-testid="gty1-quiz-out">Choose an answer for each line.</div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> The four points of principled negotiation</h2>
+  <p class="lead">The alternative is <b>principled negotiation</b>, developed by the Harvard Negotiation Project, which Roger Fisher founded in 1979 with students William Ury and Bruce Patton ([[p. 2]]). Its short description is to be soft on the people and hard on the problem. It has four points ([[pp. 3-4]]):</p>
+  <div class="gty1-three" data-testid="gty1-four">
+    <div class="gty1-tile"><b>1. People</b>Separate the people from the problem. Work side by side on the problem instead of attacking each other.</div>
+    <div class="gty1-tile"><b>2. Interests</b>Focus on the needs, hopes and fears behind positions, not on the positions themselves.</div>
+    <div class="gty1-tile"><b>3. Options</b>Invent several possibilities for mutual gain before you decide anything.</div>
+    <div class="gty1-tile"><b>4. Criteria</b>Insist that the result rest on a fair, objective standard, not on who pushes harder.</div>
+  </div>
+  <p>The four are habits that support each other, which is my own framing and not the authors' wording ([[p. 4]]). Respect keeps people talking. Talking reveals interests. Interests make options easier to invent. And options need a fair way to be chosen, which is what criteria give. The rest of this module takes the points in turn, then the hard cases: a stronger counterpart, a counterpart who will not play, and dirty tricks.</p>
+  <p>In the website example, a principled opening might sound like this: "What is the eight-week date tied to? Let's work out what can be ready by then, and what a fair estimate for the rest looks like." No one has given ground yet. But the conversation is now about the problem.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A position is what someone says they want. Haggling over positions locks people in and tends to ignore what they actually need.</li>
+    <li>Judge any negotiating method by whether it gives a wise outcome, efficiently, without harming the relationship.</li>
+    <li>Being soft is not the answer to being hard. The authors propose a third way: soft on the people, hard on the problem.</li>
+    <li>The four points are people, interests, options and criteria.</li>
+  </ul>
+  <details class="gty1-solid" data-testid="gty1-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries, author talks and commentary, not from the book's text. Quotations and page numbers should be checked against the book. The website negotiation and the practice lines are my own invented examples. The page references above point to this module's study text, not to the book.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text for this module, Part 1, in the reading tab: [[pp. 3-4]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/" target="_blank" rel="noopener">Harvard PON on principled negotiation</a> &middot; <a href="https://www.beyondintractability.org/bksum/fisher-getting" target="_blank" rel="noopener">Beyond Intractability summary</a> &middot; <a href="https://www.pon.harvard.edu/history-of-the-harvard-negotiation-project/" target="_blank" rel="noopener">History of the Harvard Negotiation Project</a> &middot; <a href="https://en.wikipedia.org/wiki/Getting_to_Yes" target="_blank" rel="noopener">Wikipedia: Getting to Yes</a>.</p>
+
+<script>
+(function(){
+  var R = [[40,70],[45,66],[48,62],[50,60],[52,57],[55,55]];
+  var rn = 0, rounds = document.getElementById("gty1-rounds"), out = document.getElementById("gty1-haggle-out");
+  var nx = document.getElementById("gty1-next"), rv = document.getElementById("gty1-reveal");
+  function drawR(){
+    var h = "";
+    for(var i = 0; i < rn; i++){
+      var c = R[i][0], a = R[i][1], l = (c - 40) / 30 * 100, w = Math.max((a - c) / 30 * 100, 2);
+      h += "<div class='gty1-row' data-testid='gty1-round-" + (i + 1) + "'><span>Round " + (i + 1) + "</span><div class='gty1-track'><div class='gty1-span' style='left:" + l + "%;width:" + w + "%'></div></div><span>" + (c === a ? "agreed at " + c + "k" : c + "k vs " + a + "k") + "</span></div>";
+    }
+    rounds.innerHTML = h;
+    nx.disabled = rn >= R.length;
+    if(rn === 0) out.innerHTML = "Each bar spans the gap between the client's offer and the agency's offer. Press Next round.";
+    else if(rn < R.length) out.innerHTML = "Gap now " + (R[rn-1][1] - R[rn-1][0]) + "k. Each side moved a little and neither said why.";
+    else out.innerHTML = "Agreed: 55k, and 11 weeks. Two numbers, with no reasons behind them.";
+    rv.disabled = rn < R.length;
+  }
+  nx.addEventListener("click", function(){ if(rn < R.length){ rn++; drawR(); } });
+  document.getElementById("gty1-reset").addEventListener("click", function(){ rn = 0; drawR(); });
+  rv.addEventListener("click", function(){
+    out.innerHTML = "<p><b>Never asked:</b> What is the eight-week date tied to? Which parts of the site matter for launch? What does the 70k estimate include, and what could be phased? What happens to each side if there is no deal?</p><p>Those are interests and criteria, the subject of the next lessons.</p>";
+  });
+  drawR();
+
+  var S = [
+    ["Soft", "Sees the other side as a friend. Aims at agreement, and will make concessions to get it and to keep the relationship warm. The risk: against a hard bargainer, the soft side keeps giving and ends up with a poor deal."],
+    ["Hard", "Sees the other side as an opponent. Aims at victory, and treats holding a position as a test of will. The risk: the relationship suffers, the other side may dig in or walk, and any deal reached may not last."],
+    ["Principled", "Sees the other side as a problem-solving partner. Aims at a wise outcome reached efficiently and amicably. Separates the people from the problem, looks at interests, invents options, and asks for fair standards. It does not depend on trust, and it is not simply being nice."]
+  ];
+  function showS(i){
+    document.getElementById("gty1-style-out").innerHTML = "<p><b>" + S[i][0] + ".</b> " + S[i][1] + "</p>";
+    document.querySelectorAll("[data-s]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.s === i)); });
+  }
+  document.querySelectorAll("[data-s]").forEach(function(b){ b.addEventListener("click", function(){ showS(+b.dataset.s); }); });
+  showS(0);
+
+  var Q = [
+    ["I'll move the date. I don't want them to be upset with us.", 0, "Soft: the concession protects the relationship but gives up on the problem."],
+    ["My number is final. If they want it cheaper, they can go elsewhere.", 1, "Hard: a position held as a test of will."],
+    ["Help me understand what the date is tied to, and let's find a plan that works for both of us.", 2, "Principled: it asks about interests and treats the issue as a joint problem."],
+    ["Let's just split the difference and move on.", 0, "Soft: it ends the discussion by yielding without examining what either side needs."]
+  ];
+  var names = ["Soft", "Hard", "Principled"];
+  var qh = "";
+  Q.forEach(function(q, i){
+    qh += "<div class='gty1-q1'><p>" + q[0] + "</p><div class='gty1-opts' role='group' aria-label='Style for line " + (i + 1) + "'>";
+    names.forEach(function(nm, j){ qh += "<button type='button' class='gty1-opt' data-q='" + i + "' data-a='" + j + "' aria-pressed='false' data-testid='gty1-quiz-" + (i + 1) + "-" + nm.toLowerCase() + "'>" + nm + "</button>"; });
+    qh += "</div></div>";
+  });
+  document.getElementById("gty1-q").innerHTML = qh;
+  document.querySelectorAll("[data-q]").forEach(function(b){ b.addEventListener("click", function(){
+    var i = +b.dataset.q, a = +b.dataset.a;
+    document.querySelectorAll("[data-q='" + i + "']").forEach(function(x){ x.setAttribute("aria-pressed", String(+x.dataset.a === a)); });
+    var ok = a === Q[i][1];
+    document.getElementById("gty1-q-out").innerHTML = "<p><b>Line " + (i + 1) + ": " + (ok ? "right." : "not quite.") + "</b> " + Q[i][2] + "</p>";
+  }); });
+})();
+</script>
+
+  <footer>Why Positional Bargaining Fails &middot; The Getting to Yes module &middot; part of your Study Hub</footer>
+</div>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

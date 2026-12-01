@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval, Spacing and Interleaving</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .mis2-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .mis2-stage div{min-width:0;}
+  .mis2-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0; max-width:none;}
+  .mis2-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .mis2-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .mis2-opt:hover{border-color:var(--cobalt);}
+  .mis2-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .mis2-opt:focus-visible,.mis2-act:focus-visible,.mis2-in:focus-visible,.mis2-rng:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mis2-def{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .mis2-def div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .mis2-bars{display:flex; gap:28px; align-items:flex-end; height:190px; border-bottom:2px solid var(--outline); padding:0 10px; margin:10px 0 4px;}
+  .mis2-bc{flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font:800 .9rem var(--font-ui); color:var(--ink);}
+  .mis2-bar{width:55%; min-height:4px; transition:height .25s;}
+  .mis2-bar.a{background:var(--cobalt);} .mis2-bar.b{background:var(--vermil);}
+  .mis2-cap{display:flex; gap:28px; font:700 .8rem var(--font-ui); color:var(--ink-soft); padding:0 10px;} .mis2-cap span{flex:1 1 0; text-align:center;}
+  .mis2-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; margin-top:10px;}
+  .mis2-out p{margin:0 0 6px; max-width:none;} .mis2-out p:last-child{margin:0;}
+  .mis2-act{border:2px solid var(--ink); border-radius:10px; padding:8px 14px; background:var(--paper); color:var(--ink); font:800 .85rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .mis2-ctls{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} @media(max-width:700px){.mis2-ctls{grid-template-columns:minmax(0,1fr);}}
+  .mis2-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute);}
+  .mis2-in{font:600 .95rem var(--font-ui); padding:7px 9px; border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink); text-transform:none; letter-spacing:0; width:100%; box-sizing:border-box;}
+  .mis2-rng{width:100%; accent-color:var(--cobalt);}
+  .mis2-sched{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .mis2-sched li{display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:10px; align-items:center; border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui); overflow-wrap:anywhere;}
+  .mis2-sched li b{font-weight:800;}
+  .mis2-sched li.t{background:var(--ochre-soft);}
+  .mis2-svg{width:100%; height:auto; display:block; background:var(--paper); border:2px solid var(--outline); border-radius:10px;}
+  .mis2-svg text{fill:var(--ink); font:700 11px var(--font-ui);}
+  .mis2-key{display:flex; gap:16px; flex-wrap:wrap; font:700 .8rem var(--font-ui); color:var(--ink); margin:6px 0;}
+  .mis2-sw{display:inline-block; width:22px; height:4px; vertical-align:middle; margin-right:6px;}
+  .mis2-seq{display:flex; flex-wrap:wrap; gap:5px; margin:10px 0;}
+  .mis2-chip{min-width:2.2rem; text-align:center; border:2px solid var(--outline); border-radius:8px; padding:6px 8px; font:800 .85rem var(--font-ui); color:var(--ink);}
+  .mis2-k0{background:var(--cobalt-soft);} .mis2-k1{background:var(--ochre-soft);} .mis2-k2{background:var(--forest-soft);}
+  .mis2-ta{width:100%; box-sizing:border-box; min-height:84px; font:500 .95rem var(--font-body); padding:8px 10px; border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink);}
+  .mis2-ta:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.mis2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.mis2-solid summary{cursor:pointer; font-weight:800;}
+  details.mis2-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.mis2-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="mis2-root">
+  <h1>Retrieval, Spacing and Interleaving</h1>
+  <p class="subtitle">Three study practices have the strongest case behind them: pulling knowledge out of memory, returning to it over time, and mixing kinds of problem. The review rated the first two as high utility and the third as moderate ([[dunlosky-2013: p. 5]]). This lesson explains each, with a working schedule planner you can use on a real lesson.</p>
+
+  <div class="toc" data-testid="mis2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Retrieval practice</a></li>
+      <li><a href="#sec2">Spacing</a></li>
+      <li><a href="#sec3">Interleaving</a></li>
+      <li><a href="#sec4">How the three fit together</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Retrieval practice</h2>
+  <p class="lead"><b>Retrieval practice</b> means pulling information out of memory rather than putting it in again. The review calls it <b>practice testing</b> and counts anything you can do alone: flashcards, end-of-chapter questions, practice problems, or recalling a topic with the book closed ([[dunlosky-2013: p. 29]]).</p>
+  <p>The classic comparison is against restudying. Pick an experiment to see the result.</p>
+  <div class="mis2-stage" data-testid="mis2-retr">
+    <div class="mis2-opts" role="group" aria-label="Experiments">
+      <button class="mis2-opt" type="button" data-e="0" aria-pressed="true" data-testid="mis2-retr-pairs">Word pairs</button>
+      <button class="mis2-opt" type="button" data-e="1" aria-pressed="false" data-testid="mis2-retr-text">A short text</button>
+      <button class="mis2-opt" type="button" data-e="2" aria-pressed="false" data-testid="mis2-retr-swahili">Swahili words</button>
+    </div>
+    <div class="mis2-bars" aria-live="polite">
+      <div class="mis2-bc"><span id="mis2-rv0"></span><div class="mis2-bar a" id="mis2-rb0"></div></div>
+      <div class="mis2-bc"><span id="mis2-rv1"></span><div class="mis2-bar b" id="mis2-rb1"></div></div>
+    </div>
+    <div class="mis2-cap"><span id="mis2-rc0"></span><span id="mis2-rc1"></span></div>
+    <div class="mis2-out" id="mis2-retr-out" data-testid="mis2-retr-out"></div>
+    <p class="mis2-note">Percent remembered one week later, as reported in the review ([[dunlosky-2013: p. 30]]). These are undergraduates learning laboratory material.</p>
+  </div>
+  <p>Why does testing help? One explanation is that searching memory wakes up related ideas, which then get stored along with the answer, so there are more routes back to it ([[dunlosky-2013: p. 30]]). Four details decide how well it works ([[mis-study-text: p. 6]]):</p>
+  <ul>
+    <li><b>Make yourself produce the answer.</b> Free recall and short answers beat fill-in-the-blank and recognition formats ([[dunlosky-2013: p. 31]]).</li>
+    <li><b>Spread the tests out.</b> More tests help, but repeating a test straight away adds little ([[dunlosky-2013: p. 31]]).</li>
+    <li><b>Expect a delayed payoff.</b> Testing effects are often larger when the final test comes later ([[dunlosky-2013: p. 34]]). In the Roediger and Karpicke experiment, restudying was ahead five minutes later and testing was far ahead after days ([[mis-study-text: p. 6]]).</li>
+    <li><b>Check your answers.</b> Practice testing with feedback is reliably better than restudying, it guards against learning your own mistakes, and it is especially good at fixing errors you were sure about ([[dunlosky-2013: p. 35]]).</li>
+  </ul>
+  <p>Now do it. Without scrolling up, write your answer, then compare.</p>
+  <div class="mis2-stage" data-testid="mis2-card">
+    <p style="max-width:none; margin:0 0 8px;"><b>When did restudying beat testing in that experiment, and what does that suggest about cramming?</b></p>
+    <textarea class="mis2-ta" id="mis2-card-in" aria-label="Your answer" data-testid="mis2-card-input"></textarea>
+    <button class="mis2-act" type="button" id="mis2-card-show" data-testid="mis2-card-reveal">Show the answer</button>
+    <div class="mis2-out" id="mis2-card-out" hidden data-testid="mis2-card-answer">
+      <p>Restudying was ahead on a test five minutes later. Testing was ahead on tests two days and a week later ([[mis-study-text: p. 6]]).</p>
+      <p>So re-reading just before a test can feel and even work well for that immediate moment, which is part of why cramming seems effective, but it is the weaker route to knowledge that lasts.</p>
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Spacing</h2>
+  <p class="lead">The <b>distributed practice effect</b>, usually called the <b>spacing effect</b>, is that study spread over time beats the same time spent in one block, which is called <b>massed practice</b> or cramming ([[dunlosky-2013: p. 35]]).</p>
+  <p>A review of 254 studies found 47 percent recalled after spaced study against 37 percent after massed study ([[dunlosky-2013: p. 36]]). The review lists three possible reasons that may all play a part. With <b>deficient processing</b>, the second look right after the first needs little effort, so little is learned. With <b>reminding</b>, a later look prompts you to recall the earlier one, which is itself retrieval. With <b>consolidation</b>, some memory strengthening has happened between sessions ([[dunlosky-2013: p. 36]]).</p>
+  <p>How long should the gap be? Longer is usually better, but the best gap depends on how long you need to remember. In a large online study the best gap was roughly 10 to 20 percent of the time until the test: sessions 12 to 24 hours apart for a test a week away, or 6 to 12 months apart to remember something for five years ([[dunlosky-2013: p. 37]]). That study used trivia facts, so treat it as a rule of thumb. Cramming does help on a test that follows right afterwards ([[dunlosky-2013: p. 38]]).</p>
+  <div class="mis2-def" data-testid="mis2-terms">
+    <div><b>Lag</b>: the gap between study sessions.</div>
+    <div><b>Retention interval</b>: the time from your last study session to the moment you need to remember.</div>
+  </div>
+  <p>Use the planner below. It takes your start date and how long you need to remember, spaces your sessions by the rule of thumb, and shows a toy model of memory so you can see why spacing differs from cramming.</p>
+  <div class="mis2-stage" data-testid="mis2-sched">
+    <div class="mis2-ctls">
+      <label class="mis2-ctl">What you are learning <input class="mis2-in" id="mis2-topic" type="text" value="A hub lesson" maxlength="60" data-testid="mis2-topic"></label>
+      <label class="mis2-ctl">First study session <input class="mis2-in" id="mis2-start" type="date" data-testid="mis2-start"></label>
+      <label class="mis2-ctl">How long you need to remember it
+        <select class="mis2-in" id="mis2-T" data-testid="mis2-retention">
+          <option value="14">2 weeks</option><option value="30" selected>1 month</option><option value="90">3 months</option><option value="180">6 months</option>
+        </select></label>
+      <label class="mis2-ctl">Study sessions
+        <select class="mis2-in" id="mis2-n" data-testid="mis2-sessions">
+          <option value="3">3</option><option value="4" selected>4</option><option value="5">5</option>
+        </select></label>
+    </div>
+    <label class="mis2-ctl" style="margin-top:10px;">Gap as a share of the time left after your last session: <span id="mis2-pct-lab">15%</span>
+      <input class="mis2-rng" id="mis2-pct" type="range" min="10" max="20" step="1" value="15" data-testid="mis2-gap-slider"></label>
+    <ul class="mis2-sched" id="mis2-list" data-testid="mis2-list"></ul>
+    <div class="mis2-out" id="mis2-sched-out" aria-live="polite" data-testid="mis2-sched-out"></div>
+    <div class="mis2-key"><span><i class="mis2-sw" style="background:var(--cobalt)"></i>Spaced sessions</span><span><i class="mis2-sw" style="background:var(--vermil)"></i>All sessions on day 0</span></div>
+    <svg class="mis2-svg" id="mis2-svg" viewBox="0 0 640 230" role="img" aria-label="Toy model of how well the material is remembered over time, spaced against massed"></svg>
+    <p class="mis2-note">The curve is a toy model with made-up settings (memory fades with a time constant that starts at two days, and each review lengthens it more the more you had forgotten). It is my own illustration of the shape, not a research result, and the percentages are not predictions about you. The gap rule comes from the review; the dates are rounded to whole days.</p>
+  </div>
+  <p>Notice two things. A gap that grows with the time you need to remember is the review's point. And in the toy model, cramming leaves almost nothing by the test day because the later sessions come while you still remember everything, which is the deficient-processing idea in miniature.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Interleaving</h2>
+  <p class="lead"><b>Blocked practice</b> does all of one kind of problem, then all of the next. <b>Interleaved practice</b> mixes the kinds so that each problem differs from the one before ([[dunlosky-2013: p. 40]]).</p>
+  <p>In the volume-formula study, students learned four geometric solids. One group practised each solid in a block and the other in a mix. During practice the blocked group did better. A week later the mixed group did better by 43 percent ([[dunlosky-2013: p. 40]]). The likely reason is <b>discrimination</b>: mixing makes you work out which method fits each problem, instead of assuming the same method as last time. In the fourth-grade prism study the two groups made equally many invented-formula errors, but blocked learners far more often applied the wrong known formula ([[dunlosky-2013: p. 41]]). A second reason is that the method must be retrieved from long-term memory each time, which is retrieval practice again ([[dunlosky-2013: p. 41]]).</p>
+  <p>Build a practice order and count the decisions it forces.</p>
+  <div class="mis2-stage" data-testid="mis2-seq">
+    <div class="mis2-opts" role="group" aria-label="Choose an order">
+      <button class="mis2-opt" type="button" data-o="b" aria-pressed="true" data-testid="mis2-seq-blocked">Blocked</button>
+      <button class="mis2-opt" type="button" data-o="i" aria-pressed="false" data-testid="mis2-seq-interleaved">Interleaved</button>
+    </div>
+    <div class="mis2-opts" role="group" aria-label="Choose a set of three kinds">
+      <button class="mis2-opt" type="button" data-s="0" aria-pressed="true" data-testid="mis2-set-css">CSS layout: flexbox, grid, positioning</button>
+      <button class="mis2-opt" type="button" data-s="1" aria-pressed="false" data-testid="mis2-set-http">HTTP: status code, method, header</button>
+    </div>
+    <div class="mis2-seq" id="mis2-seq" aria-live="polite"></div>
+    <div class="mis2-out" id="mis2-seq-out" data-testid="mis2-seq-out"></div>
+    <p class="mis2-note">Twelve practice problems, four of each kind. The sets are examples I chose, not from the research.</p>
+  </div>
+  <p>Interleaving rated moderate, not high, because the research on it is small and has some null results ([[dunlosky-2013: p. 44]]). The review's advice: practise a new kind of problem on its own first, then mix it with earlier kinds. Mixed practice can feel slower, which is a sign that the extra processing is happening, not a sign it is failing ([[dunlosky-2013: p. 44]]).</p>
+
+  <h2 id="sec4"><span class="num">4</span> How the three fit together</h2>
+  <p class="lead">My own synthesis: they answer three different questions. <b>What do you do</b> in a session? Retrieve. <b>When do you come back</b>? After a growing gap. <b>In what order</b> do you practise? Mixed.</p>
+  <p>They overlap. When you interleave, repeats of one kind are separated by other work, so interleaving spaces automatically; the review notes this, and also that some studies held spacing constant and still found a benefit from interleaving ([[dunlosky-2013: p. 41]]). Each return visit from a spaced schedule is a chance to retrieve rather than reread. A study routine that uses all three needs no special equipment: a list of questions, a calendar, and a mixed set of tasks. The study text sets out the routine in more detail ([[mis-study-text: pp. 8, 11]]).</p>
+  <p>One limit worth keeping in view: most of this evidence comes from learners who already understand the material at a basic level and from memory-type tests. Retrieval of something you never understood just produces frustration. Learn it first, then practise getting it back.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Pull knowledge out to make it stick: test yourself, produce answers, and check them.</li>
+    <li>Space sessions out, with gaps that grow with how long you need to remember. Forgetting a little between sessions helps.</li>
+    <li>Mix kinds of problem once you have met each kind, so you practise choosing the method.</li>
+    <li>Expect these to feel slower and less sure in the moment than rereading.</li>
+  </ul>
+  <details class="mis2-solid" data-testid="mis2-solid">
+    <summary>How solid is this?</summary>
+    <p>These lessons rest on the Dunlosky review, which I read directly, plus public summaries and commentary on <em>Make It Stick</em>. They do not rest on the book's own text, so any book quotation, chapter reference or page number should be checked against the book. The 10 to 20 percent rule comes from one online study of trivia facts. The interleaving evidence is smaller and less consistent than the evidence for retrieval and spacing. The memory curve in the planner is a toy model I made up for illustration.</p>
+  </details>
+  <p class="src"><b>Attached reading.</b> Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), <em>Improving Students' Learning With Effective Learning Techniques</em>, <em>Psychological Science in the Public Interest</em> 14(1), sections on practice testing, distributed practice and interleaved practice: [[dunlosky-2013: pp. 29-31, 34-41, 44]].</p>
+  <p class="src"><b>Companion study text.</b> Compiled from public sources, not the book: [[mis-study-text: pp. 6-8]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.retrievalpractice.org/make-it-stick" target="_blank" rel="noopener">The authors' public summary of Make It Stick</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener">Roediger and Karpicke (2006)</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/18578849/" target="_blank" rel="noopener">Kornell and Bjork (2008) on mixing painters' styles</a> &middot; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644" target="_blank" rel="noopener">Murre and Dros (2015), replication of the forgetting curve</a>.</p>
+
+  <footer>Retrieval, Spacing and Interleaving &middot; Make It Stick module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  /* retrieval versus restudy bars */
+  var EXP = [
+    ["Tested", "Not tested", 35, 4, "In a word-pair experiment, pairs that had been tested once were remembered far better a week later than pairs that were not tested. This compares testing with no test, not with restudying."],
+    ["Took a recall test", "Restudied the text", 56, 42, "Students read a short text, then either took a free-recall test or read it again. A week later the testers remembered more."],
+    ["Kept being tested", "Kept studying", 80, 36, "After first recalling each Swahili word once, one group kept getting tested on them and the other kept studying them. A week later the gap was large."]
+  ];
+  function drawRetr(e){
+    var x = EXP[e];
+    document.getElementById("mis2-rb0").style.height = (x[2] * 1.7) + "px";
+    document.getElementById("mis2-rb1").style.height = (x[3] * 1.7) + "px";
+    document.getElementById("mis2-rv0").textContent = x[2] + "%";
+    document.getElementById("mis2-rv1").textContent = x[3] + "%";
+    document.getElementById("mis2-rc0").textContent = x[0];
+    document.getElementById("mis2-rc1").textContent = x[1];
+    document.getElementById("mis2-retr-out").innerHTML = "<p>" + x[4] + "</p>";
+    document.querySelectorAll("[data-e]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.e === e)); });
+  }
+  document.querySelectorAll("[data-e]").forEach(function(b){ b.addEventListener("click", function(){ drawRetr(+b.dataset.e); }); });
+  drawRetr(0);
+  document.getElementById("mis2-card-show").addEventListener("click", function(){
+    document.getElementById("mis2-card-out").hidden = false;
+  });
+
+  /* spacing planner */
+  var startEl = document.getElementById("mis2-start");
+  (function(){
+    var d = new Date(), m = d.getMonth() + 1, dd = d.getDate();
+    startEl.value = d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd;
+  })();
+  function fmt(base, add){
+    var parts = base.split("-");
+    var d = new Date(+parts[0], +parts[1] - 1, +parts[2] + add, 12);
+    return d.toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short", year: "numeric"});
+  }
+  function strengths(times, S0, k){
+    var S = [S0], rr = [1];
+    for(var i = 1; i < times.length; i++){
+      var r = Math.exp(-(times[i] - times[i - 1]) / S[i - 1]);
+      rr.push(r);
+      S.push(S[i - 1] * (1 + k * (1 - r)));
+    }
+    return {S: S, r: rr};
+  }
+  function recallAt(t, times, st){
+    var i = 0;
+    for(var j = 0; j < times.length; j++) if(times[j] <= t) i = j;
+    return Math.exp(-(t - times[i]) / st.S[i]);
+  }
+  function drawSched(){
+    var T = +document.getElementById("mis2-T").value, n = +document.getElementById("mis2-n").value;
+    var pct = +document.getElementById("mis2-pct").value;
+    document.getElementById("mis2-pct-lab").textContent = pct + "%";
+    var f = pct / 100;
+    var g = Math.max(1, Math.round(f * T / (1 + f * (n - 1))));
+    var start = startEl.value || "2026-01-01";
+    var topic = document.getElementById("mis2-topic").value.trim() || "the material";
+    var times = [], h = "";
+    for(var i = 0; i < n; i++){
+      times.push(i * g);
+      h += "<li><b>Day " + (i * g) + "</b><span>" + fmt(start, i * g) + ": " + (i === 0 ? "learn " : "recall from memory, then check ") + escapeHtml(topic) + (i === 0 ? "" : (i === n - 1 ? " (last session)" : "")) + "</span></li>";
+    }
+    var R = T - (n - 1) * g;
+    h += "<li class='t'><b>Day " + T + "</b><span>" + fmt(start, T) + ": the point you need to remember it</span></li>";
+    document.getElementById("mis2-list").innerHTML = h;
+    var ratio = R > 0 ? Math.round(g / R * 100) : 0;
+    var msg = "<p>Sessions are " + g + " day" + (g === 1 ? "" : "s") + " apart. The time left after the last session is " + R + " days, so the last gap is about " + ratio + " percent of it.</p>";
+    if(R <= 0) msg = "<p>With these settings the sessions would run past the date you need to remember it. Choose fewer sessions or a longer period.</p>";
+    else if(ratio > 20 || ratio < 10) msg += "<p>Whole-day rounding moves the ratio outside 10 to 20 percent. That is fine for a rule of thumb.</p>";
+    /* toy model */
+    var massed = []; for(var m = 0; m < n; m++) massed.push(m * 0.04);
+    var A = strengths(times, 2, 3), B = strengths(massed, 2, 3);
+    var ra = recallAt(T, times, A), rb = recallAt(T, massed, B);
+    msg += "<p>Toy model at the test date: about " + Math.round(ra * 100) + " percent for the spaced plan and " + Math.round(rb * 100) + " percent for the same number of sessions all on day 0. Illustrative only.</p>";
+    document.getElementById("mis2-sched-out").innerHTML = msg;
+    var W = 640, H = 230, L = 40, Rr = 620, Tp = 14, Bt = 190;
+    function X(t){ return L + (Rr - L) * t / T; }
+    function Y(r){ return Bt - (Bt - Tp) * r; }
+    function path(ts, st){
+      var p = "";
+      for(var s = 0; s <= 120; s++){
+        var t = T * s / 120;
+        p += (s ? "L" : "M") + X(t).toFixed(1) + " " + Y(recallAt(t, ts, st)).toFixed(1);
+      }
+      return p;
+    }
+    var svg = "<line x1='" + L + "' y1='" + Bt + "' x2='" + Rr + "' y2='" + Bt + "' stroke='var(--outline)' stroke-width='2'/>" +
+      "<line x1='" + L + "' y1='" + Tp + "' x2='" + L + "' y2='" + Bt + "' stroke='var(--outline)' stroke-width='2'/>" +
+      "<text x='6' y='" + (Tp + 4) + "'>100%</text><text x='14' y='" + (Bt + 4) + "'>0</text>" +
+      "<text x='" + L + "' y='" + (Bt + 20) + "'>day 0</text><text x='" + (Rr - 52) + "' y='" + (Bt + 20) + "'>day " + T + " (test)</text>" +
+      "<text x='" + (W / 2 - 80) + "' y='" + (H - 6) + "'>Toy model: chance of recalling it</text>" +
+      "<path d='" + path(massed, B) + "' fill='none' stroke='var(--vermil)' stroke-width='3'/>" +
+      "<path d='" + path(times, A) + "' fill='none' stroke='var(--cobalt)' stroke-width='3'/>";
+    times.forEach(function(t){ svg += "<circle cx='" + X(t).toFixed(1) + "' cy='" + Bt + "' r='4' fill='var(--cobalt)'/>"; });
+    document.getElementById("mis2-svg").innerHTML = svg;
+  }
+  function escapeHtml(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  ["mis2-T", "mis2-n", "mis2-pct", "mis2-start", "mis2-topic"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", drawSched); el.addEventListener("change", drawSched);
+  });
+  drawSched();
+
+  /* interleaving sequence */
+  var SETS = [["Flexbox", "Grid", "Positioning"], ["Status code", "Method", "Header"]];
+  var order = "b", setI = 0;
+  function drawSeq(){
+    var kinds = SETS[setI], seq = [];
+    if(order === "b"){ for(var k = 0; k < 3; k++) for(var j = 0; j < 4; j++) seq.push(k); }
+    else { for(var j2 = 0; j2 < 4; j2++) for(var k2 = 0; k2 < 3; k2++) seq.push(k2); }
+    var sw = 0; for(var i = 1; i < seq.length; i++) if(seq[i] !== seq[i - 1]) sw++;
+    var h = "";
+    seq.forEach(function(k, i){ h += "<span class='mis2-chip mis2-k" + k + "'>" + (i + 1) + ": " + kinds[k].split(" ")[0] + "</span>"; });
+    document.getElementById("mis2-seq").innerHTML = h;
+    document.getElementById("mis2-seq-out").innerHTML = "<p>This order has <b>" + sw + " switches</b> of kind out of 11 possible.</p>" +
+      (order === "b" ? "<p>After the first problem of each block you already know which method to use, because it is the same as the last one. That feels fast and smooth, and it is the pattern that scored higher during practice in the research.</p>"
+                     : "<p>Every problem asks you to work out which kind it is and to retrieve its method from memory. That feels slower and less sure, and it is the pattern that scored higher on the later test in the research.</p>");
+    document.querySelectorAll("[data-o]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.o === order)); });
+    document.querySelectorAll("[data-s]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.s === setI)); });
+  }
+  document.querySelectorAll("[data-o]").forEach(function(b){ b.addEventListener("click", function(){ order = b.dataset.o; drawSeq(); }); });
+  document.querySelectorAll("[data-s]").forEach(function(b){ b.addEventListener("click", function(){ setI = +b.dataset.s; drawSeq(); }); });
+  drawSeq();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

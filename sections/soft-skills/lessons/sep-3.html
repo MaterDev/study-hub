@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite Time: Choosing What to Work On</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .sep-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .sep-stage div{min-width:0;}
+  .sep-cap{font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin:0 0 8px;}
+  .sep-row{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .sep-btn{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .sep-btn:hover{border-color:var(--cobalt);}
+  .sep-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .sep-btn:focus-visible,.sep-rng:focus-visible,.sep-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.9rem; color:var(--ink); overflow-wrap:anywhere;}
+  .sep-panel p{margin:0 0 8px; max-width:none;} .sep-panel p:last-child{margin-bottom:0;}
+  .sep-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; overflow-wrap:anywhere;}
+  .sep-out p{margin:0 0 6px; max-width:none;} .sep-out p:last-child{margin-bottom:0;}
+  .sep-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.sep-two{grid-template-columns:minmax(0,1fr);}}
+  .sep-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.sep-three{grid-template-columns:minmax(0,1fr);}}
+  .sep-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.78rem; font-weight:800; color:var(--ink); margin:8px 0;}
+  .sep-ctl span.sep-val{font-weight:600; color:var(--ink-mute);}
+  .sep-rng{width:100%; accent-color:var(--cobalt);}
+  .sep-chk{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); margin:6px 0; cursor:pointer;}
+  .sep-chk input{margin-top:3px; accent-color:var(--cobalt);}
+  .sep-tile{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); text-align:center;}
+  .sep-tile small{display:block; font-weight:600; color:var(--ink-mute); font-size:.72rem; margin-top:2px;}
+  .sep-tile.is-me{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .sep-tile.is-goal{background:var(--ochre-soft); border-color:var(--ochre);}
+  .sep-tile.is-hot{background:var(--vermil-soft); border-color:var(--vermil);}
+  .sep-tile.is-ok{background:var(--forest-soft); border-color:var(--forest);}
+  .sep-mark{display:inline-block; margin-top:4px; font:800 .7rem var(--font-ui); color:var(--ink); background:var(--plum-soft); border:1px solid var(--plum); border-radius:6px; padding:1px 6px;}
+  .sep-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden; margin:4px 0 8px;}
+  .sep-fill{height:100%; background:var(--cobalt); width:0; transition:width .2s;}
+  .sep-fill.warn{background:var(--vermil);} .sep-fill.good{background:var(--forest);} .sep-fill.mid{background:var(--ochre);}
+  .sep-mrow{display:grid; grid-template-columns:7.5rem minmax(0,1fr) 2.4rem; gap:8px; align-items:center; font:700 .8rem var(--font-ui); color:var(--ink); margin:4px 0;}
+  .sep-mrow .sep-meter{margin:0;}
+  .sep-steps{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 10px;}
+  .sep-grid{display:grid; gap:6px;}
+  .sep-gcell{border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink); padding:8px 6px; font:700 .76rem var(--font-ui); cursor:pointer; text-align:center; min-height:44px; overflow-wrap:anywhere; hyphens:auto;}
+  .sep-gcell:hover{border-color:var(--cobalt);} .sep-gcell[aria-pressed="true"]{border-color:var(--ink); background:var(--plum-soft);}
+  .sep-gcell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-ghead{font:800 .72rem var(--font-ui); color:var(--ink-mute); text-transform:uppercase; letter-spacing:.04em; padding:6px 2px; text-align:center;}
+  .sep-good{color:var(--forest); font-weight:800;} .sep-bad{color:var(--vermil); font-weight:800;}
+  .sep-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .sep-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid summary{cursor:pointer; font-weight:800;}
+  details.sep-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.sep-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Finite Time: Choosing What to Work On</h1>
+  <p class="subtitle">At staff level you mostly choose your own work, and your time is finite. Chapter 4 of Tanya Reilly's book gives you five things to weigh before you say yes, and her talk on glue work explains why some of the most useful work is also the easiest to overlook.</p>
+
+  <div class="toc" data-testid="sep3-toc">
+    <strong>In this lesson</strong>
+    <ol><li><a href="#sec1">You cannot do everything</a></li><li><a href="#sec2">Five things a project spends or builds</a></li><li><a href="#sec3">A week as a budget</a></li><li><a href="#sec4">Glue work, and making it visible</a></li></ol>
+  </div>
+
+
+  <h2 id="sec1"><span class="num">1</span> You cannot do everything</h2>
+  <p class="lead">The chapter starts from a plain fact: your time and attention are limited. Every commitment has an <b>opportunity cost</b>, meaning what you give up by choosing it ([[p. 7]]).</p>
+  <p>At staff level, much of your work is not assigned to you, so you have to pick your battles. The notes say to accept that you will walk past some broken or suboptimal things, and that focus requires saying no. They also point out that handing a project to someone else gives that person room to grow ([[p. 7]]).</p>
+  <p>Two habits from the chapter are about the calendar. Block focus time as specific items, not vague intentions. And leave slack, so that a spike in work does not spill into your personal life ([[p. 7]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> Five things a project spends or builds</h2>
+  <p class="lead">Before taking on a project, the book suggests weighing it against the company's needs and your own, using five resources ([[p. 7]]).</p>
+  <div class="sep-terms" data-testid="sep3-terms">
+    <div><b>Energy.</b> How much it will drain you, and how much you already carry. Does it leave you sharp or flat? Is the fight worth having?</div>
+    <div><b>Quality of life.</b> Do you enjoy the work and the people, and care about the goals?</div>
+    <div><b>Credibility.</b> Others' belief in your judgment. It is built by solving hard problems and bringing clarity to chaos. Smaller wins make bigger problems easier later.</div>
+    <div><b>Social capital.</b> Others' willingness to help you, built from trust, goodwill and favours owed. Does the work meet what your company and manager expect at your level?</div>
+    <div><b>Skills.</b> Will it teach you something you want to learn, and will the people involved raise your game? Skills decay, so keep growing them.</div>
+  </div>
+  <p>Try it. Pick a sample project, or adjust the sliders yourself. Each resource runs from -2 (this project costs you a lot there) to +2 (it gives you a lot). The three projects and their ratings are invented, and the add-up is my own device, not the book's: it only shows that a project can look good on some resources and bad on others.</p>
+  <div class="sep-stage" data-testid="sep3-check-stage">
+    <p class="sep-cap">Project check (illustrative ratings)</p>
+    <div class="sep-row" id="sep3-presets" role="group" aria-label="Sample projects"></div>
+    <div class="sep-two">
+      <div id="sep3-sliders"></div>
+      <div class="sep-out" id="sep3-check-out" aria-live="polite" data-testid="sep3-check-out"></div>
+    </div>
+  </div>
+  <p>If the project looks wrong for you, the notes list options: do it anyway if it is temporary, compensate for the costs, let someone else lead it as a chance for them to grow, shrink its scope, or say no. Skills grow in three ways: deliberate learning outside work, working beside stronger people, and learning by doing, which is the most common ([[p. 7]]).</p>
+
+  <h2 id="sec3"><span class="num">3</span> A week as a budget</h2>
+  <p class="lead">One way to see the trade-offs is to treat the week as a budget of forty hours and spend it. This widget is my own illustration of the five resources. Its formulas are invented, and the book does not give any.</p>
+  <div class="sep-stage" data-testid="sep3-budget-stage">
+    <p class="sep-cap">Weekly budget: 40 hours</p>
+    <div class="sep-two">
+      <div id="sep3-bsl"></div>
+      <div class="sep-out" id="sep3-budget-out" aria-live="polite" data-testid="sep3-budget-out"></div>
+    </div>
+  </div>
+  <p>Notice that no setting maximises everything. Pour hours into focused technical work and credibility rises, but helping others and learning shrink. Fill every hour and the slack, which the chapter says to protect, is gone. That is the point of calling time finite ([[pp. 7-8]]).</p>
+
+  <h2 id="sec4"><span class="num">4</span> Glue work, and making it visible</h2>
+  <p class="lead"><b>Glue work</b> is technical leadership that keeps a team effective but is not writing code: unblocking people, reviewing designs for gaps, onboarding newcomers, setting standards, running processes. In her talk "Being Glue", Reilly says it often separates projects that succeed from those that fail, yet it is usually unassigned and less visible than code ([[pp. 7-8]]).</p>
+  <p>The career risk is that glue work is often "non-promotable". The talk describes an engineer who was essential to a launch but was told she lacked technical accomplishments, and notes that women are asked to do this work more often. Its advice for individuals includes: talk with your manager about what work counts for promotion, keep artifacts such as design docs and notes that show your impact, keep up core technical skills, and if the glue work is not rewarded, scale it back for a while and do clearly measurable technical work. For managers: credit glue work publicly, track it, make the job ladder describe what seniors really do, and give specific feedback instead of "not technical enough" ([[p. 8]]).</p>
+  <p>Below is a triage of four glue tasks, in a made-up team. For each, choose what to do. The idea is that doing it invisibly and forever is only one option.</p>
+  <div class="sep-stage" data-testid="sep3-glue-stage">
+    <p class="sep-cap">Glue-work triage (invented tasks)</p>
+    <div id="sep3-glue"></div>
+    <div class="sep-out" id="sep3-glue-out" aria-live="polite" style="margin-top:10px" data-testid="sep3-glue-out"></div>
+  </div>
+  <p>A reviewer's notes add that a staff engineer should do important glue work and also steer colleagues toward visible work that helps their careers, and that you should avoid taking over work that would deny others a chance to learn ([[p. 8]]). A worked example, which is my own: if three requests land on one Monday (lead a risky migration, run onboarding for four hires, write a tricky performance fix), the five questions might send you to the migration, hand onboarding to a mid-level engineer with a short brief, and block two focus sessions for the fix.</p>
+
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul><li>Time is finite and every commitment has an opportunity cost. Choose on purpose, and say no.</li><li>Weigh a project on energy, quality of life, credibility, social capital and skills.</li><li>If a project is the wrong one, you can do it for a while, share the lead, shrink it or decline.</li><li>Glue work is valuable and often unrewarded. Make it visible, share it out, and keep up measurable technical work.</li></ul>
+  <details class="sep-solid" data-testid="sep3-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson was built from public material, not from the book's text: the author's own site and her published talk on glue work, an excerpt of the book in a newsletter, reviews, other readers' chapter notes, and a short study text compiled for this module ([[pp. 1-2]]). Where the lesson says "the book reports", that means these sources say so. The worked examples and the interactive widgets are my own illustrations and their numbers are made up. Check any quotation, page number or fine detail against the book before relying on it.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text, section 4 in this module's reading tab: [[pp. 7-8]]. It is compiled from the public sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://noidea.dog/glue" target="_blank" rel="noopener">Reilly, Being Glue</a> &middot; <a href="https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/" target="_blank" rel="noopener">Dan Lebrero, book notes</a> &middot; <a href="https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html" target="_blank" rel="noopener">Christopher Junius, book notes</a> &middot; <a href="https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path" target="_blank" rel="noopener">Stuart Urback, review</a> &middot; <a href="https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/" target="_blank" rel="noopener">O'Reilly book listing (chapter titles)</a></p>
+
+  <footer>Finite Time: Choosing What to Work On &middot; The Staff Engineer's Path module &middot; part of your Study Hub</footer>
+</div>
+<script>
+
+(function(){
+  var R = [["energy", "Energy"], ["life", "Quality of life"], ["cred", "Credibility"], ["social", "Social capital"], ["skills", "Skills"]];
+  var P = [
+    ["Lead a risky migration", {energy: -2, life: -1, cred: 2, social: 1, skills: 1}],
+    ["Run onboarding for four hires", {energy: -1, life: 1, cred: 0, social: 2, skills: 0}],
+    ["Fix a tricky performance bug", {energy: 0, life: 2, cred: 1, social: 0, skills: 2}]
+  ];
+  var V = {};
+  R.forEach(function(r){ V[r[0]] = 0; });
+  var ps = document.getElementById("sep3-presets"), sl = document.getElementById("sep3-sliders");
+  var h = "";
+  P.forEach(function(p, i){ h += "<button class='sep-btn' type='button' data-p='" + i + "' aria-pressed='false' data-testid='sep3-preset-" + i + "'>" + p[0] + "</button>"; });
+  ps.innerHTML = h;
+  h = "";
+  R.forEach(function(r){ h += "<label class='sep-ctl'>" + r[1] + " <input class='sep-rng' type='range' min='-2' max='2' step='1' value='0' data-r='" + r[0] + "' data-testid='sep3-slider-" + r[0] + "'><span class='sep-val' id='sep3-v-" + r[0] + "'>0</span></label>"; });
+  sl.innerHTML = h;
+  function drawC(){
+    var tot = 0, o = "";
+    R.forEach(function(r){
+      var v = V[r[0]]; tot += v;
+      document.getElementById("sep3-v-" + r[0]).textContent = (v > 0 ? "+" : "") + v;
+      o += "<div class='sep-mrow'><span>" + r[1] + "</span><div class='sep-meter'><div class='sep-fill " + (v < 0 ? "warn" : (v > 0 ? "good" : "mid")) + "' style='width:" + ((v + 2) * 25) + "%'></div></div><span>" + (v > 0 ? "+" : "") + v + "</span></div>";
+    });
+    var low = R.filter(function(r){ return V[r[0]] <= -2; }).map(function(r){ return r[1].toLowerCase(); });
+    o += "<p style='margin-top:8px'><b>Total: " + (tot > 0 ? "+" : "") + tot + ".</b> " + (low.length ? "A heavy cost on " + low.join(" and ") + ": ask whether it is temporary, whether someone else could lead it, or whether to shrink it." : (tot >= 3 ? "Looks like a good fit on balance." : "Mixed. Decide which resources matter most to you right now.")) + "</p>";
+    document.getElementById("sep3-check-out").innerHTML = o;
+  }
+  ps.addEventListener("click", function(e){
+    var b = e.target.closest("[data-p]"); if(!b) return;
+    var i = +b.dataset.p;
+    R.forEach(function(r){ V[r[0]] = P[i][1][r[0]]; sl.querySelector("[data-r='" + r[0] + "']").value = V[r[0]]; });
+    ps.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+    drawC();
+  });
+  sl.addEventListener("input", function(e){
+    var k = e.target.getAttribute("data-r"); if(!k) return;
+    V[k] = +e.target.value;
+    ps.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    drawC();
+  });
+  drawC();
+
+  var B = [["focus", "Focused technical work", 14], ["meet", "Meetings", 10], ["glue", "Glue work and helping others", 8], ["learn", "Learning", 2], ["slack", "Slack and buffer", 6]];
+  var BV = {};
+  B.forEach(function(b){ BV[b[0]] = b[2]; });
+  var bs = document.getElementById("sep3-bsl"), hh = "";
+  B.forEach(function(b){ hh += "<label class='sep-ctl'>" + b[1] + " <input class='sep-rng' type='range' min='0' max='30' step='1' value='" + b[2] + "' data-b='" + b[0] + "' data-testid='sep3-budget-" + b[0] + "'><span class='sep-val' id='sep3-bv-" + b[0] + "'></span></label>"; });
+  bs.innerHTML = hh;
+  function meter(label, pct, cls){ pct = Math.max(0, Math.min(100, pct)); return "<div class='sep-mrow'><span>" + label + "</span><div class='sep-meter'><div class='sep-fill " + cls + "' style='width:" + pct + "%'></div></div><span>" + Math.round(pct) + "</span></div>"; }
+  function drawB(){
+    var tot = 0; B.forEach(function(b){ tot += BV[b[0]]; document.getElementById("sep3-bv-" + b[0]).textContent = BV[b[0]] + " hours"; });
+    var left = 40 - tot;
+    var o = "<p><b>" + tot + " of 40 hours planned</b> (" + (left >= 0 ? left + " unplanned" : "<span class='sep-bad'>" + (-left) + " over</span>") + ").</p>";
+    o += meter("Credibility", BV.focus * 100 / 20, "good");
+    o += meter("Social capital", (BV.glue + BV.meet * 0.5) * 100 / 12, "good");
+    o += meter("Skills", BV.learn * 100 / 4, "good");
+    o += meter("Strain", (tot > 40 ? 60 + (tot - 40) * 8 : 0) + (BV.slack < 4 ? 30 : 0), "warn");
+    o += "<p style='margin-top:8px'>" + (tot > 40 ? "Over budget: something has to go, or the overflow lands on your evenings." : (BV.slack < 4 ? "Almost no slack. A single spike in work would spill over." : "A plan with room to breathe. Check whether every meter you care about has moved.")) + "</p>";
+    document.getElementById("sep3-budget-out").innerHTML = o;
+  }
+  bs.addEventListener("input", function(e){ var k = e.target.getAttribute("data-b"); if(k){ BV[k] = +e.target.value; drawB(); } });
+  drawB();
+
+  var G = ["Chasing blockers for the whole team", "Reviewing other teams' design docs", "Onboarding each new hire", "Running the weekly release checklist"];
+  var O = [["share", "Keep it, and write it up"], ["hand", "Hand it off with a brief"], ["stop", "Stop doing it"]];
+  var GS = [null, null, null, null];
+  var gd = document.getElementById("sep3-glue");
+  function drawG(){
+    var h = "";
+    G.forEach(function(g, i){
+      h += "<p style='font:800 .85rem var(--font-ui); margin:8px 0 2px; max-width:none'>" + g + "</p><div class='sep-row' role='group' aria-label='" + g + "'>";
+      O.forEach(function(o){ h += "<button class='sep-btn' type='button' data-g='" + i + "' data-o='" + o[0] + "' aria-pressed='" + (GS[i] === o[0]) + "' data-testid='sep3-glue-" + i + "-" + o[0] + "'>" + o[1] + "</button>"; });
+      h += "</div>";
+    });
+    gd.innerHTML = h;
+    var c = {share: 0, hand: 0, stop: 0}, n = 0;
+    GS.forEach(function(s){ if(s){ c[s]++; n++; } });
+    var msg = n === 0 ? "Choose an option for each task." : "Keep and write up: " + c.share + ". Hand off: " + c.hand + ". Stop: " + c.stop + ". " + (n < 4 ? "" : (c.share === 4 ? "You are keeping all of it. Check you still have time for measurable technical work, which the talk recommends if the glue work is not being rewarded." : (c.share === 0 ? "You have dropped all the glue. That protects your time but the project may suffer. Consider who picks it up." : "A mix: some kept and made visible, some passed on. That is the shape of advice in the talk.")));
+    document.getElementById("sep3-glue-out").innerHTML = "<p>" + msg + "</p>";
+    gd.querySelectorAll("[data-g]").forEach(function(b){ b.addEventListener("click", function(){ GS[+b.dataset.g] = b.dataset.o; drawG(); }); });
+  }
+  drawG();
+})();
+
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
