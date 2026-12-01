@@ -539,8 +539,23 @@ function renderDash(){
   /* resume */
   const opened=built.filter(x=>P(x.n.id).lastOpened).sort((a,b)=>P(b.n.id).lastOpened.localeCompare(P(a.n.id).lastOpened));
   let resumeHtml;
-  if(opened.length){
-    const cur=opened[0], n=cur.n, p=P(n.id);
+  /* Continue = the lesson you opened most recently that you have not finished. If everything you opened is finished,
+     offer the next unread lesson (in the module you just finished if it has one), and only when nothing is unread
+     fall back to the last lesson visited. */
+  let curX=null, mode="resume";
+  const unreadOpened=opened.find(x=>!P(x.n.id).read);
+  if(unreadOpened) curX=unreadOpened;
+  else if(opened.length){
+    const last=opened[0], lastMod=INDEX[last.n.id] && INDEX[last.n.id].path.slice().reverse().find(g=>g.kind==="module");
+    let nx=null;
+    if(lastMod){ const ids=[]; hubWalk(lastMod.children,m=>{ if(m.type==="lesson"&&m.status!=="stub") ids.push(m.id); });
+      const i=ids.indexOf(last.n.id);
+      nx=ids.slice(i+1).concat(ids.slice(0,i)).map(id=>built.find(b=>b.n.id===id)).find(b=>b&&!P(b.n.id).read)||null; }
+    if(!nx) nx=built.find(b=>!P(b.n.id).read)||null;
+    if(nx){ curX=nx; mode="next"; } else { curX=last; mode="done"; }
+  }
+  if(curX){
+    const cur=curX, n=cur.n, p=P(n.id);
     const mod=INDEX[n.id] && INDEX[n.id].path.slice().reverse().find(g=>g.kind==="module");
     let ring="", next=null, modLine="";
     if(mod){ const ids=[]; hubWalk(mod.children,m=>{ if(m.type==="lesson"&&m.status!=="stub") ids.push(m); });
@@ -549,18 +564,22 @@ function renderDash(){
       const i=ids.findIndex(m=>m.id===n.id); next=ids.slice(i+1).concat(ids.slice(0,i)).find(m=>!P(m.id).read)||null;
       modLine=' · in '+esc(mod.title.replace(/^(Module|Course):\s*/,""));
     }
-    resumeHtml='<div class="resume"><div><div class="meta">'+(p.read?'Last visited':'Pick up where you left off')+'</div><h3>'+esc(n.title)+'</h3>'+
-      '<div class="meta">'+esc(pathOf(cur))+modLine+' · opened '+(p.opens||1)+'× · last '+hubShortDate((p.lastOpened||"").slice(0,10))+(p.read?' · marked read':'')+'</div>'+
-      '<div class="acts"><button class="dbtn" data-open="'+esc(n.id)+'" data-testid="resume-continue">'+(p.read?'Open again':'Continue')+'</button>'+
-      (next?'<button class="dbtn sec" data-open="'+esc(next.id)+'" data-testid="resume-next">Next unread: '+esc(next.title)+'</button>':'')+
-      '<button class="dbtn sec" data-toggle-read="'+esc(n.id)+'" data-testid="resume-mark">'+(p.read?'Mark unread':'Mark read')+'</button></div></div>'+ring+'</div>'+
-      (opened.length>1?'<div class="recents">'+opened.slice(1,5).map(x=>'<span class="rchip" data-open="'+esc(x.n.id)+'">'+esc(x.n.title)+'<small>'+hubShortDate(P(x.n.id).lastOpened.slice(0,10))+'</small></span>').join('')+'</div>':'');
+    const label = mode==="resume" ? 'Pick up where you left off' : mode==="next" ? 'You are caught up. Next unread lesson' : 'You are caught up. Last visited';
+    const btn = mode==="resume" ? 'Continue' : mode==="next" ? 'Start' : 'Open again';
+    const seen = p.lastOpened ? ' · opened '+(p.opens||1)+'× · last '+hubShortDate(p.lastOpened.slice(0,10))+(p.read?' · marked read':'') : '';
+    const recents = opened.filter(x=>x!==curX).slice(0,4);
+    resumeHtml='<div class="resume"><div><div class="meta">'+label+'</div><h3>'+esc(n.title)+'</h3>'+
+      '<div class="meta">'+esc(pathOf(cur))+modLine+seen+'</div>'+
+      '<div class="acts"><button class="dbtn" data-open="'+esc(n.id)+'" data-testid="resume-continue">'+btn+'</button>'+
+      (mode==="resume"&&next?'<button class="dbtn sec" data-open="'+esc(next.id)+'" data-testid="resume-next">Next unread: '+esc(next.title)+'</button>':'')+
+      (mode!=="next"?'<button class="dbtn sec" data-toggle-read="'+esc(n.id)+'" data-testid="resume-mark">'+(p.read?'Mark unread':'Mark read')+'</button>':'')+'</div></div>'+ring+'</div>'+
+      (recents.length?'<div class="recents">'+recents.map(x=>'<span class="rchip" data-open="'+esc(x.n.id)+'">'+esc(x.n.title)+'<small>'+hubShortDate(P(x.n.id).lastOpened.slice(0,10))+'</small></span>').join('')+'</div>':'');
   } else {
     const first=built[0]; resumeHtml=first?'<div class="resume"><div><div class="meta">Nothing opened yet</div><h3>Start with '+esc(first.n.title)+'</h3><div class="meta">'+esc(pathOf(first))+'</div><div class="acts"><button class="dbtn" data-open="'+esc(first.n.id)+'">Begin</button></div></div></div>':'<div class="dempty">No lessons yet.</div>';
   }
 
   /* what's new */
-  const news=[]; nodes.forEach(x=>{ if(x.n.status==="stub") return; const hs=(x.n.history||[]).filter(h=>!/^(restyled|filed under)/i.test(h.note)).sort((a,b)=>b.date.localeCompare(a.date)); if(hs[0]) news.push({x,h:hs[0]}); });
+  const news=[]; nodes.forEach(x=>{ if(x.n.status==="stub") return; const hs=(x.n.history||[]).map((h,i)=>({h,i})).filter(o=>!/^(restyled|filed under)/i.test(o.h.note)).sort((a,b)=>b.h.date.localeCompare(a.h.date)||b.i-a.i).map(o=>o.h); if(hs[0]) news.push({x,h:hs[0]}); });
   const bulk=o=>/^imported/i.test(o.h.note)?1:0;
   news.sort((a,b)=>b.h.date.localeCompare(a.h.date)||bulk(a)-bulk(b));
   const newsHtml=news.length?news.slice(0,8).map(o=>dashRow({id:o.x.n.id,tid:'new-'+o.x.n.id,html:'<span class="dd">'+hubShortDate(o.h.date)+'</span><div class="dm"><div class="dt">'+esc(o.x.n.title.replace(/^(Module|Course):\s*/,""))+'</div><div class="dsub">'+esc(o.h.note)+'</div></div>'})).join(''):'<div class="dempty">No recorded changes yet.</div>';
