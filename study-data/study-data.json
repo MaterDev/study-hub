@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/1",
-  "exportedAt": "2026-12-01T20:50:53.490Z",
+  "exportedAt": "2026-12-01T21:07:02.915Z",
   "progress": {
     "anim-02": {
       "read": true,
@@ -440,15 +440,15 @@
       "read": true,
       "readAt": "2026-12-01T20:49:51.922Z",
       "firstOpened": "2026-12-01T20:45:39.991Z",
-      "lastOpened": "2026-12-01T20:49:49.912Z",
-      "opens": 7
+      "lastOpened": "2026-12-01T21:07:01.368Z",
+      "opens": 9
     },
     "pyr-2": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:42.030Z",
-      "lastOpened": "2026-12-01T20:49:33.125Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:05:28.983Z",
+      "opens": 6
     },
     "pyr-3": {
       "read": false,
@@ -475,8 +475,8 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:50.058Z",
-      "lastOpened": "2026-12-01T20:50:53.114Z",
-      "opens": 7
+      "lastOpened": "2026-12-01T20:51:05.473Z",
+      "opens": 11
     },
     "mis-3": {
       "read": true,
