@@ -3,7 +3,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-10-27",
-  "updated": "2026-11-19",
+  "updated": "2026-12-01",
   "id": "mind-philosophy",
   "order": 5,
   "title": "Philosophy",
@@ -54,7 +54,9 @@
           "tab": "The paper",
           "title": "Hofstadter (1982): Who Shoves Whom Around Inside the Careenium?",
           "file": "sections/mind-philosophy/readings/careenium.pdf",
-          "pageMap": { "offset": -188 },
+          "pageMap": {
+            "offset": -188
+          },
           "url": "https://jsomers.net/careenium.pdf",
           "credit": "Douglas R. Hofstadter, Synthese 53 (1982), pp. 189-218. Copy obtained from jsomers.net; copyright remains with the author and publisher."
         }
@@ -428,7 +430,10 @@
           "tab": "The book",
           "title": "Wiener: Cybernetics (MIT Press, 2nd ed. 1961, 2019 reissue)",
           "file": "sections/mind-philosophy/readings/cybernetics-wiener.pdf",
-          "pageMap": { "offset": 50, "romanOffset": 2 },
+          "pageMap": {
+            "offset": 50,
+            "romanOffset": 2
+          },
           "url": "https://direct.mit.edu/books/oa-monograph/4581/Cybernetics-or-Control-and-Communication-in-the",
           "credit": "Norbert Wiener, Cybernetics (MIT Press). Open-access edition obtained from MIT Press Direct. Copyright remains with MIT Press; check the licence on the MIT Press page before redistributing. Printed page numbers are the PDF page minus 50."
         }
@@ -1104,6 +1109,267 @@
         }
       ],
       "standard": "v1"
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "label": "MODULE",
+      "id": "tis",
+      "title": "Module: Thinking in Systems",
+      "summary": "Donella Meadows' systems thinking: stocks, flows and feedback loops, the traps systems fall into, and the places to intervene, picking up where Wiener's cybernetics leaves off.",
+      "home": "shared/outline.html?id=tis",
+      "pip": "#6e2f8a",
+      "standard": "v1",
+      "dates": {
+        "created": "2026-12-01",
+        "updated": "2026-12-01",
+        "verified": "2026-12-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "note": "Planned: a 4-lesson module with its free text attached as a reading"
+        }
+      ],
+      "rebuild": {
+        "brief": "Module of 4 lessons built in order from Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008). The attached reading is cited with [[p. N]] markers (load shared/hub-cite.js).",
+        "basis": [
+          "Meadows (1999): Leverage Points: Places to Intervene in a System: the attached PDF, sections/mind-philosophy/readings/leverage-points.pdf",
+          "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)"
+        ]
+      },
+      "source": "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)",
+      "children": [
+        {
+          "type": "lesson",
+          "id": "tis-1",
+          "title": "1. Stocks, flows and feedback",
+          "pip": "#6e2f8a",
+          "blurb": "The basic parts of a system and how balancing and reinforcing loops drive behaviour.",
+          "tags": [
+            "systems-thinking"
+          ],
+          "plan": {
+            "goals": [
+              "Identify stocks and flows",
+              "Tell balancing from reinforcing loops",
+              "Read a simple stock-and-flow diagram"
+            ],
+            "concepts": [
+              "Elements, interconnections, purpose",
+              "Stocks and flows",
+              "Balancing and reinforcing feedback loops",
+              "Delays"
+            ],
+            "takeaways": [
+              "A system's behaviour comes from its structure",
+              "Stocks change only through flows"
+            ],
+            "connections": [
+              "Opens the module",
+              "Builds on Wiener's Cybernetics (feedback and oscillation)"
+            ],
+            "build": "A bathtub simulator: adjust inflow, outflow and delay and watch the stock",
+            "notes": [
+              "Thinking in Systems chapters 1 and 2 if supplied; the essay's opening pages."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=tis-1",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached reading is cited with [[p. N]] markers (load shared/hub-cite.js).",
+            "basis": [
+              "Meadows (1999): Leverage Points: Places to Intervene in a System: the attached PDF, sections/mind-philosophy/readings/leverage-points.pdf",
+              "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "tis-2",
+          "title": "2. Why systems surprise us, and their traps",
+          "pip": "#6e2f8a",
+          "blurb": "Resilience, self-organisation and hierarchy, and the archetypal traps.",
+          "tags": [
+            "systems-thinking"
+          ],
+          "plan": {
+            "goals": [
+              "Explain resilience, self-organisation and hierarchy",
+              "Recognise common system traps and their ways out"
+            ],
+            "concepts": [
+              "Resilience, self-organisation, hierarchy",
+              "Bounded rationality",
+              "Traps: policy resistance, tragedy of the commons, drift to low performance, escalation, success to the successful, shifting the burden, rule beating, seeking the wrong goal"
+            ],
+            "takeaways": [
+              "Many problems are the same trap in different clothes"
+            ],
+            "connections": [
+              "Builds on 1"
+            ],
+            "build": "A trap identifier: match project scenarios to archetypes",
+            "notes": [
+              "Thinking in Systems chapters 3 to 5 if supplied."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=tis-2",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached reading is cited with [[p. N]] markers (load shared/hub-cite.js).",
+            "basis": [
+              "Meadows (1999): Leverage Points: Places to Intervene in a System: the attached PDF, sections/mind-philosophy/readings/leverage-points.pdf",
+              "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "tis-3",
+          "title": "3. Leverage points",
+          "pip": "#6e2f8a",
+          "blurb": "The twelve places to intervene in a system, from numbers to paradigms.",
+          "tags": [
+            "systems-thinking"
+          ],
+          "plan": {
+            "goals": [
+              "List the twelve leverage points in order",
+              "Explain why parameters are weak and paradigms strong",
+              "Find leverage in a real system"
+            ],
+            "concepts": [
+              "Constants and parameters",
+              "Buffers, stock-and-flow structure, delays",
+              "Balancing and reinforcing loops",
+              "Information flows",
+              "Rules",
+              "Self-organisation",
+              "Goals",
+              "Paradigms and transcending them"
+            ],
+            "takeaways": [
+              "The easiest levers to pull are usually the weakest",
+              "Information flows are an underrated lever"
+            ],
+            "connections": [
+              "Builds on 1 and 2",
+              "Relates to Accelerate and DORA"
+            ],
+            "build": "A leverage ladder: drag interventions for a sample problem onto the twelve rungs",
+            "notes": [
+              "The attached essay; Thinking in Systems chapter 6 if supplied."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=tis-3",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached reading is cited with [[p. N]] markers (load shared/hub-cite.js).",
+            "basis": [
+              "Meadows (1999): Leverage Points: Places to Intervene in a System: the attached PDF, sections/mind-philosophy/readings/leverage-points.pdf",
+              "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "tis-4",
+          "title": "4. A project as a system",
+          "pip": "#6e2f8a",
+          "blurb": "Applying systems thinking to a delivery team and a client relationship.",
+          "tags": [
+            "systems-thinking"
+          ],
+          "plan": {
+            "goals": [
+              "Draw the stocks and loops of a delivery project",
+              "Pick a high-leverage intervention"
+            ],
+            "concepts": [
+              "Backlog as a stock",
+              "Rework loops",
+              "Information delays between design and dev",
+              "Goals and incentives"
+            ],
+            "takeaways": [
+              "Look for the loop before blaming people"
+            ],
+            "connections": [
+              "Builds on 1 to 3",
+              "Pairs with Shape Up and Psychological safety"
+            ],
+            "build": "A causal-loop sketcher for a sample project, with suggested leverage points",
+            "notes": [
+              "My own synthesis applying the ideas."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=tis-4",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached reading is cited with [[p. N]] markers (load shared/hub-cite.js).",
+            "basis": [
+              "Meadows (1999): Leverage Points: Places to Intervene in a System: the attached PDF, sections/mind-philosophy/readings/leverage-points.pdf",
+              "Donella Meadows, 'Leverage Points: Places to Intervene in a System' (Sustainability Institute, 1999); Thinking in Systems: A Primer (Chelsea Green, 2008)"
+            ]
+          },
+          "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "leverage-points",
+          "kind": "pdf",
+          "tab": "The essay",
+          "title": "Meadows (1999): Leverage Points: Places to Intervene in a System",
+          "file": "sections/mind-philosophy/readings/leverage-points.pdf",
+          "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
+          "credit": "Donella Meadows, Leverage Points: Places to Intervene in a System (The Sustainability Institute, 1999), 21 pages, the free PDF from the Donella Meadows Project. Page numbers are the pages of this file. Copyright remains with its owners."
+        }
+      ]
     }
   ]
 });

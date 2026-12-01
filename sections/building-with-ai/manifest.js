@@ -4,7 +4,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-07-22",
-  "updated": "2026-11-19",
+  "updated": "2026-12-01",
   "id": "building-with-ai",
   "order": 2,
   "title": "Artificial Intelligence",
@@ -932,6 +932,365 @@
       ],
       "standard": "v1",
       "label": "MODULE"
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "label": "MODULE",
+      "id": "aie",
+      "title": "Module: AI Engineering",
+      "summary": "Chip Huyen's guide to building applications on foundation models: how the models work, how to evaluate them, prompting, retrieval and agents, finetuning, data and inference.",
+      "home": "shared/outline.html?id=aie",
+      "pip": "#7a4fb4",
+      "standard": "v1",
+      "dates": {
+        "created": "2026-12-01",
+        "updated": "2026-12-01",
+        "verified": "2026-12-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "note": "Planned: a 6-lesson module; waiting on a copy of the book"
+        }
+      ],
+      "rebuild": {
+        "brief": "Module of 6 lessons built in order from Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025). Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+        "basis": [
+          "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+        ]
+      },
+      "source": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)",
+      "children": [
+        {
+          "type": "lesson",
+          "id": "aie-1",
+          "title": "1. The AI engineering stack",
+          "pip": "#7a4fb4",
+          "blurb": "What AI engineering is, how it differs from ML engineering, and the layers of an AI application.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Describe the three layers: application, model, infrastructure",
+              "Contrast AI engineering with ML engineering",
+              "Judge when to build with a foundation model"
+            ],
+            "concepts": [
+              "Foundation models and self-supervision",
+              "Use cases and when not to use AI",
+              "The AI engineering stack",
+              "Model as a service"
+            ],
+            "takeaways": [
+              "The hardest part is usually evaluation, not the model",
+              "Start from the use case, not the model"
+            ],
+            "connections": [
+              "Opens the module",
+              "Relates to Model & Effort Decision Studio"
+            ],
+            "build": "A stack builder: drag components into application, model and infrastructure layers for a sample product",
+            "notes": [
+              "Chapter 1."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-1",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "aie-2",
+          "title": "2. How foundation models work",
+          "pip": "#7a4fb4",
+          "blurb": "Training data, architecture, post-training and sampling, at the depth a builder needs.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Explain how training data shapes a model",
+              "Describe the transformer at a builder's level",
+              "Explain post-training and sampling settings"
+            ],
+            "concepts": [
+              "Training data and multilinguality",
+              "Transformer architecture and model size",
+              "Post-training: SFT and preference finetuning",
+              "Sampling: temperature, top-k, top-p",
+              "Hallucination and inconsistency"
+            ],
+            "takeaways": [
+              "Sampling makes outputs probabilistic",
+              "Post-training shapes behaviour more than size alone"
+            ],
+            "connections": [
+              "Builds on 1"
+            ],
+            "build": "A sampling playground: change temperature and top-p on a toy next-token distribution",
+            "notes": [
+              "Chapter 2."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-2",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "aie-3",
+          "title": "3. Evaluation",
+          "pip": "#7a4fb4",
+          "blurb": "How to evaluate open-ended outputs: metrics, AI as a judge, and building an evaluation pipeline.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Pick evaluation methods for open-ended outputs",
+              "Use and distrust AI-as-a-judge",
+              "Design an evaluation pipeline for an application"
+            ],
+            "concepts": [
+              "Why evaluation is hard",
+              "Exact and similarity metrics",
+              "AI as a judge and its biases",
+              "Comparative evaluation",
+              "Evaluation criteria and pipelines"
+            ],
+            "takeaways": [
+              "No evaluation, no reliable product",
+              "Judges need evaluating too"
+            ],
+            "connections": [
+              "Builds on 2",
+              "Relates to Why AI Helps Some People and Hurts Others (calibration)"
+            ],
+            "build": "An eval-pipeline designer: choose criteria and methods for a sample app and see the gaps",
+            "notes": [
+              "Chapters 3 and 4."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-3",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "aie-4",
+          "title": "4. Prompting, retrieval and agents",
+          "pip": "#7a4fb4",
+          "blurb": "Prompt engineering, retrieval-augmented generation and agents, with their failure modes.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Write and version prompts systematically",
+              "Explain retrieval: chunking, embeddings, hybrid search",
+              "Describe agent planning, tools and failure modes"
+            ],
+            "concepts": [
+              "Prompt engineering and defensive prompting",
+              "RAG architecture and retrieval algorithms",
+              "Agents: tools, planning, reflection",
+              "Agent failure modes and evaluation",
+              "Memory"
+            ],
+            "takeaways": [
+              "Context is the main lever on output quality",
+              "Agents compound errors across steps"
+            ],
+            "connections": [
+              "Builds on 3",
+              "Overlaps Context Engineering, Sub-Agent Patterns and CLI vs MCP"
+            ],
+            "build": "A retrieval visualiser: pick chunk sizes and see what a query retrieves",
+            "notes": [
+              "Chapters 5 and 6."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-4",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "aie-5",
+          "title": "5. Finetuning and dataset engineering",
+          "pip": "#7a4fb4",
+          "blurb": "When to finetune instead of prompting, how parameter-efficient methods work, and how data is curated.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Decide between prompting, RAG and finetuning",
+              "Explain LoRA and other efficient methods",
+              "Describe data curation, augmentation and synthesis"
+            ],
+            "concepts": [
+              "Finetuning versus RAG",
+              "Memory bottlenecks",
+              "LoRA and PEFT",
+              "Model merging",
+              "Data quality, coverage and quantity",
+              "Synthetic data"
+            ],
+            "takeaways": [
+              "Finetune for form, retrieve for facts",
+              "Data quality beats data quantity"
+            ],
+            "connections": [
+              "Builds on 4"
+            ],
+            "build": "A decision tree: answer questions about a use case and land on prompt, RAG or finetune",
+            "notes": [
+              "Chapters 7 and 8."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-5",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "aie-6",
+          "title": "6. Inference, architecture and user feedback",
+          "pip": "#7a4fb4",
+          "blurb": "Making AI applications fast and cheap, the full application architecture, and learning from users.",
+          "tags": [
+            "ai-engineering"
+          ],
+          "plan": {
+            "goals": [
+              "Name the main inference optimisations",
+              "Lay out a full AI application architecture",
+              "Design user-feedback collection"
+            ],
+            "concepts": [
+              "Latency and cost metrics: TTFT, TPOT",
+              "Quantisation, batching, caching, speculative decoding",
+              "Guardrails, routers, gateways, caches",
+              "Monitoring and observability",
+              "Explicit and implicit user feedback"
+            ],
+            "takeaways": [
+              "Most cost and latency wins are architectural",
+              "User feedback is the data flywheel"
+            ],
+            "connections": [
+              "Builds on 1 to 5",
+              "Relates to the FE Web Performance Workshop"
+            ],
+            "build": "An architecture diagram that grows: add guardrails, cache and router and watch latency and cost change",
+            "notes": [
+              "Chapters 9 and 10."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=aie-6",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-01"
+          },
+          "history": [
+            {
+              "date": "2026-12-01",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "basis": [
+              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+            ]
+          },
+          "standard": "v1"
+        }
+      ]
     }
   ]
 });
