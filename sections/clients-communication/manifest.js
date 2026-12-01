@@ -128,6 +128,7 @@
             {
               "id": "trusted-advisor-summary",
               "kind": "pdf",
+              "role": "summary",
               "tab": "The summary",
               "title": "Soundview summary: The Trusted Advisor (March 2001)",
               "file": "sections/clients-communication/readings/trusted-advisor-summary.pdf",
@@ -947,6 +948,7 @@
         {
           "id": "gty-study-text",
           "kind": "pdf",
+          "role": "study-text",
           "tab": "Study text",
           "title": "Study text: Getting to Yes (compiled from public sources)",
           "file": "sections/clients-communication/readings/gty-study-text.pdf",
@@ -1306,6 +1308,7 @@
         {
           "id": "pyramid-study-text",
           "kind": "pdf",
+          "role": "study-text",
           "tab": "Study text",
           "title": "Study text: The Pyramid Principle (compiled from public sources)",
           "file": "sections/clients-communication/readings/pyramid-study-text.pdf",

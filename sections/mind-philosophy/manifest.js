@@ -55,6 +55,7 @@
         {
           "id": "careenium-paper",
           "kind": "pdf",
+          "role": "paper",
           "tab": "The paper",
           "title": "Hofstadter (1982): Who Shoves Whom Around Inside the Careenium?",
           "file": "sections/mind-philosophy/readings/careenium.pdf",

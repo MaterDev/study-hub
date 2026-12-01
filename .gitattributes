@@ -1,0 +1,3 @@
+# Two machines edit the same study data; this driver merges by id and keeps deletions (see study-data/README.md).
+# It only takes effect after `npm run setup-sync` has been run once in each clone.
+study-data/study-data.json merge=studydata

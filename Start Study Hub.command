@@ -8,4 +8,5 @@ if ! command -v node >/dev/null 2>&1; then echo "Node.js not found — install i
 if curl -s -m 1 http://localhost:4777/__hub/api/progress >/dev/null 2>&1; then
   echo "Study Hub is already running → http://localhost:4777/"; exit 0
 fi
+node scripts/build-search-index.mjs || echo "(search index not rebuilt)"
 exec node server.js

@@ -430,6 +430,7 @@
         {
           "id": "sep-study-text",
           "kind": "pdf",
+          "role": "study-text",
           "tab": "Study text",
           "title": "Study text: The Staff Engineer's Path (compiled from public sources)",
           "file": "sections/leading-planning/readings/sep-study-text.pdf",
@@ -638,6 +639,7 @@
         {
           "id": "edmondson-1999",
           "kind": "pdf",
+          "role": "paper",
           "tab": "The paper",
           "title": "Edmondson (1999): Psychological Safety and Learning Behavior in Work Teams",
           "file": "sections/leading-planning/readings/edmondson-1999.pdf",
@@ -915,6 +917,7 @@
         {
           "id": "shape-up-book",
           "kind": "pdf",
+          "role": "book",
           "tab": "The book",
           "title": "Ryan Singer: Shape Up (Basecamp, 2019)",
           "file": "sections/leading-planning/readings/shape-up.pdf",

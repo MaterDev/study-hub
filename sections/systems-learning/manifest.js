@@ -62,6 +62,7 @@
         {
           "id": "cybernetics-wiener",
           "kind": "pdf",
+          "role": "book",
           "tab": "The book",
           "title": "Wiener: Cybernetics (MIT Press, 2nd ed. 1961, 2019 reissue)",
           "file": "sections/systems-learning/readings/cybernetics-wiener.pdf",
@@ -1006,6 +1007,7 @@
         {
           "id": "leverage-points",
           "kind": "pdf",
+          "role": "paper",
           "tab": "The essay",
           "title": "Meadows (1999): Leverage Points: Places to Intervene in a System",
           "file": "sections/systems-learning/readings/leverage-points.pdf",
@@ -1327,6 +1329,7 @@
         {
           "id": "dunlosky-2013",
           "kind": "pdf",
+          "role": "paper",
           "tab": "The review",
           "title": "Dunlosky et al. (2013): Improving Students' Learning With Effective Learning Techniques",
           "file": "sections/systems-learning/readings/dunlosky-2013.pdf",
@@ -1339,6 +1342,7 @@
         {
           "id": "mis-study-text",
           "kind": "pdf",
+          "role": "study-text",
           "tab": "Study text",
           "title": "Study text: Make It Stick (compiled from public sources)",
           "file": "sections/systems-learning/readings/mis-study-text.pdf",
