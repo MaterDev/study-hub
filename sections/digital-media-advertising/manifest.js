@@ -3,24 +3,26 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-11-18",
-  "updated": "2026-11-19",
+  "updated": "2026-12-01",
   "id": "digital-media-advertising",
-  "order": 6,
-  "title": "Advertising & Marketing",
+  "order": 7,
+  "band": "people",
+  "title": "Business & media",
   "icon": "📡",
-  "summary": "How advertising, marketing, ad tech and media work and are changing, read from industry sources with their claims separated from the evidence.",
+  "summary": "How the business of advertising, marketing and media works and is changing, read from industry sources with their claims separated from the evidence.",
   "scope": {
-    "purpose": "Understand the business of advertising and marketing: advertising markets, ad tech, media and attention, measurement, and how AI is changing them.",
+    "purpose": "Understand the business side of the industry: advertising and marketing markets, ad tech, media and attention, measurement, and how AI is changing them.",
     "includes": [
       "Advertising, marketing and the ad tech ecosystem",
       "Consumer attention and the media channels that capture it",
       "AI's effect on search, commerce and advertising",
-      "Reading industry reports and conference decks critically"
+      "Reading industry reports and conference decks critically",
+      "Business models and market structure in media and digital commerce"
     ],
     "excludes": [
       "Building storefronts or sites on a platform (→ Platforms)",
       "General AI tooling and workflows (→ Artificial Intelligence)",
-      "Front-end performance of ad scripts (→ Building & Engineering)"
+      "Front-end performance of ad scripts (→ Web engineering)"
     ],
     "admission": [
       "Is it about how advertising or marketing is planned, bought, sold, measured or consumed?",
@@ -31,7 +33,8 @@
   },
   "related": [
     "building-with-ai",
-    "platforms"
+    "platforms",
+    "clients-communication"
   ],
   "children": [
     {

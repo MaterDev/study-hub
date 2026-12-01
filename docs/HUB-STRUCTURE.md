@@ -37,7 +37,7 @@ shared/                    code and styling every page shares
   hub-progress.js          client for server-side read tracking
   outline.html             renders stubs (?id=<lesson>) and course overviews (?id=<module>)
 sections/                  one folder per section — its manifest, home page AND its content
-  registry.js              section ids + loader + helpers   ← add new sections here
+  registry.js              section ids, bands (HUB_BANDS), loader + helpers   ← add new sections here
   section-home.js/.css     renders any section home from its manifest
   <section-id>/
     manifest.js            what the section contains and where it goes (the only source of placement)
@@ -63,6 +63,7 @@ Any lesson, stub or module node may carry `"standard": "v1"`, which opts it into
   schema: "hub-section/1",
   id: "rendering-performance-motion",  // folder name, unique
   order: 2,                            // position in sidebar / home
+  band: "build",                       // id from window.HUB_BANDS in registry.js (sidebar heading)
   title: "…", icon: "🎞️", summary: "One-sentence pitch.",
   created: "2026-10-23", updated: "2026-10-23",
   scope: { purpose, includes[], excludes[], admission[], audience, depth },
@@ -124,16 +125,24 @@ Bring over only lessons + learning material (not the old project's tooling, memo
 
 ## Current sections
 
-| # | Section (folder id) | Contains |
-|---|---|---|
-| 1 | Building & Engineering (`web-realtime`) | Web realtime foundations + netcode-feasibility spike case study · Course: Web Animation & Motion Graphics · Course: FE Web Performance Workshop |
-| 2 | Artificial Intelligence (`building-with-ai`) | Agents & tools; context engineering; choosing models · individual AI workflows + the Lovett (2026) module · AI diff material |
-| 3 | Platforms (`platforms`) | Courses: Shopify for Developers · WordPress for Front-End & UI Developers |
-| 4 | Soft Skills & Collaboration (`soft-skills`) | Trust and client relationships (The Trusted Advisor) |
-| 5 | Philosophy (`mind-philosophy`) | Careenium module (Hofstadter 1982), 4 lessons · Wiener's Cybernetics module, 10 lessons (3 built) |
-| 6 | Advertising & Marketing (`digital-media-advertising`) | State of Digital 2026 module (LUMA Partners), 5 lessons |
+Nine sections grouped under three **bands**. A band is a navigation heading only: the sidebar shows its title and one-line summary above the first section of the band. Bands have no page of their own.
 
-Section folder ids are deliberately kept when a section is retitled or merged, because a lesson's repo path is the key for its saved highlights and notes (see "Moving or renaming lessons" below).
+| # | Band | Section (folder id) | Contains |
+|---|---|---|---|
+| 1 | Build | Web engineering (`web-realtime`) | Web realtime foundations + netcode-feasibility spike case study · Course: Web Animation & Motion Graphics · Course: FE Web Performance Workshop |
+| 2 | Build | Software craft (`software-craft`) | A Philosophy of Software Design · The Design of Everyday Things · Accelerate and the DORA research (all stubs so far) |
+| 3 | Build | Artificial Intelligence (`building-with-ai`) | Agents & tools; context engineering; choosing models · individual AI workflows + the Lovett (2026) module · AI diff material |
+| 4 | Build | Platforms (`platforms`) | Courses: Shopify for Developers · WordPress for Front-End & UI Developers |
+| 5 | Work with people | Clients & communication (`clients-communication`) | Trust and client relationships (The Trusted Advisor) · Getting to Yes · The Pyramid Principle |
+| 6 | Work with people | Leading & planning (`leading-planning`) | The Staff Engineer's Path · Psychological Safety · Shape Up |
+| 7 | Work with people | Business & media (`digital-media-advertising`) | State of Digital 2026 module (LUMA Partners), 5 lessons |
+| 8 | Think | Mind & philosophy (`mind-philosophy`) | Careenium module (Hofstadter 1982), 4 lessons |
+| 9 | Think | Systems & learning (`systems-learning`) | Wiener's Cybernetics module · Thinking in Systems · Make It Stick |
+
+Section folder ids are deliberately kept when a section is retitled or merged, because a lesson's repo path is the key for its saved highlights and notes (see "Moving or renaming lessons" below). The Dec 2026 re-cut did move built lessons into the new folders, so it added remap rules for them.
+
+### Bands
+Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`, `summary`: Build, Work with people, Think). A section joins one with `"band": "<id>"` in its manifest. The sidebar (`buildNav` in `index.html`) draws a band heading (`data-testid="nav-band-<id>"`) before the first section of each band, walking sections in `order`, so keep a band's sections consecutive in `order`. The `W1` to `W9` badge numbers run across all sections regardless of band. A section home's kicker shows the band name. A section with no `band` still renders, just without a heading.
 
 ## Notes
 
@@ -151,3 +160,6 @@ Personal data lives in `.hub-data/` (server) or browser storage and is never com
 
 ### Moving or renaming lessons
 Highlights and notes are keyed by `lesson:<repo-relative path>` (readings by their own key), in `.hub-data/annotations.json`, the browser mirror `hub-notes-v1` and `study-data/study-data.json`. Progress is keyed by lesson id and is unaffected by a move. If you move or rename a lesson file, remap its keys with `node scripts/remap-study-data.mjs <old-prefix> <new-prefix>` (see `study-data/README.md`), and add the old-to-new prefix to `PATH_REMAP` in `shared/hub-annotate.js` so a browser that still holds the old key is migrated on load. Changing only a section's title, or a lesson's manifest title, needs no remap.
+
+
+**The Dec 2026 navigation re-cut (2026-12-01).** Six sections became nine under three bands. Whole modules moved between manifests with their ids, lessons, readings and history intact, and each moved module got a "Filed under ..." history note (the What's new feed skips those). Built lesson files and reading PDFs went with them to the new section folders (`git mv`, so history follows), every manifest path was rewritten, and `shared/path-remap.json` gained one rule per moved built-lesson prefix: `the-trusted-advisor`, `gty-`, `pyr-` to `clients-communication`; `sep-` to `leading-planning`; `mis-` and `cybernetics-` to `systems-learning`. The older `systems-information` rule now points at `systems-learning` too, because rules do not chain. The server re-applies the remap on restart. The old `soft-skills` folder is gone. Lesson and module ids did not change, so progress, routes (`#/<id>`) and the search index are unaffected; only `#/soft-skills` (the old section home) no longer exists.

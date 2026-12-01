@@ -3,11 +3,20 @@
    Order on screen comes from each manifest's "order" field, not this list. */
 window.HUB_REGISTRY = [
   "web-realtime",
+  "software-craft",
   "building-with-ai",
   "platforms",
-  "soft-skills",
+  "clients-communication",
+  "leading-planning",
+  "digital-media-advertising",
   "mind-philosophy",
-  "digital-media-advertising"
+  "systems-learning"
+];
+/* Bands group the sections in the sidebar. Navigation only: a section names its band with "band": "<id>" in its manifest. Order of sections comes from each manifest's "order". */
+window.HUB_BANDS = [
+  { id: "build",  title: "Build",            summary: "How things get made" },
+  { id: "people", title: "Work with people", summary: "Clients, teams and communication" },
+  { id: "think",  title: "Think",            summary: "How minds, systems and learning work" }
 ];
 /* Loads every manifest via <script src> (works on file://), then calls cb(sortedSections). */
 window.hubLoadSections = function(base, cb){

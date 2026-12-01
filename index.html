@@ -285,6 +285,15 @@
   .wg-sum{grid-column:1/-1; margin:-6px 0 0; font-size:.92rem; color:var(--ink-soft); background:rgba(255,255,255,.75); border-radius:6px; padding:6px 10px;}
   .wcard.mod{grid-column:1/-1; background-color:#f6f2fd;}
 
+  /* ── bands: navigation-only headings above groups of sections ── */
+  .hs-band{display:flex; align-items:baseline; gap:8px; padding:16px 14px 6px; margin-top:6px; border-top:3px solid var(--line-strong); white-space:nowrap; cursor:default;}
+  .hs-band:first-child{margin-top:0; border-top:0; padding-top:10px;}
+  .hs-band .hs-band-name{font-family:var(--font-ui); font-size:.7rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:var(--plum-deep);}
+  .hs-band .hs-band-sum{font-family:var(--font-ui); font-size:.66rem; font-weight:600; color:var(--ink-mute); overflow:hidden; text-overflow:ellipsis;}
+  .hub-sidebar.collapsed .hs-band{padding:8px 0 2px; justify-content:center;}
+  .hub-sidebar.collapsed .hs-band .hs-band-sum{display:none;}
+  .hub-sidebar.collapsed .hs-band .hs-band-name{font-size:.5rem; letter-spacing:.04em;}
+
   /* ── dating / freshness ── */
   .hs-age{width:8px; height:8px; flex:none; border:2px solid var(--outline); border-radius:2px;}
   .wc-date{display:inline-block; margin:10px 0 0 6px; font-family:var(--font-ui); font-size:.62rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:3px; border:2px solid var(--line-strong); background:#fff; color:var(--ink-mute);}
@@ -490,7 +499,13 @@ function buildChildren(nodes, parent, depth){
 }
 
 function buildNav(){
+  const bands = window.HUB_BANDS || []; let lastBand = null;
   SECTIONS.forEach((s, si) => {
+    if(s.band && s.band !== lastBand){
+      lastBand = s.band; const b = bands.find(x => x.id === s.band);
+      if(b){ const bh = el("div","hs-band",'<span class="hs-band-name" data-testid="nav-band-'+esc(b.id)+'-name">'+esc(b.title)+'</span><span class="hs-band-sum">'+esc(b.summary)+'</span>');
+        bh.dataset.testid = "nav-band-"+b.id; bh.dataset.band = b.id; bh.title = b.title+" — "+b.summary; nav.appendChild(bh); }
+    }
     const sec = el("div","hs-sec" + (isOpen("sec:"+s.id) || !ui.open.length && si===0 ? " open":""));
     sec.dataset.sectionId = s.id;
     const sc = hubCount(s.children), stot = sc.built + sc.stub;
