@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/1",
-  "exportedAt": "2026-11-19T21:51:01.790Z",
+  "exportedAt": "2026-12-01T16:55:59.999Z",
   "progress": {
     "anim-02": {
       "read": true,
@@ -186,10 +186,10 @@
     },
     "trusted-advisor": {
       "read": true,
-      "readAt": "2026-10-27T21:28:28.497Z",
+      "readAt": "2026-12-01T16:49:29.114Z",
       "firstOpened": "2026-10-26T14:59:54.906Z",
-      "lastOpened": "2026-11-19T21:46:07.457Z",
-      "opens": 82
+      "lastOpened": "2026-12-01T16:49:22.066Z",
+      "opens": 86
     },
     "sh-1.1": {
       "read": false,
@@ -321,8 +321,8 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-11-05T18:11:52.480Z",
-      "lastOpened": "2026-11-19T21:49:54.841Z",
-      "opens": 17
+      "lastOpened": "2026-12-01T16:55:40.669Z",
+      "opens": 19
     },
     "cy-3": {
       "read": false,
@@ -599,6 +599,16 @@
         "prefix": " tidal evolution (pp. 50-51). ",
         "suffix": " He ties this to Maxwell, Bolt",
         "created": "2026-11-19T21:44:10.240Z",
+        "title": "2. Time, order and statistics"
+      },
+      {
+        "id": "nmwo3f9i89dky",
+        "color": "yellow",
+        "note": "",
+        "quote": "A phase average (today usually called an ensemble average) is an average over all the possible states of the system, weighted by a measure that does not change as the system evolves. A time average follows one system for a long time and averages along the way (pp. 69-70).",
+        "prefix": "ontains two kinds of average. ",
+        "suffix": " Gibbs saw that the two should",
+        "created": "2026-11-19T21:59:44.096Z",
         "title": "2. Time, order and statistics"
       }
     ]
