@@ -4396,15 +4396,19 @@
         {
           "date": "2026-12-01",
           "note": "Planned: a 5-lesson module; waiting on a copy of the book"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Attached the book as the module's reading (supplied copy, kept out of public pushes)"
         }
       ],
       "rebuild": {
-        "brief": "Module of 5 lessons built in order from John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021). Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+        "brief": "Module of 5 lessons built in order from John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021). The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
         "basis": [
-          "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+          "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
         ]
       },
-      "source": "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)",
+      "source": "John Ousterhout, A Philosophy of Software Design, first edition (Yaknyam Press, 2018), the attached copy",
       "children": [
         {
           "type": "lesson",
@@ -4455,9 +4459,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+              "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
             ]
           },
           "standard": "v1"
@@ -4512,9 +4516,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+              "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
             ]
           },
           "standard": "v1"
@@ -4566,9 +4570,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+              "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
             ]
           },
           "standard": "v1"
@@ -4622,9 +4626,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+              "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
             ]
           },
           "standard": "v1"
@@ -4677,12 +4681,23 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "John Ousterhout, A Philosophy of Software Design, 2nd edition (Yaknyam Press, 2021)"
+              "John Ousterhout: A Philosophy of Software Design (first edition, 2018): the attached PDF, sections/web-realtime/readings/aposd.pdf"
             ]
           },
           "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "aposd",
+          "kind": "pdf",
+          "tab": "The book",
+          "title": "John Ousterhout: A Philosophy of Software Design (first edition, 2018)",
+          "file": "sections/web-realtime/readings/aposd.pdf",
+          "url": "https://web.stanford.edu/~ouster/cgi-bin/book.php",
+          "credit": "John Ousterhout, A Philosophy of Software Design (Yaknyam Press, 2018), 188 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author. Keep out of any public push."
         }
       ]
     },
@@ -4705,12 +4720,16 @@
         {
           "date": "2026-12-01",
           "note": "Planned: a 5-lesson module; waiting on a copy of the book"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Attached the book as the module's reading (supplied copy, kept out of public pushes)"
         }
       ],
       "rebuild": {
-        "brief": "Module of 5 lessons built in order from Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013). Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+        "brief": "Module of 5 lessons built in order from Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013). The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
         "basis": [
-          "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+          "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
         ]
       },
       "source": "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)",
@@ -4765,9 +4784,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+              "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
             ]
           },
           "standard": "v1"
@@ -4818,9 +4837,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+              "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
             ]
           },
           "standard": "v1"
@@ -4872,9 +4891,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+              "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
             ]
           },
           "standard": "v1"
@@ -4927,9 +4946,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+              "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
             ]
           },
           "standard": "v1"
@@ -4982,12 +5001,23 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013)"
+              "Don Norman: The Design of Everyday Things (revised and expanded edition): the attached PDF, sections/web-realtime/readings/design-of-everyday-things.pdf"
             ]
           },
           "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "design-of-everyday-things",
+          "kind": "pdf",
+          "tab": "The book",
+          "title": "Don Norman: The Design of Everyday Things (revised and expanded edition)",
+          "file": "sections/web-realtime/readings/design-of-everyday-things.pdf",
+          "url": "https://www.nngroup.com/books/design-everyday-things-revised/",
+          "credit": "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013), 369 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher. Keep out of any public push."
         }
       ]
     },

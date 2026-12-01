@@ -952,12 +952,16 @@
         {
           "date": "2026-12-01",
           "note": "Planned: a 6-lesson module; waiting on a copy of the book"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Attached the book as the module's reading (supplied copy, kept out of public pushes)"
         }
       ],
       "rebuild": {
-        "brief": "Module of 6 lessons built in order from Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025). Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+        "brief": "Module of 6 lessons built in order from Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025). The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
         "basis": [
-          "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+          "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
         ]
       },
       "source": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)",
@@ -1009,9 +1013,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
@@ -1063,9 +1067,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
@@ -1118,9 +1122,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
@@ -1173,9 +1177,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
@@ -1228,9 +1232,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
@@ -1283,12 +1287,23 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. Key will supply a copy of the book; once supplied, attach it to the module as a PDF reading (commit locally; keep it out of pushes while the repository is public).",
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the source says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached book is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025)"
+              "Chip Huyen: AI Engineering: the attached PDF, sections/building-with-ai/readings/ai-engineering.pdf"
             ]
           },
           "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "ai-engineering",
+          "kind": "pdf",
+          "tab": "The book",
+          "title": "Chip Huyen: AI Engineering",
+          "file": "sections/building-with-ai/readings/ai-engineering.pdf",
+          "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+          "credit": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025), 991 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher. Keep out of any public push."
         }
       ]
     }
