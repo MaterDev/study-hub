@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negotiating Scope with Clients</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .gty5-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .gty5-stage div{min-width:0;}
+  .gty5-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .gty5-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .gty5-opt:hover{border-color:var(--cobalt);}
+  .gty5-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .gty5-opt:disabled{opacity:.55; cursor:not-allowed;}
+  .gty5-opt:focus-visible,.gty5-in:focus-visible,.gty5-rng:focus-visible,.gty5-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .gty5-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.92rem; color:var(--ink); overflow-wrap:anywhere;}
+  .gty5-panel p{margin:0 0 8px; max-width:none;} .gty5-panel p:last-child{margin-bottom:0;}
+  .gty5-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.gty5-two{grid-template-columns:minmax(0,1fr);}}
+  .gty5-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.gty5-three{grid-template-columns:minmax(0,1fr);}}
+  .gty5-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty5-tile b{display:block; margin-bottom:3px;}
+  .gty5-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .gty5-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .gty5-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .gty5-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute); margin:8px 0;}
+  .gty5-rng{width:100%; accent-color:var(--cobalt);}
+  .gty5-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .gty5-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.92rem;}
+  .gty5-big{font-family:var(--font-ui); font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.2;}
+  .gty5-good{border-left:6px solid var(--good);} .gty5-bad{border-left:6px solid var(--bad);} .gty5-warn{border-left:6px solid var(--warn);}
+  .gty5-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .gty5-meter i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .25s;}
+  details.gty5-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.gty5-solid summary{cursor:pointer; font-weight:800;}
+  details.gty5-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+
+  .gty5-col{flex-direction:column;} .gty5-col .gty5-opt{width:100%; font-weight:600;}
+  .gty5-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:10px; font:700 .82rem var(--font-ui); color:var(--ink);} @media(max-width:560px){.gty5-three{grid-template-columns:minmax(0,1fr);}}
+  .gty5-ck{display:flex; gap:10px; align-items:flex-start; padding:7px 0; font:600 .92rem var(--font-ui); color:var(--ink); border-top:1px solid var(--line);} .gty5-ck:first-child{border-top:0;}
+  .gty5-ck input{margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--cobalt);}
+  .gty5-ck label{cursor:pointer;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Negotiating Scope with Clients</h1>
+  <p class="subtitle">Getting to Yes was not written about agency projects. This lesson takes its four points and its idea of a BATNA and applies them to a mid-project change request, a budget conversation or a timeline squeeze. Almost all of it is my own synthesis, built on the earlier lessons in this module, and it contains no real client details. All the examples are invented.</p>
+
+  <div class="toc" data-testid="gty5-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">A change request is a negotiation</a></li>
+      <li><a href="#sec2">Interests on an agency project</a></li>
+      <li><a href="#sec3">Criteria and options for scope</a></li>
+      <li><a href="#sec4">Preparing your alternative, and a role-play</a></li>
+      <li><a href="#sec5">A preparation checklist</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> A change request is a negotiation</h2>
+  <p class="lead">A <b>change request</b> is a request to alter the agreed scope, budget or timeline of a project. It looks like an administrative event, but the people involved often want different things, so what happens next is a negotiation whether anyone calls it that or not. This is my own framing of the book's ideas ([[p. 11]]).</p>
+  <p>The risk is to fall back into positional bargaining ([[p. 3]]): "that is out of scope" against "that was always implied". Each side digs in, the project's goodwill is spent on an argument about a sentence in a contract, and nobody has asked what the change is for. The method's answer is to be soft on the people and hard on the problem. In practice that means keeping the relationship warm while holding firm on the facts of the work.</p>
+  <p>The module on The Trusted Advisor covers the relationship side, and the Shape Up module covers one way of fixing scope and time. This lesson covers the conversation itself.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Interests on an agency project</h2>
+  <p class="lead">Lesson 2 said to look behind positions for interests ([[p. 6]]). On an agency project, the same three people usually hold different interests. Pick a role to see typical ones. These are my own generalisations, to be checked rather than assumed ([[p. 11]]).</p>
+  <div class="gty5-stage" data-testid="gty5-roles">
+    <div class="gty5-opts" role="group" aria-label="Role">
+      <button class="gty5-opt" type="button" data-r="0" aria-pressed="true" data-testid="gty5-role-sponsor">Client sponsor</button>
+      <button class="gty5-opt" type="button" data-r="1" aria-pressed="false" data-testid="gty5-role-pm">Agency project manager</button>
+      <button class="gty5-opt" type="button" data-r="2" aria-pressed="false" data-testid="gty5-role-dev">Developer or designer</button>
+    </div>
+    <div class="gty5-panel" id="gty5-role-out" aria-live="polite" data-testid="gty5-role-out"></div>
+  </div>
+  <p>Behind "add the booking feature for free" the interest may be that the sponsor promised something to a director and needs it by a date. That is a very different problem from a feature dispute. Ask why, and ask why not ([[p. 6]]).</p>
+
+  <h2 id="sec3"><span class="num">3</span> Criteria and options for scope</h2>
+  <p class="lead">For disputes about whether something is in scope or what it costs, <b>objective criteria</b> are standards neither side controls ([[p. 8]]). On a project the natural ones are:</p>
+  <ul>
+    <li>the signed statement of work and the acceptance criteria in it;</li>
+    <li>the estimates that were made at the time, and how they were built;</li>
+    <li>the agreed change process and the rate card;</li>
+    <li>precedent: how comparable changes were handled on this or similar projects;</li>
+    <li>independent benchmarks for effort.</li>
+  </ul>
+  <p>Agree the standard before debating the particular request, as the sources advise ([[p. 8]]). Then invent options before choosing ([[p. 7]]). Many scope options dovetail ([[p. 7]]), because what costs the agency little can be worth a lot to the client: swap the new item for one of equal size, phase it into a second release, ship a smaller version now, extend the date, add budget, add a person, or defer to a checkpoint. Try the options board in lesson 3 on your own case.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Preparing your alternative, and a role-play</h2>
+  <p class="lead">Before the call, work out your BATNA ([[p. 9]]). For the agency, that might be to hold to the original scope, invoke the change process formally, pause the work, or decline. For the client, it might be to drop the feature, do it later, hire another party for it, or move the date. Estimate the other side's alternatives too, and compare proposals with them on equivalent terms, including the effect on the relationship ([[p. 11]]).</p>
+  <p>Now a role-play. It is invented, and the scores are my own illustration of the reasoning, not measurements. Week 6 of 12: the client asks for a partner login that is not in the statement of work. You are the agency lead. Three choices decide how the conversation goes.</p>
+  <div class="gty5-stage" data-testid="gty5-play">
+    <div class="gty5-three">
+      <div><b>Scope</b><div class="gty5-meter"><i id="gty5-m-s"></i></div></div>
+      <div><b>Budget</b><div class="gty5-meter"><i id="gty5-m-b"></i></div></div>
+      <div><b>Relationship</b><div class="gty5-meter"><i id="gty5-m-r"></i></div></div>
+    </div>
+    <div class="gty5-panel" id="gty5-play-q" aria-live="polite" data-testid="gty5-play-q"></div>
+    <div class="gty5-opts gty5-col" id="gty5-play-opts"></div>
+    <div class="gty5-opts"><button class="gty5-opt" type="button" id="gty5-play-reset" data-testid="gty5-play-reset">Start again</button></div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> A preparation checklist</h2>
+  <p class="lead">This checklist condenses the module into six steps. It is my own summary.</p>
+  <div class="gty5-stage" data-testid="gty5-check">
+    <div id="gty5-ck"></div>
+    <div class="gty5-meter" style="margin:10px 0"><i id="gty5-ck-bar"></i></div>
+    <div class="gty5-panel" id="gty5-ck-out" aria-live="polite" data-testid="gty5-check-out"></div>
+  </div>
+  <p>One limit: a method does not remove a real conflict of interest ([[p. 12]]). Sometimes the right result is that the agency says no or the client walks. The method makes that answer a considered one and keeps both sides aware of what they are choosing.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Treat a change request as a negotiation about interests, not a contest about wording.</li>
+    <li>Write down the client's, the project manager's and the developer's interests, and check them by asking.</li>
+    <li>Choose the standard first: contract, estimate, change process, precedent.</li>
+    <li>Prepare options that trade, and know your alternative and theirs before the call.</li>
+  </ul>
+  <details class="gty5-solid" data-testid="gty5-solid">
+    <summary>How solid is this?</summary>
+    <p>The method comes from public summaries, author talks and commentary, not from the book's text, so quotations and page numbers should be checked against the book. Applying it to agency scope talks is my own synthesis, which the book does not discuss. The role-play, its scores and every scenario are invented. The page references above point to this module's study text, not to the book.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text for this module, Part 5 (my own synthesis), and the earlier parts it builds on, in the reading tab: [[pp. 11-12]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/" target="_blank" rel="noopener">Harvard PON on BATNA</a> &middot; <a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/" target="_blank" rel="noopener">Harvard PON on principled negotiation</a> &middot; <a href="https://www.beyondintractability.org/bksum/fisher-getting" target="_blank" rel="noopener">Beyond Intractability summary</a>.</p>
+
+<script>
+(function(){
+  function g(id){ return document.getElementById(id); }
+  var R = [
+    ["Client sponsor", ["A launch that goes well in front of their own leadership", "A predictable budget with no late surprises", "Looking competent for choosing the agency", "Often a date tied to an event, more than a particular feature"]],
+    ["Agency project manager", ["A project that stays profitable", "A team that is not overloaded", "A client who stays a client", "A clear process, so changes are not argued from scratch each time"]],
+    ["Developer or designer", ["A clear brief to build from", "Enough time to do the work properly", "Not silently absorbing every change", "Pride in what ships"]]
+  ];
+  function showR(i){
+    g("gty5-role-out").innerHTML = "<p><b>" + R[i][0] + ": typical interests</b></p><ul style='margin:0; padding-left:18px'>" + R[i][1].map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul><p class='gty5-note'>My own generalisation, to check by asking.</p>";
+    document.querySelectorAll("[data-r]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.r === i)); });
+  }
+  document.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ showR(+b.dataset.r); }); });
+  showR(0);
+
+  // choices: [text, feedback, scope, budget, relationship]
+  var S = [
+    {q:"Step 1. How do you open the call?", o:[
+      ["\"That is out of scope. It needs a change order.\"", "You hold the line, but you start with a position and nobody knows why they asked.", 1, 0, -2],
+      ["Quote a price straight away.", "Fast, but you have priced something you do not yet understand.", 0, 0, -1],
+      ["Ask what the login is for and by when, and say you want to find a way to make it work.", "You learn the interest: a partner event in five weeks. The conversation is now about the problem.", 1, 1, 2]]},
+    {q:"Step 2. The login is for a partner event in five weeks. What do you do?", o:[
+      ["Split the difference on the price they want.", "Quick, but it settles a number with no link to the work.", -1, -1, 0],
+      ["Offer three options: swap it for an item of equal size, ship a simple login now, or phase it after launch. Ask which they prefer.", "You dovetail: each option costs you little and serves their date.", 1, 1, 1],
+      ["Agree to do it free to keep them happy.", "Soft: the relationship is warm for now, and the next change will be harder.", -2, -2, 1]]},
+    {q:"Step 3. How do you settle on the choice?", o:[
+      ["Say it is your professional judgement.", "That is one side's say-so, not a shared standard.", 0, 0, -1],
+      ["Agree to check it against the statement of work, the original estimate, the rate card and the change process.", "You use criteria neither side controls, so it is easier to agree.", 1, 1, 1],
+      ["Whatever the client prefers.", "You have given up the standard and the problem along with it.", -1, -1, 0]]}
+  ];
+  var st = 0, m = {s:5, b:5, r:5};
+  function meters(){
+    g("gty5-m-s").style.width = m.s * 10 + "%"; g("gty5-m-b").style.width = m.b * 10 + "%"; g("gty5-m-r").style.width = m.r * 10 + "%";
+  }
+  var fb = "";
+  function clamp(v){ return Math.max(0, Math.min(10, v)); }
+  function drawP(){
+    meters();
+    var q = g("gty5-play-q"), o = g("gty5-play-opts");
+    if(st >= S.length){
+      o.innerHTML = "";
+      var tot = m.s + m.b + m.r;
+      q.innerHTML = "<p>" + fb + "</p><p><b>Result:</b> scope " + m.s + ", budget " + m.b + ", relationship " + m.r + " out of 10. " + (tot >= 20 ? "You protected the scope and the relationship together, which is the method's aim." : "You gave up something that the method would have kept. Start again and try a different route.") + "</p>";
+      return;
+    }
+    q.innerHTML = (fb ? "<p>" + fb + "</p>" : "") + "<p><b>" + S[st].q + "</b></p>";
+    o.innerHTML = S[st].o.map(function(c, j){ return "<button type='button' class='gty5-opt' data-c='" + j + "' data-testid='gty5-play-" + (st + 1) + "-" + (j + 1) + "'>" + c[0] + "</button>"; }).join("");
+    o.querySelectorAll("[data-c]").forEach(function(b){ b.addEventListener("click", function(){
+      var c = S[st].o[+b.dataset.c];
+      fb = c[1]; m.s = clamp(m.s + c[2] * 2); m.b = clamp(m.b + c[3] * 2); m.r = clamp(m.r + c[4] * 2); st++; drawP();
+    }); });
+  }
+  g("gty5-play-reset").addEventListener("click", function(){ st = 0; m = {s:5, b:5, r:5}; fb = ""; drawP(); });
+  drawP();
+
+  var C = ["Write the request in the client's own terms and ask what it is for.", "List interests for each party, and rank your own.", "Choose two or three criteria that both sides would accept.", "Prepare several options, including one that costs you little and gives them much.", "State your alternative to agreement, and estimate theirs.", "Plan your opening: acknowledge, ask why, then propose a joint search."];
+  g("gty5-ck").innerHTML = C.map(function(t, i){ return "<div class='gty5-ck'><input type='checkbox' id='gty5-c" + i + "' data-testid='gty5-check-" + (i + 1) + "'><label for='gty5-c" + i + "'>" + t + "</label></div>"; }).join("");
+  function ck(){
+    var n = C.filter(function(t, i){ return g("gty5-c" + i).checked; }).length;
+    g("gty5-ck-bar").style.width = n / C.length * 100 + "%";
+    g("gty5-ck-out").innerHTML = n === C.length ? "<p>Ready. You have the interests, criteria, options and alternatives in hand before the call.</p>" : "<p>" + n + " of " + C.length + " done.</p>";
+  }
+  C.forEach(function(t, i){ g("gty5-c" + i).addEventListener("change", ck); });
+  ck();
+})();
+</script>
+
+  <footer>Negotiating Scope with Clients &middot; The Getting to Yes module &middot; part of your Study Hub</footer>
+</div>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

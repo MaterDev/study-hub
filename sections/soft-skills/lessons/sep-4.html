@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leading Big Projects, and Stopping Well</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .sep-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .sep-stage div{min-width:0;}
+  .sep-cap{font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin:0 0 8px;}
+  .sep-row{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .sep-btn{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .sep-btn:hover{border-color:var(--cobalt);}
+  .sep-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .sep-btn:focus-visible,.sep-rng:focus-visible,.sep-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.9rem; color:var(--ink); overflow-wrap:anywhere;}
+  .sep-panel p{margin:0 0 8px; max-width:none;} .sep-panel p:last-child{margin-bottom:0;}
+  .sep-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; overflow-wrap:anywhere;}
+  .sep-out p{margin:0 0 6px; max-width:none;} .sep-out p:last-child{margin-bottom:0;}
+  .sep-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.sep-two{grid-template-columns:minmax(0,1fr);}}
+  .sep-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.sep-three{grid-template-columns:minmax(0,1fr);}}
+  .sep-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.78rem; font-weight:800; color:var(--ink); margin:8px 0;}
+  .sep-ctl span.sep-val{font-weight:600; color:var(--ink-mute);}
+  .sep-rng{width:100%; accent-color:var(--cobalt);}
+  .sep-chk{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); margin:6px 0; cursor:pointer;}
+  .sep-chk input{margin-top:3px; accent-color:var(--cobalt);}
+  .sep-tile{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); text-align:center;}
+  .sep-tile small{display:block; font-weight:600; color:var(--ink-mute); font-size:.72rem; margin-top:2px;}
+  .sep-tile.is-me{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .sep-tile.is-goal{background:var(--ochre-soft); border-color:var(--ochre);}
+  .sep-tile.is-hot{background:var(--vermil-soft); border-color:var(--vermil);}
+  .sep-tile.is-ok{background:var(--forest-soft); border-color:var(--forest);}
+  .sep-mark{display:inline-block; margin-top:4px; font:800 .7rem var(--font-ui); color:var(--ink); background:var(--plum-soft); border:1px solid var(--plum); border-radius:6px; padding:1px 6px;}
+  .sep-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden; margin:4px 0 8px;}
+  .sep-fill{height:100%; background:var(--cobalt); width:0; transition:width .2s;}
+  .sep-fill.warn{background:var(--vermil);} .sep-fill.good{background:var(--forest);} .sep-fill.mid{background:var(--ochre);}
+  .sep-mrow{display:grid; grid-template-columns:7.5rem minmax(0,1fr) 2.4rem; gap:8px; align-items:center; font:700 .8rem var(--font-ui); color:var(--ink); margin:4px 0;}
+  .sep-mrow .sep-meter{margin:0;}
+  .sep-steps{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 10px;}
+  .sep-grid{display:grid; gap:6px;}
+  .sep-gcell{border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink); padding:8px 6px; font:700 .76rem var(--font-ui); cursor:pointer; text-align:center; min-height:44px; overflow-wrap:anywhere; hyphens:auto;}
+  .sep-gcell:hover{border-color:var(--cobalt);} .sep-gcell[aria-pressed="true"]{border-color:var(--ink); background:var(--plum-soft);}
+  .sep-gcell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-ghead{font:800 .72rem var(--font-ui); color:var(--ink-mute); text-transform:uppercase; letter-spacing:.04em; padding:6px 2px; text-align:center;}
+  .sep-good{color:var(--forest); font-weight:800;} .sep-bad{color:var(--vermil); font-weight:800;}
+  .sep-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .sep-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid summary{cursor:pointer; font-weight:800;}
+  details.sep-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.sep-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Leading Big Projects, and Stopping Well</h1>
+  <p class="subtitle">Chapters 5 and 6 of Tanya Reilly's book are about the middle pillar: leading large, unclear projects that cross teams. The first chapter is about starting and driving one. The second is about what to do when it stalls, and how to finish or stop it properly.</p>
+
+  <div class="toc" data-testid="sep4-toc">
+    <strong>In this lesson</strong>
+    <ol><li><a href="#sec1">Starting: ambiguity and context</a></li><li><a href="#sec2">Structure and driving the work</a></li><li><a href="#sec3">Why have we stopped?</a></li><li><a href="#sec4">Landing, and stopping well</a></li></ol>
+  </div>
+
+
+  <h2 id="sec1"><span class="num">1</span> Starting: ambiguity and context</h2>
+  <p class="lead">In this book a <b>big project</b> is one that typically spans several months and several teams. Most of its difficulty comes from <b>ambiguity</b>: it is unclear what the work is, who must do it, and how it will go ([[p. 9]]).</p>
+  <p>Feeling overwhelmed at the start is normal. The staff engineer's job, the notes say, is to turn an intractable problem into a tractable one. The first tool they name is writing things down: ideas, leads, rumours and to-dos. Early steps include talking to your sponsor, finding someone you can be candidly unsure with, winning something small early, and leaning on your strengths ([[p. 9]]).</p>
+  <p>Then build <b>context</b>, the shared understanding that makes decisions possible. The notes list what to pin down. Tick off what you know for a project of your own to see how far along you are.</p>
+  <div class="sep-stage" data-testid="sep4-context-stage">
+    <p class="sep-cap">Project context checklist</p>
+    <div class="sep-two">
+      <div id="sep4-ctx"></div>
+      <div class="sep-out" id="sep4-ctx-out" aria-live="polite" data-testid="sep4-ctx-out"></div>
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Structure and driving the work</h2>
+  <p class="lead">Once you have context, the book suggests adding structure so that the work can move ([[p. 9]]).</p>
+  <p>The main tool is a <b>RACI matrix</b>, a table that gives each task one <b>A</b>ccountable owner, plus the people <b>R</b>esponsible for doing it, <b>C</b>onsulted and <b>I</b>nformed. If a role is empty, you fill it. Other structure: deadlines, because people rarely act urgently without one; estimates that account for other teams' dependencies; and rituals, communication channels and a kickoff meeting.</p>
+  <p>The notes describe a rhythm for driving the work, in three beats: <b>explore</b> (listen until you can explain each team's needs in words they accept), <b>clarify</b> (supply mental models, analogies, a shared glossary and diagrams) and <b>design</b> (write the plan down, since a written design is a cheap way to iterate). Their advice on design documents, sometimes called <b>RFCs</b> (requests for comments), is to keep the design in service of the goal, be specific even at the risk of being wrong, tackle the hard parts first, plan for changes to human workflows, and name an on-call owner for new systems. Writing code is rarely the highest-leverage thing you can do, but it builds understanding; just avoid becoming a bottleneck on the critical path ([[p. 9]]).</p>
+  <p>The explorer below walks through the four stages of a project's life as this lesson describes them. The four-stage grouping is my own, a convenient way to hold the chapters together.</p>
+  <div class="sep-stage" data-testid="sep4-stage-stage">
+    <p class="sep-cap">Four stages (my grouping)</p>
+    <div class="sep-steps" id="sep4-stages" role="group" aria-label="Project stages"></div>
+    <div class="sep-panel" id="sep4-stage-panel" aria-live="polite" data-testid="sep4-stage-panel"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Why have we stopped?</h2>
+  <p class="lead">Projects stall. Chapter 6's tools for restarting them are: understand and explain the blocker, make the work easier, get organisational support, and prepare alternative plans ([[pp. 9-10]]).</p>
+  <p>Getting support means showing that the project is an objective, showing its value, and <b>escalating</b>, which means taking a problem to someone with more authority. The notes give a format: three bullet points describing the issue and one clear call to action. When the blocker is a decision, make a reasonable guess and record it in an <b>Architecture Decision Record</b>, a short note of what was decided and why. When it is a large migration, be a bridge, have the migrating team do most of the work, and make the new way the default.</p>
+  <p>The notes also sort being stuck into three kinds. Try the clinic: read each invented project, diagnose the stall and choose a move.</p>
+  <div class="sep-stage" data-testid="sep4-clinic-stage">
+    <p class="sep-cap">Stalled-project clinic (invented cases)</p>
+    <div class="sep-panel" id="sep4-case" data-testid="sep4-case"></div>
+    <div id="sep4-opts" style="margin-top:10px"></div>
+    <div class="sep-out" id="sep4-clinic-out" aria-live="polite" style="margin-top:8px" data-testid="sep4-clinic-out"></div>
+    <div class="sep-row" style="margin-top:8px"><button class="sep-btn" type="button" id="sep4-next" data-testid="sep4-clinic-next">Next case</button></div>
+  </div>
+  <p>The three kinds, as the notes give them ([[pp. 9-10]]):</p>
+  <ul>
+    <li><b>No shared direction.</b> Clarify roles so one person makes the final call, agree on the problem before discussing solutions, don't try to please everyone, and deliver a thin <b>vertical slice</b>, a small end-to-end piece, to one chosen stakeholder.</li>
+    <li><b>No known path.</b> The path exists but is unknown. State the problem clearly, check whether you have already assumed a solution, study prior art, start small and ask for help.</li>
+    <li><b>Unclear standing.</b> Ask whether the work is still wanted, and watch for falling interest from leadership.</li>
+  </ul>
+  <p>My own synthesis, not the book's, is a diagnostic order: ask first whether there is a shared direction, then whether there is a known path, then whether the work still has a sponsor.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Landing, and stopping well</h2>
+  <p class="lead">"Done" is not the same as solved. The notes describe projects that are finished but not usable, built but unused, or built on shaky foundations ([[p. 10]]).</p>
+  <p>The remedies: agree a definition of done, use the product yourself, keep promoting what you built, and build quality in. A reviewer sums up one idea as celebrating landings, not launches: real success is code that stays stable in production, and the celebration comes once the old code is fully removed.</p>
+  <p>Sometimes the right move is to stop. The notes give three reasons: further investment is not worth it, you have learned it will not work, or higher management cancels it. In the last case, be the one who tells the team. Stopping well means closing out with a celebration, a retrospective and cleanup. In the invented migration example from the study text, a team moves twelve clients to a new platform, three of them switch, and the lead keeps promoting it and does not celebrate until the old servers are switched off ([[p. 10]]).</p>
+
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul><li>A big project spans months and teams, and its main difficulty is ambiguity. Write things down and build the context list early.</li><li>Structure helps: a RACI with one accountable owner per task, deadlines, and an explore, clarify, design rhythm.</li><li>When a project stalls, diagnose it: no shared direction, no known path, or unclear standing. Each has a different move.</li><li>Done is not solved. Celebrate landings, and when a project should stop, close it out properly.</li></ul>
+  <details class="sep-solid" data-testid="sep4-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson was built from public material, not from the book's text: the author's own site and her published talk on glue work, an excerpt of the book in a newsletter, reviews, other readers' chapter notes, and a short study text compiled for this module ([[pp. 1-2]]). Where the lesson says "the book reports", that means these sources say so. The worked examples and the interactive widgets are my own illustrations and their numbers are made up. Check any quotation, page number or fine detail against the book before relying on it.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text, section 5 in this module's reading tab: [[pp. 9-10]]. It is compiled from the public sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/" target="_blank" rel="noopener">Dan Lebrero, book notes</a> &middot; <a href="https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html" target="_blank" rel="noopener">Christopher Junius, book notes</a> &middot; <a href="https://warm-baklava-a51d31.netlify.app/posts/a-deeply-incomplete-review-of-the-staff-engineers-path" target="_blank" rel="noopener">Stuart Urback, review</a> &middot; <a href="https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/" target="_blank" rel="noopener">O'Reilly book listing (chapter titles)</a></p>
+
+  <footer>Leading Big Projects, and Stopping Well &middot; The Staff Engineer's Path module &middot; part of your Study Hub</footer>
+</div>
+<script>
+
+(function(){
+  var C = ["Goals", "Customers", "Success metrics", "Stakeholders", "Fixed constraints", "Risks", "History: who tried before and why it stalled", "The team"];
+  var CS = {};
+  var cd = document.getElementById("sep4-ctx");
+  var h = "";
+  C.forEach(function(c, i){ h += "<label class='sep-chk'><input type='checkbox' data-c='" + i + "' data-testid='sep4-ctx-" + i + "'><span>" + c + "</span></label>"; });
+  cd.innerHTML = h;
+  function drawC(){
+    var n = 0; C.forEach(function(c, i){ if(CS[i]) n++; });
+    var p = Math.round(n * 100 / C.length);
+    var missing = C.filter(function(c, i){ return !CS[i]; });
+    document.getElementById("sep4-ctx-out").innerHTML = "<div class='sep-meter'><div class='sep-fill " + (p === 100 ? "good" : "") + "' style='width:" + p + "%'></div></div><p><b>" + n + " of " + C.length + "</b> known.</p><p>" + (n === C.length ? "You have the context the notes list. Write it down where others can see it." : "Still to find out: " + missing.join("; ") + ".") + "</p>";
+  }
+  cd.addEventListener("change", function(e){ var k = e.target.getAttribute("data-c"); if(k !== null){ CS[+k] = e.target.checked; drawC(); } });
+  drawC();
+
+  var S = [
+    ["Start", "Feel the overwhelm, then write things down. Talk to your sponsor, find someone you can be unsure with, win something small, and build the context list."],
+    ["Drive", "Set up a RACI, deadlines and a kickoff. Explore, clarify, design: listen, give people shared pictures and vocabulary, and write the design down."],
+    ["Unstick", "When work stalls, find out why. Explain the blocker, make the work easier, get support, escalate with three bullets and one ask, and prepare alternatives."],
+    ["Land or stop", "Agree what done means, use the result, and celebrate when the old thing is gone. If it should end, close it out with a retrospective and cleanup."]
+  ];
+  var si = 0;
+  function drawS(){
+    var h = "";
+    S.forEach(function(s, i){ h += "<button class='sep-btn' type='button' data-s='" + i + "' aria-pressed='" + (i === si) + "' data-testid='sep4-stage-" + i + "'>" + (i + 1) + ". " + s[0] + "</button>"; });
+    document.getElementById("sep4-stages").innerHTML = h;
+    document.getElementById("sep4-stage-panel").innerHTML = "<p><b>" + S[si][0] + ".</b> " + S[si][1] + "</p>";
+    document.querySelectorAll("[data-s]").forEach(function(b){ b.addEventListener("click", function(){ si = +b.dataset.s; drawS(); }); });
+  }
+  drawS();
+
+  var K = [
+    {t: "Three teams each describe the migration differently, and every meeting ends without a decision.", kind: "No shared direction",
+     o: [["Write a long design doc covering every team's wishes", 0, "That tries to please everyone, which the notes warn against."],
+         ["Agree who decides and what the problem is, then deliver a thin slice to one stakeholder", 1, "Yes: clarify roles, agree the problem first, then deliver a vertical slice."],
+         ["Wait for next quarter's planning", 0, "Waiting leaves the same disagreement in place."]]},
+    {t: "The task is to replace the billing sync. Nobody has done this before, and every approach looks risky.", kind: "No known path",
+     o: [["State the problem plainly, check for an assumed solution, study prior art, start small, ask for help", 1, "Yes: the path is unknown but findable."],
+         ["Pick the most familiar tool and hope", 0, "That may be the assumed solution the notes tell you to check."],
+         ["Ask leadership to cancel it", 0, "Too early: you have not yet tried to find the path."]]},
+    {t: "Your sponsor stopped coming to the weekly meeting, and the project has dropped off the quarterly list.", kind: "Unclear standing",
+     o: [["Keep building quietly", 0, "You may be building something nobody wants any more."],
+         ["Ask the sponsor whether the work is still wanted", 1, "Yes: you won't get what you want without asking, and falling interest is the signal."],
+         ["Escalate that the team is blocked", 0, "You are not blocked; the work's status is unclear."]]},
+    {t: "The new deploy tool shipped three months ago. Only 3 of 12 teams use it.", kind: "Built but unused",
+     o: [["Declare victory: it shipped", 0, "The notes say celebrate landings, not launches."],
+         ["Keep promoting it, make it the default and easy to find", 1, "Yes: adoption is part of finishing."],
+         ["Rebuild it from scratch", 0, "Nothing says the tool is the problem. Find out first."]]}
+  ];
+  var ki = 0, done = false;
+  function drawK(){
+    done = false;
+    var k = K[ki];
+    document.getElementById("sep4-case").innerHTML = "<p>" + k.t + "</p>";
+    var h = "";
+    k.o.forEach(function(o, i){ h += "<button class='sep-btn' type='button' data-k='" + i + "' style='display:block; width:100%; margin-bottom:6px' data-testid='sep4-opt-" + i + "'>" + o[0] + "</button>"; });
+    document.getElementById("sep4-opts").innerHTML = h;
+    document.getElementById("sep4-clinic-out").innerHTML = "<p>Choose a move.</p>";
+    document.querySelectorAll("[data-k]").forEach(function(b){ b.addEventListener("click", function(){
+      if(done) return; done = true;
+      var o = k.o[+b.dataset.k];
+      document.getElementById("sep4-clinic-out").innerHTML = "<p class='" + (o[1] ? "sep-good" : "sep-bad") + "'>" + (o[1] ? "Good move." : "Not the best move.") + "</p><p>" + o[2] + "</p><p>The diagnosis: <b>" + k.kind.toLowerCase() + "</b>.</p>";
+    }); });
+  }
+  document.getElementById("sep4-next").addEventListener("click", function(){ ki = (ki + 1) % K.length; drawK(); });
+  drawK();
+})();
+
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desirable Difficulties and Calibration</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .mis3-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .mis3-stage div{min-width:0;}
+  .mis3-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0; max-width:none;}
+  .mis3-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .mis3-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .mis3-opt:hover{border-color:var(--cobalt);}
+  .mis3-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .mis3-opt:focus-visible,.mis3-act:focus-visible,.mis3-ta:focus-visible,.mis3-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mis3-def{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .mis3-def div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .mis3-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; margin-top:10px; overflow-wrap:anywhere;}
+  .mis3-out p{margin:0 0 6px; max-width:none;} .mis3-out p:last-child{margin:0;}
+  .mis3-act{border:2px solid var(--ink); border-radius:10px; padding:8px 14px; background:var(--paper); color:var(--ink); font:800 .85rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .mis3-act[disabled]{opacity:.5; cursor:not-allowed;}
+  .mis3-ta{width:100%; box-sizing:border-box; min-height:78px; font:500 .95rem var(--font-body); padding:8px 10px; border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink);}
+  .mis3-q{font:800 1rem var(--font-ui); color:var(--ink); margin:0 0 10px; max-width:none;}
+  .mis3-lab{font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin:12px 0 4px; display:block;}
+  .mis3-chk{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); margin:4px 0;}
+  .mis3-prog{height:10px; border-radius:6px; background:var(--sunken); border:2px solid var(--outline); overflow:hidden; margin:0 0 12px;}
+  .mis3-prog i{display:block; height:100%; background:var(--cobalt);}
+  .mis3-tbl{width:100%; border-collapse:collapse; font:600 .85rem var(--font-ui); color:var(--ink); margin:8px 0;}
+  .mis3-tbl th,.mis3-tbl td{border-top:1px solid var(--line-strong); padding:6px; text-align:left;}
+  .mis3-tbl th{font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .mis3-tbl td{overflow-wrap:anywhere;}
+  .mis3-bar{display:inline-block; max-width:100%; height:10px; background:var(--cobalt); vertical-align:middle; border-radius:3px;}
+  .mis3-ok{background:var(--good-soft); border-radius:6px; padding:2px 6px;} .mis3-no{background:var(--bad-soft); border-radius:6px; padding:2px 6px;}
+  .mis3-cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px;} @media(max-width:700px){.mis3-cols{grid-template-columns:minmax(0,1fr);}}
+  .mis3-col{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); font:500 .88rem var(--font-ui);}
+  .mis3-col b{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin-bottom:4px;}
+  details.mis3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.mis3-solid summary{cursor:pointer; font-weight:800;}
+  details.mis3-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.mis3-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="mis3-root">
+  <h1>Desirable Difficulties and Calibration</h1>
+  <p class="subtitle">Some struggle helps learning and some just hurts. This lesson explains what makes a difficulty useful, how asking "why" turns reading into learning, and how to check what you really know. It also looks at two popular ideas in <em>Make It Stick</em>, learning styles and mindset, and what later research says about them.</p>
+
+  <div class="toc" data-testid="mis3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Which difficulties are desirable</a></li>
+      <li><a href="#sec2">Generation, elaboration and reflection</a></li>
+      <li><a href="#sec3">Calibration: knowing what you know</a></li>
+      <li><a href="#sec4">Learning styles and mindset, with later evidence</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Which difficulties are desirable</h2>
+  <p class="lead">Lesson 2 described three practices that feel harder than the alternatives and work better. The psychologist Robert Bjork gave this family of ideas a name: <b>desirable difficulties</b>. They are conditions that slow down your progress in the moment but improve how well it lasts and how well it carries over to new problems ([[mis-study-text: p. 9]]).</p>
+  <div class="mis3-def" data-testid="mis3-terms">
+    <div><b>Desirable difficulty</b>: effort that leads to retrieval or understanding, such as testing yourself, spacing and mixing.</div>
+    <div><b>Undesirable difficulty</b>: effort that only blocks you, such as being asked to retrieve something you never learned.</div>
+    <div><b>Transfer</b>: using what you learned on a new kind of problem.</div>
+  </div>
+  <p>The word "desirable" matters, because the review shows the limits. Elaborative interrogation, covered next, may help less if you know little about the topic ([[dunlosky-2013: p. 11]]). Interleaving may fail when learners have not had enough instruction on each kind first ([[dunlosky-2013: p. 44]]). Testing sometimes fails to beat restudy when accuracy on the practice test is low ([[dunlosky-2013: p. 35]]). A working rule, which is my own synthesis: the struggle should be one you can succeed at with effort. If you cannot retrieve anything, learn it first, then test.</p>
+  <p>The authors' public summary also says that making errors while you retrieve helps learning, and that learning without any errors is a myth ([[mis-study-text: p. 9]]). The review adds that the harm done by errors in practice is usually small and outweighed by the benefit of testing, particularly when you get feedback ([[dunlosky-2013: p. 35]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> Generation, elaboration and reflection</h2>
+  <p class="lead">The <b>generation effect</b> is that information you produce yourself is remembered better than information you only read ([[dunlosky-2013: p. 19]]). Two techniques in the review put it to work by asking "why".</p>
+  <p><b>Elaborative interrogation</b> means producing an explanation for why a stated fact is true, using prompts such as "Why is this true?" ([[dunlosky-2013: p. 8]]). In an early study, people prompted to explain why a particular man did something remembered which man did it about 72 percent of the time, against about 37 percent for people who were handed the explanation or just read the sentence ([[dunlosky-2013: p. 8]]). <b>Self-explanation</b> means explaining how new information connects to what you already know, or explaining your steps while solving a problem ([[dunlosky-2013: p. 6]]). In a reasoning study, students who explained their choices did no better on practice problems but much better on later abstract problems, a sign of transfer ([[dunlosky-2013: p. 11]]). The cost is time: prompting an explanation after every sentence doubled study time in one study, 125 minutes against 66 ([[dunlosky-2013: p. 14]]). Both were rated moderate, mainly because it is unclear how durable the gains are and how well they work in real classes.</p>
+  <p>Try it. Write your explanation before you reveal the key ideas, then tick the ones you included.</p>
+  <div class="mis3-stage" data-testid="mis3-why">
+    <div class="mis3-opts" role="group" aria-label="Choose a fact">
+      <button class="mis3-opt" type="button" data-f="0" aria-pressed="true" data-testid="mis3-why-spacing">Fact 1: spacing</button>
+      <button class="mis3-opt" type="button" data-f="1" aria-pressed="false" data-testid="mis3-why-blocked">Fact 2: blocked practice</button>
+    </div>
+    <p class="mis3-q" id="mis3-why-fact"></p>
+    <label class="mis3-lab" for="mis3-why-in">Why would this be true? Write it from memory.</label>
+    <textarea class="mis3-ta" id="mis3-why-in" data-testid="mis3-why-input"></textarea>
+    <button class="mis3-act" type="button" id="mis3-why-show" data-testid="mis3-why-reveal">Show the key ideas</button>
+    <div class="mis3-out" id="mis3-why-out" hidden data-testid="mis3-why-out"></div>
+  </div>
+  <p><b>Reflection</b> is the third idea in this lesson's plan. I could not confirm from public sources how the book defines it, so check the book. My understanding is that it means asking yourself what happened, how it connects to what you already know and what you would do differently, which combines recalling and explaining. That is plausible given the research above, but it is my synthesis, not a finding from the review.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Calibration: knowing what you know</h2>
+  <p class="lead"><b>Calibration</b> is how closely your confidence matches your real performance. An <b>illusion of competence</b> is a mismatch in the hopeful direction: feeling prepared when you are not. Researchers have argued that learners' beliefs about their own learning are a main reason they pick ineffective techniques ([[mis-study-text: p. 10]]).</p>
+  <p>The evidence runs through this module. Students felt more sure after restudying than after testing and remembered less. In one study they rated their learning higher after massed study than after spaced study, even after they had experienced the benefits of spacing ([[dunlosky-2013: p. 39]]). The review also found that feedback is especially effective at correcting errors made with high confidence ([[dunlosky-2013: p. 35]]). So the way to calibrate is to test yourself first, with no notes, and compare the result to what you predicted.</p>
+  <p>Do that now with eight questions on lessons 1 and 2. Choose an answer, say how sure you are, then lock it in. This is retrieval practice and a calibration check in one.</p>
+  <div class="mis3-stage" data-testid="mis3-cal">
+    <div id="mis3-cal-body"></div>
+  </div>
+  <p>Eight questions is too few to measure your calibration precisely, so read the result as a prompt, not a score. The useful part is the list of answers where you were confident and wrong: those are the ones to restudy first, and the ones feedback helps most.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Learning styles and mindset, with later evidence</h2>
+  <p class="lead">Two ideas in the book's later chapters have since been tested in ways worth knowing about. Pick one to see what the authors say, what wider evidence says, and my reading of it.</p>
+  <div class="mis3-stage" data-testid="mis3-claims">
+    <div class="mis3-opts" role="group" aria-label="Choose a claim">
+      <button class="mis3-opt" type="button" data-c="0" aria-pressed="true" data-testid="mis3-claim-styles">Learning styles</button>
+      <button class="mis3-opt" type="button" data-c="1" aria-pressed="false" data-testid="mis3-claim-mindset">Growth mindset</button>
+    </div>
+    <div class="mis3-cols" id="mis3-claim-out" aria-live="polite" data-testid="mis3-claim-out"></div>
+  </div>
+  <p>Neither case changes the core of the module. Retrieval, spacing and interleaving are supported by direct experiments on learning. The mindset idea is a claim about motivation, and its evidence is more contested.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Struggle that leads to retrieval or understanding helps learning. Struggle you cannot resolve does not.</li>
+    <li>Ask why: explaining a fact or your steps beats rereading, at some cost in time.</li>
+    <li>Test yourself to see what you really know, and compare your confidence to your result.</li>
+    <li>Learning styles have little support, and growth mindset interventions show small and contested effects.</li>
+  </ul>
+  <details class="mis3-solid" data-testid="mis3-solid">
+    <summary>How solid is this?</summary>
+    <p>These lessons rest on the Dunlosky review, which I read directly, plus public summaries and commentary on <em>Make It Stick</em>. They do not rest on the book's own text, so any book quotation, chapter reference or page number should be checked against the book. The review barely covers calibration, so that section leans on a Bjork, Dunlosky and Kornell review and on the authors' public page, which I read only in summary. The mindset studies are cited from their abstracts and search summaries, not read in full. The reflection paragraph and the working rule about difficulty are my synthesis.</p>
+  </details>
+  <p class="src"><b>Attached reading.</b> Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), <em>Improving Students' Learning With Effective Learning Techniques</em>, <em>Psychological Science in the Public Interest</em> 14(1): [[dunlosky-2013: pp. 6, 8, 11, 14, 19, 35, 39, 44]].</p>
+  <p class="src"><b>Companion study text.</b> Compiled from public sources, not the book: [[mis-study-text: pp. 9-10]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/23020639/" target="_blank" rel="noopener">Bjork, Dunlosky and Kornell (2013), self-regulated learning and illusions</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/26162104/" target="_blank" rel="noopener">Pashler et al. (2008), learning styles</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/29505339/" target="_blank" rel="noopener">Sisk et al. (2018), mindset meta-analyses</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/31391586/" target="_blank" rel="noopener">Yeager et al. (2019), national mindset experiment</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/36326645/" target="_blank" rel="noopener">Macnamara and Burgoyne (2023), mindset interventions review</a> &middot; <a href="https://www.retrievalpractice.org/make-it-stick" target="_blank" rel="noopener">The authors' public summary of Make It Stick</a>.</p>
+
+  <footer>Desirable Difficulties and Calibration &middot; Make It Stick module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* why cards */
+  var WHY = [
+    {fact: "Studying a topic in several sessions spread over weeks beats the same study time in one block, for a test a month away.",
+     ideas: ["A second look straight after the first takes little effort, so little is learned (deficient processing)", "A later session prompts you to recall the earlier one, which is itself retrieval (reminding)", "Some strengthening of the memory has happened between sessions (consolidation)"],
+     src: "[[dunlosky-2013: p. 36]]"},
+    {fact: "Students who practised one kind of problem at a time did better during practice but worse a day later than students who mixed the kinds.",
+     ideas: ["With blocks you already know the method from the last problem, so you never practise choosing it (discrimination)", "With a mix, each method must be retrieved from long-term memory, which is retrieval practice", "Smooth progress during practice is not the same as learning"],
+     src: "[[dunlosky-2013: p. 41]]"}
+  ];
+  var wf = 0;
+  function drawWhy(){
+    document.getElementById("mis3-why-fact").textContent = WHY[wf].fact;
+    document.getElementById("mis3-why-in").value = "";
+    var o = document.getElementById("mis3-why-out"); o.hidden = true; o.innerHTML = "";
+    document.querySelectorAll("[data-f]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.f === wf)); });
+  }
+  document.querySelectorAll("[data-f]").forEach(function(b){ b.addEventListener("click", function(){ wf = +b.dataset.f; drawWhy(); }); });
+  document.getElementById("mis3-why-show").addEventListener("click", function(){
+    var h = "<p>Key ideas in the review. Tick the ones you wrote:</p>";
+    WHY[wf].ideas.forEach(function(t, i){ h += "<label class='mis3-chk'><input type='checkbox' class='mis3-why-c' data-testid='mis3-why-idea-" + i + "'> <span>" + esc(t) + "</span></label>"; });
+    h += "<p><span id='mis3-why-score'>Ticked: 0 of " + WHY[wf].ideas.length + ".</span> Source: " + WHY[wf].src + "</p>";
+    var o = document.getElementById("mis3-why-out"); o.innerHTML = h; o.hidden = false;
+  });
+  document.getElementById("mis3-why-out").addEventListener("change", function(){
+    var n = document.querySelectorAll(".mis3-why-c:checked").length;
+    var sc = document.getElementById("mis3-why-score");
+    if(sc) sc.textContent = "Ticked: " + n + " of " + WHY[wf].ideas.length + ".";
+  });
+  drawWhy();
+
+  /* calibration check */
+  var QS = [
+    {q: "Which of these did the Dunlosky review rate as high utility?", o: ["Highlighting", "Rereading", "Practice testing", "Summarization"], a: 2, why: "Practice testing and distributed practice got the high rating; rereading and highlighting were rated low. [[dunlosky-2013: p. 35]]"},
+    {q: "In the fourth-grade prism study, which group did better on a test one day later?", o: ["Blocked practice", "Interleaved practice", "They scored the same"], a: 1, why: "Interleaved practice: 77 percent against 38 percent, even though blocked practice scored higher during practice. [[dunlosky-2013: p. 41]]"},
+    {q: "By the review's rule of thumb, for a test about a week away, how far apart should study sessions be?", o: ["Twelve to twenty-four hours", "About three days", "A full week", "About a month"], a: 0, why: "The best gap was roughly 10 to 20 percent of the time until the test. [[dunlosky-2013: p. 37]]"},
+    {q: "In the Roediger and Karpicke experiment, on which test did restudying beat testing?", o: ["A test five minutes later", "A test two days later", "A test one week later", "On none of them"], a: 0, why: "Restudying led on the five-minute test; testing led after two days and a week. [[mis-study-text: p. 6]]"},
+    {q: "What does the review conclude about errors made during practice tests?", o: ["They badly damage later learning", "Their effects are small and outweighed by the benefits, especially with feedback", "They help only if you are not confident"], a: 1, why: "The harm from practice-test errors tends to be small, and feedback protects against it. [[dunlosky-2013: p. 35]]"},
+    {q: "What is elaborative interrogation?", o: ["Quizzing yourself on flashcards", "Explaining why a stated fact is true", "Underlining the main ideas", "Mixing different kinds of problem"], a: 1, why: "It means generating an explanation for why a stated fact is true. [[dunlosky-2013: p. 8]]"},
+    {q: "Which technique did the most students at the elite university in the review's survey rank as the one they used most?", o: ["Practice testing", "Summarization", "Rereading", "Interleaving"], a: 2, why: "Rereading: 84 percent listed it and 55 percent ranked it first. [[dunlosky-2013: p. 27]]"},
+    {q: "What did the 2008 review of learning styles by Pashler and colleagues conclude?", o: ["Matching teaching to styles is well supported", "There is little support for acting on it, and many versions were never tested", "Styles matter only for adults"], a: 1, why: "It found little support, and noted that many versions had never been properly tested. [[mis-study-text: p. 10]]"}
+  ];
+  var CONF = [["Guess", 20], ["Unsure", 40], ["Probably", 60], ["Fairly sure", 80], ["Certain", 100]];
+  var st = {i: 0, res: [], pick: null, conf: null, locked: false};
+  var body = document.getElementById("mis3-cal-body");
+  function drawCal(){
+    if(st.i >= QS.length) return drawSummary();
+    var Q = QS[st.i], h = "";
+    h += "<div class='mis3-prog' aria-hidden='true'><i style='width:" + (st.i / QS.length * 100) + "%'></i></div>";
+    h += "<p class='mis3-note' style='margin:0 0 6px'>Question " + (st.i + 1) + " of " + QS.length + "</p><p class='mis3-q'>" + esc(Q.q) + "</p>";
+    h += "<span class='mis3-lab'>Your answer</span><div class='mis3-opts' role='group' aria-label='Answers'>";
+    Q.o.forEach(function(t, j){ h += "<button type='button' class='mis3-opt' data-a='" + j + "' aria-pressed='" + (st.pick === j) + "'" + (st.locked ? " disabled" : "") + " data-testid='mis3-cal-answer-" + j + "'>" + esc(t) + "</button>"; });
+    h += "</div><span class='mis3-lab'>How sure are you?</span><div class='mis3-opts' role='group' aria-label='Confidence'>";
+    CONF.forEach(function(c, j){ h += "<button type='button' class='mis3-opt' data-k='" + j + "' aria-pressed='" + (st.conf === j) + "'" + (st.locked ? " disabled" : "") + " data-testid='mis3-cal-conf-" + c[1] + "'>" + c[0] + " (" + c[1] + "%)</button>"; });
+    h += "</div>";
+    if(!st.locked){
+      h += "<button type='button' class='mis3-act' id='mis3-lock' data-testid='mis3-cal-lock'" + (st.pick === null || st.conf === null ? " disabled" : "") + ">Lock in</button>";
+    } else {
+      var ok = st.pick === Q.a;
+      h += "<div class='mis3-out' aria-live='polite'><p><span class='" + (ok ? "mis3-ok" : "mis3-no") + "'>" + (ok ? "Correct." : "Not quite.") + "</span> The answer is: " + esc(Q.o[Q.a]) + ".</p><p>" + Q.why + "</p>" +
+        (!ok && CONF[st.conf][1] >= 80 ? "<p><b>You were sure and wrong.</b> These are the most useful errors, because feedback corrects them best.</p>" : "") + "</div>";
+      h += "<button type='button' class='mis3-act' id='mis3-next' data-testid='mis3-cal-next'>" + (st.i === QS.length - 1 ? "See my result" : "Next question") + "</button>";
+    }
+    body.innerHTML = h;
+  }
+  function drawSummary(){
+    var n = st.res.length, right = 0, confSum = 0;
+    st.res.forEach(function(r){ if(r.ok) right++; confSum += r.c; });
+    var acc = Math.round(right / n * 100), avg = Math.round(confSum / n), gap = avg - acc;
+    var h = "<div class='mis3-prog' aria-hidden='true'><i style='width:100%'></i></div><div class='mis3-out' data-testid='mis3-cal-summary'>";
+    h += "<p><b>Accuracy " + acc + "%</b> (" + right + " of " + n + "). <b>Average confidence " + avg + "%.</b></p>";
+    if(gap > 10) h += "<p>You were about " + gap + " points more confident than your results justified. That is overconfidence, the usual direction of the illusion of competence.</p>";
+    else if(gap < -10) h += "<p>You were about " + (-gap) + " points less confident than your results justified. That is underconfidence: you knew more than you thought.</p>";
+    else h += "<p>Your confidence was within about 10 points of your accuracy, which is good calibration for this set.</p>";
+    h += "</div><table class='mis3-tbl'><thead><tr><th>Confidence</th><th>Answers</th><th>Correct</th><th></th></tr></thead><tbody>";
+    CONF.forEach(function(c){
+      var rs = st.res.filter(function(r){ return r.c === c[1]; });
+      if(!rs.length) return;
+      var k = rs.filter(function(r){ return r.ok; }).length, pct = Math.round(k / rs.length * 100);
+      h += "<tr><td>" + c[0] + " (" + c[1] + "%)</td><td>" + rs.length + "</td><td>" + k + " (" + pct + "%)</td><td><span class='mis3-bar' style='width:" + pct + "px'></span></td></tr>";
+    });
+    h += "</tbody></table>";
+    var wrongSure = st.res.filter(function(r){ return !r.ok && r.c >= 80; });
+    if(wrongSure.length){
+      h += "<p><b>Sure but wrong, restudy these first:</b></p><ul>";
+      wrongSure.forEach(function(r){ h += "<li>" + esc(QS[r.i].q) + "</li>"; });
+      h += "</ul>";
+    } else h += "<p>No answers where you were fairly sure or certain and wrong.</p>";
+    h += "<p class='mis3-note'>Only " + n + " questions, so this is a prompt to reflect, not a measurement.</p>";
+    h += "<button type='button' class='mis3-act' id='mis3-again' data-testid='mis3-cal-again'>Try again</button>";
+    body.innerHTML = h;
+  }
+  body.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.a !== undefined && !st.locked){ st.pick = +b.dataset.a; drawCal(); }
+    else if(b.dataset.k !== undefined && !st.locked){ st.conf = +b.dataset.k; drawCal(); }
+    else if(b.id === "mis3-lock" && st.pick !== null && st.conf !== null){
+      st.locked = true; st.res.push({i: st.i, ok: st.pick === QS[st.i].a, c: CONF[st.conf][1]}); drawCal();
+    } else if(b.id === "mis3-next"){ st.i++; st.pick = null; st.conf = null; st.locked = false; drawCal(); }
+    else if(b.id === "mis3-again"){ st = {i: 0, res: [], pick: null, conf: null, locked: false}; drawCal(); }
+  });
+  drawCal();
+
+  /* claims */
+  var CL = [
+    {a: "The authors' public page says there is no evidence that matching teaching to a learner's style improves learning. [[mis-study-text: p. 10]]",
+     b: "A 2008 review by four cognitive psychologists, including the book's co-author McDaniel, found little support for acting on learning styles. It added that many versions had simply never been properly tested. The claim it tested is that matching teaching to a person's style improves results. [[mis-study-text: p. 10]]",
+     c: "Teach and study with the mode that suits the content (a diagram for a map, words for an argument), not the person's supposed style."},
+    {a: "The authors' public page presents a growth mindset, the belief that ability can be developed, as supporting persistence. [[mis-study-text: p. 10]]",
+     b: "Later evidence is mixed. A 2018 pair of meta-analyses found weak overall effects. A large 2019 national experiment found a short online intervention improved grades among lower-achieving students and raised enrolment in advanced maths. A 2023 review argued that apparent effects reflect weak study design and found no significant effect in its best-quality studies. [[mis-study-text: p. 10]]",
+     c: "Treat \"struggling does not mean I am incapable\" as a sensible attitude to difficulty. Do not treat it as a substitute for retrieval and spacing, which have far stronger evidence."}
+  ];
+  function drawClaim(i){
+    var x = CL[i];
+    document.getElementById("mis3-claim-out").innerHTML =
+      "<div class='mis3-col'><b>What the authors say</b>" + x.a + "</div><div class='mis3-col'><b>What later evidence says</b>" + x.b + "</div><div class='mis3-col'><b>My reading (synthesis)</b>" + esc(x.c) + "</div>";
+    document.querySelectorAll("[data-c]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.c === i)); });
+  }
+  document.querySelectorAll("[data-c]").forEach(function(b){ b.addEventListener("click", function(){ drawClaim(+b.dataset.c); }); });
+  drawClaim(0);
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

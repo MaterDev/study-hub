@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing for Clients</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .pyr4-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui); font-size:.9rem;}
+  .pyr4-stage div{min-width:0;}
+  .pyr4-title{font-weight:800; margin:0 0 8px;}
+  .pyr4-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:760px){.pyr4-two{grid-template-columns:minmax(0,1fr);}}
+  .pyr4-box{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.45;}
+  .pyr4-box h4{margin:0 0 6px; font:800 .75rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); white-space:normal;}
+  .pyr4-bef{border-color:var(--vermil);} .pyr4-aft{border-color:var(--forest);}
+  .pyr4-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .pyr4-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .pyr4-opt:hover{border-color:var(--ochre);}
+  .pyr4-opt[aria-pressed="true"]{border-color:var(--ochre); background:var(--ochre-soft);}
+  .pyr4-opt:focus-visible,.pyr4-btn:focus-visible,.pyr4-in:focus-visible,.pyr4-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .pyr4-why{margin:10px 0 0; padding-left:1.2rem;} .pyr4-why li{margin:0 0 4px;}
+  .pyr4-lab{display:block; font:800 .75rem var(--font-ui); text-transform:uppercase; letter-spacing:.04em; color:var(--ink-mute); margin:10px 0 3px;}
+  .pyr4-in{font:500 .85rem var(--font-ui); background:var(--paper); color:var(--ink); border:2px solid var(--line-strong); border-radius:8px; padding:6px 8px; width:100%; box-sizing:border-box;}
+  .pyr4-btn{border:2px solid var(--outline); border-radius:10px; padding:7px 14px; background:var(--ochre-soft); color:var(--ink); font:800 .82rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .pyr4-test{list-style:none; margin:0; padding:0;} .pyr4-test li{padding:5px 8px; margin:0 0 4px; border-radius:8px; background:var(--paper-2); color:var(--ink);}
+  .pyr4-test li.on{background:var(--forest-soft);} .pyr4-test li.off{background:var(--ochre-soft);}
+  .pyr4-mark{display:inline-block; width:1.4rem; font-weight:800;}
+  .pyr4-chkrow{display:flex; gap:8px; align-items:flex-start; padding:6px 8px; margin:0 0 4px; border-radius:8px; background:var(--paper-2); color:var(--ink);}
+  .pyr4-chkrow input{margin-top:3px;}
+  .pyr4-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .pyr4-score{margin-top:8px; font-weight:800;}
+  details.pyr4-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr4-solid summary{cursor:pointer; font-weight:800;}
+  details.pyr4-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .pyr4-own{border-left:4px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem; margin:12px 0; max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Writing for Clients</h1>
+  <p class="subtitle">The first three lessons covered the method. This one applies it to the short messages that fill a working week: status updates, change requests, proposals, tickets and handoff notes, and prompts to an AI assistant. The structure saves the reader's time, and a reader who never has to hunt for the point trusts the writer more.</p>
+
+  <div class="pyr4-own" data-testid="pyr4-own">This lesson is mostly my own synthesis. Minto's method as published concerns reports, letters and presentations, and these message types are my application of it. The examples are invented, and the book does not discuss prompts at all.</div>
+
+  <div class="toc" data-testid="pyr4-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The pyramid in thirty seconds</a></li>
+      <li><a href="#sec2">Five message types, before and after</a></li>
+      <li><a href="#sec3">Draft one yourself</a></li>
+      <li><a href="#sec4">A check before you send</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The pyramid in thirty seconds</h2>
+  <p class="lead">For a short message, the whole method fits in three moves: put the answer or the ask first, give the two or three reasons that support it, and put the detail below that, grouped by kind ([[p. 3]]).</p>
+  <p>Recall the parts. The <b>governing thought</b> is the one message you want the reader to take away. The <b>key line</b> is the few points directly under it. An <b>introduction</b> using <b>situation, complication and question</b> tells the reader why the answer matters, and for a short message it can shrink to one sentence or vanish when the reader already knows the context ([[p. 6]]).</p>
+  <p>The reader of a client message is usually busy and reading on a phone between other things. They are asking three questions in order: what is this, what do you want from me, and can I trust it. An answer-first structure answers the first two in the first line and lets the third be checked below. Notice that this pairs naturally with the trust ideas in the Trusted Advisor module: clear, predictable messages are one way to be reliable.</p>
+
+  <p>Three habits follow, all my own advice for short messages. First, decide the answer before you type: if you cannot say it in a sentence, you are not ready to write, and a longer message will not fix that. Second, cut what the reader does not need to act on. Effort, history and apologies rarely change a decision, so they sit below the point or go. Third, say what you do not know plainly. "The provider has not confirmed the date" is a fact the reader can plan around, while "it might possibly be around the 20th" is a hedge they cannot.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Five message types, before and after</h2>
+  <p class="lead">Pick a message type to see a typical first draft beside a pyramid version ([[p. 10]]). All examples are my own and use no real clients.</p>
+  <div class="pyr4-stage" data-testid="pyr4-examples">
+    <div class="pyr4-opts" id="pyr4-opts" role="group" aria-label="Message types"></div>
+    <div class="pyr4-two">
+      <div class="pyr4-box pyr4-bef"><h4>Before: the order it was thought in</h4><div id="pyr4-before" data-testid="pyr4-before"></div></div>
+      <div class="pyr4-box pyr4-aft"><h4>After: answer first</h4><div id="pyr4-after" data-testid="pyr4-after"></div></div>
+    </div>
+    <ul class="pyr4-why" id="pyr4-why" data-testid="pyr4-why"></ul>
+  </div>
+  <p>The tabs share a pattern. A <b>status update</b> answers "are we on track?" and groups its support by state: done, in progress, needed. A <b>change request</b> is a small proposal whose answer is the decision wanted. A <b>proposal</b> has a recommendation on top and a key line a reader can remember, such as why this, why now, and what it takes. A <b>ticket</b> opens with its governing thought, what is wrong and what done looks like, and groups its facts by kind. A <b>prompt</b> to an AI assistant is a message to a reader with no memory of your project, so the same structure helps. That last one is only an analogy, so test it against the results you actually get.</p>
+
+  <p>Answer first does not mean blunt. When the news is bad, the answer is still the first thing the reader needs, and the reasons and the way forward follow immediately so that the reader is never left alone with only the bad part. When the reader lacks context, such as a new stakeholder or a ticket picked up months later, add one sentence of situation and one of complication ahead of the answer, as in the introduction lesson. When the message is purely a reply to a yes-or-no question, the answer is "yes" or "no", plus the one reason that matters.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Draft one yourself</h2>
+  <p class="lead">Write a status update in the pyramid shape. Fill the fields, and the page assembles the message and runs a few mechanical checks. The checks are my own rules of thumb, and passing them does not make a message good.</p>
+  <div class="pyr4-stage" data-testid="pyr4-practice">
+    <div class="pyr4-title">Status update builder</div>
+    <label class="pyr4-lab" for="pyr4-ans">Answer: are we on track, in one sentence?</label>
+    <input class="pyr4-in" id="pyr4-ans" type="text" data-testid="pyr4-answer" placeholder="On track for 14 June, with one risk: the payment sandbox.">
+    <label class="pyr4-lab" for="pyr4-r1">Support, grouped by kind (done / in progress / needed)</label>
+    <input class="pyr4-in" id="pyr4-r1" type="text" data-testid="pyr4-reason-1" placeholder="Done: search and filters.">
+    <input class="pyr4-in" id="pyr4-r2" type="text" data-testid="pyr4-reason-2" placeholder="In progress: payments, in test." style="margin-top:6px">
+    <input class="pyr4-in" id="pyr4-r3" type="text" data-testid="pyr4-reason-3" placeholder="Needed from you: the live keys." style="margin-top:6px">
+    <label class="pyr4-lab" for="pyr4-ask">Ask: what you need, and by when</label>
+    <input class="pyr4-in" id="pyr4-ask" type="text" data-testid="pyr4-ask" placeholder="Please send the live payment keys by Friday.">
+    <button class="pyr4-btn" id="pyr4-sample" type="button" data-testid="pyr4-sample">Load a sample</button>
+    <button class="pyr4-btn" id="pyr4-clear" type="button" data-testid="pyr4-clear">Clear</button>
+    <div class="pyr4-two" style="margin-top:12px">
+      <div class="pyr4-box"><h4>Your message</h4><div id="pyr4-out" data-testid="pyr4-output"></div></div>
+      <div class="pyr4-box"><h4>Checks</h4><ul class="pyr4-test" id="pyr4-tests" aria-live="polite" data-testid="pyr4-tests"></ul></div>
+    </div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> A check before you send</h2>
+  <p class="lead">Before sending anything that matters, run it past five questions ([[p. 11]]). Tick the ones your draft passes.</p>
+  <div class="pyr4-stage" data-testid="pyr4-checklist">
+    <div id="pyr4-ck"></div>
+    <div class="pyr4-score" id="pyr4-score" aria-live="polite" data-testid="pyr4-score"></div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Put the answer or the ask in the first line, so the reader knows what you want straight away.</li>
+    <li>Support it with two or three grouped points, and keep detail below that.</li>
+    <li>Use a one-line situation and complication only when the reader needs the context.</li>
+    <li>Group by one kind of thing, for example done, in progress and needed.</li>
+    <li>Clear structure saves the reader's time and builds your credibility. These applications are the compiler's own, so adapt them to your readers.</li>
+  </ul>
+  <details class="pyr4-solid" data-testid="pyr4-solid">
+    <summary>How solid is this?</summary>
+    <p>The method here is built from public summaries of the book, Minto's published ideas as described in commentary, and professional-writing guides, not from the book's text, so quotations and page numbers should be checked against the book. This lesson goes further than the sources: applying the pyramid to status updates, tickets and prompts is my own synthesis, and the before-and-after messages and checks are mine. The page citations point to a compiled study text in this module's reading tab.</p>
+  </details>
+  <p class="src"><b>Study text.</b> This module's compiled study text, Part 4, [[pp. 10-11]], which is also labelled as the compiler's own application, and the method it rests on, [[pp. 3-4]]. It is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.betterup.com/blog/minto-pyramid" target="_blank" rel="noopener">BetterUp on applying the Minto pyramid</a> &middot; <a href="https://lethain.com/pyramid-principle/" target="_blank" rel="noopener">lethain.com on the pyramid principle in engineering writing</a> &middot; <a href="https://barbaraminto.com/concept" target="_blank" rel="noopener">Minto's site on the concept</a> &middot; <a href="https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations" target="_blank" rel="noopener">think-cell on answer-first slides</a>.</p>
+
+  <footer>Writing for Clients &middot; The Pyramid Principle module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  var EX = [
+    ["Status update",
+      "This week we worked on the search page, finished the filters, and started on the payment sandbox, which has been slow. We also had a meeting about the footer. Let me know if you need anything.",
+      "On track for 14 June, with one risk: the payment sandbox.\n- Done: search and filters.\n- In progress: payments, in test. The sandbox is slow.\n- Needed from you: the live payment keys by Friday.",
+      ["The first line answers the question the reader asked.", "Support is grouped by state, so it can be scanned.", "The ask has a name and a date. The footer meeting, which the reader does not need, is gone."]],
+    ["Change request",
+      "Hi, so the client asked about adding a booking widget to the contact page and I looked at a few options. There is a plugin that might work, although it needs configuring, so it would probably take a couple of days. Let me know what you think.",
+      "Decision needed by Wednesday: add a booking widget to the contact page, two extra days.\nWhy: visitors can book without phoning, and the client asked for it.\nCost: two days. Footer polish moves to the next sprint.\nIf no: the page stays as it is.",
+      ["The decision and its deadline lead.", "The reasons come in a fixed order: gain, cost, alternative.", "'Might work' and 'probably' became a stated estimate."]],
+    ["Proposal",
+      "We have done a lot of work in this area over the years, starting with a small project in 2019. After looking at your site we found several things that could be improved, and we think a redesign of the product pages may help.",
+      "We recommend redesigning your product pages this quarter.\nWhy this: they carry most of your visits and lose most of your sales.\nWhy now: the autumn campaign sends more traffic to them in September.\nWhat it takes: four weeks, two reviews from your team, and one price decision.",
+      ["The recommendation is the first sentence.", "The key line, why this, why now, what it takes, is easy to remember.", "Credentials move below the proposal and appear only if they support a point."]],
+    ["Ticket or handoff",
+      "Checkout broken on Safari?? Tried a few things, still not working. Maybe the script? Please look when you can.",
+      "Checkout button does nothing on Safari 16.\nDone when: the button places an order and a test covers it.\nReproduce: add item, open basket, tap Pay.\nExpected: order placed. Seen: nothing happens.\nTried: with the script disabled it works.",
+      ["The title is a claim with a finish line.", "Facts are grouped by kind: how to reproduce, expected, seen, tried.", "A handoff note adds one line on where the work stands and what is blocked."]],
+    ["Prompt for an agent",
+      "Look at the repo and fix the login thing. Also maybe clean up the styles. Here is the error I got: 401 on /session.",
+      "Goal: fix the 401 returned by /session when a valid user signs in.\nContext: the error began after the token change on Monday. The login form is unchanged.\nConstraints: change only the auth module, and do not edit the styles.\nDone when: signing in succeeds and the existing auth tests pass.",
+      ["The goal is the first line.", "Context and constraints are separate groups.", "An agent has no memory of your project, so the situation is spelled out. This is an analogy: check it on real outputs."]]
+  ];
+  var es = 0;
+  function drawE(){
+    var o = "";
+    EX.forEach(function(e, i){ o += "<button type='button' class='pyr4-opt' data-i='" + i + "' aria-pressed='" + (i === es) + "' data-testid='pyr4-type-" + e[0].toLowerCase().replace(/[^a-z]+/g, "-") + "'>" + e[0] + "</button>"; });
+    document.getElementById("pyr4-opts").innerHTML = o;
+    document.getElementById("pyr4-before").textContent = EX[es][1];
+    document.getElementById("pyr4-after").textContent = EX[es][2];
+    document.getElementById("pyr4-why").innerHTML = EX[es][3].map(function(w){ return "<li>" + w + "</li>"; }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr4-opts .pyr4-opt"), function(b){ b.addEventListener("click", function(){ es = +b.dataset.i; drawE(); }); });
+  }
+  drawE();
+
+  /* practice builder */
+  var ids = ["pyr4-ans", "pyr4-r1", "pyr4-r2", "pyr4-r3", "pyr4-ask"];
+  function el(i){ return document.getElementById(i); }
+  function val(i){ return el(i).value.replace(/\s+/g, " ").trim(); }
+  function wc(t){ return t ? t.split(" ").length : 0; }
+  var HEDGE = /\b(maybe|perhaps|i think|sort of|kind of|just wanted|possibly|a bit)\b/i;
+  var OPEN = /^(hi|hello|hey|so|well|just)\b/i;
+  var DATE = /\b(by|before|until|today|tomorrow|monday|tuesday|wednesday|thursday|friday|week|month|eod)\b|\d/i;
+  function build(){
+    var a = val("pyr4-ans"), rs = ["pyr4-r1", "pyr4-r2", "pyr4-r3"].map(val).filter(Boolean), k = val("pyr4-ask");
+    var out = [];
+    if(a) out.push(a);
+    rs.forEach(function(r){ out.push("- " + r); });
+    if(k) out.push(k);
+    var txt = out.join("\n");
+    document.getElementById("pyr4-out").textContent = txt || "Your assembled message appears here.";
+    var all = a + " " + rs.join(" ") + " " + k;
+    var checks = [
+      [a && wc(a) <= 25 && !OPEN.test(a), "The first line is a direct answer, 25 words or fewer, with no warm-up."],
+      [rs.length >= 2 && rs.length <= 3, "Two or three supporting points."],
+      [rs.every(function(r){ return wc(r) <= 20; }) && rs.length > 0, "Each point is 20 words or fewer."],
+      [!!k && DATE.test(k), "The ask names what you need and when."],
+      [!HEDGE.test(all) && !!(a || k), "No hedges such as maybe, perhaps, a bit or I think."]
+    ];
+    document.getElementById("pyr4-tests").innerHTML = checks.map(function(c, i){
+      return "<li class='" + (c[0] ? "on" : "off") + "' data-testid='pyr4-test-" + (i + 1) + "'><span class='pyr4-mark' aria-hidden='true'>" + (c[0] ? "&#10003;" : "&#9675;") + "</span><span class='pyr4-sr'>" + (c[0] ? "Pass: " : "Not yet: ") + "</span>" + c[1] + "</li>";
+    }).join("") + "<li style='background:transparent'>" + wc(txt.replace(/\n/g, " ").replace(/- /g, "")) + " words in total.</li>";
+  }
+  ids.forEach(function(i){ el(i).addEventListener("input", build); });
+  var SAMPLE = ["On track for 14 June, with one risk: the payment sandbox.", "Done: search, filters and the booking page.", "In progress: payments, now in test; the sandbox is slow.", "Needed from you: the live payment keys.", "Please send the live payment keys by Friday."];
+  el("pyr4-sample").addEventListener("click", function(){ ids.forEach(function(i, n){ el(i).value = SAMPLE[n]; }); build(); });
+  el("pyr4-clear").addEventListener("click", function(){ ids.forEach(function(i){ el(i).value = ""; }); build(); });
+  build();
+
+  /* checklist */
+  var CK = ["Can the reader tell what you want in the first sentence?", "Does the opening say only what the reader already agrees with, then what changed?", "Does each group have a sentence that says what it adds up to?", "Do the items in each group belong to one kind, with no overlaps and no gaps?", "Is the ask stated, with a date or a name?"];
+  var ticks = CK.map(function(){ return false; });
+  function drawK(){
+    var n = ticks.filter(Boolean).length, h = "";
+    CK.forEach(function(c, i){ h += "<label class='pyr4-chkrow'><input type='checkbox' class='pyr4-chk' data-i='" + i + "' " + (ticks[i] ? "checked" : "") + " data-testid='pyr4-check-" + (i + 1) + "'><span>" + c + "</span></label>"; });
+    document.getElementById("pyr4-ck").innerHTML = h;
+    document.getElementById("pyr4-score").textContent = n + " of " + CK.length + " ticked. " + (n === CK.length ? "Ready to send." : "Fix the unticked ones first.");
+    Array.prototype.forEach.call(document.querySelectorAll(".pyr4-chk"), function(c){ c.addEventListener("change", function(){ ticks[+c.dataset.i] = c.checked; drawK(); var f = document.querySelector(".pyr4-chk[data-i='" + c.dataset.i + "']"); if(f) f.focus(); }); });
+  }
+  drawK();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision and Strategy: Drawing the Big Picture</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .sep-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .sep-stage div{min-width:0;}
+  .sep-cap{font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin:0 0 8px;}
+  .sep-row{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .sep-btn{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .sep-btn:hover{border-color:var(--cobalt);}
+  .sep-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .sep-btn:focus-visible,.sep-rng:focus-visible,.sep-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.9rem; color:var(--ink); overflow-wrap:anywhere;}
+  .sep-panel p{margin:0 0 8px; max-width:none;} .sep-panel p:last-child{margin-bottom:0;}
+  .sep-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; overflow-wrap:anywhere;}
+  .sep-out p{margin:0 0 6px; max-width:none;} .sep-out p:last-child{margin-bottom:0;}
+  .sep-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.sep-two{grid-template-columns:minmax(0,1fr);}}
+  .sep-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.sep-three{grid-template-columns:minmax(0,1fr);}}
+  .sep-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.78rem; font-weight:800; color:var(--ink); margin:8px 0;}
+  .sep-ctl span.sep-val{font-weight:600; color:var(--ink-mute);}
+  .sep-rng{width:100%; accent-color:var(--cobalt);}
+  .sep-chk{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); margin:6px 0; cursor:pointer;}
+  .sep-chk input{margin-top:3px; accent-color:var(--cobalt);}
+  .sep-tile{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); text-align:center;}
+  .sep-tile small{display:block; font-weight:600; color:var(--ink-mute); font-size:.72rem; margin-top:2px;}
+  .sep-tile.is-me{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .sep-tile.is-goal{background:var(--ochre-soft); border-color:var(--ochre);}
+  .sep-tile.is-hot{background:var(--vermil-soft); border-color:var(--vermil);}
+  .sep-tile.is-ok{background:var(--forest-soft); border-color:var(--forest);}
+  .sep-mark{display:inline-block; margin-top:4px; font:800 .7rem var(--font-ui); color:var(--ink); background:var(--plum-soft); border:1px solid var(--plum); border-radius:6px; padding:1px 6px;}
+  .sep-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden; margin:4px 0 8px;}
+  .sep-fill{height:100%; background:var(--cobalt); width:0; transition:width .2s;}
+  .sep-fill.warn{background:var(--vermil);} .sep-fill.good{background:var(--forest);} .sep-fill.mid{background:var(--ochre);}
+  .sep-mrow{display:grid; grid-template-columns:7.5rem minmax(0,1fr) 2.4rem; gap:8px; align-items:center; font:700 .8rem var(--font-ui); color:var(--ink); margin:4px 0;}
+  .sep-mrow .sep-meter{margin:0;}
+  .sep-steps{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:6px 0 10px;}
+  .sep-grid{display:grid; gap:6px;}
+  .sep-gcell{border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink); padding:8px 6px; font:700 .76rem var(--font-ui); cursor:pointer; text-align:center; min-height:44px; overflow-wrap:anywhere; hyphens:auto;}
+  .sep-gcell:hover{border-color:var(--cobalt);} .sep-gcell[aria-pressed="true"]{border-color:var(--ink); background:var(--plum-soft);}
+  .sep-gcell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .sep-ghead{font:800 .72rem var(--font-ui); color:var(--ink-mute); text-transform:uppercase; letter-spacing:.04em; padding:6px 2px; text-align:center;}
+  .sep-good{color:var(--forest); font-weight:800;} .sep-bad{color:var(--vermil); font-weight:800;}
+  .sep-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .sep-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.sep-solid summary{cursor:pointer; font-weight:800;}
+  details.sep-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.sep-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vision and Strategy: Drawing the Big Picture</h1>
+  <p class="subtitle">Chapter 3 of Tanya Reilly's book is about making the treasure map something other people can follow. It separates a technical vision, which describes a destination, from a technical strategy, which says how to get there, and it spends as much time on the people side of the work as on the writing.</p>
+
+  <div class="toc" data-testid="sep2-toc">
+    <strong>In this lesson</strong>
+    <ol><li><a href="#sec1">Vision and strategy are different documents</a></li><li><a href="#sec2">A strategy has three parts</a></li><li><a href="#sec3">The process: sponsor, core group, scope</a></li><li><a href="#sec4">Writing it, and getting agreement</a></li></ol>
+  </div>
+
+
+  <h2 id="sec1"><span class="num">1</span> Vision and strategy are different documents</h2>
+  <p class="lead">A <b>technical vision</b> describes a future state: what good looks like, written as though the necessary work were already done. A <b>technical strategy</b> is the plan for getting there and getting past obstacles ([[p. 5]]).</p>
+  <p>The vision answers "where are we going?" and the strategy answers "how do we get there, given what we have?" The notes add that smaller scopes should inherit from larger ones: a team's vision should fit inside the organisation's, not compete with it. A vision usually looks several years ahead, according to one set of study notes ([[p. 5]]).</p>
+  <p>Throughout this lesson I use an invented example, not one from the book. An agency builds websites for many clients. Every client site is built a little differently, and each launch takes longer than the last. A <b>vision</b> for that: in two years a new site launches in weeks, because most of it is assembled from tested parts. That is a destination, and it says nothing yet about the road.</p>
+
+  <h2 id="sec2"><span class="num">2</span> A strategy has three parts</h2>
+  <p class="lead">The sources describe a strategy as three parts, an idea they credit to Richard Rumelt's work on strategy ([[p. 5]]).</p>
+  <div class="sep-terms" data-testid="sep2-terms">
+    <div><b>Diagnosis.</b> A statement of the essential problem: not a list of symptoms, but the cause you have chosen to tackle.</div>
+    <div><b>Guiding policy.</b> The overall approach for dealing with the problem. A good one also rules things out.</div>
+    <div><b>Coherent actions.</b> The concrete steps that follow from the policy and work together.</div>
+  </div>
+  <p>The strategy should use your advantages and fit your constraints. Try sorting statements about the agency into the right part. One is a trap: a wish that sounds like a strategy but names no problem and no choice.</p>
+  <div class="sep-stage" data-testid="sep2-sort-stage">
+    <p class="sep-cap">Sort the statement (invented examples)</p>
+    <div class="sep-panel" id="sep2-sort-q" data-testid="sep2-sort-q"></div>
+    <div class="sep-row" role="group" aria-label="Choose a part" style="margin-top:10px">
+      <button class="sep-btn" type="button" data-a="vision" data-testid="sep2-pick-vision">Vision</button>
+      <button class="sep-btn" type="button" data-a="diag" data-testid="sep2-pick-diagnosis">Diagnosis</button>
+      <button class="sep-btn" type="button" data-a="policy" data-testid="sep2-pick-policy">Guiding policy</button>
+      <button class="sep-btn" type="button" data-a="action" data-testid="sep2-pick-action">Coherent action</button>
+      <button class="sep-btn" type="button" data-a="wish" data-testid="sep2-pick-wish">Wish</button>
+    </div>
+    <div class="sep-out" id="sep2-sort-out" aria-live="polite" data-testid="sep2-sort-out"></div>
+    <div class="sep-row" style="margin-top:8px"><button class="sep-btn" type="button" id="sep2-sort-next" data-testid="sep2-sort-next">Next statement</button></div>
+  </div>
+  <p>Now build one. Choose a diagnosis, then a policy, then tick the actions you would take. The builder shows which actions actually follow from the policy you chose. The options are my own illustration.</p>
+  <div class="sep-stage" data-testid="sep2-build-stage">
+    <p class="sep-cap">Strategy builder</p>
+    <p style="font:800 .8rem var(--font-ui); margin:0 0 4px; max-width:none">1. Diagnosis</p>
+    <div class="sep-row" id="sep2-dx" role="group" aria-label="Diagnosis"></div>
+    <p style="font:800 .8rem var(--font-ui); margin:0 0 4px; max-width:none">2. Guiding policy</p>
+    <div class="sep-row" id="sep2-px" role="group" aria-label="Guiding policy"></div>
+    <p style="font:800 .8rem var(--font-ui); margin:0 0 4px; max-width:none">3. Actions</p>
+    <div id="sep2-ax"></div>
+    <div class="sep-out" id="sep2-build-out" aria-live="polite" style="margin-top:10px" data-testid="sep2-build-out"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> The process: sponsor, core group, scope</h2>
+  <p class="lead">The book reports a process with five early steps. Most of them are about people, not writing ([[p. 5]]).</p>
+  <div class="sep-stage" data-testid="sep2-process-stage">
+    <p class="sep-cap">The five steps (select one)</p>
+    <div class="sep-steps" id="sep2-steps" role="group" aria-label="Process steps"></div>
+    <div class="sep-panel" id="sep2-step-panel" aria-live="polite" data-testid="sep2-step-panel"></div>
+  </div>
+  <p>The core group is a real time commitment. The notes report two to four people giving roughly eight to twelve hours a week, and they include likely opponents. Here is what that adds up to, for the group size and hours you pick (simple arithmetic, my own illustration).</p>
+  <div class="sep-stage" data-testid="sep2-hours-stage">
+    <div class="sep-two">
+      <div>
+        <label class="sep-ctl">People in the core group <input class="sep-rng" id="sep2-ppl" type="range" min="2" max="4" step="1" value="3" data-testid="sep2-people-slider"><span class="sep-val" id="sep2-ppl-v"></span></label>
+        <label class="sep-ctl">Hours each, per week <input class="sep-rng" id="sep2-hrs" type="range" min="8" max="12" step="1" value="10" data-testid="sep2-hours-slider"><span class="sep-val" id="sep2-hrs-v"></span></label>
+      </div>
+      <div class="sep-out" id="sep2-hours-out" aria-live="polite" data-testid="sep2-hours-out"></div>
+    </div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Writing it, and getting agreement</h2>
+  <p class="lead">Consensus is built before and around the document, not after it ([[p. 5]]).</p>
+  <p>When writing, the notes suggest asking what is already good, what matters most, and what your future self would wish you had done now. Reviewers anchor on whatever is already on the page, so talk to people first and flag the parts you are unsure about. Decide your tiebreaker in advance, and record decisions together with their trade-offs.</p>
+  <p>For agreement, keep your sponsor on board at major checkpoints, and know the likely outcome before any vote. A strategy nobody remembers has little value, so a one-line slogan helps. The notes put it this way: ownership matters more than authorship. People must believe in the document, and then they must staff the work. A related technique is <b>nemawashi</b>, laying informal groundwork before a formal decision ([[p. 5]]).</p>
+  <p>Back to the example. The agency's strategy is: <b>diagnosis</b>, launches are slow because teams rebuild the same components and nobody owns the shared parts; <b>guiding policy</b>, reuse before rebuild; <b>actions</b>, name a library owner, migrate the three most-used components first, and add a "why not the library?" line to project kickoffs. Notice what the policy rules out: polishing every client's one-off widgets ([[pp. 5-6]]).</p>
+  <p>Two further points from the notes. First, the plan can change: make sure it is achievable, cut scope if needed, and be ready to abandon it. Second, if an effort is already doing the job, join it instead of starting a rival. My own synthesis, not the book's, is a test for any strategy: if you cannot say what it rules out, it is probably a list of wishes ([[p. 6]]).</p>
+
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul><li>A vision describes the destination. A strategy is the plan: a diagnosis, a guiding policy and coherent actions.</li><li>A good strategy rules things out. If it does not, it is a list of wishes.</li><li>Find a sponsor, form a small core group and set a scope you can achieve before you write much.</li><li>Ownership matters more than authorship: people need to believe in the document and then staff the work.</li></ul>
+  <details class="sep-solid" data-testid="sep2-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson was built from public material, not from the book's text: the author's own site and her published talk on glue work, an excerpt of the book in a newsletter, reviews, other readers' chapter notes, and a short study text compiled for this module ([[pp. 1-2]]). Where the lesson says "the book reports", that means these sources say so. The worked examples and the interactive widgets are my own illustrations and their numbers are made up. Check any quotation, page number or fine detail against the book before relying on it.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text, section 3 in this module's reading tab: [[pp. 5-6]]. It is compiled from the public sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://danlebrero.com/2024/01/24/the-staff-engineers-path-summary/" target="_blank" rel="noopener">Dan Lebrero, book notes</a> &middot; <a href="https://cjunius.github.io/book-notes/2023/09/18/the-staff-engineers-path.html" target="_blank" rel="noopener">Christopher Junius, book notes</a> &middot; <a href="https://study-notes-dge.pages.dev/leadership/the-staff-engineer's-path/readme" target="_blank" rel="noopener">Study notes with glossary</a> &middot; <a href="https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/" target="_blank" rel="noopener">O'Reilly book listing (chapter titles)</a></p>
+
+  <footer>Vision and Strategy: Drawing the Big Picture &middot; The Staff Engineer's Path module &middot; part of your Study Hub</footer>
+</div>
+<script>
+
+(function(){
+  var Q = [
+    ["In two years, a new site launches in weeks because most of it is assembled from tested parts.", "vision", "A vision describes a future state as though the work were done."],
+    ["Launches are slow because every team rebuilds the same components and nobody owns the shared parts.", "diag", "A diagnosis names the essential problem or cause."],
+    ["Reuse before rebuild: custom work needs a stated reason.", "policy", "A guiding policy is the overall approach, and it rules things out (here, one-off rebuilds by default)."],
+    ["Name an owner for the component library and migrate the three most-used components first.", "action", "A coherent action is a concrete step that follows from the policy."],
+    ["We will improve quality and be more agile.", "wish", "This names no problem and makes no choice. You could not say what it rules out."]
+  ];
+  var N = {vision: "Vision", diag: "Diagnosis", policy: "Guiding policy", action: "Coherent action", wish: "Wish"};
+  var qi = 0, answered = false;
+  function drawQ(){
+    answered = false;
+    document.getElementById("sep2-sort-q").innerHTML = "<p>" + Q[qi][0] + "</p>";
+    document.getElementById("sep2-sort-out").innerHTML = "<p>Pick a part.</p>";
+  }
+  document.querySelectorAll("[data-a]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(answered) return; answered = true;
+      var ok = b.dataset.a === Q[qi][1];
+      document.getElementById("sep2-sort-out").innerHTML = "<p class='" + (ok ? "sep-good" : "sep-bad") + "'>" + (ok ? "Right." : "Not quite.") + "</p><p>This one is a <b>" + N[Q[qi][1]].toLowerCase() + "</b>. " + Q[qi][2] + "</p>";
+    });
+  });
+  document.getElementById("sep2-sort-next").addEventListener("click", function(){ qi = (qi + 1) % Q.length; drawQ(); });
+  drawQ();
+
+  var DX = [
+    ["Teams rebuild the same components and nobody owns the shared parts", 0],
+    ["Designs reach engineers late, so work is redone", 1],
+    ["Hosting changes are slow and expensive", 2]
+  ];
+  var PX = [
+    "Reuse before rebuild: a shared library is the default",
+    "Engineering reviews every design at kickoff",
+    "Managed hosting is the default"
+  ];
+  var AX = [
+    ["Name an owner for the component library", 0],
+    ["Migrate the three most-used components first", 0],
+    ["Add a technical reviewer to every design kickoff", 1],
+    ["Add a 'why not the library?' line to project kickoffs", 0],
+    ["Move client sites to managed hosting", 2]
+  ];
+  var dsel = -1, psel = -1, asel = {};
+  function btn(label, i, kind, pressed){
+    return "<" + "button class='sep-btn' type='button' data-" + kind + "='" + i + "' aria-pressed='" + pressed + "' data-testid='sep2-" + kind + "-" + i + "'>" + label + "</button>";
+  }
+  function drawB(){
+    var h = ""; DX.forEach(function(d, i){ h += btn(d[0], i, "dx", dsel === i); });
+    document.getElementById("sep2-dx").innerHTML = h;
+    h = ""; PX.forEach(function(p, i){ h += btn(p, i, "px", psel === i); });
+    document.getElementById("sep2-px").innerHTML = h;
+    h = ""; AX.forEach(function(a, i){ h += "<label class='sep-chk'><input type='checkbox' data-ax='" + i + "' data-testid='sep2-ax-" + i + "'" + (asel[i] ? " checked" : "") + "><span>" + a[0] + "</span></label>"; });
+    document.getElementById("sep2-ax").innerHTML = h;
+    var o = "";
+    if(dsel < 0 || psel < 0){ o = "<p>Choose a diagnosis and a policy to see the strategy take shape.</p>"; }
+    else {
+      var fit = DX[dsel][1] === psel;
+      o = "<p><b>Diagnosis:</b> " + DX[dsel][0] + ".</p><p><b>Guiding policy:</b> " + PX[psel] + ". " + (fit ? "<span class='sep-good'>This follows from the diagnosis.</span>" : "<span class='sep-bad'>This policy does not address that diagnosis.</span>") + "</p>";
+      var good = [], bad = [];
+      AX.forEach(function(a, i){ if(asel[i]){ (a[1] === psel ? good : bad).push(a[0]); } });
+      if(good.length) o += "<p><b>Actions that follow from the policy:</b> " + good.join("; ") + ".</p>";
+      if(bad.length) o += "<p class='sep-bad'>Does not follow from your policy (remove it, or change the policy): " + bad.join("; ") + ".</p>";
+      if(!good.length && !bad.length) o += "<p>Tick the actions you would take.</p>";
+    }
+    document.getElementById("sep2-build-out").innerHTML = o;
+    document.querySelectorAll("[data-dx]").forEach(function(b){ b.addEventListener("click", function(){ dsel = +b.dataset.dx; drawB(); }); });
+    document.querySelectorAll("[data-px]").forEach(function(b){ b.addEventListener("click", function(){ psel = +b.dataset.px; drawB(); }); });
+    document.querySelectorAll("[data-ax]").forEach(function(c){ c.addEventListener("change", function(){ asel[+c.dataset.ax] = c.checked; drawB(); }); });
+  }
+  drawB();
+
+  var ST = [
+    ["1. Join what exists", "If an effort is already doing the job, join it rather than start a rival."],
+    ["2. Find a sponsor", "A sponsor is a senior person whose problems your plan helps solve. Prepare a short elevator pitch for them."],
+    ["3. Form a core group", "Two to four people, roughly eight to twelve hours a week each. Include likely opponents, and keep a wider circle of allies informed."],
+    ["4. Set the scope", "Make sure the plan is achievable, cutting scope if needed, and be ready to abandon it."],
+    ["5. Make it official", "The notes give this step no more detail. My reading: give the effort a recognised status, so that people know it exists and can be asked to staff it."]
+  ];
+  var cur = 0;
+  function drawSt(){
+    var h = "";
+    ST.forEach(function(s, i){ h += "<" + "button class='sep-btn' type='button' data-s='" + i + "' aria-pressed='" + (i === cur) + "' data-testid='sep2-step-" + (i + 1) + "'>" + s[0] + "</button>"; });
+    document.getElementById("sep2-steps").innerHTML = h;
+    document.getElementById("sep2-step-panel").innerHTML = "<p><b>" + ST[cur][0] + ".</b> " + ST[cur][1] + "</p>";
+    document.querySelectorAll("[data-s]").forEach(function(b){ b.addEventListener("click", function(){ cur = +b.dataset.s; drawSt(); }); });
+  }
+  drawSt();
+
+  var pp = document.getElementById("sep2-ppl"), hh = document.getElementById("sep2-hrs");
+  function drawH(){
+    var p = +pp.value, h = +hh.value;
+    document.getElementById("sep2-ppl-v").textContent = p + " people";
+    document.getElementById("sep2-hrs-v").textContent = h + " hours each";
+    document.getElementById("sep2-hours-out").innerHTML = "<p><b>" + (p * h) + " hours a week</b> of combined effort.</p><p>Over a six-week push that is about <b>" + (p * h * 6) + " hours</b>, before the sponsor and wider circle spend any time. Someone's other work has to give way.</p>";
+  }
+  pp.addEventListener("input", drawH); hh.addEventListener("input", drawH); drawH();
+})();
+
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

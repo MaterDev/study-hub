@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applying It to This Hub and New Tech</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .mis4-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .mis4-stage div{min-width:0;}
+  .mis4-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0; max-width:none;}
+  .mis4-syn{border:2px dashed var(--plum); border-radius:12px; padding:10px 14px; background:var(--plum-soft); color:var(--ink); font:600 .9rem var(--font-ui); margin:14px 0; max-width:none;}
+  .mis4-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .mis4-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .mis4-opt:hover{border-color:var(--cobalt);}
+  .mis4-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .mis4-opt:focus-visible,.mis4-act:focus-visible,.mis4-in:focus-visible,.mis4-ta:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mis4-lab{display:flex; flex-direction:column; gap:3px; font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .mis4-ctls{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;} @media(max-width:700px){.mis4-ctls{grid-template-columns:minmax(0,1fr);}}
+  .mis4-in{font:600 .95rem var(--font-ui); padding:7px 9px; border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink); width:100%; box-sizing:border-box; text-transform:none; letter-spacing:0;}
+  .mis4-ta{width:100%; box-sizing:border-box; min-height:70px; font:500 .95rem var(--font-body); padding:8px 10px; border:2px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink);}
+  .mis4-act{border:2px solid var(--ink); border-radius:10px; padding:8px 14px; background:var(--paper); color:var(--ink); font:800 .85rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .mis4-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; margin-top:10px; overflow-wrap:anywhere;}
+  .mis4-out p{margin:0 0 6px; max-width:none;} .mis4-out p:last-child{margin:0;}
+  .mis4-week{border:2px solid var(--outline); border-radius:10px; margin:10px 0; padding:8px 10px; background:var(--paper); color:var(--ink);}
+  .mis4-week h4{margin:0 0 6px; font:800 .8rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .mis4-ses{display:grid; grid-template-columns:4.4rem minmax(0,1fr); gap:8px; padding:5px 0; border-top:1px solid var(--line-strong); font:600 .85rem var(--font-ui); align-items:start;}
+  .mis4-ses b{font-weight:800;}
+  .mis4-chips{display:flex; flex-wrap:wrap; gap:5px;}
+  .mis4-chip{border:2px solid var(--outline); border-radius:8px; padding:2px 8px; font:700 .78rem var(--font-ui); color:var(--ink); overflow-wrap:anywhere;}
+  .mis4-new{background:var(--cobalt-soft);} .mis4-rec{background:var(--ochre-soft);} .mis4-mix{background:var(--forest-soft);} .mis4-bld{background:var(--plum-soft);}
+  .mis4-legend{display:flex; gap:10px; flex-wrap:wrap; font:700 .78rem var(--font-ui); color:var(--ink); margin:8px 0;}
+  .mis4-cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px;} @media(max-width:700px){.mis4-cols{grid-template-columns:minmax(0,1fr);}}
+  .mis4-col{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); font:500 .88rem var(--font-ui);}
+  .mis4-col b{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin-bottom:4px;}
+  .mis4-prompts{margin:8px 0 0; padding-left:1.1rem; font:500 .9rem var(--font-ui); color:var(--ink); max-width:none;}
+  .mis4-prompts li{margin-bottom:6px;}
+  details.mis4-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.mis4-solid summary{cursor:pointer; font-weight:800;}
+  details.mis4-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.mis4-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="mis4-root">
+  <h1>Applying It to This Hub and New Tech</h1>
+  <p class="subtitle">The first three lessons covered what the research says. This one puts it to work: a routine for learning a new technology, and an honest look at which of the hub's own features use these techniques and which only feel as if they do.</p>
+  <div class="mis4-syn" data-testid="mis4-synthesis-note">Most of this lesson is my own synthesis. The research and the hub's documentation are cited where I rely on them; the plans, the feature mapping and the suggestions are mine, and the evidence does not prescribe them.</div>
+
+  <div class="toc" data-testid="mis4-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">From techniques to habits</a></li>
+      <li><a href="#sec2">A routine for a new technology</a></li>
+      <li><a href="#sec3">The hub through this lens</a></li>
+      <li><a href="#sec4">Highlights versus retrieval</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> From techniques to habits</h2>
+  <p class="lead">A technique is only useful if it turns into something you actually do on a Tuesday evening. Here are the module's ideas written as habits for learning technology. Each habit ties back to a lesson ([[mis-study-text: p. 11]]).</p>
+  <ul>
+    <li><b>Retrieval.</b> After each session, write from memory what the command, concept or interface does, then check the documentation. The review counts flashcards, practice questions and recalling a topic with the book closed as practice testing ([[dunlosky-2013: p. 29]]).</li>
+    <li><b>Spacing.</b> When you first learn a topic, put its return visits in a calendar. Gaps should grow with how long you need to remember it (lesson 2).</li>
+    <li><b>Interleaving.</b> Once you have met several tools or ideas, practise them in one mixed set so you must choose the right one. The review suggests introducing a kind of problem alone first, then mixing it with earlier ones ([[dunlosky-2013: p. 44]]).</li>
+    <li><b>Elaboration.</b> Ask why a design is the way it is, for example why a tool needs a staging area (lesson 3).</li>
+    <li><b>Calibration.</b> Predict whether you can do a task before you try it, then compare (lesson 3).</li>
+    <li><b>Application.</b> Test yourself on tasks you would do at work, not only on definitions. The review stresses that remembering facts matters as a foundation for applying them, but application is a separate outcome ([[dunlosky-2013: p. 7]]).</li>
+  </ul>
+
+  <h2 id="sec2"><span class="num">2</span> A routine for a new technology</h2>
+  <p class="lead">Pick a technology, how long you have, and how often you can study. The builder lays out a sketch in which every session combines new material, closed-book recall of older material, and late in the plan, mixed task sets. <b>Spacing</b> here means each topic returns after a growing number of sessions; <b>interleaving</b> means the mixed sets draw from several topics at once.</p>
+  <div class="mis4-stage" data-testid="mis4-plan">
+    <div class="mis4-ctls">
+      <label class="mis4-lab">Technology <select class="mis4-in" id="mis4-tech" data-testid="mis4-tech"><option value="git">Git</option><option value="sql">SQL</option><option value="docker">Docker</option><option value="react">A UI framework (React)</option></select></label>
+      <label class="mis4-lab">Weeks available <select class="mis4-in" id="mis4-weeks" data-testid="mis4-weeks"><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option></select></label>
+      <label class="mis4-lab">Sessions per week <select class="mis4-in" id="mis4-days" data-testid="mis4-days"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
+    </div>
+    <div class="mis4-legend"><span class="mis4-chip mis4-new">New: learn and build something small</span><span class="mis4-chip mis4-rec">Recall: close everything, write it out, then check</span><span class="mis4-chip mis4-mix">Mixed: tasks that need several topics</span><span class="mis4-chip mis4-bld">Build: a small project from a blank folder</span></div>
+    <div id="mis4-plan-out" aria-live="polite" data-testid="mis4-plan-out"></div>
+    <div class="mis4-out" id="mis4-plan-sum" data-testid="mis4-plan-summary"></div>
+    <p class="mis4-note">This is a sketch I designed from the principles in lessons 1 to 3. The review does not prescribe session counts or exact gaps, and the topic lists are my own simplified outlines.</p>
+  </div>
+  <p>Two things to notice. Reading documentation appears only when something is new; every return visit is recall or a task. And the plan ends with application, not a final reread, because the point of learning a technology is to use it ([[dunlosky-2013: p. 7]]).</p>
+
+  <h2 id="sec3"><span class="num">3</span> The hub through this lens</h2>
+  <p class="lead">According to the hub's own documentation, it offers lessons with interactive widgets, read tracking, highlighting and notes, attached readings that open at a cited page, global search, and a home page showing where to continue. Pick a feature to see how it relates to the research, and how I would use it better.</p>
+  <div class="mis4-stage" data-testid="mis4-features">
+    <div class="mis4-opts" id="mis4-feat-btns" role="group" aria-label="Hub features"></div>
+    <div class="mis4-cols" id="mis4-feat-out" aria-live="polite" data-testid="mis4-feat-out"></div>
+    <p class="mis4-note">The first column describes the feature as the hub's documentation does. The other two are my interpretation.</p>
+  </div>
+  <p>The overall picture, again my own synthesis: the hub is good at helping you see material and find it again, and it leaves retrieval and spacing to you. It does not bring an old lesson back after a week, and it does not quiz you unless a lesson includes a widget that asks first. That is a gap to fill with habits, or with future work on the hub itself, such as a short set of retrieval questions per lesson and a review date that returns to the home page. These are ideas, not features the hub has.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Highlights versus retrieval</h2>
+  <p class="lead">The hub lets you highlight and add notes. The review rates highlighting low utility and says it may even hurt tasks that need inferences, but it also says students will keep doing it and that marking very little helps ([[dunlosky-2013: p. 21]]). So use a highlight as a place marker for later retrieval, not as the learning itself.</p>
+  <p>The review also describes a note-taking layout in which you leave a column and fill it with key terms or questions soon after class, then use it to test yourself later ([[dunlosky-2013: pp. 34-35]]). That idea is the same in spirit. The widget below turns any highlight into prompts that make you retrieve it, and dates for returning to it.</p>
+  <div class="mis4-stage" data-testid="mis4-hl">
+    <label class="mis4-lab" for="mis4-hl-in">Paste or type something you highlighted</label>
+    <textarea class="mis4-ta" id="mis4-hl-in" data-testid="mis4-hl-input">Sessions spaced about 10 to 20 percent of the time until the test did best.</textarea>
+    <div class="mis4-opts" role="group" aria-label="Sample highlights">
+      <button class="mis4-opt" type="button" data-h="0" data-testid="mis4-hl-sample-0">Sample: the spacing rule</button>
+      <button class="mis4-opt" type="button" data-h="1" data-testid="mis4-hl-sample-1">Sample: interleaving</button>
+    </div>
+    <button class="mis4-act" type="button" id="mis4-hl-go" data-testid="mis4-hl-make">Make prompts</button>
+    <div class="mis4-out" id="mis4-hl-out" aria-live="polite" data-testid="mis4-hl-out"></div>
+  </div>
+  <p>Answer the prompt before you look at the highlight, and check afterwards. Doing that is retrieval with feedback, which is the combination the review found most reliable ([[dunlosky-2013: p. 35]]).</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Build retrieval into how you study: every return visit should be a recall or a task, not a reread.</li>
+    <li>Space the visits, with later ones further out, and mix topics once you have met each of them.</li>
+    <li>Highlights are for finding, not for learning. Turn them into questions.</li>
+    <li>The hub shows you material well; the retrieval and the scheduling are your habits.</li>
+  </ul>
+  <details class="mis4-solid" data-testid="mis4-solid">
+    <summary>How solid is this?</summary>
+    <p>These lessons rest on the Dunlosky review, which I read directly, plus public summaries and commentary on <em>Make It Stick</em>. They do not rest on the book's own text, so any book quotation, chapter reference or page number should be checked against the book. This lesson in particular is largely my own synthesis: the study plans, the topic outlines, the mapping of the hub's features onto techniques and the improvement ideas are not findings from the research. The hub's features are taken from its documentation and may have changed.</p>
+  </details>
+  <p class="src"><b>Attached reading.</b> Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), <em>Improving Students' Learning With Effective Learning Techniques</em>, <em>Psychological Science in the Public Interest</em> 14(1): [[dunlosky-2013: pp. 7, 21, 29, 34-35, 44]].</p>
+  <p class="src"><b>Companion study text.</b> Compiled from public sources, not the book: [[mis-study-text: pp. 11-12]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.retrievalpractice.org/make-it-stick" target="_blank" rel="noopener">The authors' public summary of Make It Stick</a> &middot; <a href="https://www.learningscientists.org/downloadable-materials" target="_blank" rel="noopener">The Learning Scientists' six-strategy materials</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/23020639/" target="_blank" rel="noopener">Bjork, Dunlosky and Kornell (2013)</a>.</p>
+
+  <footer>Applying It to This Hub and New Tech &middot; Make It Stick module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  /* study plan builder */
+  var TOPICS = {
+    git: ["Commits and the staging area", "Branches", "Merging", "Rebasing", "Remotes and pull requests", "Undoing changes", "Stashing", "Resolving conflicts"],
+    sql: ["SELECT and filtering", "Joins", "Grouping and aggregates", "Subqueries", "Indexes", "Transactions", "Schema design", "Migrations"],
+    docker: ["Images and containers", "The Dockerfile", "Volumes", "Networks", "Compose", "Registries", "Logs and debugging", "Security basics"],
+    react: ["Components and props", "State", "Effects", "Lists and keys", "Forms", "Routing", "Data fetching", "Testing"]
+  };
+  var GAPS = [1, 3, 7, 14];
+  function plan(){
+    var tech = document.getElementById("mis4-tech").value;
+    var weeks = +document.getElementById("mis4-weeks").value, per = +document.getElementById("mis4-days").value;
+    var N = weeks * per, topics = TOPICS[tech], T = topics.length;
+    var intro = Math.max(1, Math.floor(N * 0.6));
+    var ses = []; for(var i = 0; i < N; i++) ses.push({neu: [], rec: [], mix: false, bld: false});
+    var introAt = [];
+    for(var k = 0; k < T; k++){
+      var s = Math.min(N - 1, Math.floor(k * intro / T));
+      introAt.push(s); ses[s].neu.push(k);
+    }
+    for(var k2 = 0; k2 < T; k2++){
+      GAPS.forEach(function(g){
+        var s2 = introAt[k2] + g;
+        if(s2 < N - 1 && ses[s2].rec.indexOf(k2) < 0) ses[s2].rec.push(k2);
+      });
+    }
+    var mixStart = Math.floor(N * 0.65);
+    for(var j = mixStart; j < N - 1; j++) ses[j].mix = true;
+    ses[N - 1].bld = true;
+    var recCount = 0, mixCount = 0;
+    var h = "";
+    for(var w = 0; w < weeks; w++){
+      h += "<div class='mis4-week'><h4>Week " + (w + 1) + "</h4>";
+      for(var d = 0; d < per; d++){
+        var idx = w * per + d, x = ses[idx], chips = "";
+        x.neu.forEach(function(t){ chips += "<span class='mis4-chip mis4-new'>New: " + esc(topics[t]) + "</span>"; });
+        if(x.rec.length){
+          var names = x.rec.slice(0, 2).map(function(t){ return topics[t]; });
+          chips += "<span class='mis4-chip mis4-rec'>Recall: " + esc(names.join("; ")) + (x.rec.length > 2 ? " and " + (x.rec.length - 2) + " more" : "") + "</span>"; recCount++;
+        }
+        if(x.mix){ chips += "<span class='mis4-chip mis4-mix'>Mixed set across the topics so far</span>"; mixCount++; }
+        if(x.bld) chips += "<span class='mis4-chip mis4-bld'>Build: a small project from a blank folder, using as many topics as you can</span>";
+        if(!chips) chips = "<span class='mis4-chip'>Catch-up or rest: re-attempt whatever you missed</span>";
+        h += "<div class='mis4-ses'><b>Session " + (idx + 1) + "</b><div class='mis4-chips'>" + chips + "</div></div>";
+      }
+      h += "</div>";
+    }
+    document.getElementById("mis4-plan-out").innerHTML = h;
+    document.getElementById("mis4-plan-sum").innerHTML = "<p>" + N + " sessions: " + T + " new topics spread over the first " + Math.max(1, intro) + ", " + recCount + " sessions with closed-book recall, " + mixCount + " mixed sets and a final build.</p><p>Each topic returns after about 1, 3, 7 and 14 sessions. If a recall attempt goes badly, learn that topic again and then test it again the next session.</p>";
+  }
+  ["mis4-tech", "mis4-weeks", "mis4-days"].forEach(function(id){ document.getElementById(id).addEventListener("change", plan); });
+  plan();
+
+  /* hub features */
+  var F = [
+    {n: "Read tracking", a: "You mark a lesson read with the diamond in the sidebar or the button on the lesson. The hub stores read and visit dates on the server.",
+     b: "This records exposure, not learning. Nothing in it tests whether you can use the lesson.", c: "Keep it as a to-do record. Add your own test: before marking a lesson read, close it and write three things you can remember."},
+    {n: "Highlights and notes", a: "You select text to highlight in a colour and can add a note. A Notes tab on each lesson lists them.",
+     b: "Highlighting is rated low utility in the review, and helps only when sparse [[dunlosky-2013: p. 21]]. Notes are better if they are your own words or a question.", c: "Highlight little. Rewrite each highlight as a question and answer it a day later (see the widget above)."},
+    {n: "Lesson widgets", a: "Lessons contain interactive widgets, quizzes and simulators chosen per lesson.",
+     b: "A widget counts as retrieval only if it asks for your answer before showing it. One that only reveals content is closer to rereading.", c: "Make a guess before you click, even when the widget does not ask for one."},
+    {n: "Home page: continue and up next", a: "The home page shows where you left off and the next lesson to build in each course.",
+     b: "This moves you forward through new material. It does not bring old material back.", c: "Once a week, reopen one lesson from a month ago and recall its main points before you scroll."},
+    {n: "Global search", a: "Cmd or Ctrl plus P opens a search over everything registered in the manifests, including lesson sections.",
+     b: "Search is a cheap way to check an answer after trying to recall it, which is the feedback step [[dunlosky-2013: p. 35]].", c: "Search for a term only after you have tried to define it."},
+    {n: "Attached readings", a: "A reading attached to a module opens in a side panel, and citations in lessons link to the cited page.",
+     b: "It gives you the source to check against, again a feedback step.", c: "Cover the page, try to state the claim, then open the cited page."},
+    {n: "Order within a course", a: "Lessons within a course are built and shown in sequence.",
+     b: "Following a sequence is natural for first learning, but it means lessons from different modules are rarely mixed.", c: "Once you have several modules, do a mixed review: one question from each, in random order."}
+  ];
+  var fb = document.getElementById("mis4-feat-btns");
+  fb.innerHTML = F.map(function(f, i){ return "<button type='button' class='mis4-opt' data-i='" + i + "' aria-pressed='" + (i === 0) + "' data-testid='mis4-feat-" + i + "'>" + esc(f.n) + "</button>"; }).join("");
+  function drawF(i){
+    var f = F[i];
+    document.getElementById("mis4-feat-out").innerHTML = "<div class='mis4-col'><b>What it is (hub documentation)</b>" + esc(f.a) + "</div><div class='mis4-col'><b>How it relates to the research</b>" + f.b + "</div><div class='mis4-col'><b>Use it better (synthesis)</b>" + esc(f.c) + "</div>";
+    fb.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
+  }
+  fb.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) drawF(+b.dataset.i); });
+  drawF(0);
+
+  /* highlight to prompts */
+  var SAMPLES = ["Interleaved practice made students choose which method fits each problem.", "Sessions spaced about 10 to 20 percent of the time until the test did best."];
+  var hin = document.getElementById("mis4-hl-in");
+  document.querySelectorAll("[data-h]").forEach(function(b){ b.addEventListener("click", function(){ hin.value = SAMPLES[+b.dataset.h]; makePrompts(); }); });
+  function dateStr(add){
+    var d = new Date(); d.setDate(d.getDate() + add);
+    return d.toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"});
+  }
+  function makePrompts(){
+    var t = hin.value.trim(), o = document.getElementById("mis4-hl-out");
+    if(!t){ o.innerHTML = "<p>Type or paste a highlight first.</p>"; return; }
+    o.innerHTML = "<p>Cover the highlight and answer these, one at a time:</p><ol class='mis4-prompts'>" +
+      "<li><b>Recall.</b> In your own words, what does this say? Then check it against the highlight.</li>" +
+      "<li><b>Why.</b> Why would it be true? What would break if it were not?</li>" +
+      "<li><b>Use.</b> Where could you apply this next week, and what would you do differently because of it?</li></ol>" +
+      "<p>Come back to these prompts on <b>" + dateStr(1) + "</b>, <b>" + dateStr(7) + "</b> and <b>" + dateStr(30) + "</b>, without the highlight in front of you.</p>" +
+      "<p>The highlight in question: <em>" + esc(t) + "</em></p>";
+  }
+  document.getElementById("mis4-hl-go").addEventListener("click", makePrompts);
+  makePrompts();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

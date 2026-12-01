@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introductions: Situation, Complication, Question</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .pyr2-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui); font-size:.9rem;}
+  .pyr2-stage div{min-width:0;}
+  .pyr2-title{font-weight:800; margin:0 0 8px;}
+  .pyr2-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:760px){.pyr2-two{grid-template-columns:minmax(0,1fr);}}
+  .pyr2-box{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink);}
+  .pyr2-box h4{margin:0 0 6px; font:800 .75rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .pyr2-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .pyr2-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .pyr2-opt:hover{border-color:var(--plum);}
+  .pyr2-opt[aria-pressed="true"]{border-color:var(--plum); background:var(--plum-soft);}
+  .pyr2-opt:focus-visible,.pyr2-sel:focus-visible,.pyr2-btn:focus-visible,.pyr2-ta:focus-visible{outline:3px solid var(--cobalt); outline-offset:2px;}
+  .pyr2-row{border-left:6px solid var(--line-strong); background:var(--paper-2); color:var(--ink); padding:7px 12px; margin:0 0 6px; border-radius:0 8px 8px 0; overflow-wrap:anywhere;}
+  .pyr2-row b{display:inline-block; min-width:7.2rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-mute);}
+  .pyr2-s{border-left-color:var(--cobalt);} .pyr2-c{border-left-color:var(--vermil);} .pyr2-q{border-left-color:var(--ochre);} .pyr2-a{border-left-color:var(--forest);}
+  .pyr2-sent{display:grid; grid-template-columns:minmax(0,1fr) 9.5rem; gap:8px; align-items:center; padding:5px 0; border-bottom:1px dashed var(--line);}
+  @media(max-width:520px){.pyr2-sent{grid-template-columns:minmax(0,1fr);}}
+  .pyr2-sent.ok .pyr2-sel{border-color:var(--forest);} .pyr2-sent.bad .pyr2-sel{border-color:var(--vermil);}
+  .pyr2-sel{font:600 .82rem var(--font-ui); background:var(--paper); color:var(--ink); border:2px solid var(--line-strong); border-radius:8px; padding:4px 6px; max-width:100%;}
+  .pyr2-btn{border:2px solid var(--outline); border-radius:10px; padding:7px 14px; background:var(--plum-soft); color:var(--ink); font:800 .82rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .pyr2-ta{width:100%; min-height:12rem; font:500 .85rem/1.45 var(--font-ui); background:var(--paper); color:var(--ink); border:2px solid var(--line-strong); border-radius:8px; padding:8px; box-sizing:border-box;}
+  .pyr2-fb{margin-top:10px; border-left:4px solid var(--plum); background:var(--plum-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0;}
+  .pyr2-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .pyr2-terms div{border-left:4px solid var(--plum); background:var(--plum-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr2-solid summary{cursor:pointer; font-weight:800;}
+  details.pyr2-solid summary:focus-visible{outline:3px solid var(--cobalt); outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Introductions: Situation, Complication, Question</h1>
+  <p class="subtitle">A pyramid puts the answer first, but an answer with no setting leaves the reader asking why they are being told. Minto's method gives the opening a precise job: remind the reader of what they know, show what changed, and raise the question the document answers. This lesson teaches that opening and lets you rewrite a rambling email with it.</p>
+
+  <div class="toc" data-testid="pyr2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">What an introduction is for</a></li>
+      <li><a href="#sec2">The complication sets the question</a></li>
+      <li><a href="#sec3">Rewrite a rambling status email</a></li>
+      <li><a href="#sec4">Common patterns</a></li>
+      <li><a href="#sec5">How long it should be</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> What an introduction is for</h2>
+  <p class="lead">The introduction tells the reader what they already know, then why it matters now, and ends by raising the question that the rest of the document answers ([[p. 6]]). The answer then follows straight away as the governing thought, the top of the pyramid from the previous lesson.</p>
+  <div class="pyr2-terms" data-testid="pyr2-terms">
+    <div><b>Situation.</b> The context the reader already knows and would agree is true. It sets the scene and is short.</div>
+    <div><b>Complication.</b> The change or problem in that situation that makes the document necessary. It answers the reader's unspoken "why are we talking about this now?".</div>
+    <div><b>Question.</b> What the complication makes the reader ask. It is the question the document answers.</div>
+    <div><b>Answer.</b> The governing thought. Some sources write the pattern as SCQ and some as SCQA, depending on whether they count the answer; some say situation, complication, resolution. It is the same idea.</div>
+  </div>
+  <p>Two rules of thumb recur in the guides. First, keep the situation and complication to points the reader will agree with, because an introduction is not the place to argue. Second, raise a question only when the document is ready to answer it, and check that the complication really leads to that question; if the reader would ask something else, the opening points the wrong way ([[p. 6]]).</p>
+  <p>Here is a plain example. This is my own, not the book's. A delayed project, in three forms.</p>
+  <div class="pyr2-stage" data-testid="pyr2-example">
+    <div class="pyr2-row pyr2-s"><b>Situation</b> The new booking page was due to launch on 6 June.</div>
+    <div class="pyr2-row pyr2-c"><b>Complication</b> The payment provider's tests failed twice, and the fix needs a change on their side.</div>
+    <div class="pyr2-row pyr2-q"><b>Question</b> (usually left implicit) Can we still launch on 6 June?</div>
+    <div class="pyr2-row pyr2-a"><b>Answer</b> No. We recommend 20 June. Please approve the new date by Friday so we can book the provider.</div>
+  </div>
+  <p>The reader never has to guess why they are reading. The situation is something they would nod at, the complication names one cause, and the answer is a decision they can make.</p>
+
+  <h2 id="sec2"><span class="num">2</span> The complication sets the question</h2>
+  <p class="lead">The same situation can lead to different documents. The complication decides the question, and the question decides the answer ([[p. 7]]).</p>
+  <p>That is why a writer should pick the complication first and test it: change it and you have written a different document. Take one situation and try three complications. The situation and complications are my own illustration.</p>
+  <div class="pyr2-stage" data-testid="pyr2-complication">
+    <div class="pyr2-row pyr2-s"><b>Situation</b> The client's site must meet accessibility standards by the end of the year.</div>
+    <div class="pyr2-title">Choose what has gone wrong:</div>
+    <div class="pyr2-opts" id="pyr2-copts" role="group" aria-label="Complications"></div>
+    <div id="pyr2-cout" aria-live="polite" data-testid="pyr2-complication-out"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Rewrite a rambling status email</h2>
+  <p class="lead">Most rambling messages are an introduction and an answer buried inside a story. Sorting the sentences by job is the quickest way to see the structure ([[p. 6]]).</p>
+  <p>Below is a status email in the order its writer thought of things. For each sentence, choose what job it does: situation, complication, answer, or detail that belongs in the body or nowhere. Then read the draft the page builds, edit it if you like, and check your sort. The email is invented for this lesson.</p>
+  <div class="pyr2-stage" data-testid="pyr2-rewriter">
+    <div class="pyr2-title">SCQ rewriter</div>
+    <div id="pyr2-sents"></div>
+    <div style="margin-top:8px"><label for="pyr2-qsel"><b>The question the complication raises:</b></label>
+      <select class="pyr2-sel" id="pyr2-qsel" data-testid="pyr2-question-select"></select></div>
+    <button class="pyr2-btn" id="pyr2-check" type="button" data-testid="pyr2-check">Check my sort</button>
+    <button class="pyr2-btn" id="pyr2-clear" type="button" data-testid="pyr2-clear">Clear</button>
+    <div class="pyr2-fb" id="pyr2-fb" aria-live="polite" data-testid="pyr2-feedback">Assign each sentence a job, then check.</div>
+    <div class="pyr2-two" style="margin-top:12px">
+      <div class="pyr2-box"><h4>The original</h4><div id="pyr2-orig" data-testid="pyr2-original"></div><div id="pyr2-ow" style="margin-top:6px; color:var(--ink-mute)"></div></div>
+      <div class="pyr2-box"><h4>Your rewrite (editable)</h4><textarea class="pyr2-ta" id="pyr2-out" data-testid="pyr2-output" aria-label="Your rewritten email"></textarea><div id="pyr2-nw" style="margin-top:6px; color:var(--ink-mute)"></div></div>
+    </div>
+  </div>
+  <p>Notice what the sort forces you to decide. Greetings and hours of effort are not part of the story the reader needs. Two sentences about the cause are both complication, so they stay together. And the ask, the thing you want the reader to do, belongs with the answer.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Common patterns</h2>
+  <p class="lead">Summaries of the book describe several recurring shapes for introductions ([[p. 7]]). Four that appear in them are below. The filled-in examples are my paraphrase and invention, and the book's own names and patterns may differ.</p>
+  <div class="pyr2-stage" data-testid="pyr2-patterns">
+    <div class="pyr2-opts" id="pyr2-popts" role="group" aria-label="Introduction patterns"></div>
+    <div id="pyr2-pout" aria-live="polite" data-testid="pyr2-pattern-out"></div>
+  </div>
+  <p>The shape is the same each time. What changes is the kind of complication: a task that is not routine, a cost, a process that has stopped working, or a client with a problem.</p>
+
+  <h2 id="sec5"><span class="num">5</span> How long it should be</h2>
+  <p class="lead">Short. Public guides say the introduction is a doorway, not a room: keep it to what the reader will accept, and include history only when it is the reader's own and is needed to understand the complication ([[p. 7]]).</p>
+  <p>A test I find useful, and which is my own: could a colleague who knows the project read only your introduction and then say, in their own words, why this document exists? If yes, it is long enough. If they can also guess your answer from it, it is doing its job.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The introduction tells readers what they already know, then why it matters now.</li>
+    <li>Situation: agreed context. Complication: what changed. Question: what that makes the reader ask. Answer: the top of the pyramid.</li>
+    <li>The complication decides the question; change it and the document changes.</li>
+    <li>Keep the opening to points the reader will agree with, and keep it short.</li>
+    <li>Sort a rambling draft by job: situation, complication, answer, and detail for the body.</li>
+  </ul>
+  <details class="pyr2-solid" data-testid="pyr2-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries of the book, Minto's published ideas as described in commentary, and professional-writing guides, not from the book's text. Quotations and page numbers should be checked against the book, including the names of the introduction patterns. The page citations point to a compiled study text in this module's reading tab. The emails, complications and pattern examples are my own.</p>
+  </details>
+  <p class="src"><b>Study text.</b> This module's compiled study text, Part 2, [[pp. 6-7]]. It paraphrases the sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://lethain.com/pyramid-principle/" target="_blank" rel="noopener">lethain.com on the pyramid principle</a> &middot; <a href="https://www.betterup.com/blog/minto-pyramid" target="_blank" rel="noopener">BetterUp on the Minto pyramid</a> &middot; <a href="https://www.thinkcell.com/en/resources/content-hub/using-the-pyramid-principle-to-build-better-powerpoint-presentations" target="_blank" rel="noopener">think-cell on the pyramid in presentations</a> &middot; <a href="https://www.slideshare.net/slideshow/the-pyramid-principle-by-barbara-minto/6099582" target="_blank" rel="noopener">A slide summary of the book</a> &middot; <a href="https://barbaraminto.com/concept" target="_blank" rel="noopener">Minto's site on the concept</a>.</p>
+
+  <footer>Introductions: Situation, Complication, Question &middot; The Pyramid Principle module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  /* complication changes the question */
+  var CX = [
+    ["An audit found 140 failures", "What should we fix first?", "Fix the ten problems that block checkout and navigation first, then the rest in order of how many pages they touch."],
+    ["The budget was cut by a third", "What can we drop?", "Keep the legal minimum for the pages most visited, and move the rest to next year."],
+    ["The design system is being replaced next spring", "Should we fix the old site or wait?", "Fix only what breaks the law now, and build the rest into the new design system."]
+  ];
+  var cs = 0;
+  function drawC(){
+    var o = "";
+    CX.forEach(function(c, i){ o += "<button type='button' class='pyr2-opt' data-i='" + i + "' aria-pressed='" + (i === cs) + "' data-testid='pyr2-complication-option-" + (i + 1) + "'>" + c[0] + "</button>"; });
+    document.getElementById("pyr2-copts").innerHTML = o;
+    document.getElementById("pyr2-cout").innerHTML =
+      "<div class='pyr2-row pyr2-c'><b>Complication</b> " + CX[cs][0] + ".</div>" +
+      "<div class='pyr2-row pyr2-q'><b>Question</b> " + CX[cs][1] + "</div>" +
+      "<div class='pyr2-row pyr2-a'><b>Answer</b> " + CX[cs][2] + "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr2-copts .pyr2-opt"), function(b){ b.addEventListener("click", function(){ cs = +b.dataset.i; drawC(); }); });
+  }
+  drawC();
+
+  /* patterns */
+  var PT = [
+    ["Directive", "A task to carry out", [
+      "The team has to move all client files to the new storage by month end.",
+      "Some files are shared with clients and cannot simply be copied overnight.",
+      "How should the move be done?",
+      "Move in three batches, internal first, shared files last, with a client notice before each batch."]],
+    ["Request for funds", "A need to approve", [
+      "The reporting team needs a faster way to build monthly client reports.",
+      "A dashboard licence costs money, and the budget is already committed.",
+      "Should we approve the purchase?",
+      "Yes. It pays back in about four months through saved staff time."]],
+    ["How to change", "A process to change", [
+      "Every change request goes through an email chain and a weekly meeting.",
+      "Requests now arrive faster than the meeting can clear them.",
+      "How should the process change?",
+      "Triage in the tracker daily, and keep the meeting only for decisions over two days of work."]],
+    ["Proposal letter", "A client problem", [
+      "The client's checkout loses about one in three visitors.",
+      "Their own team does not have the time to diagnose it.",
+      "Why should they choose us to fix it?",
+      "We have fixed this exact problem on similar stores, and can start next month."]]
+  ];
+  var ps = 0, LB = ["Situation", "Complication", "Question", "Answer"], CL = ["pyr2-s", "pyr2-c", "pyr2-q", "pyr2-a"];
+  function drawP(){
+    var o = "";
+    PT.forEach(function(p, i){ o += "<button type='button' class='pyr2-opt' data-i='" + i + "' aria-pressed='" + (i === ps) + "' data-testid='pyr2-pattern-" + p[0].toLowerCase().replace(/ /g, "-") + "'>" + p[0] + "</button>"; });
+    document.getElementById("pyr2-popts").innerHTML = o;
+    var h = "<div style='margin-bottom:6px;color:var(--ink-mute)'>" + PT[ps][1] + "</div>";
+    PT[ps][2].forEach(function(t, i){ h += "<div class='pyr2-row " + CL[i] + "'><b>" + LB[i] + "</b> " + t + "</div>"; });
+    document.getElementById("pyr2-pout").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr2-popts .pyr2-opt"), function(b){ b.addEventListener("click", function(){ ps = +b.dataset.i; drawP(); }); });
+  }
+  drawP();
+
+  /* rewriter */
+  var SENT = [
+    ["Hi all, hope the week is going well.", "x"],
+    ["The new booking page was due to launch on 6 June.", "s"],
+    ["We have been working on it since March, mostly evenings and a few weekends.", "x"],
+    ["The payment provider's test system rejected our requests twice last week.", "c"],
+    ["Their fix needs a change on their side, which they say takes ten working days.", "c"],
+    ["We also tidied up the footer while we waited.", "x"],
+    ["So we recommend launching on 20 June instead.", "a"],
+    ["Could you approve the new date by Friday so we can book the provider's window?", "a"]
+  ];
+  var QS = ["Pick a question...", "Can we still launch on 6 June?", "Who is to blame for the delay?", "How was the footer built?"];
+  var ROLE = {u:"Choose...", s:"Situation", c:"Complication", a:"Answer", x:"Detail or leave out"};
+  var pick = SENT.map(function(){ return "u"; }), qpick = 0, marked = false;
+  var qs = document.getElementById("pyr2-qsel");
+  qs.innerHTML = QS.map(function(q, i){ return "<option value='" + i + "'>" + q + "</option>"; }).join("");
+  function words(t){ return t.trim() ? t.trim().split(/\s+/).length : 0; }
+  function drawS(){
+    var h = "";
+    SENT.forEach(function(s, i){
+      var cls = "pyr2-sent" + (marked ? (pick[i] === s[1] ? " ok" : " bad") : "");
+      h += "<div class='" + cls + "'><span>" + (i + 1) + ". " + s[0] + "</span><select class='pyr2-sel' data-i='" + i + "' data-testid='pyr2-sentence-" + (i + 1) + "-select' aria-label='Job of sentence " + (i + 1) + "'>";
+      Object.keys(ROLE).forEach(function(k){ h += "<option value='" + k + "'" + (pick[i] === k ? " selected" : "") + ">" + ROLE[k] + "</option>"; });
+      h += "</select></div>";
+    });
+    document.getElementById("pyr2-sents").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr2-sents .pyr2-sel"), function(s){ s.addEventListener("change", function(){ pick[+s.dataset.i] = s.value; marked = false; drawS(); build(); }); });
+    var orig = SENT.map(function(s){ return s[0]; }).join(" ");
+    document.getElementById("pyr2-orig").textContent = orig;
+    document.getElementById("pyr2-ow").textContent = words(orig) + " words";
+  }
+  function build(){
+    function grab(k){ return SENT.filter(function(s, i){ return pick[i] === k; }).map(function(s){ return s[0]; }).join(" "); }
+    var parts = [], sx = grab("s"), cx = grab("c"), ax = grab("a");
+    if(sx) parts.push(sx);
+    if(cx) parts.push(cx);
+    if(qpick > 0) parts.push("The question is: " + QS[qpick].replace(/\?$/, "") + "?");
+    if(ax) parts.push(ax);
+    var t = parts.join("\n\n");
+    document.getElementById("pyr2-out").value = t;
+    document.getElementById("pyr2-nw").textContent = words(t) + " words";
+  }
+  qs.addEventListener("change", function(){ qpick = +qs.value; build(); });
+  document.getElementById("pyr2-out").addEventListener("input", function(){ document.getElementById("pyr2-nw").textContent = words(this.value) + " words"; });
+  document.getElementById("pyr2-check").addEventListener("click", function(){
+    var un = 0, wr = [], i;
+    marked = true;
+    for(i = 0; i < SENT.length; i++){ if(pick[i] === "u") un++; else if(pick[i] !== SENT[i][1]) wr.push(i + 1); }
+    var m = [];
+    if(un) m.push(un + " sentence" + (un > 1 ? "s" : "") + " still unsorted.");
+    if(wr.length){
+      wr.forEach(function(n){
+        var t = SENT[n - 1][1], p = pick[n - 1];
+        if(p === "s" && t !== "s") m.push("Sentence " + n + " is not in the situation: the reader would not simply agree with it, or it is not context they need.");
+        else if(t === "s") m.push("Sentence " + n + " is the situation, the context the reader already accepts.");
+        else if(t === "c") m.push("Sentence " + n + " is a complication: it says what changed.");
+        else if(t === "a") m.push("Sentence " + n + " belongs with the answer: it is the recommendation or the ask.");
+        else m.push("Sentence " + n + " adds nothing to the reader's decision, so it is detail or can go.");
+      });
+    }
+    if(qpick === 0) m.push("Choose the question the complication raises.");
+    else if(qpick !== 1) m.push("That question is not the one the complication raises. The reader wants to know whether the date holds.");
+    if(!un && !wr.length && qpick === 1) m.push("Well sorted. The rewrite opens with what the reader knows, shows the one problem, asks the question and answers it, in far fewer words.");
+    document.getElementById("pyr2-fb").textContent = m.join(" ");
+    drawS();
+  });
+  document.getElementById("pyr2-clear").addEventListener("click", function(){
+    pick = SENT.map(function(){ return "u"; }); qpick = 0; qs.value = "0"; marked = false;
+    document.getElementById("pyr2-fb").textContent = "Assign each sentence a job, then check.";
+    drawS(); build();
+  });
+  drawS(); build();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deduction, Induction and Grouping</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .pyr3-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui); font-size:.9rem;}
+  .pyr3-stage div{min-width:0;}
+  .pyr3-title{font-weight:800; margin:0 0 8px;}
+  .pyr3-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:760px){.pyr3-two{grid-template-columns:minmax(0,1fr);}}
+  .pyr3-box{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink);}
+  .pyr3-box h4{margin:0 0 6px; font:800 .75rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .pyr3-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .pyr3-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .pyr3-opt:hover{border-color:var(--forest);}
+  .pyr3-opt[aria-pressed="true"]{border-color:var(--forest); background:var(--forest-soft);}
+  .pyr3-opt:focus-visible,.pyr3-btn:focus-visible,.pyr3-in:focus-visible,.pyr3-chk:focus-visible,.pyr3-link:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .pyr3-link{display:block; width:100%; text-align:left; border:2px solid var(--outline); border-radius:8px; padding:7px 10px; margin:0 0 4px; background:var(--paper-2); color:var(--ink); font:600 .82rem var(--font-ui); cursor:pointer;}
+  .pyr3-link[aria-pressed="true"]{background:var(--vermil-soft); border-style:dashed; text-decoration:line-through;}
+  .pyr3-link.broken{background:var(--vermil-soft); opacity:.75;}
+  .pyr3-arrow{text-align:center; color:var(--ink-mute); font-weight:800; line-height:1;}
+  .pyr3-concl{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--ochre-soft); color:var(--ink); font-weight:800; margin-top:6px;}
+  .pyr3-concl.fell{background:var(--vermil-soft);}
+  .pyr3-note{margin-top:8px; font-weight:700;}
+  .pyr3-ord{margin:0; padding-left:1.4rem;} .pyr3-ord li{margin:0 0 4px; padding:5px 8px; background:var(--paper-2); border-radius:8px; color:var(--ink);}
+  .pyr3-btn{border:2px solid var(--outline); border-radius:10px; padding:7px 14px; background:var(--forest-soft); color:var(--ink); font:800 .82rem var(--font-ui); cursor:pointer; margin:8px 8px 0 0;}
+  .pyr3-grid{width:100%; border-collapse:collapse; font-size:.8rem; margin:8px 0;}
+  .pyr3-grid th,.pyr3-grid td{border:1px solid var(--line-strong); padding:5px 6px; text-align:center; color:var(--ink);}
+  .pyr3-grid td:first-child,.pyr3-grid th:first-child{text-align:left;}
+  .pyr3-scroll{overflow-x:auto;}
+  .pyr3-ok{background:var(--forest-soft);} .pyr3-over{background:var(--vermil-soft);} .pyr3-gap{background:var(--ochre-soft);}
+  .pyr3-in{font:500 .85rem var(--font-ui); background:var(--paper); color:var(--ink); border:2px solid var(--line-strong); border-radius:8px; padding:6px 8px; width:100%; box-sizing:border-box;}
+  .pyr3-sum{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px;} @media(max-width:600px){.pyr3-sum{grid-template-columns:minmax(0,1fr);}}
+  .pyr3-sum div{border:2px solid var(--outline); border-radius:10px; padding:8px; background:var(--paper); color:var(--ink); font-weight:700;}
+  .pyr3-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .pyr3-terms div{border-left:4px solid var(--forest); background:var(--forest-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.pyr3-solid summary{cursor:pointer; font-weight:800;}
+  details.pyr3-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Deduction, Induction and Grouping</h1>
+  <p class="subtitle">A pyramid is only as good as the groups inside it. This lesson covers the two ways the ideas in a group can support the idea above them, why every group needs a visible order, and the grouping test called MECE, which lets you check a list for overlaps and gaps.</p>
+
+  <div class="toc" data-testid="pyr3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Two directions of logic</a></li>
+      <li><a href="#sec2">Deduction and induction</a></li>
+      <li><a href="#sec3">Order tells the reader what kind of group it is</a></li>
+      <li><a href="#sec4">MECE: no overlaps, no gaps</a></li>
+      <li><a href="#sec5">Say what each group adds up to</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Two directions of logic</h2>
+  <p class="lead">Public guides divide the logic of a pyramid into two directions ([[p. 8]]). <b>Vertical logic</b> is the link between an idea and the ideas beneath it: the question-and-answer conversation from the first lesson. <b>Horizontal logic</b> is the link among ideas on the same level, the sibling points under one parent.</p>
+  <p>You can check a document in both directions. Vertically, does each parent summarise its children, and does it raise a question they answer? Horizontally, do the siblings hold together as a set? This lesson is about the horizontal check.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Deduction and induction</h2>
+  <p class="lead">Sibling ideas can support their parent in one of two ways ([[p. 8]]).</p>
+  <div class="pyr3-terms" data-testid="pyr3-terms">
+    <div><b>Deductive grouping.</b> The points form a chain. Each follows from the one before, and the last begins with "therefore". The classic shape is a statement about the world, a statement about your case, and a conclusion linking them.</div>
+    <div><b>Inductive grouping.</b> The points are parallel. Each is a separate reason or example of the same kind, and together they support a general claim.</div>
+  </div>
+  <p>The difference shows when a reader doubts something. In a chain, doubt one link and everything after it falls. In a fan of parallel reasons, doubt one and the others still stand. One reader's summary of the method says the author prefers inductive groupings for most business writing for exactly that reason. That is a secondary report, so check the book's own wording before relying on it ([[p. 8]]). Try both. The two arguments are my own examples.</p>
+  <div class="pyr3-stage" data-testid="pyr3-logic">
+    <div class="pyr3-title">Doubt a point and see what survives</div>
+    <div class="pyr3-two">
+      <div class="pyr3-box"><h4>Deductive: a chain</h4><div id="pyr3-chain"></div></div>
+      <div class="pyr3-box"><h4>Inductive: a fan</h4><div id="pyr3-fan"></div></div>
+    </div>
+    <button class="pyr3-btn" id="pyr3-logic-reset" type="button" data-testid="pyr3-logic-reset">Restore all points</button>
+  </div>
+  <p>A quick test, which is my own: if you can remove one supporting point and the argument still makes sense, the group is inductive. If removing a point leaves a gap in the reasoning, it is deductive. Use a chain when the message really is one line of reasoning, and a fan when it is a set of reasons or recommendations.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Order tells the reader what kind of group it is</h2>
+  <p class="lead">Whatever kind a group is, its ideas should be in an order the reader can see. Public summaries name three ([[p. 8]]).</p>
+  <ul>
+    <li><b>Time order</b> for steps, events and cause and effect.</li>
+    <li><b>Structural order</b> for dividing a whole into its parts.</li>
+    <li><b>Degree order</b> for ranking by importance, size or strength.</li>
+  </ul>
+  <p>Some guides add comparison as a fourth. The value of a visible order is that it tells the reader what they are looking at: a sequence, a set of parts, or a ranking. Scramble each list below to see how much information the order carries. The lists are my own examples.</p>
+  <div class="pyr3-stage" data-testid="pyr3-order">
+    <div class="pyr3-opts" id="pyr3-oopts" role="group" aria-label="Order types"></div>
+    <div id="pyr3-oout" aria-live="polite" data-testid="pyr3-order-out"></div>
+    <button class="pyr3-btn" id="pyr3-oshuffle" type="button" data-testid="pyr3-order-toggle">Scramble</button>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> MECE: no overlaps, no gaps</h2>
+  <p class="lead">The grouping rule often attached to Minto's method is <b>MECE</b>, said "mee-see" ([[p. 9]]). It stands for <b>mutually exclusive</b> and <b>collectively exhaustive</b>.</p>
+  <p><b>Mutually exclusive</b> means no idea belongs in two groups, so the groups do not overlap. <b>Collectively exhaustive</b> means that together the groups cover everything, so there are no gaps. The guides agree on a working method: choose one basis for dividing the set, remove overlaps, check for gaps, and keep each level to a small number of items. Most failures come from mixing bases, for example grouping by cause in one box and by device in another.</p>
+  <p>Test it. The six causes below are my own example of why visitors leave an order form. Pick a way of grouping and the table shows where each cause lands. Then add a cause of your own and tick which groups it fits.</p>
+  <div class="pyr3-stage" data-testid="pyr3-mece">
+    <div class="pyr3-title">Grouping checker</div>
+    <div class="pyr3-opts" id="pyr3-gopts" role="group" aria-label="Groupings"></div>
+    <div class="pyr3-scroll" id="pyr3-gtable"></div>
+    <div class="pyr3-sum" id="pyr3-gsum" aria-live="polite" data-testid="pyr3-mece-summary"></div>
+    <div style="margin-top:12px"><label for="pyr3-custom"><b>Add your own cause</b> (then tick the groups it fits in the table)</label>
+    <input class="pyr3-in" id="pyr3-custom" type="text" placeholder="e.g. The page has no progress indicator" data-testid="pyr3-custom-input"></div>
+    <button class="pyr3-btn" id="pyr3-add" type="button" data-testid="pyr3-add">Add cause</button>
+    <button class="pyr3-btn" id="pyr3-clearc" type="button" data-testid="pyr3-clear-custom">Remove my causes</button>
+  </div>
+  <p>Read the three results together. The first grouping mixes bases, so a slow page on a phone fits two groups, while a pricing problem and a missing email fit none. The second uses one basis, time, so each cause lands in exactly one group. The third is clean on overlaps and gaps but has a catch-all bin that holds half the items, which is a sign the groups are not doing the sorting work. A passing MECE test does not by itself make a grouping useful.</p>
+
+  <h2 id="sec5"><span class="num">5</span> Say what each group adds up to</h2>
+  <p class="lead">Once a group is clean, name what it shows ([[p. 9]]). A good summary is a claim, not a label: "Costs" is a label, "Costs are falling" is a summary.</p>
+  <p>A summary sentence is the thing a reader can agree or disagree with, and it is what lets them skip the detail beneath. It is also a check on you. If you cannot write one sentence that all the points in a group support, the group is probably not one group, and the checker above will usually show why.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Vertical logic links a level to the one below it; horizontal logic links ideas on the same level.</li>
+    <li>A deductive group is a chain that ends with "therefore"; an inductive group is a fan of parallel reasons.</li>
+    <li>Order the ideas in a group by time, by structure or by degree, so the reader can see what kind of group it is.</li>
+    <li>MECE: groups that do not overlap and leave no gaps, built on one basis of division.</li>
+    <li>Every group deserves a summary sentence that states what its ideas add up to.</li>
+  </ul>
+  <details class="pyr3-solid" data-testid="pyr3-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries of the book, Minto's published ideas as described in commentary, and consulting and professional-writing guides, not from the book's text. Quotations and page numbers should be checked against the book. The guides differ on details: which orders they name, and whether the author prefers induction. The page citations point to a compiled study text in this module's reading tab. All the example arguments, lists and the order-form causes are my own.</p>
+  </details>
+  <p class="src"><b>Study text.</b> This module's compiled study text, Part 3, [[pp. 8-9]]. It paraphrases the sources below and is not the book.</p>
+  <p class="src"><b>Outside.</b> <a href="https://thinkinsights.net/strategy/pyramid-principle" target="_blank" rel="noopener">ThinkInsights on the pyramid</a> &middot; <a href="https://strategyu.co/structure-your-ideas-pyramid-principle-part-1/" target="_blank" rel="noopener">StrategyU, the pyramid, part 1</a> &middot; <a href="https://www.archbee.com/blog/book-review-the-pyramid-principle-logic-in-writing-and-thinking-by-barbara-minto" target="_blank" rel="noopener">Archbee's review of the book</a> &middot; <a href="https://prule.github.io/pauls-blog/page/booksummaries/the-pyramid-principle/" target="_blank" rel="noopener">A reader's book summary</a> &middot; <a href="https://lethain.com/pyramid-principle/" target="_blank" rel="noopener">lethain.com on the pyramid principle</a>.</p>
+
+  <footer>Deduction, Induction and Grouping &middot; The Pyramid Principle module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  /* deduction vs induction */
+  var CH = ["Slow pages lose orders.", "Our checkout takes eight seconds to load.", "So our checkout is losing orders."];
+  var FN = ["Fewer fields means fewer abandoned forms.", "A faster page keeps impatient visitors.", "Fewer steps means fewer places to quit."];
+  var cd = -1, fd = {};
+  function drawL(){
+    var h = "", i;
+    for(i = 0; i < CH.length; i++){
+      h += "<button type='button' class='pyr3-link" + (cd >= 0 && i >= cd ? " broken" : "") + "' data-i='" + i + "' aria-pressed='" + (cd === i) + "' data-testid='pyr3-chain-" + (i + 1) + "'>" + CH[i] + "</button><div class='pyr3-arrow' aria-hidden='true'>&darr;</div>";
+    }
+    var fell = cd >= 0;
+    h += "<div class='pyr3-concl" + (fell ? " fell" : "") + "' data-testid='pyr3-chain-conclusion'>Therefore: speed up checkout.</div><div class='pyr3-note'>" + (fell ? "The chain breaks: the conclusion no longer follows." : "Every link holds, so the conclusion follows.") + "</div>";
+    document.getElementById("pyr3-chain").innerHTML = h;
+    var f = "", left = 0;
+    FN.forEach(function(t, j){ var d = !!fd[j]; if(!d) left++; f += "<button type='button' class='pyr3-link' data-j='" + j + "' aria-pressed='" + d + "' data-testid='pyr3-fan-" + (j + 1) + "'>" + t + "</button>"; });
+    f += "<div class='pyr3-arrow' aria-hidden='true'>&uarr;</div><div class='pyr3-concl" + (left === 0 ? " fell" : "") + "' data-testid='pyr3-fan-conclusion'>So: simplify checkout.</div><div class='pyr3-note'>" + (left === 0 ? "Nothing left to support it." : "Still supported by " + left + " of 3 reasons.") + "</div>";
+    document.getElementById("pyr3-fan").innerHTML = f;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr3-chain .pyr3-link"), function(b){ b.addEventListener("click", function(){ var i = +b.dataset.i; cd = (cd === i) ? -1 : i; drawL(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr3-fan .pyr3-link"), function(b){ b.addEventListener("click", function(){ var j = +b.dataset.j; fd[j] = !fd[j]; drawL(); }); });
+  }
+  document.getElementById("pyr3-logic-reset").addEventListener("click", function(){ cd = -1; fd = {}; drawL(); });
+  drawL();
+
+  /* order */
+  var OR = [
+    ["Time", "Steps in a site move, in sequence", ["Freeze content edits", "Back up the database", "Copy the files to the new host", "Test on the new host", "Switch the domain"], "The order is the sequence: do them in this order, or it goes wrong."],
+    ["Structure", "The parts of a site, from the outside in", ["Domain and DNS", "Web server", "Application code", "Database"], "The order is the layers of the whole. Each part is a piece of one system."],
+    ["Degree", "Risks of the move, biggest first", ["Losing data", "Downtime during the switch", "Broken redirects", "Slightly slower pages"], "The order is importance. The reader learns where to spend attention."]
+  ];
+  var os = 0, scr = false;
+  function scramble(a){ var b = a.slice(); b.push(b.shift()); b.reverse(); b.push(b.splice(1, 1)[0]); return b; }
+  function drawO(){
+    var o = "";
+    OR.forEach(function(r, i){ o += "<button type='button' class='pyr3-opt' data-i='" + i + "' aria-pressed='" + (i === os) + "' data-testid='pyr3-order-" + r[0].toLowerCase() + "'>" + r[0] + " order</button>"; });
+    document.getElementById("pyr3-oopts").innerHTML = o;
+    var items = scr ? scramble(OR[os][2]) : OR[os][2];
+    var h = "<div style='margin-bottom:6px'><b>" + OR[os][1] + "</b></div><ol class='pyr3-ord'>";
+    items.forEach(function(t){ h += "<li>" + t + "</li>"; });
+    h += "</ol><div class='pyr3-note'>" + (scr ? "Scrambled: the reader cannot tell if this is a sequence, a set of parts or a ranking." : OR[os][3]) + "</div>";
+    document.getElementById("pyr3-oout").innerHTML = h;
+    document.getElementById("pyr3-oshuffle").textContent = scr ? "Put in order" : "Scramble";
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr3-oopts .pyr3-opt"), function(b){ b.addEventListener("click", function(){ os = +b.dataset.i; drawO(); }); });
+  }
+  document.getElementById("pyr3-oshuffle").addEventListener("click", function(){ scr = !scr; drawO(); });
+  drawO();
+
+  /* MECE checker */
+  var CAUSES = ["Page takes six seconds to load on a phone", "Form asks for a phone number", "Payment error on one card type", "Confirmation email never arrives", "Price shown differs from the ad", "Delivery cost revealed late"];
+  var GR = [
+    ["By cause type (mixed bases)", ["Design", "Technical", "Mobile"], [[1, 2], [0], [1], [], [], [0]]],
+    ["By time (one basis)", ["Before the form", "On the form", "After submitting"], [[0], [1], [1], [2], [0], [1]]],
+    ["With a catch-all", ["Our site", "Our marketing", "Other"], [[0], [0], [2], [2], [1], [2]]]
+  ];
+  var gs = 0, custom = [];
+  function drawG(){
+    var g = GR[gs], o = "";
+    GR.forEach(function(r, i){ o += "<button type='button' class='pyr3-opt' data-i='" + i + "' aria-pressed='" + (i === gs) + "' data-testid='pyr3-grouping-" + (i + 1) + "'>" + r[0] + "</button>"; });
+    document.getElementById("pyr3-gopts").innerHTML = o;
+    var rows = CAUSES.map(function(c, i){ return {t: c, m: g[2][i], cust: -1}; });
+    custom.forEach(function(c, k){ rows.push({t: c.t, m: c.mem[gs] || [], cust: k}); });
+    var h = "<table class='pyr3-grid'><thead><tr><th>Cause</th>";
+    g[1].forEach(function(n){ h += "<th>" + n + "</th>"; });
+    h += "<th>Result</th></tr></thead><tbody>";
+    var over = 0, gap = 0, counts = [0, 0, 0];
+    rows.forEach(function(r){
+      var st = r.m.length === 1 ? "ok" : (r.m.length === 0 ? "gap" : "over");
+      if(st === "over") over++; if(st === "gap") gap++;
+      h += "<tr class='pyr3-" + st + "'><td>" + r.t + "</td>";
+      g[1].forEach(function(n, j){
+        var on = r.m.indexOf(j) >= 0; if(on) counts[j]++;
+        if(r.cust >= 0) h += "<td><input type='checkbox' class='pyr3-chk' data-k='" + r.cust + "' data-j='" + j + "' " + (on ? "checked" : "") + " aria-label='" + r.t.replace(/'/g, "") + " fits " + n + "' data-testid='pyr3-custom-" + r.cust + "-" + j + "'></td>";
+        else h += "<td>" + (on ? "&#9679;" : "") + "</td>";
+      });
+      h += "<td>" + (st === "ok" ? "Fits one" : (st === "gap" ? "Gap: fits none" : "Overlap: fits " + r.m.length)) + "</td></tr>";
+    });
+    h += "</tbody></table>";
+    document.getElementById("pyr3-gtable").innerHTML = h;
+    var total = rows.length, big = counts.some(function(c){ return total >= 4 && c / total > 0.4; });
+    var s = "<div data-testid='pyr3-sum-exclusive'>Mutually exclusive: " + (over ? "No (" + over + " overlap" + (over > 1 ? "s" : "") + ")" : "Yes") + "</div>" +
+            "<div data-testid='pyr3-sum-exhaustive'>Collectively exhaustive: " + (gap ? "No (" + gap + " gap" + (gap > 1 ? "s" : "") + ")" : "Yes") + "</div>" +
+            "<div data-testid='pyr3-sum-bin'>" + (big ? "One group holds over 40 percent of the items: it may be a dumping ground." : "No group looks like a dumping ground.") + "</div>";
+    document.getElementById("pyr3-gsum").innerHTML = s;
+    Array.prototype.forEach.call(document.querySelectorAll("#pyr3-gopts .pyr3-opt"), function(b){ b.addEventListener("click", function(){ gs = +b.dataset.i; drawG(); }); });
+    Array.prototype.forEach.call(document.querySelectorAll(".pyr3-chk"), function(c){ c.addEventListener("change", function(){
+      var k = +c.dataset.k, j = +c.dataset.j, m = (custom[k].mem[gs] || []).slice(), at = m.indexOf(j);
+      if(c.checked && at < 0) m.push(j); if(!c.checked && at >= 0) m.splice(at, 1);
+      custom[k].mem[gs] = m; drawG();
+    }); });
+  }
+  document.getElementById("pyr3-add").addEventListener("click", function(){
+    var inp = document.getElementById("pyr3-custom"), t = inp.value.replace(/[<>&]/g, "").trim();
+    if(!t) return;
+    custom.push({t: t, mem: {}}); inp.value = ""; drawG();
+  });
+  document.getElementById("pyr3-clearc").addEventListener("click", function(){ custom = []; drawG(); });
+  drawG();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

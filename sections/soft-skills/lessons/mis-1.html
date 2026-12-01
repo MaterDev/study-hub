@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Learning Feels Wrong</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .mis1-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .mis1-stage div{min-width:0;}
+  .mis1-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .mis1-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .mis1-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .mis1-opt:hover{border-color:var(--cobalt);}
+  .mis1-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .mis1-opt:focus-visible,.mis1-sent:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mis1-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0;} @media(max-width:700px){.mis1-strip{grid-template-columns:minmax(0,1fr);}}
+  .mis1-tile{border:2px solid var(--outline); border-radius:12px; padding:12px; background:var(--paper); color:var(--ink); font:600 .85rem var(--font-ui);}
+  .mis1-tile b{display:block; font-size:1.6rem; line-height:1.15; margin-bottom:2px;}
+  .mis1-def{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .mis1-def div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .mis1-bars{display:flex; gap:28px; align-items:flex-end; height:190px; border-bottom:2px solid var(--outline); padding:0 10px; margin:10px 0 4px;}
+  .mis1-bc{flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font:800 .9rem var(--font-ui); color:var(--ink);}
+  .mis1-bar{width:55%; min-height:4px; transition:height .25s;}
+  .mis1-bar.a{background:var(--cobalt);} .mis1-bar.b{background:var(--vermil);}
+  .mis1-cap{display:flex; gap:28px; font:700 .8rem var(--font-ui); color:var(--ink-soft); padding:0 10px;} .mis1-cap span{flex:1 1 0; text-align:center;}
+  .mis1-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; margin-top:10px;}
+  .mis1-out p{margin:0 0 6px; max-width:none;} .mis1-out p:last-child{margin:0;}
+  .mis1-table{width:100%; border-collapse:collapse; font-family:var(--font-ui); font-size:.88rem; color:var(--ink);}
+  .mis1-table td{border-top:1px solid var(--line-strong); padding:8px 6px; vertical-align:top;}
+  .mis1-table td.n{font-weight:800; width:28%;}
+  .mis1-table td.g{width:30%;}
+  .mis1-guess{display:inline-flex; gap:4px; flex-wrap:wrap;}
+  .mis1-g{border:2px solid var(--line-strong); border-radius:8px; padding:4px 9px; background:var(--paper); color:var(--ink); font:700 .78rem var(--font-ui); cursor:pointer;}
+  .mis1-g[aria-pressed="true"]{border-color:var(--ink); background:var(--cobalt-soft);}
+  .mis1-g:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  @media(max-width:700px){.mis1-table,.mis1-table tbody,.mis1-table tr,.mis1-table td{display:block; width:auto !important;} .mis1-table tr{border-top:1px solid var(--line-strong); padding:6px 0;} .mis1-table td{border-top:0; padding:2px 0;}}
+  .mis1-res.ok{background:var(--good-soft);} .mis1-res.no{background:var(--bad-soft);}
+  .mis1-res{border-radius:6px; padding:2px 6px; color:var(--ink);}
+  .mis1-act{border:2px solid var(--ink); border-radius:10px; padding:8px 14px; background:var(--paper); color:var(--ink); font:800 .85rem var(--font-ui); cursor:pointer; margin:10px 8px 0 0;}
+  .mis1-act:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mis1-para{font-family:var(--font-body); font-size:.98rem; line-height:1.7; color:var(--ink); max-width:none;}
+  .mis1-sent{display:inline; background:none; border:0; border-bottom:2px dotted var(--line-strong); font:inherit; color:inherit; cursor:pointer; padding:0 1px; text-align:left;}
+  .mis1-sent[aria-pressed="true"]{background:var(--ochre-soft); border-bottom:2px solid var(--ochre); box-shadow:inset 0 0 0 1px var(--ochre);}
+  details.mis1-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.mis1-solid summary{cursor:pointer; font-weight:800;}
+  details.mis1-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.mis1-solid p{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="mis1-root">
+  <h1>Why Learning Feels Wrong</h1>
+  <p class="subtitle">The study habits that feel the most productive are often the weakest. This lesson explains why the feeling of knowing misleads us, and then ranks the ten study techniques in a large review of the evidence ([[dunlosky-2013: pp. 4-5]]). It is the first of four lessons built around <em>Make It Stick</em> (Brown, Roediger and McDaniel, 2014).</p>
+
+  <div class="toc" data-testid="mis1-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The feeling of knowing</a></li>
+      <li><a href="#sec2">Learning is not performance</a></li>
+      <li><a href="#sec3">What the review ranks highest and lowest</a></li>
+      <li><a href="#sec4">Rereading and highlighting up close</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The feeling of knowing</h2>
+  <p class="lead">Most of us judge how well we have learned something by how it feels. If the page looks familiar and reads smoothly, we decide we know it. The authors of <em>Make It Stick</em> argue that this feeling is an unreliable guide, and that much of what people believe about studying follows from trusting it.</p>
+  <div class="mis1-def" data-testid="mis1-terms">
+    <div><b>Fluency</b>: how easily something is processed right now. Smooth reading is fluent.</div>
+    <div><b>Recognition</b> is seeing something and thinking "yes, that looks right". <b>Recall</b> is producing it yourself with nothing in front of you.</div>
+    <div><b>Illusion of knowing</b>: mistaking fluency or recognition for the ability to recall and use something.</div>
+  </div>
+  <p>A plain example: you read a page on how web caching works, then read it again. The second pass is smooth, because every sentence is familiar. Now close the page and write down what the Cache-Control header does. The smoothness came from having the text in front of you, not from knowing it. The review gives a mechanism: meeting material a second time soon after the first takes little effort, and that ease can mislead you into thinking you know it better than you do ([[dunlosky-2013: p. 36]]).</p>
+  <p>The experiments back this up. In one, students either restudied a passage or took a recall test on it. Those who restudied felt more confident, yet the students who had tested themselves remembered more after two days and a week. Restudying was ahead only on a test five minutes later (Roediger and Karpicke, 2006; see [[mis-study-text: p. 3]]).</p>
+  <div class="mis1-strip" data-testid="mis1-survey">
+    <div class="mis1-tile"><b>65%</b>of college students in one survey said they reread to prepare for exams ([[dunlosky-2013: p. 26]]).</div>
+    <div class="mis1-tile"><b>84%</b>of students at an elite university listed rereading, and 55% ranked it their top technique ([[dunlosky-2013: p. 27]]).</div>
+    <div class="mis1-tile"><b>62%</b>said they reread parts of the material, and another 18% reread whole chapters ([[dunlosky-2013: p. 27]]).</div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Learning is not performance</h2>
+  <p class="lead"><b>Performance</b> is how well you do during practice. <b>Learning</b> is what you can still do days or weeks later. The two can pull in opposite directions, and that is why the feeling in the moment is such a poor measure.</p>
+  <p>The review describes a study of fourth graders learning geometry formulas for prisms. Some practised one kind of problem at a time (<b>blocked</b> practice). Others practised all the kinds mixed together (<b>interleaved</b> practice). Choose a moment to see how each group scored on full problems ([[dunlosky-2013: p. 41]]).</p>
+  <div class="mis1-stage" data-testid="mis1-perf">
+    <div class="mis1-opts" role="group" aria-label="When was the score taken">
+      <button class="mis1-opt" type="button" data-w="0" aria-pressed="true" data-testid="mis1-perf-during">During practice</button>
+      <button class="mis1-opt" type="button" data-w="1" aria-pressed="false" data-testid="mis1-perf-later">One day later, new problems</button>
+    </div>
+    <div class="mis1-bars" id="mis1-bars" aria-live="polite">
+      <div class="mis1-bc"><span id="mis1-v0"></span><div class="mis1-bar a" id="mis1-b0"></div></div>
+      <div class="mis1-bc"><span id="mis1-v1"></span><div class="mis1-bar b" id="mis1-b1"></div></div>
+    </div>
+    <div class="mis1-cap"><span>Blocked practice</span><span>Interleaved practice</span></div>
+    <div class="mis1-out" id="mis1-perf-out" data-testid="mis1-perf-out"></div>
+    <p class="mis1-note">Percent correct on full problems, as reported in the review for Taylor and Rohrer (2010). Fourth graders, so a small and young sample.</p>
+  </div>
+  <p>The mixed group looked worse while practising and did far better later. The review reports the same reversal in other places. In an earlier volume-formula study, mixed practice raised accuracy on a test a week later by 43 percent even though it had looked worse during practice ([[dunlosky-2013: p. 40]]). In a classic spacing experiment, the group whose practice sessions were 30 days apart forgot the most between sessions and still remembered the most 30 days after the last one ([[dunlosky-2013: p. 36]]).</p>
+  <p>This does not mean that harder is always better. It means you should measure learning with a later test done without the notes, not by how the session felt. Lesson 3 covers which difficulties help and which do not.</p>
+
+  <h2 id="sec3"><span class="num">3</span> What the review ranks highest and lowest</h2>
+  <p class="lead">Five psychologists reviewed ten techniques that students can use on their own, and rated each as having low, moderate or high <b>utility</b>. Utility here means how broadly its benefits have been shown to hold across learning conditions, kinds of student, kinds of material and kinds of test ([[dunlosky-2013: p. 4]]). A low rating means the evidence for broad benefit is thin, not that the technique can never help ([[dunlosky-2013: p. 45]]).</p>
+  <p>Before looking, guess. For each technique, pick the rating you expect, then check your guesses against the review.</p>
+  <div class="mis1-stage" data-testid="mis1-rank">
+    <table class="mis1-table" id="mis1-tbl"></table>
+    <button class="mis1-act" type="button" id="mis1-check" data-testid="mis1-rank-check">Check my guesses</button>
+    <button class="mis1-act" type="button" id="mis1-reset" data-testid="mis1-rank-reset">Start again</button>
+    <div class="mis1-out" id="mis1-rank-out" aria-live="polite" data-testid="mis1-rank-out">Pick a rating for each technique, then check.</div>
+  </div>
+  <p>The pattern is easy to state. The two techniques that ask you to pull knowledge out of memory (practice testing) and to return to it over time (distributed practice) rated high. Techniques that ask you to explain why (elaborative interrogation, self-explanation) and the practice of mixing problem types (interleaving) rated moderate, mainly because the evidence is narrower ([[dunlosky-2013: p. 5]]). The five rated low include rereading and highlighting, which the review notes most students report using.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Rereading and highlighting up close</h2>
+  <p class="lead">Rereading and highlighting are the defaults for many students, so they deserve a fair look.</p>
+  <p><b>Rereading</b> does beat reading once: in a 1968 study, recall of a passage rose with each additional reading ([[dunlosky-2013: p. 27]]). Its weakness is relative. Compared head to head with practice testing, elaborative interrogation and self-explanation, rereading came out worse, which weighed most in its low rating ([[dunlosky-2013: p. 29]]). Its one virtue is that it takes little time.</p>
+  <p><b>Highlighting</b> means marking text as you read. In a well-known experiment, people who highlighted freely did no better a week later than people who simply read. Marked text is remembered a little better because it stands out, but this comes with a small cost for everything unmarked, and many students mark almost everything, which erases the effect. When students were limited to one underlined sentence per paragraph, they did recall more ([[dunlosky-2013: p. 19]]). Try it: mark the sentences you would keep in this paragraph, and watch how much of the text you have marked.</p>
+  <div class="mis1-stage" data-testid="mis1-hl">
+    <p class="mis1-para" id="mis1-para"></p>
+    <div class="mis1-out" id="mis1-hl-out" aria-live="polite" data-testid="mis1-hl-out"></div>
+    <button class="mis1-act" type="button" id="mis1-hl-clear" data-testid="mis1-hl-clear">Clear marks</button>
+    <p class="mis1-note">The paragraph is written for this exercise. The point of the counter is the review's finding about marking less, not a rule of thumb.</p>
+  </div>
+  <p>The review also says highlighting may hurt tasks that need inferences, and that students will probably keep doing it, so it suggests teaching them to mark very little and giving them feedback ([[dunlosky-2013: p. 21]]). My own synthesis: if you highlight at all, treat each mark as a question to answer later from memory, not as a record of what you have learned. Lesson 4 returns to this for the hub's highlights and notes.</p>
+  <p>One more connection, again my own synthesis. When an AI assistant produces a clean answer in seconds, it creates the same smooth feeling as a reread page. The fluency is real; whether you could produce the answer yourself is a separate question that the fluency does not answer.</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Feeling fluent is not the same as knowing. Recognising an answer is not recalling it.</li>
+    <li>Performance during practice can be high while learning is low, and the reverse.</li>
+    <li>Practice testing and distributed practice earned the review's highest rating; rereading and highlighting earned a low one.</li>
+    <li>Easy study is often weak study, but difficulty is only useful when you can still succeed with effort.</li>
+  </ul>
+  <details class="mis1-solid" data-testid="mis1-solid">
+    <summary>How solid is this?</summary>
+    <p>These lessons rest on the Dunlosky review, which I read directly, plus public summaries and commentary on <em>Make It Stick</em>. They do not rest on the book's own text, so any book quotation, chapter reference or page number should be checked against the book. The ratings are the review's 2013 judgments about breadth of evidence, not measurements of effect size, and most of the cited experiments used students and memory-type tests. The fourth-grade result is one small study. The link to AI assistants is my own synthesis.</p>
+  </details>
+  <p class="src"><b>Attached reading.</b> Dunlosky, Rawson, Marsh, Nathan and Willingham (2013), <em>Improving Students' Learning With Effective Learning Techniques</em>, <em>Psychological Science in the Public Interest</em> 14(1), pages used here: [[dunlosky-2013: pp. 4-5, 19, 26-29, 36, 40-41, 45]].</p>
+  <p class="src"><b>Companion study text.</b> Compiled from public sources, not the book: [[mis-study-text: pp. 3-5]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.retrievalpractice.org/make-it-stick" target="_blank" rel="noopener">The authors' public summary of Make It Stick</a> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener">Roediger and Karpicke (2006), test-enhanced learning</a> &middot; <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">The Dunlosky review (DOI)</a>.</p>
+
+  <footer>Why Learning Feels Wrong &middot; Make It Stick module &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  /* Widget 1: learning versus performance */
+  var DATA = [[98, 79], [38, 77]];
+  var OUT = [
+    "<p>During practice the blocked group looked better: 98 percent against 79 percent. A teacher watching would have said blocked practice was working.</p>",
+    "<p>One day later the picture reversed: 38 percent for blocked practice and 77 percent for interleaved. Performance during practice had been a poor guide to learning.</p>"
+  ];
+  function drawPerf(w){
+    for(var i = 0; i < 2; i++){
+      document.getElementById("mis1-b" + i).style.height = (DATA[w][i] * 1.4) + "px";
+      document.getElementById("mis1-v" + i).textContent = DATA[w][i] + "%";
+    }
+    document.getElementById("mis1-perf-out").innerHTML = OUT[w];
+    document.querySelectorAll("[data-w]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.w === w)); });
+  }
+  document.querySelectorAll("[data-w]").forEach(function(b){ b.addEventListener("click", function(){ drawPerf(+b.dataset.w); }); });
+  drawPerf(0);
+
+  /* Widget 2: guess the review's ratings */
+  var TECH = [
+    ["Elaborative interrogation", "Explaining why a stated fact is true", "Moderate", 11],
+    ["Self-explanation", "Explaining how new ideas connect to what you know", "Moderate", 14],
+    ["Summarization", "Writing summaries of a text", "Low", 18],
+    ["Highlighting and underlining", "Marking text while you read", "Low", 21],
+    ["Keyword mnemonic", "Linking a word to a sound-alike and an image", "Low", 24],
+    ["Imagery for text", "Picturing the content while reading", "Low", 26],
+    ["Rereading", "Reading the material again", "Low", 29],
+    ["Practice testing", "Testing yourself on the material", "High", 35],
+    ["Distributed practice", "Spreading study out over time", "High", 39],
+    ["Interleaved practice", "Mixing kinds of problem in one session", "Moderate", 44]
+  ];
+  var LEVELS = ["Low", "Moderate", "High"];
+  var guess = {};
+  var tbl = document.getElementById("mis1-tbl");
+  function drawTbl(reveal){
+    var h = "";
+    TECH.forEach(function(t, i){
+      var g = guess[i];
+      h += "<tr><td class='n'>" + t[0] + "</td><td>" + t[1] + "</td><td class='g'><span class='mis1-guess' role='group' aria-label='Your rating for " + t[0] + "'>";
+      LEVELS.forEach(function(L){
+        h += "<button type='button' class='mis1-g' data-i='" + i + "' data-l='" + L + "' aria-pressed='" + (g === L) + "' data-testid='mis1-g-" + i + "-" + L.toLowerCase() + "'>" + L + "</button>";
+      });
+      h += "</span></td><td>";
+      if(reveal){
+        var ok = g === t[2];
+        h += "<span class='mis1-res " + (ok ? "ok" : "no") + "'>" + (g ? (ok ? "Right: " : "The review says ") : "The review says ") + t[2] + " [[dunlosky-2013: p. " + t[3] + "]]</span>";
+      }
+      h += "</td></tr>";
+    });
+    tbl.innerHTML = h;
+  }
+  tbl.addEventListener("click", function(e){
+    var b = e.target.closest(".mis1-g"); if(!b) return;
+    guess[+b.dataset.i] = b.dataset.l; drawTbl(false);
+    document.getElementById("mis1-rank-out").textContent = "Pick a rating for each technique, then check.";
+  });
+  document.getElementById("mis1-check").addEventListener("click", function(){
+    var right = 0, n = 0;
+    TECH.forEach(function(t, i){ if(guess[i]){ n++; if(guess[i] === t[2]) right++; } });
+    drawTbl(true);
+    document.getElementById("mis1-rank-out").innerHTML = n === 0 ? "<p>You have not guessed yet. Each row shows the review's rating anyway.</p>" :
+      "<p>You matched " + right + " of " + n + " guesses. The page number is where the review gives its overall assessment.</p><p>Note what the five low ratings share: they are things many students already do, or things that need training or suit only some material.</p>";
+  });
+  document.getElementById("mis1-reset").addEventListener("click", function(){
+    guess = {}; drawTbl(false);
+    document.getElementById("mis1-rank-out").textContent = "Pick a rating for each technique, then check.";
+  });
+  drawTbl(false);
+
+  /* Widget 3: how much do you mark */
+  var SENT = [
+    "A web cache stores a copy of a response so the next request can be answered without going back to the server.",
+    "Caches exist in the browser, in content delivery networks and on the server itself.",
+    "The Cache-Control header tells each of them how long a copy may be reused.",
+    "A value called max-age gives that time in seconds.",
+    "When a copy expires, the cache can ask the server whether it has changed instead of downloading it again.",
+    "That question uses a validator such as an ETag, which is a short label for a version of the file.",
+    "If the label still matches, the server replies that nothing changed and sends no body.",
+    "Getting these settings wrong is a common reason a site shows stale content after a release."
+  ];
+  var marked = {};
+  var para = document.getElementById("mis1-para");
+  function drawHl(){
+    var h = "";
+    SENT.forEach(function(s, i){
+      h += "<button type='button' class='mis1-sent' data-s='" + i + "' aria-pressed='" + (!!marked[i]) + "' data-testid='mis1-sent-" + i + "'>" + s + "</button> ";
+    });
+    para.innerHTML = h;
+    var n = Object.keys(marked).filter(function(k){ return marked[k]; }).length;
+    var pct = Math.round(n / SENT.length * 100);
+    var msg = "<p>You have marked <b>" + n + " of " + SENT.length + "</b> sentences (" + pct + " percent).</p>";
+    if(n === 0) msg += "<p>Nothing marked yet. Choose the sentences you would want to find again.</p>";
+    else if(n <= 2) msg += "<p>That is sparse, in the spirit of the study where students marked one sentence per paragraph. Marked text stands out only if most text is unmarked.</p>";
+    else if(n <= 5) msg += "<p>Getting heavy. In the review, students often marked far more than was useful, and heavy marking removes the pop-out effect.</p>";
+    else msg += "<p>Most of the paragraph is marked, so nothing stands out any more. This is the overmarking the review describes.</p>";
+    document.getElementById("mis1-hl-out").innerHTML = msg;
+  }
+  para.addEventListener("click", function(e){
+    var b = e.target.closest(".mis1-sent"); if(!b) return;
+    var i = +b.dataset.s; marked[i] = !marked[i]; drawHl();
+  });
+  document.getElementById("mis1-hl-clear").addEventListener("click", function(){ marked = {}; drawHl(); });
+  drawHl();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

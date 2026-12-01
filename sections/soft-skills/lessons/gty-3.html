@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invent Options and Insist on Objective Criteria</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .gty3-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .gty3-stage div{min-width:0;}
+  .gty3-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .gty3-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .gty3-opt:hover{border-color:var(--cobalt);}
+  .gty3-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .gty3-opt:disabled{opacity:.55; cursor:not-allowed;}
+  .gty3-opt:focus-visible,.gty3-in:focus-visible,.gty3-rng:focus-visible,.gty3-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .gty3-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.92rem; color:var(--ink); overflow-wrap:anywhere;}
+  .gty3-panel p{margin:0 0 8px; max-width:none;} .gty3-panel p:last-child{margin-bottom:0;}
+  .gty3-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.gty3-two{grid-template-columns:minmax(0,1fr);}}
+  .gty3-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.gty3-three{grid-template-columns:minmax(0,1fr);}}
+  .gty3-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty3-tile b{display:block; margin-bottom:3px;}
+  .gty3-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .gty3-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .gty3-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .gty3-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute); margin:8px 0;}
+  .gty3-rng{width:100%; accent-color:var(--cobalt);}
+  .gty3-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .gty3-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.92rem;}
+  .gty3-big{font-family:var(--font-ui); font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.2;}
+  .gty3-good{border-left:6px solid var(--good);} .gty3-bad{border-left:6px solid var(--bad);} .gty3-warn{border-left:6px solid var(--warn);}
+  .gty3-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .gty3-meter i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .25s;}
+  details.gty3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.gty3-solid summary{cursor:pointer; font-weight:800;}
+  details.gty3-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+
+  .gty3-four{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0;} @media(max-width:700px){.gty3-four{grid-template-columns:minmax(0,1fr);}}
+  .gty3-tile{font-weight:600;}
+  .gty3-list{display:grid; gap:6px; margin:8px 0;}
+  .gty3-item{display:flex; gap:8px; align-items:center; justify-content:space-between; border:2px solid var(--line-strong); border-radius:10px; padding:7px 10px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty3-item.pass{border-color:var(--good); background:var(--forest-soft);}
+  .gty3-item.fail{opacity:.6;}
+  .gty3-item span{min-width:0; overflow-wrap:anywhere;}
+  .gty3-opt.sm{padding:4px 8px; font-size:.78rem; flex:none;}
+  .gty3-q1{border-top:1px solid var(--line); padding:10px 0;} .gty3-q1:first-child{border-top:0;}
+  .gty3-q1 p{margin:0 0 6px; font:700 .92rem var(--font-ui); color:var(--ink); max-width:none;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Invent Options and Insist on Objective Criteria</h1>
+  <p class="subtitle">The third and fourth points of principled negotiation are about what to put on the table and how to choose between the choices. Invent many options before you judge any of them, then decide by fair standards and not by pressure. This lesson explains both, with a board to practise on. It is built from public summaries, not the book's text.</p>
+
+  <div class="toc" data-testid="gty3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Why good options are hard to find</a></li>
+      <li><a href="#sec2">Invent first, decide later</a></li>
+      <li><a href="#sec3">Differences that dovetail</a></li>
+      <li><a href="#sec4">Objective criteria and fair procedures</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Why good options are hard to find</h2>
+  <p class="lead">An <b>option</b> is one possible way of settling the matter. Most negotiators come to the table with one, their position, and spend the talks defending it. The sources name four obstacles that keep people from inventing more ([[p. 7]]):</p>
+  <div class="gty3-four" data-testid="gty3-obstacles">
+    <div class="gty3-tile"><b>Premature judgment</b>A critical voice that pounces on every new idea kills imagination before it starts.</div>
+    <div class="gty3-tile"><b>The single answer</b>People see the job as narrowing the gap between two positions, not widening the choices.</div>
+    <div class="gty3-tile"><b>The fixed pie</b>The assumption that what one side gains, the other must lose.</div>
+    <div class="gty3-tile"><b>"Their problem is their problem"</b>Forgetting that a deal also has to appeal to the other side, or it will not happen.</div>
+  </div>
+  <p>The fixed pie is the idea behind positional bargaining, and the authors' counter is to expand the pie before dividing it ([[p. 7]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> Invent first, decide later</h2>
+  <p class="lead">The remedy for the first obstacle is to separate the act of <b>inventing</b> options from the act of <b>judging</b> them. Agree ground rules before a brainstorm, including that nobody criticises ideas while they are being produced. Make many ideas, and only then evaluate ([[p. 7]]).</p>
+  <p>Try it on an invented scope dispute, not from the book. The client wants a reporting dashboard added mid-project, and the agency says it is out of scope. In the first phase, add ideas, however rough. Judging is locked. In the second phase, pick the standards you would apply and see which options survive. The ratings are my own illustration.</p>
+  <div class="gty3-stage" data-testid="gty3-board">
+    <div class="gty3-opts" role="group" aria-label="Phase">
+      <button class="gty3-opt" type="button" id="gty3-ph0" aria-pressed="true" data-testid="gty3-phase-invent">Phase 1: invent</button>
+      <button class="gty3-opt" type="button" id="gty3-ph1" aria-pressed="false" data-testid="gty3-phase-decide">Phase 2: decide</button>
+    </div>
+    <div id="gty3-addrow">
+      <label class="gty3-ctl">Add an option of your own
+        <input class="gty3-in" id="gty3-new" type="text" maxlength="80" placeholder="For example: a spreadsheet export instead of a dashboard" data-testid="gty3-board-input"></label>
+      <div class="gty3-opts"><button class="gty3-opt" type="button" id="gty3-add" data-testid="gty3-board-add">Add option</button></div>
+    </div>
+    <div id="gty3-crit" hidden>
+      <div class="gty3-opts" role="group" aria-label="Criteria">
+        <button class="gty3-opt" type="button" data-c="date" aria-pressed="false" data-testid="gty3-crit-date">Keeps the launch date</button>
+        <button class="gty3-opt" type="button" data-c="rate" aria-pressed="false" data-testid="gty3-crit-rate">Priced from the signed rate card</button>
+        <button class="gty3-opt" type="button" data-c="appr" aria-pressed="false" data-testid="gty3-crit-approval">Needs no new client approval</button>
+      </div>
+    </div>
+    <div id="gty3-list" class="gty3-list" data-testid="gty3-board-list"></div>
+    <div class="gty3-panel" id="gty3-board-out" aria-live="polite" data-testid="gty3-board-out"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Differences that dovetail</h2>
+  <p class="lead">Differences between the two sides are usually seen as a problem. The sources treat them as raw material. If something costs you little and is worth a lot to the other side, trading it is cheap. <b>Dovetailing</b> means looking for items that are low cost to you and high value to them, and the reverse ([[p. 7]]).</p>
+  <p>Harvard's job-offer example shows the idea: vacation days traded for base pay, a signing bonus, or a salary review tied to milestones ([[p. 7]]). Another trick is to offer two or three options that are all acceptable to you, ask which they prefer, and improve it round by round, with nobody yet committed ([[p. 7]]). Build a trade below. Costs and values are 1 to 3 and are my own illustration.</p>
+  <div class="gty3-stage" data-testid="gty3-trade">
+    <div class="gty3-two">
+      <div><b>The agency could give</b><div id="gty3-ag" class="gty3-list"></div></div>
+      <div><b>The client could give</b><div id="gty3-cl" class="gty3-list"></div></div>
+    </div>
+    <div class="gty3-panel" id="gty3-trade-out" aria-live="polite" data-testid="gty3-trade-out"></div>
+  </div>
+  <p>One more point: shape the offer so that saying yes is easy for the other side. Think about who decides, and what they will have to explain to someone else ([[p. 7]]).</p>
+
+  <h2 id="sec4"><span class="num">4</span> Objective criteria and fair procedures</h2>
+  <p class="lead">Sometimes interests genuinely conflict, and no clever option removes the conflict. The authors' answer is to decide by <b>objective criteria</b>: standards independent of either side's will, which are legitimate and practical. Examples are market value, industry benchmarks, expert opinion, legal standards and precedent. One test is whether both sides would accept being bound by the standard ([[p. 8]]).</p>
+  <p>When you cannot agree on a standard, a <b>fair procedure</b> can stand in. The sources give the cake rule: one child cuts and the other chooses ([[p. 8]]). Three habits for using criteria in conversation ([[p. 8]]):</p>
+  <ul>
+    <li>Treat each issue as a joint search for a fair standard, and agree on the standard before arguing about the particular figure. If they open with a number, ask for the reasoning behind it.</li>
+    <li>Reason, and be open to reason. A principled negotiator can be persuaded by a better standard.</li>
+    <li>Never yield to pressure, only to principle. Be open to reason but closed to threats.</li>
+  </ul>
+  <p>Which of these would count as objective? (The lines are my own practice cases.)</p>
+  <div class="gty3-stage" data-testid="gty3-quiz">
+    <div id="gty3-q"></div>
+    <div class="gty3-panel" id="gty3-q-out" aria-live="polite" data-testid="gty3-quiz-out">Choose an answer for each line.</div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Four obstacles block options: premature judgment, hunting for one answer, the fixed pie, and ignoring the other side's problem.</li>
+    <li>Invent first, judge later, and agree the ground rules for a brainstorm beforehand.</li>
+    <li>Look for trades that are cheap for you and valuable to them.</li>
+    <li>Decide by standards that neither side controls, and yield to principle, not pressure.</li>
+  </ul>
+  <details class="gty3-solid" data-testid="gty3-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries, author talks and commentary, not from the book's text. Quotations and page numbers should be checked against the book. The scope dispute, the ratings and the practice lines are my own illustrations. The page references above point to this module's study text, not to the book.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text for this module, Part 3, in the reading tab: [[pp. 7-8]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.beyondintractability.org/bksum/fisher-getting" target="_blank" rel="noopener">Beyond Intractability summary</a> &middot; <a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/" target="_blank" rel="noopener">Harvard PON on principled negotiation</a> &middot; <a href="https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes" target="_blank" rel="noopener">Harvard PON: six guidelines</a>.</p>
+
+<script>
+(function(){
+  var O = [
+    ["Swap it for an item of equal size", {date:1, rate:1, appr:1}],
+    ["Phase it into a second release", {date:1, rate:1, appr:1}],
+    ["Ship a smaller version now", {date:1, rate:1, appr:0}],
+    ["Extend the launch date", {date:0, rate:1, appr:1}],
+    ["Add budget for the extra work", {date:1, rate:1, appr:0}],
+    ["Add a contractor to the team", {date:1, rate:0, appr:0}],
+    ["The agency absorbs it for free", {date:1, rate:0, appr:1}],
+    ["Defer it to a checkpoint in four weeks", {date:1, rate:1, appr:1}]
+  ];
+  var phase = 0, crit = {date:false, rate:false, appr:false}, list = document.getElementById("gty3-list"), out = document.getElementById("gty3-board-out");
+  var names = {date:"keeps the launch date", rate:"uses the signed rate card", appr:"needs no new approval"};
+  function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function drawB(){
+    var h = "", passN = 0, act = Object.keys(crit).filter(function(k){ return crit[k]; });
+    O.forEach(function(o, i){
+      var cls = "gty3-item", tag = "";
+      if(phase === 1 && act.length){
+        if(!o[1]){ cls += " pass"; tag = "unrated"; passN++; }
+        else if(act.every(function(k){ return o[1][k]; })){ cls += " pass"; tag = "passes"; passN++; }
+        else { cls += " fail"; tag = "fails"; }
+      }
+      h += "<div class='" + cls + "' data-testid='gty3-option-" + i + "'><span>" + esc(o[0]) + "</span><span>" + tag + "</span></div>";
+    });
+    list.innerHTML = h;
+    document.getElementById("gty3-addrow").hidden = phase === 1;
+    document.getElementById("gty3-crit").hidden = phase === 0;
+    document.getElementById("gty3-ph0").setAttribute("aria-pressed", String(phase === 0));
+    document.getElementById("gty3-ph1").setAttribute("aria-pressed", String(phase === 1));
+    if(phase === 0) out.innerHTML = "<p>Judging is locked. " + O.length + " options so far. Keep adding, including the ones that seem silly: a poor idea often has a usable part.</p>";
+    else if(!act.length) out.innerHTML = "<p>Choose one or more standards. The ratings are illustrative, and options you added are marked unrated.</p>";
+    else out.innerHTML = "<p>Standards chosen: " + act.map(function(k){ return names[k]; }).join(", ") + ". <b>" + passN + " of " + O.length + "</b> options remain.</p>";
+  }
+  document.getElementById("gty3-ph0").addEventListener("click", function(){ phase = 0; drawB(); });
+  document.getElementById("gty3-ph1").addEventListener("click", function(){ phase = 1; drawB(); });
+  function addO(){
+    var inp = document.getElementById("gty3-new"), v = inp.value.trim();
+    if(v){ O.push([v, null]); inp.value = ""; drawB(); }
+    inp.focus();
+  }
+  document.getElementById("gty3-add").addEventListener("click", addO);
+  document.getElementById("gty3-new").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); addO(); } });
+  document.querySelectorAll("[data-c]").forEach(function(b){ b.addEventListener("click", function(){
+    crit[b.dataset.c] = !crit[b.dataset.c]; b.setAttribute("aria-pressed", String(crit[b.dataset.c])); drawB();
+  }); });
+  drawB();
+
+  var T = [
+    ["ag", "Ship the campaign pages first", 1, 3],
+    ["ag", "A 30-minute demo every week", 1, 2],
+    ["ag", "Rebuild the whole navigation now", 3, 1],
+    ["cl", "Send all content by the first of the month", 1, 3],
+    ["cl", "Name one person who can approve changes", 1, 3],
+    ["cl", "Move the launch to a quieter week", 3, 2]
+  ];
+  var pick = {};
+  function drawT(){
+    ["ag", "cl"].forEach(function(s){
+      var h = "";
+      T.forEach(function(t, i){
+        if(t[0] !== s) return;
+        var dove = t[2] <= 1 && t[3] >= 3;
+        h += "<div class='gty3-item" + (pick[i] ? " pass" : "") + "'><span>" + t[1] + "<br><small>cost to giver " + t[2] + ", value to receiver " + t[3] + (dove ? " (dovetails)" : "") + "</small></span><button type='button' class='gty3-opt sm' data-t='" + i + "' aria-pressed='" + (!!pick[i]) + "' data-testid='gty3-trade-item-" + i + "'>" + (pick[i] ? "Remove" : "Add") + "</button></div>";
+      });
+      document.getElementById("gty3-" + s).innerHTML = h;
+    });
+    var cA = 0, vC = 0, cC = 0, vA = 0, n = 0;
+    T.forEach(function(t, i){ if(!pick[i]) return; n++; if(t[0] === "ag"){ cA += t[2]; vC += t[3]; } else { cC += t[2]; vA += t[3]; } });
+    var o = document.getElementById("gty3-trade-out");
+    if(!n) o.innerHTML = "Add items to build a package.";
+    else {
+      var msg = (vC > cA && vA > cC) ? "Both sides receive more value than they give up. That is what dovetailing aims for." : "At least one side gives up as much as it gets, so look for a cheaper item to give or a more valuable one to ask for.";
+      o.innerHTML = "<p>Agency: gives cost " + cA + ", receives value " + vA + ". Client: gives cost " + cC + ", receives value " + vC + ".</p><p>" + msg + "</p>";
+    }
+    document.querySelectorAll("[data-t]").forEach(function(b){ b.addEventListener("click", function(){ pick[b.dataset.t] = !pick[b.dataset.t]; drawT(); }); });
+  }
+  drawT();
+
+  var Q = [
+    ["Whatever I personally think is fair.", 0, "Not objective: it depends on one side's will."],
+    ["The rate card both sides signed in the contract.", 1, "Objective: independent of today's argument and agreed in advance."],
+    ["A published benchmark for the effort of comparable projects.", 1, "Objective: outside both sides, and each can check it."],
+    ["What my director says it should cost.", 0, "Not objective: it is one side's say-so, though it may be a fair opening for that side."],
+    ["Heads or tails on the disputed item, agreed in advance.", 1, "A fair procedure: it is not a standard, but both sides can accept it as fair."]
+  ];
+  var h = "";
+  Q.forEach(function(q, i){
+    h += "<div class='gty3-q1'><p>" + q[0] + "</p><div class='gty3-opts' role='group' aria-label='Line " + (i + 1) + "'>";
+    ["Not objective", "Objective or fair procedure"].forEach(function(nm, j){ h += "<button type='button' class='gty3-opt' data-q='" + i + "' data-a='" + j + "' aria-pressed='false' data-testid='gty3-quiz-" + (i + 1) + "-" + (j ? "objective" : "not") + "'>" + nm + "</button>"; });
+    h += "</div></div>";
+  });
+  document.getElementById("gty3-q").innerHTML = h;
+  document.querySelectorAll("[data-q]").forEach(function(b){ b.addEventListener("click", function(){
+    var i = +b.dataset.q, a = +b.dataset.a;
+    document.querySelectorAll("[data-q='" + i + "']").forEach(function(x){ x.setAttribute("aria-pressed", String(+x.dataset.a === a)); });
+    document.getElementById("gty3-q-out").innerHTML = "<p><b>Line " + (i + 1) + ": " + (a === Q[i][1] ? "right." : "not quite.") + "</b> " + Q[i][2] + "</p>";
+  }); });
+})();
+</script>
+
+  <footer>Invent Options and Insist on Objective Criteria &middot; The Getting to Yes module &middot; part of your Study Hub</footer>
+</div>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

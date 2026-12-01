@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate the People from the Problem, Focus on Interests</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .gty2-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .gty2-stage div{min-width:0;}
+  .gty2-opts{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px;}
+  .gty2-opt{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .gty2-opt:hover{border-color:var(--cobalt);}
+  .gty2-opt[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .gty2-opt:disabled{opacity:.55; cursor:not-allowed;}
+  .gty2-opt:focus-visible,.gty2-in:focus-visible,.gty2-rng:focus-visible,.gty2-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .gty2-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); font-family:var(--font-ui); font-size:.92rem; color:var(--ink); overflow-wrap:anywhere;}
+  .gty2-panel p{margin:0 0 8px; max-width:none;} .gty2-panel p:last-child{margin-bottom:0;}
+  .gty2-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.gty2-two{grid-template-columns:minmax(0,1fr);}}
+  .gty2-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;} @media(max-width:700px){.gty2-three{grid-template-columns:minmax(0,1fr);}}
+  .gty2-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .gty2-tile b{display:block; margin-bottom:3px;}
+  .gty2-terms{margin:12px 0; padding:0; display:grid; gap:6px; max-width:none;}
+  .gty2-terms div{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.9rem;}
+  .gty2-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0;}
+  .gty2-ctl{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:800; color:var(--ink-mute); margin:8px 0;}
+  .gty2-rng{width:100%; accent-color:var(--cobalt);}
+  .gty2-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .gty2-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font-family:var(--font-ui); font-size:.92rem;}
+  .gty2-big{font-family:var(--font-ui); font-size:1.5rem; font-weight:800; color:var(--ink); line-height:1.2;}
+  .gty2-good{border-left:6px solid var(--good);} .gty2-bad{border-left:6px solid var(--bad);} .gty2-warn{border-left:6px solid var(--warn);}
+  .gty2-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .gty2-meter i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .25s;}
+  details.gty2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.gty2-solid summary{cursor:pointer; font-weight:800;}
+  details.gty2-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+
+  .gty2-tile{font-weight:600;}
+  .gty2-q1{border-top:1px solid var(--line); padding:10px 0;} .gty2-q1:first-child{border-top:0;}
+  .gty2-q1 p{margin:0 0 6px; font:700 .92rem var(--font-ui); color:var(--ink); max-width:none;}
+  .gty2-step{border-left:4px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; margin:6px 0;}
+  .gty2-step.int{border-left-color:var(--forest); background:var(--forest-soft);}
+  .gty2-step.pos{border-left-color:var(--vermil); background:var(--vermil-soft);}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Separate the People from the Problem, Focus on Interests</h1>
+  <p class="subtitle">The second and third chapters of Getting to Yes give the first two of the four points. Deal with the human side of a negotiation directly, and look for the needs behind what people demand. This lesson explains both and lets you practise. It is built from public summaries, not the book's text.</p>
+
+  <div class="toc" data-testid="gty2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Why people need separating from the problem</a></li>
+      <li><a href="#sec2">Positions and interests</a></li>
+      <li><a href="#sec3">How to find the interests</a></li>
+      <li><a href="#sec4">Several interests, shared interests, and practice</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Why people need separating from the problem</h2>
+  <p class="lead">Negotiators are people first. The person across the table has feelings, values and a different background, and these shape the talks whether or not you notice them ([[p. 5]]). The advice is to deal with the human side directly and separately from the substance, so that annoyance with the relationship does not leak into the terms, and a hard issue does not wreck the relationship. The sources sort these human difficulties into three: perception, emotion and communication ([[p. 5]]).</p>
+  <div class="gty2-three" data-testid="gty2-three">
+    <div class="gty2-tile"><b>Perception</b>How each side sees the situation. Seeing it as the other side sees it is called one of the most useful skills a negotiator has. Understanding their view is not agreeing with it.</div>
+    <div class="gty2-tile"><b>Emotion</b>Feelings run high in real disputes. Acknowledge them, even unreasonable ones, and do not answer in kind. A sincere apology can be worth more than a concession.</div>
+    <div class="gty2-tile"><b>Communication</b>Listen actively and say back what you heard. Speak about your own concerns instead of accusing. Blame tends to provoke defensiveness.</div>
+  </div>
+  <p>Here is an invented example of perception, not from the book. A client keeps adding pages to a website. Choose whose view you are looking at.</p>
+  <div class="gty2-stage" data-testid="gty2-perception">
+    <div class="gty2-opts" role="group" aria-label="Point of view">
+      <button class="gty2-opt" type="button" data-v="0" aria-pressed="true" data-testid="gty2-view-agency">The agency sees</button>
+      <button class="gty2-opt" type="button" data-v="1" aria-pressed="false" data-testid="gty2-view-client">The client sees</button>
+    </div>
+    <div class="gty2-panel" id="gty2-view-out" aria-live="polite" data-testid="gty2-view-out"></div>
+  </div>
+  <p>Nothing was checked. Each side holds a story, and each story feels true. The remedy the sources suggest is simple: explore perceptions openly, without blame, and avoid assuming the worst about the other side's motives ([[p. 5]]). A quick test of my own: before you reply to a hard message, finish the sentence "What I hear you needing is..." If you cannot, you have not listened yet.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Positions and interests</h2>
+  <p class="lead">A <b>position</b> is what someone has decided to ask for. Their <b>interests</b> are the needs, desires, concerns and fears that led them to decide it ([[p. 5]]).</p>
+  <p>The authors argue that the real problem in a negotiation lies in the clash of interests, not of positions. Two points follow. For any interest there are usually several positions that would satisfy it. And behind opposed positions there are often more shared and compatible interests than conflicting ones ([[p. 5]]).</p>
+  <p>Harvard's illustration: one sibling wants to book a restaurant for their parents' anniversary and the other wants to host at home. Asking why reveals that one lacks time to prepare and the other worries about the cost. They choose an affordable restaurant ([[p. 5]]). The best-known case in the book is Egypt and Israel over the Sinai, before the 1978 Camp David Accords. Each held a position about territory. Israel's interest was security and Egypt's was sovereignty, and a plan that served both interests, not the map, led to the 1979 peace treaty ([[p. 6]]).</p>
+  <p>A third story is told in many negotiation classes: two people each demand an orange. They split it, but one wanted the peel for baking and the other the juice. I include it as a teaching story and not as the book's own example. Its origin is often credited to the management thinker Mary Parker Follett, which I have not verified ([[p. 6]]).</p>
+
+  <h2 id="sec3"><span class="num">3</span> How to find the interests</h2>
+  <p class="lead">Positions are easy to hear. Interests often go unspoken, and the other side may not even have put them into words. The outline of the book gives three moves ([[p. 6]]):</p>
+  <ul>
+    <li><b>Ask why.</b> Ask why they hold the position, and make clear you want to understand their needs, not demand a justification.</li>
+    <li><b>Ask why not.</b> Work out which decision you think they see you asking for, then ask why they have not made it. What interests of theirs stand in the way?</li>
+    <li><b>Make a list.</b> Write down interests for each side as they occur to you, rank them, and revise as you learn.</li>
+  </ul>
+  <p>Try asking why. Pick a demand from an invented project, and press the button to peel it back. The scenarios are my own examples.</p>
+  <div class="gty2-stage" data-testid="gty2-finder">
+    <div class="gty2-opts" role="group" aria-label="Demand">
+      <button class="gty2-opt" type="button" data-d="0" aria-pressed="true" data-testid="gty2-demand-feature">Client: add the booking feature at no cost</button>
+      <button class="gty2-opt" type="button" data-d="1" aria-pressed="false" data-testid="gty2-demand-budget">Client: cut the estimate by 20 percent</button>
+      <button class="gty2-opt" type="button" data-d="2" aria-pressed="false" data-testid="gty2-demand-change">Agency: no change without a change order</button>
+    </div>
+    <div class="gty2-panel" id="gty2-finder-out" aria-live="polite" data-testid="gty2-finder-out"></div>
+    <div class="gty2-opts">
+      <button class="gty2-opt" type="button" id="gty2-why" data-testid="gty2-finder-why">Ask why</button>
+      <button class="gty2-opt" type="button" id="gty2-whynot" data-testid="gty2-finder-whynot">Ask why not</button>
+      <button class="gty2-opt" type="button" id="gty2-fr" data-testid="gty2-finder-reset">Start over</button>
+    </div>
+  </div>
+  <p>Notice that the interests you find are rarely the same as the demand. That is the point: once you see them, more than one solution comes into view.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Several interests, shared interests, and practice</h2>
+  <p class="lead">Each side usually has several interests, and they are not all equal, which is why the outline asks you to rank them ([[p. 6]]). The sources point to basic needs such as security and economic well-being as a place to look, and advise keeping the talk forward-looking, about what to do next more than who was to blame ([[p. 6]]).</p>
+  <p>Two more habits. First, explain your own interests so the other side has material to work with, and acknowledge theirs first, since people listen better once they feel understood ([[p. 6]]). Second, look for interests you share. The outline says shared interests lie hidden in most negotiations, but they are opportunities, not gifts: you have to name one and phrase it as a shared goal ([[p. 7]]).</p>
+  <p>Practise telling the two apart. Is each statement a position or an interest? (The lines are my own.)</p>
+  <div class="gty2-stage" data-testid="gty2-sort">
+    <div id="gty2-sort-list"></div>
+    <div class="gty2-panel" id="gty2-sort-out" aria-live="polite" data-testid="gty2-sort-out">Choose an answer for each line.</div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Treat perception, emotion and communication as problems of their own, and handle them separately from the issue.</li>
+    <li>Understanding how the other side sees things does not mean agreeing.</li>
+    <li>A position is what someone wants. Interests are the reasons behind it.</li>
+    <li>Ask why and why not, and write down interests for both sides.</li>
+    <li>Behind opposed positions there are often shared and compatible interests.</li>
+  </ul>
+  <details class="gty2-solid" data-testid="gty2-solid">
+    <summary>How solid is this?</summary>
+    <p>This lesson is built from public summaries, author talks and commentary, not from the book's text. Quotations and page numbers should be checked against the book. The agency scenarios and practice lines are my own invented examples, and the orange story's origin is unverified. The page references above point to this module's study text, not to the book.</p>
+  </details>
+  <p class="src"><b>Study text.</b> Compiled study text for this module, Part 2, in the reading tab: [[pp. 5-6]].</p>
+  <p class="src"><b>Outside.</b> <a href="https://www.pon.harvard.edu/uncategorized/six-guidelines-for-getting-to-yes" target="_blank" rel="noopener">Harvard PON: six guidelines</a> &middot; <a href="https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/" target="_blank" rel="noopener">Harvard PON on principled negotiation</a> &middot; <a href="https://www.beyondintractability.org/bksum/fisher-getting" target="_blank" rel="noopener">Beyond Intractability summary</a> &middot; <a href="https://en.wikipedia.org/wiki/Getting_to_Yes" target="_blank" rel="noopener">Wikipedia: Getting to Yes</a>.</p>
+
+<script>
+(function(){
+  var V = [
+    "The client keeps adding pages. That looks like poor planning, or a client who does not value our estimate. Each page is more work than the contract allowed for, and we feel our time is being taken for granted.",
+    "Each page was asked for by a department head. We cannot say no to them, and we told the agency about each one as soon as we heard. We do not understand why every small page now sounds like a problem."
+  ];
+  function showV(i){
+    document.getElementById("gty2-view-out").innerHTML = "<p>" + V[i] + "</p><p class='gty2-note'>An invented example. Neither reading has been checked with the other side.</p>";
+    document.querySelectorAll("[data-v]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.v === i)); });
+  }
+  document.querySelectorAll("[data-v]").forEach(function(b){ b.addEventListener("click", function(){ showV(+b.dataset.v); }); });
+  showV(0);
+
+  var D = [
+    {pos:"Add the booking feature at no extra cost.", whys:["It was promised to the sponsor's director for a launch event.","The director will judge the project by that event, and the sponsor's budget is already being questioned."], whynot:"The agency has not said yes because the feature was never estimated and would push other work out.", ints:["Look competent in front of leadership","Keep the budget predictable","Have something that works on the event date","Not necessarily this exact feature"]},
+    {pos:"Cut the estimate by 20 percent.", whys:["The budget that was approved is fixed at that figure.","Anything above it needs a new approval, which would take two months and miss the launch."], whynot:"The agency has not agreed because its estimate was built from the work, so a cut means removing work or taking a loss.", ints:["Stay inside the approved budget","Avoid a new approval cycle","Hit the launch date","Be confident they are paying a fair price"]},
+    {pos:"No change without a formal change order.", whys:["On the last project, small unpaid extras added up and wore down the margin.","The team ended up working late to absorb the extras, and the project was no longer profitable."], whynot:"The client has not agreed because a change order feels bureaucratic and suggests mistrust.", ints:["Keep the project profitable","Keep the team from being overloaded","Have a clear and fair process","Keep the client relationship warm"]}
+  ];
+  var di = 0, ds = 0, wn = null;
+  var out = document.getElementById("gty2-finder-out");
+  function drawD(){
+    var d = D[di], h = "<div class='gty2-step pos'><b>Position:</b> " + d.pos + "</div>";
+    for(var i = 0; i < ds; i++) h += "<div class='gty2-step'><b>Why " + (i + 1) + ":</b> " + d.whys[i] + "</div>";
+    if(wn) h += "<div class='gty2-step'><b>Why not:</b> " + d.whynot + "</div>";
+    if(ds >= d.whys.length){
+      h += "<div class='gty2-step int'><b>Interests found:</b><ul style='margin:4px 0 0; padding-left:18px'>" + d.ints.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+    }
+    out.innerHTML = h;
+    document.getElementById("gty2-why").disabled = ds >= d.whys.length;
+    document.getElementById("gty2-whynot").disabled = !!wn;
+    document.querySelectorAll("[data-d]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.d === di)); });
+  }
+  document.querySelectorAll("[data-d]").forEach(function(b){ b.addEventListener("click", function(){ di = +b.dataset.d; ds = 0; wn = null; drawD(); }); });
+  document.getElementById("gty2-why").addEventListener("click", function(){ ds++; drawD(); });
+  document.getElementById("gty2-whynot").addEventListener("click", function(){ wn = true; drawD(); });
+  document.getElementById("gty2-fr").addEventListener("click", function(){ ds = 0; wn = null; drawD(); });
+  drawD();
+
+  var Q = [
+    ["We need it done by the 14th.", 0, "A position: a specific demand. The interest is whatever the 14th protects."],
+    ["The launch event is on the 20th and we cannot launch late in front of the board.", 1, "An interest: it explains the need behind the date."],
+    ["Our team cannot take on extra work without it being tracked and paid.", 1, "An interest: protecting the team and the margin."],
+    ["Drop the price to 30,000.", 0, "A position: a number with no reason attached."],
+    ["Our budget was approved at 30,000 and a new approval takes two months.", 1, "An interest, and a fact you can work with."]
+  ];
+  var h = "";
+  Q.forEach(function(q, i){
+    h += "<div class='gty2-q1'><p>" + q[0] + "</p><div class='gty2-opts' role='group' aria-label='Line " + (i + 1) + "'>";
+    ["Position", "Interest"].forEach(function(nm, j){ h += "<button type='button' class='gty2-opt' data-q='" + i + "' data-a='" + j + "' aria-pressed='false' data-testid='gty2-sort-" + (i + 1) + "-" + nm.toLowerCase() + "'>" + nm + "</button>"; });
+    h += "</div></div>";
+  });
+  document.getElementById("gty2-sort-list").innerHTML = h;
+  document.querySelectorAll("[data-q]").forEach(function(b){ b.addEventListener("click", function(){
+    var i = +b.dataset.q, a = +b.dataset.a;
+    document.querySelectorAll("[data-q='" + i + "']").forEach(function(x){ x.setAttribute("aria-pressed", String(+x.dataset.a === a)); });
+    document.getElementById("gty2-sort-out").innerHTML = "<p><b>Line " + (i + 1) + ": " + (a === Q[i][1] ? "right." : "not quite.") + "</b> " + Q[i][2] + "</p>";
+  }); });
+})();
+</script>
+
+  <footer>Separate the People from the Problem, Focus on Interests &middot; The Getting to Yes module &middot; part of your Study Hub</footer>
+</div>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
