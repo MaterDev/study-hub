@@ -9,7 +9,8 @@
 // Files: .hub-data/annotations.json and study-data/study-data.json. Stop the server first (or it will overwrite
 // .hub-data on its next save); a server restart also re-applies shared/path-remap.json by itself.
 // Where an old and a new key both exist their annotations are merged by id.
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
+const M = createRequire(import.meta.url)("../shared/study-merge.js");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2), apply = args.includes("--apply"), pos = args.filter(a => !a.startsWith("--"));
 let rules;
@@ -35,5 +36,5 @@ for (const [file, get, set] of [
   const f = path.join(root, file); let d; try { d = JSON.parse(fs.readFileSync(f, "utf8")); } catch (_) { console.log(file + ": not present, skipped"); continue; }
   const { out, moved } = remap(get(d));
   console.log(`${file}: ${moved} annotation(s) under remapped keys${apply ? "" : " (dry run, add --apply to write)"}`);
-  if (apply && moved) { set(d, out); fs.writeFileSync(f, JSON.stringify(d, null, 2) + (file.startsWith("study-data") ? "\n" : "")); }
+  if (apply && moved) { set(d, out); fs.writeFileSync(f, file.startsWith("study-data") && d.schema === "study-hub-data/2" ? M.format(d) : JSON.stringify(d, null, 2) + (file.startsWith("study-data") ? "\n" : "")); }
 }

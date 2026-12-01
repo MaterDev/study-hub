@@ -6,12 +6,17 @@
 (function(){
   var LS = "hub-notes-v1";
   var COLORS = {yellow:"rgba(255,214,10,.45)", green:"rgba(70,200,110,.40)", blue:"rgba(90,160,255,.40)", pink:"rgba(255,110,170,.40)"};
+  var LS_T = "hub-tombstones-v1", lastSig = {};
   var store = {items:{}}, roots = [], listeners = [], docsSeen = [], frameDoc = null, bar, pop, pending = null, popAnn = null;
 
   /* ---------- storage ---------- */
   function mirror(){ try{ localStorage.setItem(LS, JSON.stringify(store.items)); }catch(e){} }
+  /* every change to a highlight is stamped "updated", so two machines can tell which copy is newer (shared/study-merge.js) */
+  function sig(a){ var c = {}; Object.keys(a).forEach(function(k){ if(k !== "updated" && k !== "display") c[k] = a[k]; }); return JSON.stringify(c); }
+  function stamp(doc){ var now = new Date().toISOString(); (store.items[doc]||[]).forEach(function(a){ var s = sig(a); if(lastSig[a.id] !== s){ a.updated = now; lastSig[a.id] = s; } }); }
+  function tombstone(id, doc){ try{ var t = JSON.parse(localStorage.getItem(LS_T)) || {}; t[id] = {doc:doc, deletedAt:new Date().toISOString()}; localStorage.setItem(LS_T, JSON.stringify(t)); }catch(e){} }
   function persist(doc){
-    mirror();
+    stamp(doc); mirror();
     try{ fetch("/__hub/api/annotations", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({doc:doc, items:store.items[doc]||[]})}).catch(function(){}); }catch(e){}
     emit();
   }
@@ -29,7 +34,7 @@
     return changed ? out : items;
   }
   var ready = Promise.all([fetch("/__hub/api/annotations").then(function(r){ return r.json(); }).then(function(j){ return j.items || {}; }).catch(function(){ try{ return JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){ return {}; } }), remapRules])
-    .then(function(v){ store.items = remapStore(v[0], v[1]); mirror(); });
+    .then(function(v){ store.items = remapStore(v[0], v[1]); Object.keys(store.items).forEach(function(d){ store.items[d].forEach(function(a){ lastSig[a.id] = sig(a); }); }); mirror(); });
   function emit(){ listeners.forEach(function(f){ try{ f(); }catch(e){} }); }
   function list(doc){ return (store.items[doc]||[]).slice(); }
   function find(id){ for(var d in store.items){ var a = store.items[d].filter(function(x){ return x.id===id; })[0]; if(a) return {doc:d, ann:a}; } return null; }
@@ -170,9 +175,11 @@
     document.body.appendChild(pop); pop.addEventListener("mouseenter", function(){ clearTimeout(hoverT); }); pop.addEventListener("mouseleave", function(){ if(!pinned){ clearTimeout(hoverT); hoverT = setTimeout(function(){ if(!pinned) closePop(); }, 280); } });
     document.addEventListener("mousedown", function(e){ if(!pop.hidden && !pop.contains(e.target)) closePop(); });
     document.addEventListener("keydown", docKey);
-    menuInit();
+    menuInit(); askInit();
   }
   function docKey(e){
+    if(e.altKey && e.shiftKey && !e.metaKey && !e.ctrlKey && e.code === "KeyA"){ var td = e.target && e.target.ownerDocument || document; e.preventDefault(); askFromKeyboard(td); return; }
+    if(e.key === "Escape" && askEl && !askEl.hidden){ closeAsk(); return; }
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target; if(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if(e.key==="Escape"){ if(!pop.hidden) closePop(); return; }
@@ -205,7 +212,7 @@
     if(menuCtx.editable){
       h += item("cut","Cut") + item("copy","Copy") + item("paste","Paste") + item("all","Select all");
     } else {
-      if(has) h += item("copy","Copy"); h += item("all","Select all");
+      if(has){ h += item("copy","Copy") + item("ask","Ask Claude about this",'<kbd>\u2325\u21E7A</kbd>'); } h += item("all","Select all");
       if(has && !ann){ h += '<div class="cm-sep"></div><div class="cm-l">Highlight</div>' + sws() + item("note","Highlight and add note"); }
       if(ann){ h += '<div class="cm-sep"></div>' + item("editnote", ann.ann.note ? "Edit note" : "Add note") + '<div class="cm-l">Colour</div>' + sws() + item("unhl","Remove highlight"); }
     }
@@ -230,6 +237,7 @@
       if(a==="copy" || a==="cut"){ var tx = x.text || (d.getSelection() && d.getSelection().toString()) || "";
         try{ navigator.clipboard.writeText(tx); }catch(e){ try{ d.execCommand("copy"); }catch(_){} }
         if(a==="cut"){ try{ d.execCommand("delete"); }catch(e){} } }
+      else if(a==="ask"){ openAsk(x); }
       else if(a==="paste"){ navigator.clipboard.readText().then(function(t){ try{ x.target.focus(); d.execCommand("insertText", false, t); }catch(e){} }).catch(function(){}); }
       else if(a==="all"){ try{ if(x.editable) d.execCommand("selectAll"); else d.getSelection().selectAllChildren(x.entry.page!=null ? x.entry.root : d.body); }catch(e){} }
       else if(a==="note"){ var an = x.range && makeHighlight(x.entry, x.range, pen.color); if(an){ setTimeout(function(){ var m = x.entry.root.querySelector('mark[data-hl="'+an.id+'"]'); if(m){ pinned = true; openPop(an.id, shellRect(m.getBoundingClientRect(), d)); editing = true; renderPop(); } }, 60); } }
@@ -268,7 +276,7 @@
     }
     doc.addEventListener("contextmenu", function(ev){ if(ev.shiftKey) return; if(openMenu(doc, ev)) ev.preventDefault(); });
     if(doc !== document){
-      doc.addEventListener("mousedown", function(){ if(!pop.hidden) closePop(); closeMenu(); });
+      doc.addEventListener("mousedown", function(){ if(!pop.hidden) closePop(); closeMenu(); closeAsk(); });
       doc.addEventListener("keydown", docKey);
     }
     /* a note shows where it was taken: hovering its text previews it; clicking pins it open */
@@ -289,6 +297,161 @@
     });
   }
   function uid(){ return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+  /* ---------- Ask Claude about a selection ----------
+     Right-click selected text (or press Alt+Shift+A) to get a small panel with a few intents and an optional question. Choosing one copies a ready-to-paste prompt:
+     the passage (trimmed if long), where it comes from (Band > Section > Module > Lesson from the manifests, the lesson file, or for a PDF the reading, page and file),
+     what is wanted, and a line asking for plain spoken sentences. If the clipboard is blocked the prompt is shown in a box to copy by hand.
+     The panel lives in the hub shell, so it works the same for lesson pages (inside the iframe) and for PDF readings. Esc closes it. */
+  var INTENTS = [
+    {k:"explain", label:"Explain simply", text:"Explain this passage simply, as if to someone smart who is new to the topic. Define each term the first time you use it, and give a plain example."},
+    {k:"example", label:"Give an example", text:"Give me one concrete, everyday example that shows how the idea in this passage works. Then say where the example stops matching the idea."},
+    {k:"quiz", label:"Quiz me", text:"Quiz me on this passage. Ask one question at a time and wait for my answer. After each answer, say what I got right and what to fix. Start with an easy question and build up."},
+    {k:"connect", label:"Connect to what I know", text:"Connect this passage to what I already know, and to the other ideas in this lesson. If you need it, first ask me one short question about my background with this topic, then link the idea to everyday software work."}
+  ];
+  var ASK_STYLE = "How to answer: I listen to answers with text to speech, so write for the ear. Use a few short headed sections with plain-word headings, full spoken sentences in short paragraphs, and no tables, arrows, emoji or other symbols. Give the answer first, then explain. Say any code in words unless I ask to see it.";
+  var askEl = null, askCtx = null, toastEl = null, toastT = null, ASK_MAX = 1500;
+  function escHtml(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function trimPassage(t){
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if(t.length <= ASK_MAX) return t;
+    return t.slice(0, 1000).replace(/\s+\S*$/, "") + " [... " + (t.length - 1300) + " characters left out ...] " + t.slice(-300).replace(/^\S*\s+/, "");
+  }
+  /* where a repo file sits in the hub: { path:[Band, Section, Module..., Lesson], title } */
+  function locateFile(file){
+    var secs = window.HUB_SECTIONS || [], found = null; if(!window.hubWalk) return null;
+    secs.forEach(function(sec){ if(found) return;
+      window.hubWalk(sec.children, function(n, anc){ if(found) return;
+        var base = function(f){ return f && String(f).split("?")[0]; };
+        if(base(n.file) === file) found = {sec:sec, anc:anc, node:n};
+        else (n.examples || []).forEach(function(ex){ if(!found && base(ex.file) === file) found = {sec:sec, anc:anc, node:n, ex:ex}; });
+      }); });
+    return found && crumbs(found);
+  }
+  function locateReading(id){
+    var out = null; if(!window.hubWalk) return null;
+    (window.HUB_SECTIONS || []).forEach(function(sec){ if(out) return;
+      (sec.readings || []).forEach(function(r){ if(!out && r.id === id) out = {sec:sec, anc:[], node:null, reading:r}; });
+      window.hubWalk(sec.children, function(n, anc){ if(out) return; (n.readings || []).forEach(function(r){ if(!out && r.id === id) out = {sec:sec, anc:anc, node:n, reading:r}; }); }); });
+    return out && Object.assign(crumbs(out), {reading:out.reading});
+  }
+  function crumbs(f){
+    var band = (window.HUB_BANDS || []).filter(function(b){ return b.id === f.sec.band; })[0], p = [];
+    if(band) p.push(band.title); p.push(f.sec.title);
+    f.anc.forEach(function(g){ p.push(g.title); }); if(f.node) p.push(f.node.title); if(f.ex) p.push(f.ex.title);
+    return {path:p, title:(f.ex || f.node || {}).title || ""};
+  }
+  function pageNote(r, pdf){
+    var m = (r && r.pageMap) || {}, s = "PDF page " + pdf;
+    if(m.offset && pdf - m.offset >= 1) s += " (printed page " + (pdf - m.offset) + ")";
+    return s;
+  }
+  function askPrompt(x, intentKey, question){
+    var L = [], doc = x.entry.doc, isReading = doc.indexOf("reading:") === 0, q = String(question || "").replace(/\s+/g, " ").trim();
+    var lessonFile = null, lessonTitle = "", lessonPath = null, rd = null;
+    if(isReading) rd = locateReading(doc.slice(8));
+    if(currentKey) lessonFile = currentKey.slice(7).split("?")[0]; else if(!isReading) lessonFile = doc.slice(7).split("?")[0];
+    if(lessonFile){ var lf = locateFile(lessonFile); if(lf){ lessonPath = lf.path; lessonTitle = lf.title; } if(!lessonTitle) lessonTitle = frameTitle(); }
+    L.push("I am studying in my Study Hub and I want your help with a passage I selected.", "", "Where it comes from");
+    var path = isReading && rd && !lessonPath ? rd.path : lessonPath;
+    if(path && path.length) L.push("Section path: " + path.join(" > "));
+    if(isReading){
+      L.push("Reading: " + ((rd && rd.reading.title) || doc.slice(8)));
+      if(x.entry.page != null) L.push("Page: " + pageNote(rd && rd.reading, x.entry.page));
+      if(rd && rd.reading.file) L.push("Reading file: " + rd.reading.file);
+      if(lessonFile) L.push("Open lesson: " + (lessonTitle || lessonFile) + " (file " + lessonFile + ")");
+    } else if(lessonFile){
+      if(lessonTitle) L.push("Lesson: " + lessonTitle);
+      L.push("Lesson file: " + lessonFile);
+    }
+    var it = INTENTS.filter(function(i){ return i.k === intentKey; })[0];
+    L.push("", "The passage I selected", "“" + trimPassage(x.text) + "”", "", "What I want", it ? it.text : "Answer my question about this passage.");
+    if(q) L.push("My question: " + q);
+    L.push("", ASK_STYLE);
+    return L.join("\n");
+  }
+  function copyText(text){
+    return new Promise(function(res){
+      function legacy(){ try{ var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); res(!!ok); }catch(e){ res(false); } }
+      try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ res(true); }, legacy); return; } }catch(e){}
+      legacy();
+    });
+  }
+  function toast(msg){
+    if(!toastEl){ toastEl = document.createElement("div"); toastEl.className = "ask-toast"; toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite"); toastEl.setAttribute("data-testid", "ask-toast"); toastEl.hidden = true; document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.hidden = true; }, 2800);
+  }
+  function askPlace(){
+    var r = askCtx.rect, w = askEl.offsetWidth, h = askEl.offsetHeight;
+    var x = Math.min(Math.max(8, (r.left + r.right) / 2 - w / 2), window.innerWidth - w - 8);
+    var above = r.top - h - 14 > 8, y = above ? r.top - h - 12 : Math.max(8, Math.min(r.bottom + 12, window.innerHeight - h - 8));
+    askEl.className = "hn-pop ask-pop " + (above ? "above" : "below"); askEl.style.left = x + "px"; askEl.style.top = y + "px";
+    var ar = askEl.querySelector(".hn-arrow"); if(ar) ar.style.left = Math.min(Math.max(14, (r.left + r.right) / 2 - x - 6), w - 26) + "px";
+  }
+  function closeAsk(){ if(askEl && !askEl.hidden){ askEl.hidden = true; askCtx = null; } }
+  function renderAsk(){
+    var x = askCtx, q = trimPassage(x.text), qs = q.length > 140 ? q.slice(0, 140) + "…" : q;
+    askEl.innerHTML = '<div class="hn-arrow"></div><div class="ask-head"><b data-testid="ask-title">Ask Claude about this</b><button type="button" class="hn-btn" data-ask="close" aria-label="Close" data-testid="ask-close">✕</button></div>' +
+      '<p class="hn-quote" data-testid="ask-quote">“' + escHtml(qs) + '”</p>' +
+      '<div class="ask-intents" role="group" aria-label="What do you want from Claude?">' + INTENTS.map(function(i){ return '<button type="button" class="hn-btn ask-int" data-intent="' + i.k + '" data-testid="ask-intent-' + i.k + '">' + i.label + '</button>'; }).join("") + '</div>' +
+      '<div class="hn-row"><input type="text" class="ask-q" maxlength="300" placeholder="Or type your own question" aria-label="Your question about this passage (optional)" data-testid="ask-question"><button type="button" class="hn-btn primary" data-ask="send" aria-disabled="true" data-testid="ask-submit">Copy prompt</button></div>' +
+      '<p class="ask-hint" data-testid="ask-hint">Copies a prompt with the passage and where it comes from. Paste it into Claude. Esc closes.</p>';
+    askEl.hidden = false; askPlace();
+  }
+  function openAsk(x){
+    if(!x || !x.text || !String(x.text).trim()){ toast("Select some text first, then ask."); return; }
+    var rect; try{ rect = x.range ? shellRect(x.range.getBoundingClientRect(), x.doc) : null; }catch(e){ rect = null; }
+    if(!rect || (!rect.right && !rect.left && !rect.top)) rect = {left:x.px, right:x.px, top:x.py, bottom:x.py};
+    askCtx = {doc:x.doc, entry:x.entry, text:x.text, rect:rect}; closePop(); renderAsk();
+    var first = askEl.querySelector(".ask-int"); if(first) first.focus({preventScroll:true});
+  }
+  function askSend(intent, question){
+    var x = askCtx; if(!x) return;
+    var text = askPrompt(x, intent, question);
+    copyText(text).then(function(ok){
+      if(!askCtx) return;
+      if(ok){ closeAsk(); toast("Prompt copied. Paste it into Claude."); return; }
+      askEl.innerHTML = '<div class="hn-arrow"></div><div class="ask-head"><b data-testid="ask-title">Copy this prompt</b><button type="button" class="hn-btn" data-ask="close" aria-label="Close" data-testid="ask-close">✕</button></div>' +
+        '<p class="ask-hint" data-testid="ask-fallback-note">This browser blocked copying. Select the text below, copy it, and paste it into Claude.</p>' +
+        '<textarea class="ask-fallback" readonly aria-label="Prompt to copy" data-testid="ask-fallback-text"></textarea>' +
+        '<div class="hn-row"><span class="grow"></span><button type="button" class="hn-btn" data-ask="select" data-testid="ask-fallback-select">Select all</button><button type="button" class="hn-btn primary" data-ask="close" data-testid="ask-fallback-close">Close</button></div>';
+      var ta = askEl.querySelector(".ask-fallback"); ta.value = text; askPlace(); ta.focus(); ta.select();
+    });
+  }
+  function askInit(){
+    var st = document.createElement("style");
+    st.textContent = ".ask-pop{width:min(360px,92vw); z-index:65;} .ask-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; font-size:.86rem;}" +
+      ".ask-intents{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:6px 0 8px;} .hn-btn.ask-int{height:auto; min-height:32px; padding:5px 8px; line-height:1.2; text-align:left;}" +
+      ".ask-q{flex:1; min-width:0; font:inherit; font-size:.82rem; padding:6px 8px; border:3px solid var(--outline); border-radius:8px; background:var(--sunken,var(--surface)); color:var(--ink);}" +
+      ".ask-hint{font-size:.7rem; opacity:.8; margin:8px 0 0; line-height:1.35;} .ask-pop .hn-row .grow{flex:1;} .ask-pop .hn-btn[aria-disabled=true]{opacity:.5; cursor:not-allowed;}" +
+      ".ask-fallback{width:100%; box-sizing:border-box; min-height:160px; max-height:46vh; margin-top:6px; font:inherit; font-size:.78rem; line-height:1.4; padding:6px 8px; border:3px solid var(--outline); border-radius:8px; background:var(--sunken,var(--surface)); color:var(--ink); resize:vertical;}" +
+      ".ask-pop button:focus-visible,.ask-pop input:focus-visible,.ask-pop textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px;}" +
+      ".ask-toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:90; max-width:min(420px,90vw); padding:9px 14px; background:var(--surface); color:var(--ink); border:3px solid var(--outline); border-radius:10px; box-shadow:4px 4px 0 rgba(86,98,138,.3); font-family:var(--font-ui); font-weight:700; font-size:.84rem;} .ask-toast[hidden]{display:none;}";
+    document.head.appendChild(st);
+    askEl = document.createElement("div"); askEl.className = "hn-pop ask-pop below"; askEl.hidden = true; askEl.setAttribute("role", "dialog"); askEl.setAttribute("aria-label", "Ask Claude about this selection"); askEl.setAttribute("data-testid", "ask-popover");
+    document.body.appendChild(askEl);
+    askEl.addEventListener("click", function(e){
+      var i = e.target.closest("[data-intent]"), b = e.target.closest("[data-ask]"), inp = askEl.querySelector(".ask-q");
+      if(i){ askSend(i.dataset.intent, inp ? inp.value : ""); return; }
+      if(!b) return;
+      if(b.dataset.ask === "close") closeAsk();
+      else if(b.dataset.ask === "send"){ var v = inp && inp.value.trim(); if(v) askSend("custom", v); else if(inp) inp.focus(); }
+      else if(b.dataset.ask === "select"){ var ta = askEl.querySelector(".ask-fallback"); if(ta){ ta.focus(); ta.select(); } }
+    });
+    askEl.addEventListener("input", function(e){ if(!e.target.classList.contains("ask-q")) return; var s = askEl.querySelector('[data-ask="send"]'); if(s) s.setAttribute("aria-disabled", e.target.value.trim() ? "false" : "true"); });
+    askEl.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeAsk(); }
+      else if(e.key === "Enter" && e.target.classList.contains("ask-q")){ e.preventDefault(); var v = e.target.value.trim(); if(v) askSend("custom", v); }
+    });
+    askEl.addEventListener("mousedown", function(e){ e.stopPropagation(); });
+    document.addEventListener("mousedown", function(e){ if(askEl && !askEl.hidden && !askEl.contains(e.target)) closeAsk(); });
+  }
+  /* keyboard: Alt+Shift+A asks about the current selection, in the hub or inside a lesson */
+  function askFromKeyboard(doc){
+    var sel = doc.getSelection && doc.getSelection(), e = sel && sel.rangeCount && !sel.isCollapsed ? rootForNode(sel.anchorNode) : null;
+    if(!e){ toast("Select some text first, then press Alt+Shift+A."); return; }
+    closeMenu(); openAsk({doc:doc, entry:e, range:sel.getRangeAt(0).cloneRange(), text:sel.toString(), px:innerWidth / 2, py:innerHeight / 2});
+  }
 
   /* note text is stored as a small safe subset of HTML */
   var OK = {B:1,STRONG:1,I:1,EM:1,U:1,UL:1,OL:1,LI:1,BR:1,P:1,DIV:1};
@@ -345,7 +508,7 @@
     else if(a==="confirmdel"){ remove(popId); closePop(); }
   }); document.addEventListener("mousedown", function(e){ if(e.target.closest && e.target.closest("[data-cmd]")) e.preventDefault(); }); }
   function closePop(){ clearTimeout(hoverT); pop.hidden = true; popId = null; editing = false; confirming = false; pinned = false; }
-  function remove(id){ var f = find(id); if(!f) return; store.items[f.doc] = store.items[f.doc].filter(function(a){ return a.id!==id; }); unwrap(id); persist(f.doc); }
+  function remove(id){ var f = find(id); if(!f) return; tombstone(id, f.doc); store.items[f.doc] = store.items[f.doc].filter(function(a){ return a.id!==id; }); unwrap(id); persist(f.doc); }
 
   function jump(id){
     for(var i=0;i<roots.length;i++){ var m = roots[i].root.isConnected && roots[i].root.querySelector('mark[data-hl="'+id+'"]');
@@ -375,6 +538,7 @@
     registerRoot:registerRoot, list:list, remove:remove, jump:jump, onChange:function(f){ listeners.push(f); }, ready:ready,
     setNote:function(id, html){ var f = find(id); if(!f) return; f.ann.note = clean(html); f.ann.updated = new Date().toISOString(); restyle(f.ann); persist(f.doc); },
     askDelete:askDelete,
+    ask:{open:openAsk, send:askSend, prompt:askPrompt, copy:copyText, close:closeAsk},   /* Ask Claude about a selection; also used by scripts/test-ask-prompt.mjs */
     currentDoc:function(){ return currentKey; }, colors:COLORS, all:function(){ return store.items; }
   };
 })();

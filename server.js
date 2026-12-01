@@ -15,6 +15,11 @@
        POST /__hub/api/progress {id,read} → mark read / unread
        POST /__hub/api/opened   {id}      → record a visit
      Stored in .hub-data/progress.json; changes are pushed live to all open pages.
+   • Study data sync (see shared/study-merge.js):
+       GET  /__hub/api/export       → the live bundle
+       POST /__hub/api/import {bundle, mode}  → merge (default) or replace; refused untouched if malformed
+       POST /__hub/api/sync         → merge live data with study-data/study-data.json and write whichever changed
+       GET  /__hub/api/sync-status  → last merge reports, merge driver set up?, backups kept
    ============================================================ */
 "use strict";
 const http = require("http");
@@ -81,84 +86,123 @@ function send_all(obj) {
   for (const res of clients) res.write(msg);
 }
 
-/* ── read-tracking store (persistent, shared across browsers + sessions) ──
-   .hub-data/progress.json  →  { schema, items: { <lessonId>: { read, readAt, firstOpened, lastOpened, opens } } }
-   The dot-folder is ignored by the watcher, so saving never triggers a reload. */
-const DATA_DIR = path.join(ROOT, ".hub-data");
+/* ── study data store (persistent, shared across browsers + sessions) ──
+   .hub-data/progress.json     →  { schema:"hub-progress/2", items: { <lessonId>: { read, readChanged, readAt, firstOpened, lastOpened, opens } } }
+   .hub-data/annotations.json  →  { schema:"hub-annotations/2", items: { <docKey>: [annotation] }, tombstones: { <id>: { doc, deletedAt } } }
+   How copies from two machines combine is decided in shared/study-merge.js; file handling is in scripts/lib/study-io.cjs.
+   HUB_DATA_DIR and HUB_REPO_FILE point both somewhere else (used by the tests). The dot-folder is ignored by the watcher, so saving never triggers a reload. */
+const IO = require("./scripts/lib/study-io.cjs"), M = IO.M;
+const DATA_DIR = process.env.HUB_DATA_DIR ? path.resolve(process.env.HUB_DATA_DIR) : path.join(ROOT, ".hub-data");
+const REPO_FILE = process.env.HUB_REPO_FILE ? path.resolve(process.env.HUB_REPO_FILE) : path.join(ROOT, "study-data", "study-data.json");
 const DATA_FILE = path.join(DATA_DIR, "progress.json");
-let progress = { schema: "hub-progress/1", items: {} };
-try { progress = JSON.parse(fs.readFileSync(DATA_FILE, "utf8")); progress.items = progress.items || {}; } catch (_) {}
+const NOTES_FILE = path.join(DATA_DIR, "annotations.json");
+const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
+/* Annotation keys are "lesson:<repo path>"; shared/path-remap.json lists prefixes that moved, so old keys (on load, or from an old backup) are rewritten to the new ones. */
+const PATH_REMAP = IO.remapRules(ROOT);
+const remapKey = key => M.remapKey(key, PATH_REMAP);
+let progress = { schema: "hub-progress/2", items: {} };
+let notes = { schema: "hub-annotations/2", items: {}, tombstones: {} };
 let saveTimer = null;
+function loadStores() {
+  const b = IO.loadLive(DATA_DIR);
+  progress = { schema: "hub-progress/2", items: b.progress }; notes = { schema: "hub-annotations/2", items: b.annotations, tombstones: b.tombstones };
+}
 function saveProgress() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    const tmp = DATA_FILE + ".tmp";
-    fs.writeFileSync(tmp, JSON.stringify(progress, null, 2));
-    fs.renameSync(tmp, DATA_FILE);                       /* atomic replace */
-  }, 50);
+  saveTimer = setTimeout(() => { IO.writeAtomic(DATA_FILE, JSON.stringify(progress, null, 2)); }, 50);
 }
-/* ── highlights and notes (persistent): .hub-data/annotations.json → { schema, items: { <docKey>: [annotation] } } ── */
-const NOTES_FILE = path.join(DATA_DIR, "annotations.json");
-let notes = { schema: "hub-annotations/1", items: {} };
-try { notes = JSON.parse(fs.readFileSync(NOTES_FILE, "utf8")); notes.items = notes.items || {}; } catch (_) {}
-/* Annotation keys are "lesson:<repo path>"; shared/path-remap.json lists prefixes that moved, so old keys (on load, or from an old backup) are rewritten to the new ones. */
-let PATH_REMAP = [];
-try { PATH_REMAP = JSON.parse(fs.readFileSync(path.join(__dirname, "shared", "path-remap.json"), "utf8")).paths || []; } catch (_) {}
-function remapKey(key) {
-  const m = /^([a-z]+:)(.*)$/.exec(key); if (!m) return key;
-  for (const r of PATH_REMAP) if (m[2].startsWith(r.from)) return m[1] + r.to + m[2].slice(r.from.length);
-  return key;
+function saveNotes() { IO.writeAtomic(NOTES_FILE, JSON.stringify(notes, null, 2)); }
+function bundle() {
+  return { schema: M.SCHEMA, exportedAt: new Date().toISOString(), progress: progress.items, annotations: notes.items, tombstones: notes.tombstones, settings: {} };
 }
-function remapItems(items) {
-  const out = {};
-  for (const k of Object.keys(items || {})) { const nk = remapKey(k), have = new Map((out[nk] || []).map(a => [a.id, a]));
-    for (const a of items[k]) have.set(a.id, a); out[nk] = [...have.values()]; }
-  return out;
+function applyBundle(b) {
+  progress.items = b.progress; notes.items = b.annotations; notes.tombstones = b.tombstones;
+  progress.updated = notes.updated = new Date().toISOString(); saveProgress(); saveNotes();
 }
-if (PATH_REMAP.length && Object.keys(notes.items).some(k => remapKey(k) !== k)) { notes.items = remapItems(notes.items); saveNotes(); }
-function saveNotes() {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = NOTES_FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(notes, null, 2));
-  fs.renameSync(tmp, NOTES_FILE);
-}
-/* machine-local settings: .hub-data/settings.json (syncOnPush: whenever Claude pushes on this machine, refresh study-data/study-data.json first) */
-const SETTINGS_FILE = path.join(DATA_DIR, "settings.json");
+/* machine-local settings: .hub-data/settings.json (syncOnPush: whenever Claude pushes on this machine, refresh study-data/study-data.json first). Never synced between machines. */
 let settings = { syncOnPush: true };
 try { settings = Object.assign(settings, JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8"))); } catch (_) {}
 function saveSettings() { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2)); }
-function bundle() {
-  return { schema: "study-hub-data/1", exportedAt: new Date().toISOString(), progress: progress.items, annotations: notes.items };
+
+/* Last merge reports, for the DATA panel */
+const syncState = { startup: null, last: null };
+function remember(kind, message, extra) { syncState[kind === "startup" ? "startup" : "last"] = Object.assign({ at: new Date().toISOString(), message }, extra || {}); }
+
+/* Import a bundle (the repo copy, a backup file, another machine's export). merge = combine by the rules; replace = start from the file exactly.
+   Anything unusable is refused before live data is touched; a change is preceded by a timestamped backup in .hub-data/backups. */
+function importBundle(raw, mode) {
+  let incoming; try { incoming = M.migrate(raw, { remap: PATH_REMAP }); } catch (e) { return { ok: false, error: e.message }; }
+  const before = bundle(), after = mode === "replace" ? incoming : M.mergeBundles(before, incoming, { remap: PATH_REMAP, pruneBefore: IO.pruneBefore() });
+  const s = M.summarize(before, after), c = M.counts(after);
+  if (s.changed) { IO.backupLive(DATA_DIR, before); applyBundle(after); }
+  const message = mode === "replace" ? (s.changed ? "Replaced from the file: " + c.read + " lessons read, " + c.highlights + " highlights" : "The file matched what was here; nothing changed")
+    : M.describe(s, "From the file");
+  console.log("  study data import (" + mode + "): " + message);
+  remember("last", message, { source: "import" });
+  return { ok: true, mode, changed: s.changed, summary: s, message, progressItems: Object.keys(after.progress).length, annotations: c.highlights };
 }
-function newer(a, b, keys) { const ts = o => keys.map(k => o && o[k]).filter(Boolean).sort().pop() || ""; return ts(b) > ts(a) ? b : a; }
-function importBundle(b, mode) {
-  const inP = (b.progress && typeof b.progress === "object") ? b.progress : {}, inN = (b.annotations && typeof b.annotations === "object") ? b.annotations : {};
-  let p = 0, n = 0;
-  if (mode === "replace") { progress.items = {}; notes.items = {}; }
-  for (const id of Object.keys(inP)) { if (!ID_OK.test(id)) continue; const cur = progress.items[id]; progress.items[id] = cur ? newer(cur, inP[id], ["lastOpened", "readAt"]) : inP[id]; p++; }
-  for (const rawDoc of Object.keys(inN)) { const doc = remapKey(rawDoc); if (!Array.isArray(inN[rawDoc]) || doc.length > 300) continue;
-    const have = new Map((notes.items[doc] || []).map(a => [a.id, a]));
-    for (const a of inN[rawDoc]) { if (!a || !a.id) continue; have.set(a.id, have.has(a.id) ? newer(have.get(a.id), a, ["updated", "created"]) : a); n++; }
-    notes.items[doc] = [...have.values()]; }
-  progress.updated = new Date().toISOString(); notes.updated = progress.updated; saveProgress(); saveNotes();
-  return { ok: true, progressItems: p, annotations: n, mode };
+/* Two-way sync with study-data/study-data.json: live and file are merged, each is rewritten only if the merge changed it. */
+function syncRepo() {
+  const f = IO.readBundleFile(REPO_FILE);
+  if (!f.ok) { const message = "study-data/study-data.json was not read (" + f.error + "). Nothing was changed."; console.warn("  study data sync: " + message); return { ok: false, error: message }; }
+  const live = bundle(), plan = IO.planSync(live, f.bundle);
+  if (plan.liveChanged) { IO.backupLive(DATA_DIR, live); applyBundle(plan.merged); }
+  const wrote = IO.writeRepoCopy(REPO_FILE, plan.merged, f.bundle, plan.fileChanged);
+  const fromFile = M.describe(plan.fromFile, "From the repo copy"), toFile = wrote ? (plan.fileChanged ? M.describe(plan.toFile, "Added to the repo copy") : "Repo copy reformatted") : "Repo copy already up to date";
+  const message = fromFile + ". " + toFile + ".";
+  console.log("  study data sync: " + message); remember("last", message, { source: "sync" });
+  return { ok: true, message, fromFile: plan.fromFile, toFile: plan.toFile, liveChanged: plan.liveChanged, repoWritten: wrote, file: "study-data/study-data.json" };
 }
+/* Server start: bring the live files up to schema 2 (with a backup), then fold in the repo copy if it carries anything new. */
+function startupSync() {
+  const rawP = IO.readJson(DATA_FILE), rawN = IO.readJson(NOTES_FILE);
+  const old = (rawP && rawP.schema !== "hub-progress/2") || (rawN && rawN.schema !== "hub-annotations/2") ||
+    (rawN && Object.keys(rawN.items || {}).some(k => remapKey(k) !== k));
+  if (old) { IO.backupLive(DATA_DIR, bundle()); applyBundle(bundle()); console.log("  study data: .hub-data upgraded to schema 2 (backup kept in .hub-data/backups)"); }
+  const f = IO.readBundleFile(REPO_FILE);
+  if (!f.ok) { console.warn("  study data: study-data/study-data.json is not usable (" + f.error + "). Left alone."); remember("startup", "The repo copy could not be read, so it was not used: " + f.error); return; }
+  if (!f.bundle) return;
+  const live = bundle(), plan = IO.planSync(live, f.bundle);
+  if (!plan.liveChanged) { remember("startup", "The repo copy had nothing new for this machine."); return; }
+  IO.backupLive(DATA_DIR, live); applyBundle(plan.merged);
+  const message = M.describe(plan.fromFile, "Merged from study-data/study-data.json at start");
+  console.log("  study data: " + message); remember("startup", message);
+}
+loadStores();
+startupSync();
+
 const ID_OK = /^[\w.\-]{1,120}$/;
 function readBody(req, cb) {
-  let b = ""; req.on("data", c => { b += c; if (b.length > 2e6) req.destroy(); });
+  let b = ""; req.on("data", c => { b += c; if (b.length > 8e6) req.destroy(); });
   req.on("end", () => { try { cb(null, JSON.parse(b || "{}")); } catch (e) { cb(e); } });
+}
+/* Replace one document's highlights with the list a browser sent. Records what it removed as tombstones and stamps "updated" on what changed. */
+function setDoc(doc, items) {
+  const now = new Date().toISOString(), old = notes.items[doc] || [], byOld = new Map(old.map(a => [a.id, a])), keep = new Set(), out = [];
+  for (const it of items) {
+    if (!it || typeof it !== "object" || typeof it.id !== "string" || !it.id) continue;
+    const ex = byOld.get(it.id), t = notes.tombstones[it.id];
+    if (!ex && t && (it.created || "") <= t.deletedAt) continue;            /* a stale copy of something already deleted */
+    keep.add(it.id);
+    const rec = Object.assign({}, it); rec.updated = ex && M.annSig(ex) === M.annSig(it) ? ex.updated : now;
+    out.push(rec);
+  }
+  for (const a of old) if (!keep.has(a.id)) notes.tombstones[a.id] = { doc, deletedAt: now };
+  if (out.length) notes.items[doc] = out; else delete notes.items[doc];
+  notes.updated = now; saveNotes();
+}
+function mergeDriverStatus(cb) {
+  require("child_process").execFile("git", ["config", "--get", "merge.studydata.driver"], { cwd: ROOT }, (err, out) => cb(!err && !!String(out).trim()));
 }
 function api(req, res, url) {
   const json = (code, obj) => send(res, code, MIME[".json"], JSON.stringify(obj));
   /* study data: everything personal (progress, highlights, notes) as one bundle, for backup, moving machines or keeping in the repo */
   if (url.pathname === "/__hub/api/export" && req.method === "GET") return json(200, bundle());
-  if (url.pathname === "/__hub/api/export-to-repo" && req.method === "POST") {
-    const dir = path.join(ROOT, "study-data"); fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, "study-data.json"); const tmp = file + ".tmp";
-    fs.writeFileSync(tmp, JSON.stringify(bundle(), null, 2)); fs.renameSync(tmp, file);
-    return json(200, { ok: true, file: "study-data/study-data.json" });
-  }
+  if ((url.pathname === "/__hub/api/sync" || url.pathname === "/__hub/api/export-to-repo") && req.method === "POST") { const r = syncRepo(); return json(r.ok ? 200 : 422, r); }
+  if (url.pathname === "/__hub/api/sync-status" && req.method === "GET") return mergeDriverStatus(driver => {
+    let backups = 0; try { backups = fs.readdirSync(path.join(DATA_DIR, "backups")).filter(n => /^\d{4}-/.test(n)).length; } catch (_) {}
+    json(200, { startup: syncState.startup, last: syncState.last, mergeDriver: driver, backups, keepBackups: IO.KEEP_BACKUPS });
+  });
   if (url.pathname === "/__hub/api/settings") {
     if (req.method === "GET") return json(200, settings);
     if (req.method === "POST") return readBody(req, (err, b) => {
@@ -167,20 +211,23 @@ function api(req, res, url) {
     });
   }
   if (url.pathname === "/__hub/api/reset" && req.method === "POST") {
-    progress.items = {}; notes.items = {}; progress.updated = notes.updated = new Date().toISOString(); saveProgress(); saveNotes();
+    /* a reset is a deletion: it is recorded (tombstones, un-marks) so another machine does not bring everything back */
+    const now = new Date().toISOString(), before = bundle(); IO.backupLive(DATA_DIR, before);
+    for (const doc of Object.keys(notes.items)) for (const a of notes.items[doc]) notes.tombstones[a.id] = { doc, deletedAt: now };
+    notes.items = {}; for (const id of Object.keys(progress.items)) progress.items[id] = { read: false, readChanged: now, readAt: null, firstOpened: null, lastOpened: null, opens: 0 };
+    progress.updated = notes.updated = now; saveProgress(); saveNotes();
     return json(200, { ok: true });
   }
   if (url.pathname === "/__hub/api/import" && req.method === "POST") return readBody(req, (err, b) => {
     if (err || !b || !b.bundle || typeof b.bundle !== "object") return json(400, { error: "bad body" });
     const r = importBundle(b.bundle, b.mode === "replace" ? "replace" : "merge");
-    json(200, r);
+    json(r.ok ? 200 : 400, r);
   });
   if (url.pathname === "/__hub/api/annotations") {
     if (req.method === "GET") return json(200, notes);
     if (req.method === "POST") return readBody(req, (err, b) => {
       if (err || !b || typeof b.doc !== "string" || b.doc.length > 300 || !Array.isArray(b.items) || b.items.length > 1000) return json(400, { error: "bad body" });
-      if (b.items.length) notes.items[b.doc] = b.items; else delete notes.items[b.doc];
-      notes.updated = new Date().toISOString(); saveNotes(); json(200, { ok: true });
+      setDoc(b.doc, b.items); json(200, { ok: true });
     });
     return json(405, { error: "method" });
   }
@@ -189,9 +236,9 @@ function api(req, res, url) {
   readBody(req, (err, body) => {
     if (err || !body || !ID_OK.test(String(body.id || ""))) return json(400, { error: "bad id" });
     const id = body.id, now = new Date().toISOString();
-    const it = progress.items[id] || (progress.items[id] = { read: false, readAt: null, firstOpened: null, lastOpened: null, opens: 0 });
+    const it = progress.items[id] || (progress.items[id] = { read: false, readChanged: null, readAt: null, firstOpened: null, lastOpened: null, opens: 0 });
     if (url.pathname === "/__hub/api/progress") {
-      it.read = !!body.read; it.readAt = it.read ? now : null;
+      it.read = !!body.read; it.readAt = it.read ? now : null; it.readChanged = now;
     } else if (url.pathname === "/__hub/api/opened") {
       it.firstOpened = it.firstOpened || now; it.lastOpened = now; it.opens = (it.opens || 0) + 1;
     } else return json(404, { error: "unknown endpoint" });

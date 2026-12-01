@@ -357,11 +357,12 @@
         {
           "id": "aposd",
           "kind": "pdf",
+          "role": "book",
           "tab": "The book",
           "title": "John Ousterhout: A Philosophy of Software Design (first edition, 2018)",
           "file": "sections/software-craft/readings/aposd.pdf",
           "url": "https://web.stanford.edu/~ouster/cgi-bin/book.php",
-          "credit": "John Ousterhout, A Philosophy of Software Design (Yaknyam Press, 2018), 188 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author. Keep out of any public push."
+          "credit": "John Ousterhout, A Philosophy of Software Design (Yaknyam Press, 2018), 188 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author."
         }
       ]
     },
@@ -681,11 +682,12 @@
         {
           "id": "design-of-everyday-things",
           "kind": "pdf",
+          "role": "book",
           "tab": "The book",
           "title": "Don Norman: The Design of Everyday Things (revised and expanded edition)",
           "file": "sections/software-craft/readings/design-of-everyday-things.pdf",
           "url": "https://www.nngroup.com/books/design-everyday-things-revised/",
-          "credit": "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013), 369 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher. Keep out of any public push."
+          "credit": "Don Norman, The Design of Everyday Things, revised and expanded edition (Basic Books, 2013), 369 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher."
         }
       ]
     },
@@ -897,6 +899,7 @@
         {
           "id": "dora-2024",
           "kind": "pdf",
+          "role": "report",
           "tab": "The report",
           "title": "DORA: Accelerate State of DevOps Report 2024",
           "file": "sections/software-craft/readings/dora-2024.pdf",

@@ -19,11 +19,11 @@
   function cacheWrite(){ try{ localStorage.setItem(LS, JSON.stringify(items)); }catch(e){} }
   var storage = (function(){ try{ localStorage.setItem(LS + "-t", "1"); localStorage.removeItem(LS + "-t"); return true; }catch(e){ return false; } })();
   function emit(id, it){ items[id] = it; cacheWrite(); listeners.forEach(function(f){ try{ f(id, it); }catch(e){} }); }
-  function blank(){ return { read:false, readAt:null, firstOpened:null, lastOpened:null, opens:0 }; }
+  function blank(){ return { read:false, readChanged:null, readAt:null, firstOpened:null, lastOpened:null, opens:0 }; }
   /* the same changes server.js makes, applied to the cache when there is no server */
   function local(path, body){
     var now = new Date().toISOString(), it = Object.assign(blank(), items[body.id]);
-    if(path === "progress"){ it.read = !!body.read; it.readAt = it.read ? now : null; }
+    if(path === "progress"){ it.read = !!body.read; it.readAt = it.read ? now : null; it.readChanged = now; }
     else { it.firstOpened = it.firstOpened || now; it.lastOpened = now; it.opens = (it.opens || 0) + 1; }
     emit(body.id, it); return { id:body.id, item:it };
   }

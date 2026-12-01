@@ -196,9 +196,14 @@
   .pal-foot{display:flex; gap:16px; flex-wrap:wrap; padding:8px 16px; border-top:3px solid var(--outline); background:var(--paper); font-size:.72rem; color:var(--ink-mute);}
   .pal-foot kbd{font-family:var(--font-mono); background:var(--sunken); border:2px solid var(--line-strong); border-radius:3px; padding:0 4px;}
   @media(max-width:640px){ .search-btn kbd{display:none;} }
+  .pal-kind.k-text{background:var(--ink-soft); color:var(--paper);} .pal-kind.k-note{background:var(--ochre); color:#2a2000;}
+  .lib-nav-btn{margin-left:auto; display:inline-flex; align-items:center; font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.03em; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .lib-nav-btn:hover{color:var(--ink);} .lib-nav-btn:active{transform:translateY(3px); box-shadow:none;}
+  .lib-nav-btn + .search-btn{margin-left:10px;}
 
   /* ── home dashboard ── */
   .home-search{display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(560px,100%); margin:6px auto 14px; padding:11px 14px; background:var(--paper); border:3px solid var(--outline); border-radius:6px; box-shadow:0 3px 0 var(--outline); color:var(--ink-mute); font:600 .95rem var(--font-ui); cursor:pointer; text-align:left;}
+  .home-library{margin-top:0;}
   .home-search:hover{color:var(--ink);} .home-search kbd{font-family:var(--font-mono); font-size:.72rem; background:var(--sunken); border:2px solid var(--line-strong); border-radius:3px; padding:0 6px;}
   .dash{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:22px;}
   @media(max-width:860px){.dash{grid-template-columns:1fr;}}
@@ -339,6 +344,7 @@
     <a class="nav-logo" href="#" id="home-link"><span class="mark"></span>STUDY <span class="accent">HUB</span></a>
     <span class="nav-sep">▶</span>
     <div class="breadcrumb" id="breadcrumb"><span class="crumb-current">Select a stage</span></div>
+    <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Every reading attached to the hub"><span>LIBRARY</span></button>
     <button type="button" class="search-btn" id="search-open" data-testid="search-open" title="Search everything"><span>Search</span><kbd id="search-kbd">Ctrl P</kbd></button>
     <div class="theme-switch" role="group" aria-label="Theme" data-testid="theme-switch">
       <button type="button" data-theme-choice="light" aria-pressed="true" data-testid="theme-switch-light">LIGHT</button>
@@ -370,6 +376,7 @@
               <div class="title-row"><span class="big-coin" aria-hidden="true"></span><h1 class="title" id="title">STUDY HUB</h1></div>
               <p class="lead">A growing shelf of interactive lessons, built with an agent and kept for revisiting.</p>
               <button type="button" class="home-search" id="home-search" data-testid="home-search"><span>Search lessons, modules, parts and plans</span><kbd id="home-search-kbd">Ctrl P</kbd></button>
+              <button type="button" class="home-search home-library" id="home-library" data-testid="home-library"><span>Library: every book, paper and study text attached to the hub</span><kbd>OPEN</kbd></button>
             </div>
             <div class="dash" id="dash" data-testid="dashboard"></div>
           </div>
@@ -619,6 +626,8 @@ function renderDash(){
 function buildWelcome(){
   renderDash();
   document.getElementById("home-search").addEventListener("click",()=>window.hubSearch&&window.hubSearch.open());
+  document.getElementById("home-library").addEventListener("click",()=>openLibrary());
+  document.getElementById("library-open").addEventListener("click",()=>openLibrary());
   document.getElementById("home-search-kbd").textContent=document.getElementById("search-kbd").textContent;
 }
 
@@ -650,7 +659,9 @@ function syncTo(id, anchor){
 /* ---------- routing: every page has its own URL ----------
    #/<section-id>            a section home
    #/<module-or-lesson-id>   a module overview or a lesson
-   #/<lesson-id>/<part-id>   a part of a lesson (its manifest anchor id) or one of its examples
+   #/<lesson-id>/<part-id>   a part of a lesson (its manifest anchor id, or any <h2 id> in the page) or one of its examples
+   #/library                 the Library shelf (every attached reading)
+   #/<owner-id>/read/<id>    the owner's page with that reading open in the reader panel
    #/                        the stage-select home
    Navigating updates the address (so Back, Forward, reload and copy-paste all work); loading an address opens it. */
 let ROUTE_LOCK = false;
@@ -667,13 +678,15 @@ function applyRoute(){
   const id = parts[0], sub = parts[1];
   ROUTE_LOCK = true;
   try{
+    if(id==="library" && !INDEX[id]){ openLibrary(); return true; }
+    if(sub==="read" && parts[2] && readingMap()[parts[2]]) return openReading(parts[2]);
     const e = INDEX[id];
     if(e){
       if(sub && e.node.type==="lesson"){
         const ex = sub.match(/^(.*)-ex(\d+)$/);
         if(ex && ex[1]===id && (e.node.examples||[])[+ex[2]]){ const x = e.node.examples[+ex[2]]; show(x.file); syncTo(id, {id:sub, title:x.title}); return true; }
         const a = (e.node.anchors||[]).find(a => a.id===sub || a.anchor===sub);
-        openLesson(id, a || null); return true;
+        openLesson(id, a || (/^[A-Za-z][\w-]*$/.test(sub) ? {id:sub, anchor:sub, title:"§ "+sub.replace(/^sec-?/,"")} : null)); return true;
       }
       openLesson(id, null); return true;
     }
@@ -704,6 +717,30 @@ function openSection(id){
   crumbs([s.title, "Section home"]); markActive(null,null,null,id);
   setTitle(s.title); setRoute("#/" + encodeURIComponent(id));
 }
+/* ---------- library + readings ---------- */
+let READINGS = null;
+function readingMap(){   /* reading id -> {r, sectionId, ownerId, section?}: built from the manifests, so new readings appear by themselves */
+  if(READINGS) return READINGS; READINGS = {};
+  SECTIONS.forEach(s => { (s.readings||[]).forEach(r => { READINGS[r.id] = {r, sectionId:s.id, ownerId:s.id, section:true}; });
+    hubWalk(s.children, n => { (n.readings||[]).forEach(r => { READINGS[r.id] = {r, sectionId:s.id, ownerId:n.id}; }); }); });
+  return READINGS;
+}
+function openLibrary(){
+  show("shared/library.html");
+  crumbs(["Library"]); markActive(null,null,null,null);
+  if(window.hubReader) window.hubReader.setContext(null);
+  setTitle("Library"); setRoute("#/library");
+}
+/* open a reading in the reader panel on its owner's page: openReading(id) or openReading(id, pdfPage) */
+function openReading(rid, page){
+  const m = readingMap()[rid]; if(!m) return false;
+  if(m.section){ openSection(m.ownerId); if(window.hubReader) window.hubReader.setContext({section:SECTIONS.find(s => s.id===m.sectionId), path:[], node:null}); }
+  else openLesson(m.ownerId, null);
+  setRoute("#/" + encodeURIComponent(m.ownerId) + "/read/" + encodeURIComponent(rid), true);
+  setTimeout(() => { if(window.hubReader){ if(page) window.hubReader.openAt(rid, page); else window.hubReader.open(rid); } }, 0);
+  return true;
+}
+window.hubLibrary = {open:openLibrary, openReading:openReading};
 function goHome(){
   setTitle(""); setRoute("#/");
   if(window.hubReader) window.hubReader.setContext(null);
@@ -719,6 +756,8 @@ window.addEventListener("message", ev => {
   if(d.hub==="open") openLesson(d.id, null);
   else if(d.hub==="section") openSection(d.id);
   else if(d.hub==="reading"){ if(window.hubReader) window.hubReader.open(d.id); }
+  else if(d.hub==="library") openLibrary();
+  else if(d.hub==="library-open") openReading(d.id, d.page);
   else if(d.hub==="cite"){ if(window.hubReader) window.hubReader.cite(d); }
   else if(d.hub==="at"){ const e = d.id ? INDEX[d.id] : BY_FILE[d.file]; if(e){ syncTo(e.node.id, null); const r = routeFor(e.node.id); if(location.hash !== r && location.hash.indexOf(r + "/") !== 0) setRoute(r); } }
 });
@@ -855,7 +894,8 @@ hubLoadSections("sections/", secs => {
   let last=null; try{ last=sessionStorage.getItem("hub-frame"); }catch(e){}
   if(last){ frame.src=last; frame.style.display="block"; welcome.style.display="none";
     const base=last.split("#")[0]; const e=BY_FILE[base] || (base.startsWith("shared/outline.html?id=") && INDEX[base.slice(23)]);
-    if(e){ syncTo(e.node.id, null); setRoute(routeFor(e.node.id), true); }
+    if(base==="shared/library.html"){ crumbs(["Library"]); markActive(null,null,null,null); setTitle("Library"); setRoute("#/library", true); }
+    else if(e){ syncTo(e.node.id, null); setRoute(routeFor(e.node.id), true); }
     else { const m=base.match(/^sections\/([^/]+)\/index\.html$/); if(m){ const s=SECTIONS.find(x=>x.id===m[1]); if(s){ crumbs([s.title,"Section home"]); markActive(null,null,null,s.id); setTitle(s.title); setRoute("#/"+s.id, true);} } } }
 });
 </script>
@@ -863,16 +903,44 @@ hubLoadSections("sections/", secs => {
 <script>
 /* ============================================================
    Global search palette — Cmd/Ctrl+P (also Ctrl+Cmd+P) or the Search button.
-   Indexes every registered section, module/course, lesson, stub plan, lesson part and example.
+   Two sources. The manifests (always available): sections, modules/courses, lessons, stub plans, lesson parts and
+   examples. The lesson-text index shared/search-index.json (built by scripts/build-search-index.mjs, fetched on first
+   open): headings and paragraphs of every built lesson, each tagged with its nearest <h2 id>, so a hit opens the
+   lesson at that section. Your highlights and notes are searched too (from hubNotes, or its localStorage mirror).
+   Results come in groups: Lessons, Parts, Text matches, Notes. Every word must match, in any order.
    ============================================================ */
 (function(){
   const pal=document.getElementById("palette"), input=document.getElementById("pal-input"), list=document.getElementById("pal-list"), cnt=document.getElementById("pal-count");
   document.getElementById("search-kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘P" : "Ctrl P";
-  const KIND={section:"SECTION",course:"COURSE",module:"MODULE",lesson:"LESSON",stub:"PLANNED",part:"PART",example:"EXAMPLE"};
+  const KIND={section:"SECTION",course:"COURSE",module:"MODULE",lesson:"LESSON",stub:"PLANNED",part:"PART",example:"EXAMPLE",text:"TEXT",note:"NOTE"};
   const WEIGHT={section:5,course:6,module:6,lesson:6,part:0,stub:-3,example:-1};
-  let INDEX_=null, rows=[], sel=0, PROG={}; try{ hubProgress.ready(it=>{ PROG=it||{}; }); }catch(e){}
+  const GROUP={section:"lessons",course:"lessons",module:"lessons",lesson:"lessons",stub:"lessons",part:"parts",example:"parts"};
+  const GROUP_TITLE={lessons:"LESSONS",parts:"PARTS",text:"TEXT MATCHES",notes:"YOUR NOTES"};
+  const CAP={lessons:12,parts:10,text:20,notes:8}, PER_DOC=2;
+  let INDEX_=null, rows=[], sel=0, PROG={}, timer=null, dirty=false;
+  /* lesson-text index: "idle" -> "loading" -> "ready" | "error" (file:// or missing file; manifest search still works) */
+  let TEXT=[], TEXT_STATE="idle", SEC_TITLE={};
+  try{ hubProgress.ready(it=>{ PROG=it||{}; }); }catch(e){}
   const flat=v=>v==null?"":typeof v==="string"?v:Array.isArray(v)?v.map(flat).join(" "):typeof v==="object"?Object.values(v).map(flat).join(" "):String(v);
   const clean=t=>String(t||"").replace(/^(Module|Course):\s*/,"");
+  const reEsc=k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const tokensOf=q=>q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  /* mark every query word; the text is escaped piece by piece so entities can never be matched */
+  const hl=(text,toks)=>{
+    const ts=toks.filter(Boolean).sort((a,b)=>b.length-a.length).map(reEsc); if(!ts.length) return esc(text);
+    const re=new RegExp(ts.join("|"),"ig"); let out="", last=0, m;
+    while((m=re.exec(text))){ if(!m[0].length){ re.lastIndex++; continue; } out+=esc(text.slice(last,m.index))+"<mark>"+esc(m[0])+"</mark>"; last=m.index+m[0].length; }
+    return out+esc(text.slice(last));
+  };
+  /* a window of text around the first match, starting on a word boundary */
+  function snippetOf(text,toks,width){
+    const low=text.toLowerCase(), at=toks.map(k=>low.indexOf(k)).filter(i=>i>=0).sort((a,b)=>a-b)[0]; if(at==null) return "";
+    let a=Math.max(0,at-45); if(a){ const sp=text.indexOf(" ",a); if(sp>=0&&sp<at) a=sp+1; }
+    const w=width||170; let b=Math.min(text.length,a+w); if(b<text.length){ const sp=text.lastIndexOf(" ",b); if(sp>a+w/2) b=sp; }
+    return (a?"… ":"")+text.slice(a,b).trim()+(b<text.length?" …":"");
+  }
+
+  /* ---- manifest entries ---- */
   function build(){
     const E=[];
     SECTIONS.forEach(sec=>{
@@ -886,26 +954,101 @@ hubLoadSections("sections/", secs => {
           } else {
             const stub=n.status==="stub";
             E.push({kind:stub?"stub":"lesson",title:n.title,path,text:flat(n.blurb)+" "+(stub?flat(n.plan):""),run:()=>openLesson(n.id)});
-            if(!stub) (n.anchors||[]).forEach(a=>E.push({kind:"part",title:a.title,path:path+" › "+n.title,text:"",run:()=>openLesson(n.id,a)}));
+            if(!stub) (n.anchors||[]).forEach(a=>E.push({kind:"part",title:a.title,path:path+" › "+n.title,text:"",doc:n.id,sec:a.anchor,run:()=>openLesson(n.id,a)}));
             (n.examples||[]).forEach((x,i)=>E.push({kind:"example",title:x.title,path:path+" › "+n.title,text:"",run:()=>{ show(x.file); syncTo(n.id,{id:n.id+"-ex"+i,title:x.title}); }}));
           }
         });
       })(sec.children||[],[]);
     });
+    E.push({kind:"section",title:"Library",path:"Every reading attached to a section, module or lesson",text:"readings books papers reports pdf shelf attached study texts",run:()=>openLibrary()});
     E.forEach(e=>{ e.t=e.title.toLowerCase(); e.p=e.path.toLowerCase(); e.x=e.text.toLowerCase(); });
     return E;
   }
   function score(e,toks,phrase){
     let sc=0;
     for(const k of toks){
-      if(e.t.startsWith(k)) sc+=30; else if(new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(e.t)) sc+=22; else if(e.t.includes(k)) sc+=15;
+      if(e.t.startsWith(k)) sc+=30; else if(new RegExp("(^|[^a-z0-9])"+reEsc(k)).test(e.t)) sc+=22; else if(e.t.includes(k)) sc+=15;
       else if(e.p.includes(k)) sc+=8; else if(e.x.includes(k)) sc+=3; else return 0;
     }
     if(e.t.includes(phrase)) sc+=20;
     return sc+WEIGHT[e.kind]+1;
   }
-  const hl=(text,toks)=>{ let out=esc(text); toks.forEach(k=>{ if(k) out=out.replace(new RegExp("("+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>"); }); return out; };
-  function snippet(e,toks){ const i=toks.map(k=>e.x.indexOf(k)).filter(i=>i>=0).sort((a,b)=>a-b)[0]; if(i==null) return ""; const a=Math.max(0,i-40); return (a?"… ":"")+e.text.slice(a,a+150).trim()+"…"; }
+
+  /* ---- lesson text ---- */
+  function loadText(){
+    if(TEXT_STATE!=="idle") return; TEXT_STATE="loading";
+    fetch(new URL("shared/search-index.json",location.href).href).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{
+      const ids=j.docs||[], out=[];
+      (j.c||[]).forEach(c=>{
+        const id=ids[c[0]]; if(!id||!INDEX[id]) return;
+        const o={id,sec:c[1],h:c[2],text:c[3],x:c[3].toLowerCase()};
+        if(o.h&&o.sec&&!SEC_TITLE[id+"|"+o.sec]) SEC_TITLE[id+"|"+o.sec]=o.text;
+        out.push(o);
+      });
+      TEXT=out; TEXT_STATE="ready";
+    }).catch(()=>{ TEXT_STATE="error"; }).then(()=>{ if(!pal.hidden) render(); });
+  }
+  function entryPath(id){ const e=INDEX[id]; return [e.section.title].concat(e.path.map(g=>clean(g.title))).join(" › "); }
+  function openText(c){
+    const e=INDEX[c.id]; if(!e) return;
+    if(!c.sec){ openLesson(c.id,null); return; }
+    const title=SEC_TITLE[c.id+"|"+c.sec]||c.sec;
+    if(e.node.type==="group"){ openFile(e.node.home.split("#")[0]+"#"+c.sec,c.id); return; }
+    const a=(e.node.anchors||[]).find(x=>x.anchor===c.sec)||{id:c.sec,anchor:c.sec,title:title};
+    openLesson(c.id,a);
+  }
+  /* title and heading hits are worth more than body hits; every word must be in the same chunk */
+  function scoreChunk(c,toks,phrase){
+    let sc=0, lo=1e9, hi=-1;
+    for(const k of toks){
+      const i=c.x.indexOf(k); if(i<0) return 0;
+      sc+=(i===0||!/[a-z0-9]/.test(c.x[i-1]))?4:2; lo=Math.min(lo,i); hi=Math.max(hi,i);
+    }
+    if(toks.length>1){ if(c.x.includes(phrase)) sc+=10; if(hi-lo<90) sc+=4; }
+    return sc+(c.h?30:0)+(c.h&&c.x.startsWith(toks[0])?5:0);
+  }
+  function textMatches(toks,phrase,skipKeys){
+    const heads=[], bodies=[];
+    for(let i=0;i<TEXT.length;i++){
+      const c=TEXT[i], s=scoreChunk(c,toks,phrase); if(!s) continue;
+      if(c.h){ if(!c.sec||(skipKeys.has(c.id+"|"+c.sec)&&SEC_TITLE[c.id+"|"+c.sec]===c.text)) continue; heads.push([s,i]); } else bodies.push([s,i]);
+    }
+    const cmp=(a,b)=>b[0]-a[0]||a[1]-b[1];
+    const mk=(arr,kind)=>{ const per={}, out=[]; arr.sort(cmp); for(const [,i] of arr){ const c=TEXT[i]; if((per[c.id]=(per[c.id]||0)+1)>PER_DOC) continue;
+      const e=INDEX[c.id], sec=SEC_TITLE[c.id+"|"+c.sec];
+      out.push(kind==="part"
+        ? {kind:"part",_s:12,title:c.text,path:entryPath(c.id)+" › "+clean(e.node.title),text:"",run:()=>openText(c)}
+        : {kind:"text",title:clean(e.node.title),path:entryPath(c.id)+(sec&&sec!==clean(e.node.title)?" › "+sec:""),text:"",snip:snippetOf(c.text,toks),run:()=>openText(c)}); }
+      return out; };
+    return {parts:mk(heads,"part"), text:mk(bodies,"text")};
+  }
+
+  /* ---- notes ---- */
+  const plain=h=>{ try{ return (new DOMParser().parseFromString(String(h||""),"text/html").body.textContent||"").replace(/\s+/g," ").trim(); }catch(e){ return String(h||""); } };
+  function noteStore(){ try{ if(window.hubNotes&&hubNotes.all) return hubNotes.all()||{}; return JSON.parse(localStorage.getItem("hub-notes-v1")||"{}"); }catch(e){ return {}; } }
+  function noteMatches(toks,phrase){
+    const store=noteStore(), out=[];
+    Object.keys(store).forEach(doc=>{
+      const m=/^(lesson|reading):(.*)$/.exec(doc); if(!m) return;
+      let target=null, label="";
+      if(m[1]==="lesson"){
+        const q=m[2].split("?"); const e=q[0].indexOf("outline.html")>=0?INDEX[new URLSearchParams(q[1]||"").get("id")]:BY_FILE[q[0]];
+        if(e) target={id:e.node.id}, label=clean(e.node.title);
+      } else { const r=readingMap()[m[2]]; if(r) target={reading:m[2],id:r.ownerId}, label=r.r.title; }
+      if(!target) return;
+      (store[doc]||[]).forEach(a=>{
+        const note=plain(a.note), quote=String(a.quote||""), x=(quote+" "+note).toLowerCase();
+        let sc=0; for(const k of toks){ if(!x.includes(k)) return; sc+=note.toLowerCase().includes(k)?4:2; }
+        if(x.includes(phrase)) sc+=6;
+        out.push([sc,{kind:"note",title:quote.length>110?quote.slice(0,107)+"…":quote||"(highlight)",path:"Note in "+label+(note?" · "+(a.color||"highlight"):""),text:"",
+          snip:note?snippetOf(note,toks,150):snippetOf(quote,toks,150),run:()=>{
+            if(target.reading) openReading(target.reading); else openLesson(target.id,null);
+            let n=0; const tick=()=>{ try{ if(window.hubNotes&&hubNotes.jump(a.id)) return; }catch(e){} if(++n<24) setTimeout(tick,150); }; setTimeout(tick,300); }}]);
+      });
+    });
+    return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  }
+
   function compute(q){
     q=q.trim().toLowerCase();
     if(!q){
@@ -915,31 +1058,45 @@ hubLoadSections("sections/", secs => {
       const secs=INDEX_.filter(e=>e.kind==="section"); secs.forEach((e,i)=>out.push(Object.assign({head:i?null:"SECTIONS"},e)));
       return out;
     }
-    const toks=q.split(/\s+/).filter(Boolean);
-    return INDEX_.map(e=>[score(e,toks,q),e]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]);
+    const toks=tokensOf(q), phrase=toks.join(" ");
+    const by={lessons:[],parts:[],text:[],notes:[]};
+    INDEX_.map(e=>[score(e,toks,phrase),e]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).forEach(x=>by[GROUP[x[1].kind]].push(Object.assign({_s:x[0]},x[1])));
+    if(TEXT_STATE==="ready"){
+      const skip=new Set(by.parts.filter(p=>p.doc).map(p=>p.doc+"|"+p.sec));
+      const t=textMatches(toks,phrase,skip); by.parts=by.parts.concat(t.parts).sort((a,b)=>b._s-a._s); by.text=t.text;
+    }
+    by.notes=noteMatches(toks,phrase);
+    const out=[]; ["lessons","parts","text","notes"].forEach(g=>{ by[g].slice(0,CAP[g]).forEach((e,i)=>out.push(Object.assign({head:i?null:GROUP_TITLE[g]},e))); });
+    return out;
   }
   function render(){
-    const q=input.value, toks=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    rows=compute(q); sel=Math.min(sel,Math.max(0,rows.length-1));
-    if(!rows.length){ list.innerHTML='<div class="pal-empty">Nothing matches “'+esc(q)+'”.</div>'; cnt.textContent=""; return; }
-    list.innerHTML=rows.map((e,i)=>(e.head?'<div class="pal-head">'+e.head+'</div>':'')+
-      '<div class="pal-row" role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'" data-testid="search-result-'+i+'"><span class="pal-kind k-'+e.kind+'">'+KIND[e.kind]+'</span><div class="pal-main"><div class="pal-title">'+hl(e.title,toks)+'</div><div class="pal-path">'+esc(e.path)+'</div>'+
-      (toks.length&&e.kind!=="part"&&e.kind!=="example"?(function(){ const sn=snippet(e,toks); return sn&&!toks.every(k=>e.t.includes(k))?'<div class="pal-snip">'+hl(sn,toks)+'</div>':''; })():'')+'</div></div>').join("");
-    cnt.textContent=q.trim()?rows.length+" result"+(rows.length===1?"":"s"):"";
+    const q=input.value, toks=tokensOf(q);
+    dirty=false; rows=compute(q); sel=Math.min(sel,Math.max(0,rows.length-1));
+    const state=TEXT_STATE==="loading"?" · indexing lesson text…":TEXT_STATE==="error"?" · lesson text unavailable":"";
+    if(!rows.length){ list.innerHTML='<div class="pal-empty" data-testid="search-empty">'+(TEXT_STATE==="loading"&&q.trim()?"Searching lesson text…":"Nothing matches “"+esc(q)+"”.")+'</div>'; cnt.textContent=q.trim()?state.replace(/^ · /,""):""; return; }
+    list.innerHTML=rows.map((e,i)=>(e.head?'<div class="pal-head" data-testid="search-group-'+e.head.toLowerCase().replace(/[^a-z]+/g,"-")+'">'+e.head+'</div>':'')+
+      '<div class="pal-row" role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'" data-testid="search-result-'+i+'"><span class="pal-kind k-'+e.kind+'">'+KIND[e.kind]+'</span><div class="pal-main"><div class="pal-title">'+hl(e.title,toks)+'</div><div class="pal-path">'+(e.kind==="part"||e.kind==="text"||e.kind==="note"?esc(e.path):esc(e.path))+'</div>'+
+      (toks.length?(function(){
+        if(e.snip) return '<div class="pal-snip">'+hl(e.snip,toks)+'</div>';
+        if(e.kind==="part"||e.kind==="example") return "";
+        const sn=snippetOf(e.text||"",toks); return sn&&!toks.every(k=>e.t.includes(k))?'<div class="pal-snip">'+hl(sn,toks)+'</div>':'';
+      })():'')+'</div></div>').join("");
+    cnt.textContent=q.trim()?rows.length+" result"+(rows.length===1?"":"s")+state:"";
   }
   function paintSel(){ list.querySelectorAll(".pal-row").forEach(r=>r.setAttribute("aria-selected",String(+r.dataset.i===sel))); const r=list.querySelector('.pal-row[data-i="'+sel+'"]'); if(r) r.scrollIntoView({block:"nearest"}); }
-  function openPal(){ if(!INDEX_) INDEX_=build(); pal.hidden=false; input.value=""; sel=0; render(); setTimeout(()=>input.focus(),0); }
-  function closePal(){ pal.hidden=true; }
+  function openPal(){ if(!INDEX_) INDEX_=build(); loadText(); pal.hidden=false; input.value=""; sel=0; render(); setTimeout(()=>input.focus(),0); }
+  function closePal(){ pal.hidden=true; clearTimeout(timer); }
   function go(i){ const e=rows[i]; if(!e) return; closePal(); e.run(); }
   document.getElementById("search-open").addEventListener("click",openPal);
   pal.addEventListener("mousedown",ev=>{ if(ev.target===pal) closePal(); });
   list.addEventListener("click",ev=>{ const r=ev.target.closest(".pal-row"); if(r) go(+r.dataset.i); });
   list.addEventListener("mousemove",ev=>{ const r=ev.target.closest(".pal-row"); if(r&&+r.dataset.i!==sel){ sel=+r.dataset.i; paintSel(); } });
-  input.addEventListener("input",()=>{ sel=0; render(); });
+  /* debounce: typing stays smooth while the text index is scanned */
+  input.addEventListener("input",()=>{ sel=0; clearTimeout(timer); if(!input.value.trim()) render(); else { dirty=true; timer=setTimeout(render,45); } });
   input.addEventListener("keydown",ev=>{
     if(ev.key==="ArrowDown"){ ev.preventDefault(); sel=Math.min(rows.length-1,sel+1); paintSel(); }
     else if(ev.key==="ArrowUp"){ ev.preventDefault(); sel=Math.max(0,sel-1); paintSel(); }
-    else if(ev.key==="Enter"){ ev.preventDefault(); go(sel); }
+    else if(ev.key==="Enter"){ ev.preventDefault(); clearTimeout(timer); if(dirty) render(); go(sel); }
     else if(ev.key==="Escape"){ ev.preventDefault(); closePal(); }
   });
   function onKey(ev){

@@ -63,6 +63,7 @@
         {
           "id": "state-of-digital-2026",
           "kind": "pdf",
+          "role": "report",
           "tab": "The deck",
           "title": "LUMA Partners: State of Digital 2026 (trimmed)",
           "file": "sections/digital-media-advertising/readings/state-of-digital-2026.pdf",

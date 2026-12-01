@@ -1300,11 +1300,12 @@
         {
           "id": "ai-engineering",
           "kind": "pdf",
+          "role": "book",
           "tab": "The book",
           "title": "Chip Huyen: AI Engineering",
           "file": "sections/building-with-ai/readings/ai-engineering.pdf",
           "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
-          "credit": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025), 991 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher. Keep out of any public push."
+          "credit": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025), 991 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher."
         }
       ]
     }

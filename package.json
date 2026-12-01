@@ -3,11 +3,16 @@
   "private": true,
   "description": "Personal interactive study hub \u2014 static lessons served with hot reload.",
   "scripts": {
+    "predev": "node scripts/build-search-index.mjs",
     "dev": "node server.js --open",
+    "prestart": "node scripts/build-search-index.mjs",
     "start": "node server.js",
+    "index": "node scripts/build-search-index.mjs",
     "check": "node scripts/check-structure.mjs",
     "reset": "node scripts/reset-study-data.mjs",
-    "sync-data": "node scripts/sync-study-data.mjs"
+    "sync-data": "node scripts/sync-study-data.mjs",
+    "setup-sync": "node scripts/setup-sync.mjs",
+    "test": "node scripts/test-sync-merge.mjs && node scripts/test-ask-prompt.mjs"
   },
   "engines": {
     "node": ">=18"

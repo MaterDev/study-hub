@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library · Study Hub</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* Library shelf: every reading attached anywhere in the manifests. Colours come from theme variables so both skins work. */
+  .lib-kick{font-family:var(--font-pixel); font-size:.5rem; color:var(--plum-deep); letter-spacing:.05em; margin-bottom:6px;}
+  .lib-stats{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 18px;}
+  .lib-stat{font-family:var(--font-ui); font-size:.84rem; color:var(--ink-soft); background:var(--paper); border:2px solid var(--line-strong); border-radius:5px; padding:5px 10px;}
+  .lib-stat b{color:var(--ink);}
+  .lib-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:0 0 16px; padding:12px 14px; background:var(--surface); border:3px solid var(--outline); border-radius:6px; box-shadow:0 3px 0 var(--outline);}
+  .lib-field{display:flex; flex-direction:column; gap:3px; font-family:var(--font-ui); font-size:.7rem; font-weight:800; letter-spacing:.04em; color:var(--ink-mute); text-transform:uppercase;}
+  .lib-field input,.lib-field select{font:600 .92rem var(--font-ui); color:var(--ink); background:var(--paper); border:2px solid var(--outline); border-radius:4px; padding:6px 8px; min-width:150px; text-transform:none; letter-spacing:0;}
+  .lib-field.grow{flex:1 1 220px;} .lib-field.grow input{width:100%;}
+  .lib-count{margin-left:auto; font-family:var(--font-ui); font-size:.82rem; color:var(--ink-mute); align-self:center;}
+  .lib-shelf{display:flex; flex-direction:column; gap:12px;}
+  .lib-row{display:grid; grid-template-columns:1fr auto; gap:6px 16px; align-items:start; background:var(--surface); border:3px solid var(--outline); border-radius:8px; padding:13px 16px; box-shadow:4px 4px 0 rgba(86,98,138,.22);}
+  .lib-row.is-missing{border-style:dashed;}
+  .lib-main{min-width:0;}
+  .lib-title{font-family:var(--font-ui); font-weight:800; font-size:1.05rem; color:var(--ink); line-height:1.3;}
+  .lib-path{font-family:var(--font-ui); font-size:.8rem; color:var(--ink-mute); margin-top:2px;}
+  .lib-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .lib-chip{font-family:var(--font-ui); font-size:.72rem; font-weight:800; color:var(--ink); background:var(--sunken); border:2px solid var(--line-strong); border-radius:4px; padding:2px 8px;}
+  .lib-chip.kind{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .lib-chip.kind.study-text,.lib-chip.kind.summary{background:var(--ochre-soft); border-color:var(--ochre);}
+  .lib-chip.kind.book{background:var(--plum-soft); border-color:var(--plum);}
+  .lib-chip.kind.paper,.lib-chip.kind.report{background:var(--forest-soft); border-color:var(--forest);}
+  .lib-chip.ok{background:var(--forest-soft); border-color:var(--forest);}
+  .lib-chip.bad{background:var(--vermil-soft); border-color:var(--vermil);}
+  .lib-chip.none{background:transparent; border-style:dashed; color:var(--ink-mute);}
+  .lib-credit{font-size:.84rem; color:var(--ink-soft); line-height:1.45; margin:8px 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .lib-credit.open{-webkit-line-clamp:unset; display:block;}
+  .lib-more{font:700 .76rem var(--font-ui); color:var(--link); background:none; border:0; padding:0; margin-top:2px; cursor:pointer; text-decoration:underline;}
+  .lib-src{font-size:.8rem; color:var(--ink-mute); margin:6px 0 0;}
+  .lib-acts{display:flex; flex-direction:column; gap:8px; align-items:stretch;}
+  .lib-btn{font:800 .85rem var(--font-ui); color:#1b1b1b; background:var(--ochre); border:3px solid var(--outline); border-radius:5px; padding:7px 16px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-align:center; text-decoration:none; display:inline-block;}
+  .lib-btn:active{transform:translateY(3px); box-shadow:none;}
+  .lib-btn.sec{background:var(--surface); color:var(--ink);}
+  .lib-btn[disabled]{opacity:.5; cursor:not-allowed;}
+  .lib-empty{padding:26px 18px; text-align:center; color:var(--ink-mute); border:3px dashed var(--line-strong); border-radius:8px;}
+  .lib-h{margin-top:32px;}
+  .lib-note{font-size:.9rem; color:var(--ink-mute); margin:0 0 12px;}
+  @media(max-width:640px){ .lib-row{grid-template-columns:1fr;} .lib-acts{flex-direction:row;} .lib-count{margin-left:0;} }
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="library">
+  <div class="lib-kick">LIBRARY</div>
+  <h1 data-testid="library-title">Library</h1>
+  <p class="subtitle" data-testid="library-subtitle">Every reading attached to a section, module or lesson, listed from the manifests. A new reading appears here as soon as it is added to one.</p>
+  <div class="lib-stats" id="lib-stats" data-testid="library-stats"></div>
+  <div class="lib-bar" data-testid="library-filters">
+    <label class="lib-field grow">Search<input type="search" id="lib-q" placeholder="Title, author, module, credit…" autocomplete="off" data-testid="library-search"></label>
+    <label class="lib-field">Band<select id="lib-band" data-testid="library-filter-band"></select></label>
+    <label class="lib-field">Section<select id="lib-sec" data-testid="library-filter-section"></select></label>
+    <label class="lib-field">Kind<select id="lib-kind" data-testid="library-filter-kind"></select></label>
+    <label class="lib-field">Sort<select id="lib-sort" data-testid="library-sort"><option value="title">Title</option><option value="section">Section</option><option value="size">Size, largest first</option></select></label>
+    <span class="lib-count" id="lib-count" data-testid="library-count" aria-live="polite"></span>
+  </div>
+  <div class="lib-shelf" id="lib-shelf" data-testid="library-shelf"><p>Loading…</p></div>
+  <div id="lib-missing-wrap" data-testid="library-not-attached" hidden>
+    <h2 class="lib-h" id="lib-missing-h" data-testid="library-not-attached-title">Not attached</h2>
+    <p class="lib-note">These modules name a source in their manifest, but no text of it is attached yet.</p>
+    <div class="lib-shelf" id="lib-missing"></div>
+  </div>
+  <footer>Library · rendered from section manifests</footer>
+</div>
+<script src="../sections/registry.js"></script>
+<script>
+(function(){
+  const ROOT = "../";      /* manifests store hub-root-relative paths; this page lives in shared/ */
+  const inHub = window.parent !== window;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const clean = t => String(t || "").replace(/^(Module|Course):\s*/, "");
+  const ROLE = {book:"Full book", paper:"Paper", report:"Report", "study-text":"Study text", summary:"Summary", reading:"Reading"};
+  const ROLE_TIP = {"study-text":"A study text compiled from public sources; it is not the book.", summary:"A published summary, not the full text.", book:"The full text of the book."};
+  let ROWS = [], MISSING = [], FACTS = null, BANDS = [];
+  const state = {q:"", band:"", sec:"", kind:"", sort:"title"};
+
+  function roleOf(r){
+    if(r.role && ROLE[r.role]) return r.role;
+    const t = (r.id + " " + r.title + " " + (r.credit || "")).toLowerCase();
+    if(/study[- ]text|compiled/.test(t)) return "study-text";
+    if(/summary/.test(t)) return "summary";
+    if(/report|\bdeck\b/.test(t)) return "report";
+    if(/\bpaper\b|\bjournal\b|\barticle\b/.test(t)) return "paper";
+    if(/\bbook\b|\bedition\b/.test(t)) return "book";
+    return "reading";
+  }
+  function srcText(s){
+    if(!s) return "";
+    if(typeof s === "string") return s;
+    return s.cite || [s.author, s.title, s.year].filter(Boolean).join(", ") || "";
+  }
+  function fmtBytes(b){ return b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+  function hasReadings(node){ let f = (node.readings || []).length > 0; hubWalk(node.children, n => { if((n.readings || []).length) f = true; }); return f; }
+
+  function collect(secs){
+    const rows = [], missing = [];
+    secs.forEach((s, si) => {
+      const band = BANDS.find(b => b.id === s.band) || {id:"", title:"Other"};
+      const base = {sectionId:s.id, sectionTitle:s.title, sectionOrder:si, bandId:band.id, bandTitle:band.title};
+      (s.readings || []).forEach(r => rows.push(Object.assign({}, base, r, {ownerKind:"section", ownerId:s.id, ownerTitle:s.title, moduleTitle:"", source:""})));
+      hubWalk(s.children, (n, path) => {
+        const mods = path.concat([n]).filter(p => p.kind === "module"), mod = mods[mods.length - 1];
+        (n.readings || []).forEach(r => rows.push(Object.assign({}, base, r, {ownerKind:n.type === "lesson" ? "lesson" : (n.kind === "module" ? "module" : "group"), ownerId:n.id, ownerTitle:clean(n.title), moduleTitle:mod ? clean(mod.title) : "", source:srcText((mod || n).source)})));
+        if(n.kind === "module" && n.source && !hasReadings(n) && !path.some(p => (p.readings || []).length) && !(s.readings || []).length)
+          missing.push(Object.assign({}, base, {id:n.id, title:clean(n.title), source:srcText(n.source)}));
+      });
+    });
+    rows.forEach(r => { r.role = roleOf(r); });
+    return {rows, missing};
+  }
+
+  function facts(r){ const f = FACTS && FACTS.files && FACTS.files[r.file]; return f || null; }
+  function sizeOf(r){ const f = facts(r); return f ? f.bytes : (r.probeBytes || 0); }
+  function present(r){ return facts(r) ? true : (r.probe === undefined ? null : r.probe); }
+
+  function matches(r, q){
+    if(!q) return true;
+    const hay = (r.title + " " + r.credit + " " + r.ownerTitle + " " + r.moduleTitle + " " + r.sectionTitle + " " + r.source + " " + ROLE[r.role] + " " + (r.tab || "")).toLowerCase();
+    return q.split(/\s+/).every(k => hay.includes(k));
+  }
+  function filtered(){
+    const q = state.q.trim().toLowerCase();
+    let list = ROWS.filter(r => (!state.band || r.bandId === state.band) && (!state.sec || r.sectionId === state.sec) && (!state.kind || r.role === state.kind) && matches(r, q));
+    const byTitle = (a, b) => a.title.localeCompare(b.title);
+    list.sort(state.sort === "section" ? (a, b) => a.sectionOrder - b.sectionOrder || byTitle(a, b) : state.sort === "size" ? (a, b) => sizeOf(b) - sizeOf(a) || byTitle(a, b) : byTitle);
+    return list;
+  }
+  function filteredMissing(){
+    if(state.kind && state.kind !== "not-attached") return [];
+    const q = state.q.trim().toLowerCase();
+    return MISSING.filter(m => (!state.band || m.bandId === state.band) && (!state.sec || m.sectionId === state.sec) && (!q || q.split(/\s+/).every(k => (m.title + " " + m.source + " " + m.sectionTitle).toLowerCase().includes(k))));
+  }
+
+  function rowHtml(r){
+    const f = facts(r), pr = present(r), tid = "library-row-" + r.id;
+    const owner = [r.bandTitle, r.sectionTitle].concat(r.moduleTitle && r.ownerKind !== "module" ? [r.moduleTitle] : []).concat(r.ownerKind === "section" ? [] : [r.ownerTitle]);
+    const size = sizeOf(r);
+    const chips = '<span class="lib-chip kind ' + esc(r.role) + '" title="' + esc(ROLE_TIP[r.role] || "") + '" data-testid="' + tid + '-kind">' + esc(ROLE[r.role]) + '</span>' +
+      '<span class="lib-chip" data-testid="' + tid + '-owner-kind">' + (r.ownerKind === "lesson" ? "Lesson reading" : r.ownerKind === "section" ? "Section reading" : "Module reading") + '</span>' +
+      (size ? '<span class="lib-chip" data-testid="' + tid + '-size">' + fmtBytes(size) + '</span>' : '') +
+      (f && f.pages ? '<span class="lib-chip" data-testid="' + tid + '-pages">' + f.pages + ' pages</span>' : '') +
+      (pr === true ? '<span class="lib-chip ok" data-testid="' + tid + '-present">On disk</span>' : pr === false ? '<span class="lib-chip bad" data-testid="' + tid + '-present">File missing</span>' : '<span class="lib-chip none" data-testid="' + tid + '-present">Not checked</span>');
+    const long = (r.credit || "").length > 190;
+    return '<article class="lib-row' + (pr === false ? " is-missing" : "") + '" data-id="' + esc(r.id) + '" data-testid="' + tid + '">' +
+      '<div class="lib-main"><div class="lib-title" data-testid="' + tid + '-title">' + esc(r.title) + '</div>' +
+      '<div class="lib-path" data-testid="' + tid + '-path">' + owner.map(esc).join(" › ") + '</div>' +
+      '<div class="lib-chips">' + chips + '</div>' +
+      (r.credit ? '<p class="lib-credit" data-testid="' + tid + '-credit">' + esc(r.credit) + '</p>' + (long ? '<button type="button" class="lib-more" data-more data-testid="' + tid + '-more">Show full credit</button>' : '') : '') +
+      (r.source && (r.role === "study-text" || r.role === "summary") ? '<p class="lib-src" data-testid="' + tid + '-source">About: ' + esc(r.source) + '</p>' : '') +
+      '</div><div class="lib-acts">' +
+      '<button type="button" class="lib-btn" data-open="' + esc(r.id) + '" data-owner="' + esc(r.ownerId) + '" data-testid="' + tid + '-open"' + (pr === false ? " disabled" : "") + '>Open</button>' +
+      (r.url ? '<a class="lib-btn sec" href="' + esc(r.url) + '" target="_blank" rel="noopener" data-testid="' + tid + '-source-link">Original source</a>' : '') +
+      '</div></article>';
+  }
+  function missingHtml(m){
+    const tid = "library-missing-" + m.id;
+    return '<article class="lib-row" data-testid="' + tid + '"><div class="lib-main"><div class="lib-title" data-testid="' + tid + '-title">' + esc(m.title) + '</div>' +
+      '<div class="lib-path">' + esc(m.bandTitle) + ' › ' + esc(m.sectionTitle) + '</div>' +
+      '<div class="lib-chips"><span class="lib-chip none" data-testid="' + tid + '-status">Not attached</span></div>' +
+      '<p class="lib-src" data-testid="' + tid + '-source">Source: ' + esc(m.source) + '</p></div>' +
+      '<div class="lib-acts"><button type="button" class="lib-btn sec" data-module="' + esc(m.id) + '" data-testid="' + tid + '-open">Open module</button></div></article>';
+  }
+  function render(){
+    const list = state.kind === "not-attached" ? [] : filtered(), miss = filteredMissing();
+    $("lib-shelf").innerHTML = list.length ? list.map(rowHtml).join("") : (state.kind === "not-attached" ? "" : '<div class="lib-empty" data-testid="library-empty">No readings match these filters.</div>');
+    $("lib-missing-wrap").hidden = !miss.length; $("lib-missing").innerHTML = miss.map(missingHtml).join("");
+    $("lib-count").textContent = list.length + " of " + ROWS.length + " readings" + (MISSING.length ? " · " + miss.length + " not attached" : "");
+  }
+  function stats(){
+    const total = ROWS.reduce((t, r) => t + sizeOf(r), 0), pages = ROWS.reduce((t, r) => t + ((facts(r) || {}).pages || 0), 0);
+    $("lib-stats").innerHTML = '<span class="lib-stat" data-testid="library-stat-readings"><b>' + ROWS.length + '</b> readings</span>' +
+      '<span class="lib-stat" data-testid="library-stat-attached"><b>' + new Set(ROWS.map(r => r.ownerId)).size + '</b> modules and lessons with a reading</span>' +
+      (total ? '<span class="lib-stat" data-testid="library-stat-size"><b>' + fmtBytes(total) + '</b> on disk</span>' : '') +
+      (pages ? '<span class="lib-stat" data-testid="library-stat-pages"><b>' + pages.toLocaleString() + '</b> pages</span>' : '') +
+      '<span class="lib-stat" data-testid="library-stat-missing"><b>' + MISSING.length + '</b> not attached</span>';
+  }
+
+  function fillSelects(secs){
+    $("lib-band").innerHTML = '<option value="">All bands</option>' + BANDS.filter(b => secs.some(s => s.band === b.id)).map(b => '<option value="' + esc(b.id) + '">' + esc(b.title) + '</option>').join("");
+    const roles = [...new Set(ROWS.map(r => r.role))];
+    $("lib-kind").innerHTML = '<option value="">All kinds</option>' + Object.keys(ROLE).filter(k => roles.includes(k)).map(k => '<option value="' + k + '">' + esc(ROLE[k]) + '</option>').join("") + (MISSING.length ? '<option value="not-attached">Not attached</option>' : "");
+    fillSections(secs);
+  }
+  function fillSections(secs){
+    const sel = secs.filter(s => !state.band || s.band === state.band);
+    $("lib-sec").innerHTML = '<option value="">All sections</option>' + sel.map(s => '<option value="' + esc(s.id) + '">' + esc(s.title) + '</option>').join("");
+    if(state.sec && !sel.some(s => s.id === state.sec)) state.sec = "";
+    $("lib-sec").value = state.sec;
+  }
+
+  /* reading present on disk? Facts come from shared/library-facts.json (npm run index); anything not listed there is probed. */
+  function probe(){
+    ROWS.filter(r => !facts(r)).forEach(r => {
+      fetch(ROOT + r.file, {method:"HEAD"}).then(res => { r.probe = res.ok; r.probeBytes = +res.headers.get("content-length") || 0; }, () => { r.probe = undefined; }).then(() => { render(); stats(); });
+    });
+  }
+
+  function openReading(id, ownerId){
+    if(inHub) parent.postMessage({hub:"library-open", id:id}, "*");
+    else location.href = ROOT + "index.html#/" + encodeURIComponent(ownerId) + "/read/" + encodeURIComponent(id);
+  }
+  document.addEventListener("click", ev => {
+    const more = ev.target.closest("[data-more]");
+    if(more){ const c = more.previousElementSibling; const open = c.classList.toggle("open"); more.textContent = open ? "Show less" : "Show full credit"; return; }
+    const o = ev.target.closest("[data-open]"); if(o && !o.disabled){ openReading(o.dataset.open, o.dataset.owner); return; }
+    const m = ev.target.closest("[data-module]");
+    if(m){ if(inHub) parent.postMessage({hub:"open", id:m.dataset.module}, "*"); else location.href = ROOT + "index.html#/" + encodeURIComponent(m.dataset.module); }
+  });
+  $("lib-q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("lib-band").addEventListener("change", e => { state.band = e.target.value; fillSections(window.HUB_SECTIONS); render(); });
+  $("lib-sec").addEventListener("change", e => { state.sec = e.target.value; render(); });
+  $("lib-kind").addEventListener("change", e => { state.kind = e.target.value; render(); });
+  $("lib-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+  hubLoadSections(ROOT + "sections/", secs => {
+    BANDS = window.HUB_BANDS || [];
+    const c = collect(secs); ROWS = c.rows; MISSING = c.missing;
+    fillSelects(secs);
+    const done = () => { stats(); render(); probe(); };
+    fetch("library-facts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { FACTS = j; done(); });
+  });
+})();
+</script>
+</body>
+</html>

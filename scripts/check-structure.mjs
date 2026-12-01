@@ -157,6 +157,35 @@ function walk(nodes, sec, parents) {
 }
 for (const s of sections) walk(s.children, s, []);
 
+// The search index (shared/search-index.json) is derived from the lesson pages: missing or stale means the palette
+// searches old text (or none), and the static site would publish it that way.
+{
+  const idxPath = path.join(root, "shared/search-index.json");
+  if (!fs.existsSync(idxPath)) err("shared/search-index.json", "X1", "search index is missing: run `npm run index`");
+  else {
+    let idx = null; try { idx = JSON.parse(fs.readFileSync(idxPath, "utf8")); } catch { err("shared/search-index.json", "X1", "search index is not valid JSON: run `npm run index`"); }
+    if (idx) {
+      const { sourceHash, collectDocs } = await import("./build-search-index.mjs");
+      const docs = collectDocs();
+      if (idx.hash !== sourceHash(docs)) err("shared/search-index.json", "X1", "search index is stale (lesson text, files or manifests changed since it was built): run `npm run index` and commit the result");
+      else if ((idx.docs || []).length !== docs.length) err("shared/search-index.json", "X1", "search index page count differs from the manifests: run `npm run index`");
+    }
+  }
+}
+
+// The Library shelf (shared/library.html) reads sizes and page counts from shared/library-facts.json, and each
+// reading may carry an optional "role" (book, paper, report, study-text, summary) that sets its label.
+{
+  const { factsHash, collectReadingFiles } = await import("./build-search-index.mjs");
+  const fp = path.join(root, "shared/library-facts.json");
+  let facts = null; try { facts = JSON.parse(fs.readFileSync(fp, "utf8")); } catch { err("shared/library-facts.json", "X2", "library facts are missing or not valid JSON: run `npm run index`"); }
+  if (facts && facts.hash !== factsHash(collectReadingFiles())) err("shared/library-facts.json", "X2", "library facts are stale (a reading was added, removed or changed): run `npm run index` and commit the result");
+  const ROLES = new Set(["book", "paper", "report", "study-text", "summary"]);
+  const readingsOf = n => n.readings || [];
+  const rw = nodes => { for (const n of nodes || []) { for (const r of readingsOf(n)) { if (r.role && !ROLES.has(r.role)) err(`${n.id}/${r.id}`, "X2", `reading role "${r.role}" must be one of ${[...ROLES].join(", ")}`); if (r.file && !exists(r.file)) err(`${n.id}/${r.id}`, "X2", `reading file not found: ${r.file}`); } rw(n.children); } };
+  for (const sec of sections) rw([sec]);
+}
+
 const marked = [...seen.keys()].length;
 console.log(`Checked ${sections.length} sections, ${marked} nodes.`);
 if (warns.length) console.log(`\nWarnings (${warns.length}):\n` + warns.map(x => "  ! " + x).join("\n"));
