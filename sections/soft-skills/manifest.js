@@ -176,6 +176,10 @@
         {
           "date": "2026-12-01",
           "note": "Planned: a four-lesson module on Shape Up (shaping, betting, building, and applying it at an agency)"
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Attached the free Shape Up PDF from Basecamp as the module's reading"
         }
       ],
       "rebuild": {
@@ -236,9 +240,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan, teaching Part One (shaping) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. Link to the book's chapters rather than attaching it (Basecamp holds the copyright).",
+            "brief": "Build this lesson from its plan, teaching Part One (shaping) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. The book is attached to the module as a reading: cite it with [[p. N]] markers and load shared/hub-cite.js.",
             "basis": [
-              "Ryan Singer, Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019), free online at https://basecamp.com/shapeup"
+              "Ryan Singer, Shape Up (Basecamp, 2019): the attached PDF, sections/soft-skills/readings/shape-up.pdf"
             ]
           },
           "standard": "v1"
@@ -293,9 +297,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan, teaching Part Two (betting) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. Link to the book's chapters rather than attaching it (Basecamp holds the copyright).",
+            "brief": "Build this lesson from its plan, teaching Part Two (betting) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. The book is attached to the module as a reading: cite it with [[p. N]] markers and load shared/hub-cite.js.",
             "basis": [
-              "Ryan Singer, Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019), free online at https://basecamp.com/shapeup"
+              "Ryan Singer, Shape Up (Basecamp, 2019): the attached PDF, sections/soft-skills/readings/shape-up.pdf"
             ]
           },
           "standard": "v1"
@@ -350,9 +354,9 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan, teaching Part Three (building) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. Link to the book's chapters rather than attaching it (Basecamp holds the copyright).",
+            "brief": "Build this lesson from its plan, teaching Part Three (building) of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. The book is attached to the module as a reading: cite it with [[p. N]] markers and load shared/hub-cite.js.",
             "basis": [
-              "Ryan Singer, Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019), free online at https://basecamp.com/shapeup"
+              "Ryan Singer, Shape Up (Basecamp, 2019): the attached PDF, sections/soft-skills/readings/shape-up.pdf"
             ]
           },
           "standard": "v1"
@@ -406,12 +410,23 @@
             }
           ],
           "rebuild": {
-            "brief": "Build this lesson from its plan, teaching how its ideas apply to agency client work of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. Link to the book's chapters rather than attaching it (Basecamp holds the copyright).",
+            "brief": "Build this lesson from its plan, teaching how its ideas apply to agency client work of Shape Up from the free online book. Short and teaching-first: define each term on first use, give a plain example, show how it works. The book is attached to the module as a reading: cite it with [[p. N]] markers and load shared/hub-cite.js.",
             "basis": [
-              "Ryan Singer, Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019), free online at https://basecamp.com/shapeup"
+              "Ryan Singer, Shape Up (Basecamp, 2019): the attached PDF, sections/soft-skills/readings/shape-up.pdf"
             ]
           },
           "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "shape-up-book",
+          "kind": "pdf",
+          "tab": "The book",
+          "title": "Ryan Singer: Shape Up (Basecamp, 2019)",
+          "file": "sections/soft-skills/readings/shape-up.pdf",
+          "url": "https://basecamp.com/shapeup",
+          "credit": "Ryan Singer, Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019). The free PDF Basecamp publishes at basecamp.com/shapeup/shape-up.pdf, unaltered (176 pages). Page numbers are the pages of this file. Copyright remains with Basecamp."
         }
       ]
     }
