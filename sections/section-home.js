@@ -42,7 +42,7 @@
     var kc = hubCount(s.children), count = kc.built;
     var sc = s.scope || {};
     el.innerHTML =
-      '<div class="sh-hero"><div class="sh-icon">'+esc(s.icon||"📚")+'</div><div><div class="sh-kicker">SECTION '+s.order+' · '+count+' LESSONS'+(kc.stub?' · '+kc.stub+' STUBS':'')+'</div><h1>'+esc(s.title)+'</h1></div></div>'+
+      '<div class="sh-hero"><div class="sh-icon">'+esc(s.icon||"📚")+'</div><div><div class="sh-kicker">SECTION '+s.order+((s.band&&window.HUB_BANDS)?' · '+esc((window.HUB_BANDS.filter(function(b){return b.id===s.band;})[0]||{title:s.band}).title.toUpperCase()):'')+' · '+count+' LESSONS'+(kc.stub?' · '+kc.stub+' STUBS':'')+'</div><h1>'+esc(s.title)+'</h1></div></div>'+
       '<p class="subtitle">'+esc(s.summary)+'</p><p class="sh-dates">Section created '+hubFmtDate(s.created)+' · manifest updated '+hubFmtDate(s.updated)+'</p>'+
       ((s.notes||[]).length?'<div class="sh-notes">'+li(s.notes)+'</div>':'')+
       '<h2 id="sec1"><span class="num">1</span> What belongs here</h2>'+

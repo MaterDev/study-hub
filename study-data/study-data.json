@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/1",
-  "exportedAt": "2026-12-01T21:07:02.915Z",
+  "exportedAt": "2026-12-01T21:17:18.125Z",
   "progress": {
     "anim-02": {
       "read": true,
@@ -370,22 +370,22 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:19.903Z",
-      "lastOpened": "2026-12-01T20:49:08.461Z",
-      "opens": 6
+      "lastOpened": "2026-12-01T21:12:40.833Z",
+      "opens": 7
     },
     "gty-2": {
-      "read": true,
-      "readAt": "2026-12-01T20:48:24.927Z",
+      "read": false,
+      "readAt": null,
       "firstOpened": "2026-12-01T20:45:22.029Z",
       "lastOpened": "2026-12-01T20:49:10.087Z",
       "opens": 5
     },
     "gty-3": {
-      "read": true,
-      "readAt": "2026-12-01T20:49:14.018Z",
+      "read": false,
+      "readAt": null,
       "firstOpened": "2026-12-01T20:45:24.047Z",
-      "lastOpened": "2026-12-01T20:49:12.089Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:42.148Z",
+      "opens": 6
     },
     "gty-4": {
       "read": false,
@@ -398,15 +398,15 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:28.128Z",
-      "lastOpened": "2026-12-01T20:49:16.076Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:43.457Z",
+      "opens": 6
     },
     "sep-1": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:30.055Z",
-      "lastOpened": "2026-12-01T20:49:18.106Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:44.739Z",
+      "opens": 6
     },
     "sep-2": {
       "read": false,
@@ -419,8 +419,8 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:34.055Z",
-      "lastOpened": "2026-12-01T20:49:22.111Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:46.045Z",
+      "opens": 6
     },
     "sep-4": {
       "read": false,
@@ -433,15 +433,15 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:37.980Z",
-      "lastOpened": "2026-12-01T20:49:29.388Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:47.348Z",
+      "opens": 6
     },
     "pyr-1": {
-      "read": true,
-      "readAt": "2026-12-01T20:49:51.922Z",
+      "read": false,
+      "readAt": null,
       "firstOpened": "2026-12-01T20:45:39.991Z",
-      "lastOpened": "2026-12-01T21:07:01.368Z",
-      "opens": 9
+      "lastOpened": "2026-12-01T21:12:48.655Z",
+      "opens": 11
     },
     "pyr-2": {
       "read": false,
@@ -454,47 +454,47 @@
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:44.068Z",
-      "lastOpened": "2026-12-01T20:49:35.119Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:49.959Z",
+      "opens": 6
     },
     "pyr-4": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:46.042Z",
-      "lastOpened": "2026-12-01T20:49:37.121Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:51.266Z",
+      "opens": 6
     },
     "mis-1": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:48.061Z",
-      "lastOpened": "2026-12-01T20:49:39.112Z",
-      "opens": 6
+      "lastOpened": "2026-12-01T21:12:52.568Z",
+      "opens": 7
     },
     "mis-2": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:50.058Z",
-      "lastOpened": "2026-12-01T20:51:05.473Z",
-      "opens": 11
+      "lastOpened": "2026-12-01T21:12:53.869Z",
+      "opens": 12
     },
     "mis-3": {
-      "read": true,
-      "readAt": "2026-12-01T20:49:45.020Z",
+      "read": false,
+      "readAt": null,
       "firstOpened": "2026-12-01T20:45:52.055Z",
-      "lastOpened": "2026-12-01T20:49:43.105Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:12:55.169Z",
+      "opens": 6
     },
     "mis-4": {
       "read": false,
       "readAt": null,
       "firstOpened": "2026-12-01T20:45:54.009Z",
-      "lastOpened": "2026-12-01T20:49:45.127Z",
-      "opens": 5
+      "lastOpened": "2026-12-01T21:17:08.731Z",
+      "opens": 10
     }
   },
   "annotations": {
-    "lesson:sections/soft-skills/lessons/the-trusted-advisor.html": [
+    "lesson:sections/clients-communication/lessons/the-trusted-advisor.html": [
       {
         "id": "nmvr53tfqhb2h",
         "color": "yellow",
@@ -705,7 +705,7 @@
         "title": "Decisioning: Where Value Moves"
       }
     ],
-    "lesson:sections/mind-philosophy/lessons/cybernetics-2-time-order-statistics.html": [
+    "lesson:sections/systems-learning/lessons/cybernetics-2-time-order-statistics.html": [
       {
         "id": "nmwo2rrcqvh7d",
         "color": "yellow",

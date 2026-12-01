@@ -4,9 +4,10 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-10-23",
-  "updated": "2026-10-27",
+  "updated": "2026-12-01",
   "id": "platforms",
-  "order": 3,
+  "order": 4,
+  "band": "build",
   "title": "Platforms",
   "icon": "🧩",
   "summary": "Introductory courses on the platforms developers meet in client work, plus the non-front-end knowledge that makes a project ship.",
@@ -20,7 +21,7 @@
       "Scoping, estimating and collaborating with clients"
     ],
     "excludes": [
-      "Pure web-platform techniques with no platform angle (→ Building & Engineering)",
+      "Pure web-platform techniques with no platform angle (→ Web engineering)",
       "AI tooling and agent workflows (→ Artificial Intelligence)",
       "Client-confidential details of specific projects"
     ],
@@ -33,7 +34,8 @@
   },
   "related": [
     "web-realtime",
-    "building-with-ai"
+    "building-with-ai",
+    "clients-communication"
   ],
   "children": [
     {
