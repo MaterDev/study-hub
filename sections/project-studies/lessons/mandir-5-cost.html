@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Seeing the cost</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m5-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0;}
+  @media(max-width:700px){.m5-here{grid-template-columns:minmax(0,1fr);}}
+  .m5-here div{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--surface); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; line-height:1.4; min-width:0;}
+  .m5-here b{display:block; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .m5-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui);}
+  .m5-stage div, .m5-stage span{min-width:0;}
+  .m5-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  .m5-btns{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px;}
+  .m5-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m5-btn:hover{border-color:var(--cobalt);}
+  .m5-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m5-btn:focus-visible, .m5-rng:focus-visible, .m5-go:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m5-lbl{font:800 .72rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute); align-self:center;}
+  .m5-rng{width:100%; accent-color:var(--cobalt);}
+  .m5-master{position:sticky; top:0; z-index:5; background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:10px 14px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui);}
+  .m5-master .m5-btns{margin:0 0 8px; align-items:center;}
+  .m5-sum{font:700 .9rem var(--font-ui); line-height:1.45; color:var(--ink); margin:0; max-width:none;}
+
+  /* demo 1: pipeline versus canvas */
+  .m5-pipe{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:10px;}
+  @media(max-width:760px){.m5-pipe{grid-template-columns:minmax(0,1fr);}}
+  .m5-box{border:2px dashed var(--ink-faint); border-radius:10px; padding:8px 10px; background:var(--paper); font:600 .82rem var(--font-ui); line-height:1.35; color:var(--ink);}
+  .m5-box b{display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px;}
+  .m5-box.m5-lit{border:2px solid var(--cobalt); background:var(--cobalt-soft);}
+  .m5-box.m5-cost{border:3px solid var(--vermil); background:var(--vermil-soft);}
+  .m5-tools{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+  @media(max-width:760px){.m5-tools{grid-template-columns:minmax(0,1fr);}}
+  .m5-flash{display:grid; grid-template-columns:repeat(6,1fr); gap:3px; margin-top:6px;}
+  .m5-flash i{display:block; height:12px; border-radius:2px; background:var(--line-strong);}
+  .m5-flash i.m5-on{background:var(--forest);}
+  .m5-flash.m5-one{grid-template-columns:1fr;} .m5-flash.m5-one i{height:22px; background:var(--forest);}
+
+  /* demo 2: lanes */
+  .m5-lanes{position:relative; margin:6px 0 4px;}
+  .m5-lane{display:flex; align-items:stretch; height:34px; margin:0 0 6px 78px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .m5-lane-name{position:absolute; left:0; width:74px; font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); line-height:34px;}
+  .m5-seg{display:flex; align-items:center; padding:0 6px; font:700 .7rem var(--font-ui); color:var(--ink); white-space:nowrap; overflow:hidden; border-right:2px solid var(--outline);}
+  .m5-seg.m5-s-js{background:var(--cobalt-soft);} .m5-seg.m5-s-hot{background:var(--vermil-soft);} .m5-seg.m5-s-gpu{background:var(--plum-soft);} .m5-seg.m5-s-idle{background:transparent; color:var(--ink-mute);}
+  .m5-ref{position:absolute; top:-4px; bottom:-4px; width:0; border-left:2px dashed var(--ink-mute);}
+  .m5-ref span{position:absolute; top:-16px; left:3px; font:800 .66rem var(--font-ui); color:var(--ink-mute); white-space:nowrap;}
+
+  /* demo a: hitch explorer */
+  .m5-rows{display:grid; gap:6px; margin:6px 0 12px;}
+  .m5-row{display:grid; grid-template-columns:9.5rem minmax(0,1fr) 11rem; gap:8px; align-items:center; font:700 .8rem var(--font-ui); color:var(--ink);}
+  @media(max-width:640px){.m5-row{grid-template-columns:minmax(0,1fr); gap:2px;}}
+  .m5-track{height:18px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .m5-fill{display:block; height:100%; background:var(--cobalt); min-width:0; transition:width .25s;}
+  .m5-fill.m5-pre{background:var(--plum);} .m5-fill.m5-zero{background:transparent;}
+  .m5-small{font:600 .74rem var(--font-ui); color:var(--ink-mute);}
+  .m5-panwrap{margin:8px auto 0; width:100%;}
+  .m5-panimg{display:block; width:100%; height:auto; border:2px solid var(--outline); border-radius:8px; background:var(--sunken);}
+  .m5-chart{position:relative; height:84px; margin-top:6px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .m5-bar{position:absolute; bottom:0; width:2.4%; margin-left:-1.2%; background:var(--vermil); min-height:2px;}
+  .m5-axis{position:relative; height:18px; font:700 .68rem var(--font-ui); color:var(--ink-mute);}
+  .m5-axis span{position:absolute; transform:translateX(-50%); white-space:nowrap;}
+  .m5-flatmsg{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:700 .82rem var(--font-ui); color:var(--ink); text-align:center; padding:6px;}
+
+  /* prewarm trade */
+  .m5-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+  @media(max-width:700px){.m5-two{grid-template-columns:minmax(0,1fr);}}
+  .m5-side{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .m5-side h4{margin:0 0 4px; font:800 .95rem var(--font-ui);} .m5-side p{margin:0 0 6px; max-width:none; font-size:.86rem; line-height:1.45;}
+  .m5-side.m5-a{border-left:6px solid var(--vermil);} .m5-side.m5-b{border-left:6px solid var(--forest);}
+  .m5-stack{display:flex; height:22px; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:var(--paper); margin:2px 0 6px;}
+  .m5-stack span{display:block; height:100%;} .m5-st1{background:var(--cobalt);} .m5-st2{background:var(--vermil);} .m5-st3{background:var(--plum);}
+  .m5-code{background:var(--sunken); color:var(--ink); border:2px solid var(--outline); border-radius:10px; padding:10px 12px; font:500 .78rem/1.5 var(--font-mono); overflow-x:auto; white-space:pre; margin:10px 0; max-width:none;}
+
+  /* special renders */
+  .m5-spec{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:14px; align-items:start;}
+  @media(max-width:760px){.m5-spec{grid-template-columns:minmax(0,1fr);}}
+  .m5-imgbox{position:relative; margin:0 auto; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:#000; line-height:0;}
+  .m5-imgbox img{width:100%; height:auto;}
+  .m5-mark{position:absolute; transform:translate(-50%,-50%); width:24px; height:24px; border-radius:50%; background:var(--ochre); color:#1a1a1a; border:2px solid #1a1a1a; font:800 .78rem/20px var(--font-ui); text-align:center;}
+  .m5-call{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .86rem var(--font-ui); line-height:1.45;}
+  .m5-call dt{font:800 .7rem var(--font-ui); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-mute); margin-top:8px;} .m5-call dt:first-child{margin-top:0;}
+  .m5-call dd{margin:2px 0 0;}
+  .m5-chip{display:inline-block; border:2px solid var(--line-strong); border-radius:8px; padding:1px 8px; margin:2px 4px 2px 0; font:800 .74rem var(--font-ui); background:var(--surface); color:var(--ink);}
+
+  /* dashboard */
+  .m5-dash{display:grid; gap:4px; margin:6px 0 10px;}
+  .m5-drow{display:grid; grid-template-columns:8.4rem minmax(0,1fr); gap:8px; align-items:center; padding:3px 6px; border:2px solid transparent; border-radius:8px; font:700 .78rem var(--font-ui); color:var(--ink); background:none; text-align:left; width:100%; cursor:pointer;}
+  .m5-drow[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m5-drow:focus-visible{outline:3px solid var(--plum); outline-offset:1px;}
+  @media(max-width:560px){.m5-drow{grid-template-columns:minmax(0,1fr);}}
+  .m5-pair{display:grid; gap:3px;}
+  .m5-pb{display:flex; align-items:center; gap:6px;}
+  .m5-pb i{display:block; height:10px; border-radius:4px; min-width:2px;}
+  .m5-pb .m5-d{background:var(--cobalt);} .m5-pb .m5-p{background:var(--vermil);}
+  .m5-pb em{font:700 .7rem var(--font-ui); font-style:normal; color:var(--ink); white-space:nowrap;}
+  .m5-legend{display:flex; gap:14px; flex-wrap:wrap; font:700 .76rem var(--font-ui); color:var(--ink); margin:4px 0;}
+  .m5-legend i{display:inline-block; width:14px; height:10px; border-radius:3px; margin-right:5px;}
+  .m5-facts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px;}
+  @media(max-width:700px){.m5-facts{grid-template-columns:minmax(0,1fr);}}
+  .m5-fact{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); font:600 .8rem var(--font-ui); line-height:1.4; color:var(--ink);}
+  .m5-fact b{display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-mute);}
+  .m5-rule{border-left:6px solid var(--warn); background:var(--warn-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0; font:700 .88rem var(--font-ui); margin:10px 0; max-width:none;}
+  .m5-steps{max-width:none; padding-left:1.4em; margin:10px 0;} .m5-steps li{margin:6px 0; font-size:.95rem; line-height:1.5;}
+  .m5-go{color:var(--link); text-decoration:underline dotted; text-underline-offset:2px;}
+  details.m5-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.m5-solid summary{cursor:pointer; font-weight:800;} details.m5-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.m5-solid p{max-width:none; margin:8px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m5-root">
+  <h1 data-testid="m5-title">5. Seeing the cost</h1>
+  <p class="subtitle">Key knows how to profile a page of layout. A 3D scene is one canvas, and the usual panels go quiet on it. This lesson shows where the cost hides, what to count instead, and one real hitch from the Mandir, with its fix and the fix's price.</p>
+
+  <div class="m5-here" data-testid="m5-here">
+    <div data-testid="m5-here-shows"><b>The project shows</b>Counts, and the first-pan hitch, on this canvas.</div>
+    <div data-testid="m5-here-learn"><b>You learn</b>Measuring a canvas: why layout tools go quiet.</div>
+    <div data-testid="m5-here-next"><b>Next time you</b>Measure on a real phone from week one.</div>
+  </div>
+
+  <div class="toc" data-testid="m5-toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#sec1">Why the layout tools go quiet</a></li>
+      <li><a href="#sec2">A frame is a recording</a></li>
+      <li><a href="#sec3">What to count, and what to use</a></li>
+      <li><a href="#sec4">The first-pan hitch</a></li>
+      <li><a href="#sec5">The prewarm, and its price</a></li>
+      <li><a href="#sec6">Special renders: seeing the draw</a></li>
+      <li><a href="#sec7">The counts dashboard</a></li>
+      <li><a href="#sec8">Measure on a real iPhone</a></li>
+      <li><a href="#sec9">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Why the layout tools go quiet</h2>
+  <p>On a normal page, every change travels the browser's pipeline: style, layout, paint, composite. Lesson <a class="m5-go" data-open="anim-01" href="../../../index.html#/anim-01" data-testid="m5-link-anim01">The Browser Rendering Pipeline</a> draws it. Paint flashing, the layers panel and long-task views, from <a class="m5-go" data-open="anim-04" href="../../../index.html#/anim-04" data-testid="m5-link-anim04">CSS Animation Performance &amp; Debugging</a>, all read that pipeline.</p>
+  <p>The Mandir is one canvas. To the browser it is one element on one layer. Each frame the page hands over a finished picture, so style, layout and paint have almost nothing to do. The cost sits inside the draw: draw calls, shader compiles, texture uploads. Those panels do not open that box.</p>
+
+  <div class="m5-stage" data-testid="m5-pipe-stage">
+    <div class="m5-btns" role="group" aria-label="What the page is made of">
+      <button type="button" class="m5-btn" data-pipe="page" aria-pressed="true" data-testid="m5-pipe-page">A page of elements</button>
+      <button type="button" class="m5-btn" data-pipe="canvas" aria-pressed="false" data-testid="m5-pipe-canvas">One canvas</button>
+    </div>
+    <div class="m5-pipe" id="m5-pipe-row" data-testid="m5-pipe-row"></div>
+    <div class="m5-tools" id="m5-pipe-tools" data-testid="m5-pipe-tools"></div>
+    <p class="m5-note">A diagram of the idea, not a measurement.</p>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> A frame is a recording</h2>
+  <p>Think of each frame as a recording the page makes for the graphics chip. The main thread writes the commands: draw this mesh, with that shader, using those textures. The GPU, the graphics processor, plays them back.</p>
+  <p>A cheap recording plays smoothly. A recording that says "compile this shader" or "upload this big texture" stalls the first time it meets something new. Chrome's Performance panel shows both sides: a Frames row where each frame is idle, on time, partly presented or dropped, and a GPU row, under the Main flame chart (Chrome DevTools docs).</p>
+
+  <div class="m5-stage" data-testid="m5-lane-stage">
+    <div class="m5-btns" role="group" aria-label="Which frame">
+      <button type="button" class="m5-btn" data-lane="normal" aria-pressed="true" data-testid="m5-lane-normal">An ordinary frame</button>
+      <button type="button" class="m5-btn" data-lane="first" aria-pressed="false" data-testid="m5-lane-first">A frame with first-use work</button>
+    </div>
+    <div class="m5-lanes" id="m5-lanes" data-testid="m5-lanes"></div>
+    <p class="m5-note" id="m5-lane-say" data-testid="m5-lane-say"></p>
+    <p class="m5-note">Shapes only. The widths are illustrative, not measured.</p>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> What to count, and what to use</h2>
+  <p>Count first, time second. three.js keeps a running tally in <code>renderer.info</code>: draw calls, triangles, and how many geometries and textures exist. It resets each render call unless you turn that off, so a frame with several passes needs care (three.js docs). The capture kit also wrapped the raw WebGL calls to count shader compiles, texture allocations and buffer uploads as they happen.</p>
+  <ul>
+    <li><b>Spector.js</b> captures one frame and lists every WebGL command in it. It runs as a browser extension for Chrome and Firefox.</li>
+    <li><b>Chrome's Performance panel</b> shows Frames and GPU rows next to the main thread.</li>
+    <li><b>Safari Web Inspector</b> on a real iPhone has a Timelines tab and a Canvas tab (steps in section 8).</li>
+  </ul>
+  <p>What Key found, in his account: MotionScore graded the page highly and saw no texture memory, because it does not drive the WebGL camera. It cannot see the hitch <span data-testid="m5-cite-motion">[[mandir-history: p. 7]]</span>. A score that never turns the camera cannot see first-use cost.</p>
+
+  <div class="m5-master" data-testid="m5-master">
+    <div class="m5-btns" role="group" aria-label="Shared controls for the demos below">
+      <span class="m5-lbl">All demos below</span>
+      <button type="button" class="m5-btn" data-dev="desktop" aria-pressed="true" data-testid="m5-master-desktop">Desktop 1600x900</button>
+      <button type="button" class="m5-btn" data-dev="phone" aria-pressed="false" data-testid="m5-master-phone">Phone 390x844</button>
+      <button type="button" class="m5-btn" id="m5-master-pre" aria-pressed="false" data-testid="m5-master-prewarm">Prewarm: off</button>
+    </div>
+    <p class="m5-sum" id="m5-master-sum" data-testid="m5-master-sum"></p>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> The first-pan hitch</h2>
+  <p>The first time the camera turns to a wall, three.js must compile shaders for the materials now in view and upload their textures to the GPU. Do that mid-pan and frames arrive late. Key saw it: holding still cost a few milliseconds, and the second pass over the same walls was smooth <span data-testid="m5-cite-hitch">[[mandir-history: p. 7]]</span>.</p>
+  <p>The kit reproduced it as counts. A scripted pan turned the camera to each side and back, then did it again. The second pan did nothing new at all.</p>
+
+  <div class="m5-stage" data-testid="m5-hitch-stage">
+    <div class="m5-btns" role="group" aria-label="Which count">
+      <span class="m5-lbl">Count</span>
+      <button type="button" class="m5-btn" data-met="c" aria-pressed="true" data-testid="m5-hitch-metric-compiles">Shader compiles</button>
+      <button type="button" class="m5-btn" data-met="t" aria-pressed="false" data-testid="m5-hitch-metric-allocs">Texture allocations</button>
+      <button type="button" class="m5-btn" data-met="b" aria-pressed="false" data-testid="m5-hitch-metric-uploads">Buffer uploads</button>
+    </div>
+    <div class="m5-rows" id="m5-hitch-rows" data-testid="m5-hitch-rows"></div>
+    <div class="m5-panwrap" id="m5-panwrap" data-testid="m5-panwrap">
+      <img class="m5-panimg" id="m5-panimg" alt="Five real frames of the room as the camera turns, left to right: yaw plus 1.2, plus 0.6, 0, minus 0.6, minus 1.2" data-testid="m5-panimg">
+      <div class="m5-chart" id="m5-chart" data-testid="m5-chart"></div>
+      <div class="m5-axis" id="m5-axis"></div>
+    </div>
+    <p class="m5-note" id="m5-hitch-say" data-testid="m5-hitch-say"></p>
+    <p class="m5-note">Real counts from the kit's software renderer. Counts, not milliseconds. The estimated texture memory is width x height x 4 x 1.33.</p>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> The prewarm, and its price</h2>
+  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-prewarm"><b>Technique: prewarming.</b> It buys a clean first pan, and costs memory up front. Try it: <a class="m5-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5" data-testid="m5-link-lab3d5">lab3d-5, Tricks the Mandir uses</a> has a prewarm toy.</p>
+  <p>A prewarm does the first-use work up front, before the camera moves. It uploads every texture, compiles every shader, then draws the scene once with culling off so every object is touched. The kit's lab version of it:</p>
+  <div class="m5-code" data-testid="m5-prewarm-code">maps.forEach((t) =&gt; renderer.initTexture(t));
+renderer.compile(scene, camera);
+/* frustumCulled = false on everything, */
+renderer.render(scene, camera);   /* ...then restored */</div>
+<p class="m5-note">The lab's version of the prewarm Key describes. It is not in the project's scene.js.</p>
+  <p>It works: both pans drop to zero, on both tiers. But nothing was saved. The same work now lands at load, in one block of roughly 1.5 to 1.8 GiB of texture uploads (an estimate). On a phone that is a memory question, and Key's notes say mobile crashed <span data-testid="m5-cite-crash">[[mandir-history: p. 6]]</span>; the page's own context-lost handler reports running out of memory (scene.js 53-59). Key's remeasure of the prewarm was started and stopped <span data-testid="m5-cite-remeasure">[[mandir-history: p. 7]]</span>, so the kit's counts are the only evidence here.</p>
+
+  <div class="m5-stage" data-testid="m5-trade-stage">
+    <div class="m5-two">
+      <div class="m5-side m5-a" data-testid="m5-trade-without">
+        <h4>Without prewarm</h4>
+        <div id="m5-trade-bar-a"></div>
+        <p>Cost lands during the first pan. The viewer feels it as a stall.</p>
+      </div>
+      <div class="m5-side m5-b" data-testid="m5-trade-with">
+        <h4>With prewarm</h4>
+        <div id="m5-trade-bar-b"></div>
+        <p>Cost lands before the camera moves. The pans are clean, and the page holds the same memory sooner.</p>
+      </div>
+    </div>
+    <div class="m5-legend"><span><i class="m5-st1"></i>at load</span><span><i class="m5-st2"></i>during the first pan</span><span><i class="m5-st3"></i>in the prewarm, before the pan</span></div>
+    <p class="m5-note" id="m5-trade-say" data-testid="m5-trade-say"></p>
+    <p class="m5-note">Estimates (width x height x 4 x 1.33), summed from the kit's counts. Computed here. Whether a given phone survives it is a device question.</p>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> Special renders: seeing the draw</h2>
+  <p>A special render swaps every material for a diagnostic one and draws the same frame again. It shows structure, not real shading. Pick a view and read what it reveals.</p>
+  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-draw"><b>Techniques behind the fixes:</b> merging static meshes, instancing repeats and culling what is off screen cut draw calls; decimating cuts triangles. Try it: <a class="m5-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1" data-testid="m5-link-lab3d1">lab3d-1, Draw less: calls, instancing and culling</a>.</p>
+
+  <div class="m5-stage" data-testid="m5-spec-stage">
+    <div class="m5-btns" role="group" aria-label="Which special render" id="m5-spec-btns"></div>
+    <div class="m5-spec">
+      <div>
+        <div class="m5-imgbox" id="m5-imgbox" data-testid="m5-spec-imgbox"><img id="m5-spec-img" alt="" data-testid="m5-spec-img"></div>
+        <label class="m5-small" style="display:block;margin-top:6px"><input type="checkbox" id="m5-spec-marks" checked data-testid="m5-spec-marks"> Show numbered markers (desktop view only)</label>
+      </div>
+      <dl class="m5-call" id="m5-spec-call" data-testid="m5-spec-call"></dl>
+    </div>
+    <p class="m5-note">Real renders from the page's own code. Overdraw is decoded from real renders. The lab did not measure how a phone GPU handles overdraw.</p>
+  </div>
+
+  <h2 id="sec7"><span class="num">7</span> The counts dashboard</h2>
+  <p>Here are the kit's per-frame counts at rest and through the nine phases of the journey. Click a phase.</p>
+
+  <div class="m5-stage" data-testid="m5-dash-stage">
+    <div class="m5-btns" role="group" aria-label="Which count">
+      <span class="m5-lbl">Count</span>
+      <button type="button" class="m5-btn" data-dm="d" aria-pressed="true" data-testid="m5-dash-draws">Draw calls</button>
+      <button type="button" class="m5-btn" data-dm="t" aria-pressed="false" data-testid="m5-dash-tris">Triangles</button>
+    </div>
+    <div class="m5-legend"><span><i style="background:var(--cobalt)"></i>Desktop</span><span><i style="background:var(--vermil)"></i>Phone</span></div>
+    <div class="m5-dash" id="m5-dash" data-testid="m5-dash"></div>
+    <p class="m5-small" id="m5-dash-say" data-testid="m5-dash-say" style="margin:0 0 8px;font-size:.88rem;color:var(--ink)"></p>
+    <div class="m5-facts" id="m5-facts" data-testid="m5-facts"></div>
+    <p class="m5-note">Counts, labelled as counts. Time was stepped in fixed slices, so this is not the sequence played in real time.</p>
+  </div>
+  <p class="m5-rule" data-testid="m5-rule">Milliseconds belong to a real device. A count tells you how much work was asked for, never how long a phone took to do it.</p>
+
+  <h2 id="sec8"><span class="num">8</span> Measure on a real iPhone</h2>
+  <p>These steps come from Apple's Safari developer documentation and WebKit's Web Inspector reference, not from the lab. On an iPhone the inspector is Safari's, driven from a Mac; Chrome's remote debugging is for Android.</p>
+  <ol class="m5-steps" data-testid="m5-steps">
+    <li>On the iPhone, open Settings, then Apps, then Safari, scroll to Advanced, and turn on Web Inspector.</li>
+    <li>On the Mac, open Safari's Settings, go to Advanced, and tick "Show features for web developers". This adds the Develop menu.</li>
+    <li>Connect the iPhone with a cable and tap Trust if it asks. Its name appears in Safari's Develop menu.</li>
+    <li>Open your page in Safari on the iPhone. In the Develop menu, choose the iPhone, then the page. A Web Inspector window opens.</li>
+    <li>In Timelines, start a recording, do the first pan on the phone, then stop. Layout &amp; Rendering, JavaScript &amp; Events and CPU are there; Memory starts switched off, so enable it first.</li>
+    <li>In the Canvas tab, WebKit says a WebGL canvas can be recorded action by action, its shaders viewed, and its memory listed. Apple's iOS page does not say which Canvas-tab features reach a connected iPhone, so check that on the device.</li>
+    <li>Repeat the same pan a second time and compare the two recordings. That first-versus-second comparison is the whole test.</li>
+  </ol>
+
+  <h2 id="sec9"><span class="num">9</span> Do this next time</h2>
+  <ul data-testid="m5-donext">
+    <li>Test on an iPhone 14 in week one, with the cable and Web Inspector, not at the end.</li>
+    <li>Wire in <code>renderer.info</code> and a call counter on day one, and log draw calls, triangles, compiles and uploads per scene.</li>
+    <li>Script a pan, run it twice, and compare the first against the second. The gap is your first-use cost.</li>
+    <li>Prewarm only after measuring the memory price on the phone, and shrink the textures so the price drops.</li>
+    <li>Do not trust a score that never moves the camera.</li>
+  </ul>
+  <p>Link it up in the hub: <a class="m5-go" data-open="anim-01" href="../../../index.html#/anim-01">the rendering pipeline</a> (what the quiet panels read), <a class="m5-go" data-open="anim-04" href="../../../index.html#/anim-04">animation performance and debugging</a> (the panels themselves), and <a class="m5-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1" data-testid="m5-link-fe11">The Three Vitals</a> (what a hitch costs a viewer). To try the fixes on toys: <a class="m5-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1">lab3d-1</a> for draw calls and <a class="m5-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5">lab3d-5</a> for prewarm. Coming: DevTools Mastery (anim-12), The Performance Panel (fe-2.1) and Three.js / R3F Performance (fe-8.5).</p>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>On one canvas the cost is inside the draw, so paint, layers and long-task views go quiet.</li>
+    <li>Count first: draw calls, triangles, compiles, uploads. Time belongs to a real device.</li>
+    <li>The first pan does the work; the second does none. A prewarm moves it to load and does not remove it.</li>
+  </ul>
+  <details class="m5-solid" data-testid="m5-solid">
+    <summary>How solid is this?</summary>
+    <p>Counts come from the page's own code in headless Chromium with a software renderer, so a phone's driver may compile differently. The first-pan counts are from a script, not Key's own pan. Texture bytes are estimates. The prewarm is the lab's version. The MotionScore finding and the crash are Key's account. Chrome's page says little about the GPU row; Apple's iOS page does not detail Timelines or Canvas on a phone.</p>
+  </details>
+  <p class="src"><b>Key's account.</b> How A Digital Mandir was made, Key Clark's notes: [[mandir-history: pp. 6-7]].</p>
+  <p class="src"><b>Capture kit.</b> The kit's index, metrics file and renders in <code>sections/project-studies/media/</code>; code read from the project's <code>shiva-shakti-assets/scene.js</code> (lines 53-59 and the lab patch).</p>
+  <p class="src"><b>Outside.</b> <a href="https://developer.chrome.com/docs/devtools/performance/reference" target="_blank" rel="noopener">Chrome DevTools Performance reference</a> &middot; <a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">three.js WebGLRenderer (info)</a> &middot; <a href="https://github.com/BabylonJS/Spector.js" target="_blank" rel="noopener">Spector.js</a> &middot; <a href="https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios" target="_blank" rel="noopener">Apple: Inspecting iOS and iPadOS</a> &middot; <a href="https://webkit.org/web-inspector/timelines-tab/" target="_blank" rel="noopener">WebKit: Timelines tab</a> &middot; <a href="https://webkit.org/blog/8452/canvas-debugging/" target="_blank" rel="noopener">WebKit: Canvas debugging</a> &middot; <a href="https://webkit.org/web-inspector/enabling-web-inspector/" target="_blank" rel="noopener">WebKit: Enabling Web Inspector</a>.</p>
+
+  <footer>5. Seeing the cost &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+
+<script>
+(function(){
+  var M = "../media/";
+  var NF = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  var S = { dev: "desktop", pre: false, met: "c", spec: "wireframe", dm: "d", phase: 0, pipe: "page", lane: "normal" };
+
+  /* hub links: inside the hub, ask the shell to open the lesson */
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+
+  function setPressed(sel, attr, val){
+    document.querySelectorAll(sel).forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val)); });
+  }
+
+  /* ---- data: the kit's real counts (kit-metrics.json, firstPanHitch and journey) ---- */
+  var H = {
+    desktop: { load:{c:54,t:95,b:720,mib:1841}, pan1:{c:64,t:54,b:348,mib:1468}, pan2:{c:0,t:0,b:0,mib:0}, pre:{c:76,t:54,b:488,mib:1468}, pw1:{c:0,t:0,b:0,mib:0} },
+    phone:   { load:{c:44,t:65,b:321,mib:1494}, pan1:{c:64,t:82,b:685,mib:1806}, pan2:{c:0,t:0,b:0,mib:0}, pre:{c:84,t:84,b:887,mib:1815}, pw1:{c:0,t:0,b:0,mib:0} }
+  };
+  /* per pan step that did any work: [yaw, compiles, texture allocations, texture MiB, buffer uploads] */
+  var STEPS = {
+    desktop: [[0.1,0,1,7,16],[0.2,4,3,192,10],[0.3,30,4,112,8],[0.4,8,1,2,16],[0.5,0,0,0,23],[0.6,0,3,48,6],[0.7,4,7,70,22],[0.8,8,7,60,37],[0.9,0,3,3,12],[1,0,1,4,27],[-0.1,0,1,6,19],[-0.2,0,3,192,13],[-0.3,4,2,32,10],[-0.4,0,3,38,22],[-0.5,2,1,64,18],[-0.6,0,0,0,8],[-0.7,2,6,60,10],[-0.8,0,4,19,28],[-0.9,2,3,192,24],[-1,0,1,4,19]],
+    phone: [[0.1,2,3,3,20],[0.2,0,3,48,40],[0.3,2,3,12,44],[0.4,0,1,5,40],[0.5,2,11,120,86],[0.6,0,1,7,24],[0.7,2,3,192,10],[0.8,30,1,64,10],[0.9,4,3,48,10],[1,4,1,2,20],[1.1,0,3,48,9],[1.2,0,3,48,14],[1.3,6,8,70,35],[1.4,0,6,15,22],[-0.1,0,1,4,16],[-0.2,0,0,0,12],[-0.3,0,0,0,40],[-0.4,0,1,0,28],[-0.5,2,7,69,57],[-0.6,0,1,6,20],[-0.7,0,3,192,17],[-0.8,0,0,0,11],[-0.9,4,4,64,12],[-1,0,1,6,20],[-1.1,2,1,64,14],[-1.2,0,3,48,14],[-1.3,2,4,19,24],[-1.4,2,6,204,16]]
+  };
+  var MET = { c:{lab:"shader compiles", i:1}, t:{lab:"texture allocations", i:2}, b:{lab:"buffer uploads", i:4} };
+  var PH = ["Still (at rest)","Glass, 1 s","Kaleidoscope, 3 s","Fire, 7 s","Lightning, 12 s","Water, 17 s","Wind, 22 s","Black hole, 28 s","Glass again, 33 s","Fade, 36 s"];
+  var JD = { desktop:{ d:[220,210,194,133,72,130,164,66,243,219], t:[129404,128734,98222,60674,15648,50658,104698,24672,57296,128526] },
+             phone:  { d:[101,94,70,73,41,73,80,50,65,100],        t:[38874,18768,11988,8962,322,12004,27662,2062,11616,37996] } };
+  var STORY = [
+    "The room at rest: one scene pass plus the lingam's outline pass. About 220 draw calls on desktop and 101 on the phone, because the phone's narrow view culls more objects.",
+    "The click starts the glass. The room is still drawn underneath, so counts stay close to the still frame.",
+    "Panels fold the frame and the camera moves in and out (Key's notes), so less of the room is in view and the counts fall.",
+    "Fire comes from the screen edges. The room is still visible, with fewer objects counted.",
+    "The lowest point. On the phone only 322 triangles of the room are drawn. The cost here is the effect, which these counts cannot show.",
+    "Water: the room comes back into view and the counts rise.",
+    "Wind: back up, to 164 draw calls and about 105,000 triangles on desktop.",
+    "Black hole: the room is a small lensed part of the frame. Low counts, heavy effect.",
+    "The glass reassembles. Desktop peaks at 243 draw calls, the most in the journey.",
+    "The fade returns to the seated room, and the counts return to the still frame."
+  ];
+
+  /* ---- master summary ---- */
+  function summary(){
+    var h = H[S.dev], tier = S.dev === "desktop" ? "Desktop" : "Phone";
+    var still = JD[S.dev];
+    var first = S.pre ? h.pw1 : h.pan1;
+    var s = tier + (S.pre ? ", prewarm on" : ", prewarm off") + ": first pan = " + first.c + " shader compiles and " + first.t + " texture allocations";
+    if(S.pre) s += "; the prewarm itself, before the pan, does " + h.pre.c + " compiles and " + h.pre.t + " allocations (about " + NF(h.pre.mib) + " MiB, estimate)";
+    s += ". At rest: " + still.d[0] + " draw calls, " + NF(still.t[0]) + " triangles per frame.";
+    document.getElementById("m5-master-sum").textContent = s;
+  }
+
+  /* ---- demo 1: pipeline versus canvas ---- */
+  function renderPipe(){
+    var cv = S.pipe === "canvas";
+    var boxes = cv ? [
+      ["Style","idle: nothing changes",""], ["Layout","idle: one box, fixed size",""], ["Paint","one rectangle","m5-lit"], ["Composite","one layer","m5-lit"],
+      ["Inside the draw","draw calls, shader compiles, texture uploads, GPU time: the cost is here","m5-cost"]
+    ] : [
+      ["Style","rules matched to elements","m5-lit"], ["Layout","sizes and positions","m5-lit"], ["Paint","many boxes repaint","m5-lit"], ["Composite","layers stacked","m5-lit"],
+      ["Inside the draw","small: the browser's own","" ]
+    ];
+    document.getElementById("m5-pipe-row").innerHTML = boxes.map(function(b, i){
+      return "<div class='m5-box " + b[2] + "' data-testid='m5-pipe-box-" + i + "'><b>" + b[0] + "</b>" + b[1] + "</div>";
+    }).join("");
+    var flash = cv ? "<div class='m5-flash m5-one'><i></i></div>" : "<div class='m5-flash'><i class='m5-on'></i><i></i><i class='m5-on'></i><i></i><i></i><i class='m5-on'></i><i></i><i class='m5-on'></i><i></i><i></i><i class='m5-on'></i><i></i></div>";
+    var tools = [
+      ["Paint flashing", cv ? "One big rectangle flashes every frame. It says nothing about what is inside." : "Flashing boxes show exactly which elements repaint.", flash],
+      ["Layers panel", cv ? "One layer. There is nothing to compare." : "Many layers, each with a reason and a memory size.", ""],
+      ["Long-task view", cv ? "The main thread can look calm while frames still arrive late, because the late work sits in the draw and the GPU." : "Long tasks point at style, layout and paint work you can fix.", ""]
+    ];
+    document.getElementById("m5-pipe-tools").innerHTML = tools.map(function(t, i){
+      return "<div class='m5-box " + (cv ? "" : "m5-lit") + "' data-testid='m5-pipe-tool-" + i + "'><b>" + t[0] + "</b>" + t[1] + t[2] + "</div>";
+    }).join("");
+    setPressed("[data-pipe]", "data-pipe", S.pipe);
+  }
+
+  /* ---- demo 2: lanes ---- */
+  function seg(cls, w, txt){ return "<div class='m5-seg " + cls + "' style='width:" + w + "%'>" + txt + "</div>"; }
+  function renderLane(){
+    var f = S.lane === "first";
+    var main = f ? seg("m5-s-js", 6, "JS") + seg("m5-s-hot", 14, "compile shaders") + seg("m5-s-hot", 16, "upload textures") + seg("m5-s-idle", 64, "")
+                 : seg("m5-s-js", 12, "JS: ~220 draws") + seg("m5-s-idle", 88, "");
+    var gpu = f ? seg("m5-s-idle", 6, "") + seg("m5-s-gpu", 30, "waits, then uploads") + seg("m5-s-gpu", 20, "draw") + seg("m5-s-idle", 44, "")
+                : seg("m5-s-idle", 12, "") + seg("m5-s-gpu", 14, "draw") + seg("m5-s-idle", 74, "");
+    var html = "<div class='m5-lane-name' style='top:0'>Main</div><div class='m5-lane'>" + main + "</div>" +
+      "<div class='m5-lane-name' style='top:40px'>GPU</div><div class='m5-lane'>" + gpu + "</div>" +
+      "<div class='m5-ref' style='left:calc(78px + (100% - 78px) * 0.333)'><span>refresh 1</span></div>" +
+      "<div class='m5-ref' style='left:calc(78px + (100% - 78px) * 0.667)'><span>refresh 2</span></div>";
+    document.getElementById("m5-lanes").innerHTML = html;
+    document.getElementById("m5-lane-say").textContent = f
+      ? "The commands include compiling and uploading, so the picture is ready after the second refresh. The viewer sees a held frame, then a jump."
+      : "The commands are small. The picture is ready before the first refresh and the frame is on time.";
+    setPressed("[data-lane]", "data-lane", S.lane);
+  }
+
+  /* ---- demo a: hitch explorer ---- */
+  function renderHitch(){
+    var h = H[S.dev], m = S.met;
+    var maxv = 0; ["desktop","phone"].forEach(function(d){ ["load","pan1","pre"].forEach(function(k){ maxv = Math.max(maxv, H[d][k][m]); }); });
+    var rows = [["Load, until stable", h.load, ""]];
+    if(S.pre) rows.push(["Prewarm (before the pan)", h.pre, "m5-pre"]);
+    rows.push(["First pan", S.pre ? h.pw1 : h.pan1, ""]);
+    rows.push(["Second pan", h.pan2, ""]);
+    document.getElementById("m5-hitch-rows").innerHTML = rows.map(function(r, i){
+      var v = r[1][m], w = v === 0 ? 0 : Math.max(1.5, v / maxv * 100);
+      return "<div class='m5-row' data-testid='m5-hitch-row-" + i + "'><span>" + r[0] + "</span><span class='m5-track'><span class='m5-fill " + r[2] + (v === 0 ? " m5-zero" : "") + "' style='width:" + w + "%'></span></span><span>" + v + " " + MET[m].lab + "<span class='m5-small'> &middot; ~" + NF(r[1].mib) + " MiB est.</span></span></div>";
+    }).join("");
+    var wrap = document.getElementById("m5-panwrap");
+    wrap.style.maxWidth = S.dev === "phone" ? "460px" : "100%";
+    var img = document.getElementById("m5-panimg");
+    img.src = M + (S.dev === "phone" ? "kit-pan-strip-phone.jpg" : "kit-pan-strip-desktop.jpg");
+    var chart = document.getElementById("m5-chart");
+    var mi = MET[m].i, steps = STEPS[S.dev], mx = 0;
+    ["desktop","phone"].forEach(function(d){ STEPS[d].forEach(function(s){ mx = Math.max(mx, s[mi]); }); });
+    if(S.pre){
+      chart.innerHTML = "<div class='m5-flatmsg'>With the prewarm, no pan step does any new work. The bars are all zero.</div>";
+    } else {
+      chart.innerHTML = steps.filter(function(s){ return s[mi] > 0; }).map(function(s){
+        var left = 50 - 33.333 * s[0];
+        return "<div class='m5-bar' style='left:" + left.toFixed(2) + "%;height:" + Math.max(3, s[mi] / mx * 100).toFixed(1) + "%' title='yaw " + s[0] + ": " + s[mi] + " " + MET[m].lab + "'></div>";
+      }).join("");
+    }
+    var ax = [1.2,0.6,0,-0.6,-1.2].map(function(y){ return "<span style='left:" + (50 - 33.333 * y).toFixed(1) + "%'>yaw " + (y > 0 ? "+" : "") + y + "</span>"; }).join("");
+    document.getElementById("m5-axis").innerHTML = ax;
+    var did = steps.filter(function(s){ return s[1] + s[2] + s[4] > 0; }).length;
+    var peak = steps.reduce(function(a, s){ return s[mi] > a[mi] ? s : a; }, steps[0]);
+    document.getElementById("m5-hitch-say").textContent = S.pre
+      ? "With prewarm, none of the " + 57 + " pan steps compiled or allocated anything. The work happened in the prewarm step instead."
+      : did + " of 57 pan steps did new work on " + S.dev + ". The biggest single " + MET[m].lab.replace(/s$/, "") + " burst was " + peak[mi] + " at yaw " + peak[0] + ". On the second identical pan, zero.";
+  }
+
+  /* ---- prewarm trade bars ---- */
+  function seg2(cls, mib, total){ return "<span class='" + cls + "' style='width:" + (mib / total * 100).toFixed(1) + "%' title='" + NF(mib) + " MiB est.'></span>"; }
+  function renderTrade(){
+    var d = H[S.dev], total = 4000;
+    document.getElementById("m5-trade-bar-a").innerHTML = "<div class='m5-stack'>" + seg2("m5-st1", d.load.mib, total) + seg2("m5-st2", d.pan1.mib, total) + "</div><div class='m5-small'>" + NF(d.load.mib) + " + " + NF(d.pan1.mib) + " = " + NF(d.load.mib + d.pan1.mib) + " MiB est.</div>";
+    document.getElementById("m5-trade-bar-b").innerHTML = "<div class='m5-stack'>" + seg2("m5-st1", d.load.mib, total) + seg2("m5-st3", d.pre.mib, total) + "</div><div class='m5-small'>" + NF(d.load.mib) + " + " + NF(d.pre.mib) + " = " + NF(d.load.mib + d.pre.mib) + " MiB est.</div>";
+    document.getElementById("m5-trade-say").textContent = (S.dev === "desktop" ? "Desktop" : "Phone") + ": the total is about the same either way, roughly " + (Math.round((d.load.mib + d.pre.mib) / 1024 * 10) / 10) + " GiB estimated. Prewarm changes when it arrives, not how much.";
+  }
+
+  /* ---- special renders ---- */
+  var SP = [
+    { id:"wireframe", lab:"Wireframe", f:"wireframe" },
+    { id:"drawcalls", lab:"Draw-call map", f:"drawcalls" },
+    { id:"tris", lab:"Triangles per mesh", f:"triangles-per-mesh" },
+    { id:"depth", lab:"Depth", f:"depth" },
+    { id:"ovp", lab:"Overdraw, worst case", f:"overdraw-potential" },
+    { id:"ovd", lab:"Overdraw, depth-tested", f:"overdraw-depthtested" }
+  ];
+  var SPT = {
+    wireframe: { shows:"Every triangle edge, over a dark fill that hides what is behind.", reveals:"Where the triangles are packed. The statues are dense; the room's walls and floor are almost empty. Models are about 99 percent of the scene's triangles (382,289 of 383,167).", todo:"Cut the statues' triangle counts first (decimate, or swap in a lighter model at a distance). Touching the room shell would save almost nothing." },
+    drawcalls: { shows:"One flat colour per mesh or sprite, so each patch is one draw call.", reveals:{desktop:"369 objects are drawn (314 meshes and 55 sprites); 190 put a pixel on screen at this camera. A frame costs 220 draw calls with the outline pass.", phone:"353 objects are drawn (314 meshes and 39 sprites); only 52 put a pixel on screen. A frame costs 101 draw calls."}, todo:"One draw call per mesh: 314 meshes, so merge static pieces and instance the repeats. The diya is placed 11 times and the bell 6, each parsed and drawn separately." },
+    tris: { shows:"Each mesh coloured by its triangle count on a log scale: dark purple is few, white is about 40,000.", reveals:"A few meshes carry most of the triangles. The pale ones are statues; the room is dark purple. The lingam is only 878 triangles.", todo:"Spend triangles where the eye goes, and decimate the white ones. Check each against how big it is on screen." },
+    depth: { shows:"Distance from the camera: white is near, black is 7 metres or more.", reveals:"The whole room sits within a few metres. Nothing is far enough for fog, distance culling or lower detail to matter at this camera.", todo:"Use it to set the camera's far plane and any detail-by-distance rules. In a larger room, far objects are where you save." },
+    ovp: { shows:"How many triangle layers cover each pixel with the depth test off, the worst case.", reveals:{desktop:"Mean 2.55 layers, at most 18.", phone:"Mean 2.64 layers, at most 8."}, todo:"A high worst case says where the depth test is doing a lot of saving. Compare with the depth-tested view before acting." },
+    ovd: { shows:"The same, with the depth test on and the page's own draw order.", reveals:{desktop:"Mean 2.08 layers, at most 9. The hottest spot is a tall stack of overlapping transparent sprites, by my reading of the picture.", phone:"Mean 2.32 layers, at most 8."}, todo:"Overdraw is pixels shaded then covered. Cut the stacked transparent sprites (flames and smoke) first, and size big transparent quads to what is visible." }
+  };
+  var MARKS = { tris:[[30.5,43,"1","The most triangles in view: the statue left of the lingam, near the 40,000 end of the scale."],[50,40,"2","The lingam: 878 triangles."]], ovd:[[24,22,"1","The hottest area: a tall column of stacked transparent sprites."]], drawcalls:[[50,40,"1","The lingam, one flat patch: one draw call."]] };
+  function renderSpec(){
+    var cur = SP.filter(function(s){ return s.id === S.spec; })[0];
+    var btns = document.getElementById("m5-spec-btns");
+    if(!btns.firstChild){
+      btns.innerHTML = SP.map(function(s){ return "<button type='button' class='m5-btn' data-spec='" + s.id + "' aria-pressed='false' data-testid='m5-spec-btn-" + s.id + "'>" + s.lab + "</button>"; }).join("");
+      btns.addEventListener("click", function(ev){ var b = ev.target.closest("[data-spec]"); if(!b) return; S.spec = b.getAttribute("data-spec"); renderSpec(); });
+    }
+    setPressed("[data-spec]", "data-spec", S.spec);
+    var img = document.getElementById("m5-spec-img");
+    img.src = M + "kit-special-" + S.dev + "-" + cur.f + ".jpg";
+    img.alt = cur.lab + " render, " + S.dev + " view";
+    var box = document.getElementById("m5-imgbox");
+    box.style.maxWidth = S.dev === "phone" ? "300px" : "100%";
+    box.querySelectorAll(".m5-mark").forEach(function(n){ n.remove(); });
+    var want = document.getElementById("m5-spec-marks").checked && S.dev === "desktop" && MARKS[S.spec];
+    var markTxt = "";
+    if(want){
+      MARKS[S.spec].forEach(function(m, i){
+        var d = document.createElement("div"); d.className = "m5-mark"; d.textContent = m[2]; d.style.left = m[0] + "%"; d.style.top = m[1] + "%"; d.setAttribute("data-testid", "m5-spec-mark-" + S.spec + "-" + (i + 1)); d.title = m[3]; box.appendChild(d);
+        markTxt += "<span class='m5-chip'>" + m[2] + "</span> " + m[3] + " ";
+      });
+    }
+    var t = SPT[S.spec], rv = typeof t.reveals === "string" ? t.reveals : t.reveals[S.dev];
+    document.getElementById("m5-spec-call").innerHTML = "<dt>What it shows</dt><dd>" + t.shows + "</dd><dt>What it reveals here</dt><dd>" + rv + "</dd><dt>What you would do</dt><dd>" + t.todo + "</dd>" + (markTxt ? "<dt>Markers</dt><dd>" + markTxt + "</dd>" : "");
+  }
+
+  /* ---- dashboard ---- */
+  function renderDash(){
+    var key = S.dm, mx = 0;
+    ["desktop","phone"].forEach(function(d){ JD[d][key].forEach(function(v){ mx = Math.max(mx, v); }); });
+    var html = PH.map(function(name, i){
+      var dv = JD.desktop[key][i], pv = JD.phone[key][i];
+      return "<button type='button' class='m5-drow' data-ph='" + i + "' aria-pressed='" + (S.phase === i) + "' data-testid='m5-dash-row-" + i + "'><span>" + name + "</span><span class='m5-pair'>" +
+        "<span class='m5-pb'><i class='m5-d' style='width:" + Math.max(0.4, dv / mx * 70).toFixed(1) + "%'></i><em>" + NF(dv) + "</em></span>" +
+        "<span class='m5-pb'><i class='m5-p' style='width:" + Math.max(0.4, pv / mx * 70).toFixed(1) + "%'></i><em>" + NF(pv) + "</em></span></span></button>";
+    }).join("");
+    var box = document.getElementById("m5-dash"); box.innerHTML = html;
+    box.querySelectorAll("[data-ph]").forEach(function(b){ b.addEventListener("click", function(){ S.phase = +b.getAttribute("data-ph"); renderDash(); }); });
+    document.getElementById("m5-dash-say").textContent = PH[S.phase] + ": " + STORY[S.phase];
+    var tier = JD[S.dev];
+    document.getElementById("m5-facts").innerHTML =
+      "<div class='m5-fact'><b>Pixels per frame</b>Desktop 1,440,000. Phone 329,160, about 23 percent.</div>" +
+      "<div class='m5-fact'><b>Effect buffers</b>Desktop 1280x720 (921,600 px). Phone 259x560 (145,040 px), about 16 percent.</div>" +
+      "<div class='m5-fact'><b>Rendered per second (stepped)</b>At rest: desktop 30, phone 15. In the journey: desktop 60, phone 30.</div>";
+  }
+
+  function renderAll(){
+    setPressed("[data-dev]", "data-dev", S.dev);
+    var pb = document.getElementById("m5-master-pre"); pb.setAttribute("aria-pressed", String(S.pre)); pb.textContent = "Prewarm: " + (S.pre ? "on" : "off");
+    summary(); renderHitch(); renderTrade(); renderSpec(); renderDash();
+  }
+
+  document.querySelectorAll("[data-pipe]").forEach(function(b){ b.addEventListener("click", function(){ S.pipe = b.getAttribute("data-pipe"); renderPipe(); }); });
+  document.querySelectorAll("[data-lane]").forEach(function(b){ b.addEventListener("click", function(){ S.lane = b.getAttribute("data-lane"); renderLane(); }); });
+  document.querySelectorAll("[data-dev]").forEach(function(b){ b.addEventListener("click", function(){ S.dev = b.getAttribute("data-dev"); renderAll(); }); });
+  document.getElementById("m5-master-pre").addEventListener("click", function(){ S.pre = !S.pre; renderAll(); });
+  document.querySelectorAll("[data-met]").forEach(function(b){ b.addEventListener("click", function(){ S.met = b.getAttribute("data-met"); setPressed("[data-met]", "data-met", S.met); renderHitch(); }); });
+  document.querySelectorAll("[data-dm]").forEach(function(b){ b.addEventListener("click", function(){ S.dm = b.getAttribute("data-dm"); setPressed("[data-dm]", "data-dm", S.dm); renderDash(); }); });
+  document.getElementById("m5-spec-marks").addEventListener("change", renderSpec);
+
+  renderPipe(); renderLane(); renderAll();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

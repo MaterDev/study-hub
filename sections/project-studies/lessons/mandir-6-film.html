@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. From the room to a film</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m6-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0;}
+  @media(max-width:700px){.m6-here{grid-template-columns:minmax(0,1fr);}}
+  .m6-here div{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--surface); color:var(--ink); font-family:var(--font-ui); font-size:.9rem; line-height:1.4; min-width:0;}
+  .m6-here b{display:block; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .m6-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui);}
+  .m6-stage div, .m6-stage span{min-width:0;}
+  .m6-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  .m6-btns{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; align-items:center;}
+  .m6-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m6-btn:hover{border-color:var(--cobalt);}
+  .m6-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m6-btn:focus-visible, .m6-rng:focus-visible, .m6-go:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m6-lbl{font:800 .72rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute);}
+  .m6-rng{width:100%; accent-color:var(--cobalt);}
+  .m6-go{color:var(--link); text-decoration:underline dotted; text-underline-offset:2px;}
+  .m6-status{border:2px solid var(--vermil); border-left-width:8px; border-radius:10px; background:var(--vermil-soft); color:var(--ink); padding:10px 14px; margin:14px 0; font:700 .92rem var(--font-ui); max-width:none;}
+  .m6-pic{margin:12px 0; max-width:760px;} .m6-pic img{width:100%; height:auto; border:2px solid var(--outline); border-radius:8px; background:var(--sunken);}
+  .m6-beats{margin:10px 0; padding-left:1.4em; max-width:none;} .m6-beats li{margin:3px 0; font-size:.95rem;}
+  .m6-code{background:var(--sunken); color:var(--ink); border:2px solid var(--outline); border-radius:10px; padding:10px 12px; font:500 .78rem/1.5 var(--font-mono); overflow-x:auto; white-space:pre; margin:10px 0; max-width:none;}
+
+  /* demo a: timeline */
+  .m6-tl{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:14px; align-items:start;}
+  @media(max-width:760px){.m6-tl{grid-template-columns:minmax(0,1fr);}}
+  .m6-view{position:relative; width:100%; aspect-ratio:16/9; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:#000;}
+  .m6-layer{position:absolute; inset:0; background-repeat:no-repeat; background-size:500% 100%;}
+  .m6-jimg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
+  .m6-side{position:absolute; inset:0; display:none; background:#000;}
+  .m6-side img{position:absolute; right:0; top:0; width:58%; height:100%; object-fit:cover;}
+  .m6-credits{position:absolute; left:0; top:0; width:42%; height:100%; overflow:hidden; color:#e8e8e8; font:700 .78rem var(--font-ui); line-height:1.5; text-align:center;}
+  .m6-credits div{position:absolute; left:0; right:0; padding:0 8px;}
+  .m6-cut{position:absolute; inset:0; background:#000; display:none; align-items:center; justify-content:center; color:#bbb; font:800 .8rem var(--font-ui); letter-spacing:.1em;}
+  .m6-read{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .86rem var(--font-ui); line-height:1.45;}
+  .m6-read dt{font:800 .7rem var(--font-ui); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-mute); margin-top:7px;} .m6-read dt:first-child{margin-top:0;}
+  .m6-read dd{margin:2px 0 0;}
+  .m6-lanes{position:relative; margin:12px 0 0 74px;}
+  .m6-lane{position:relative; height:40px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); margin-bottom:6px; overflow:hidden;}
+  .m6-lname{position:absolute; left:-74px; width:70px; font:800 .66rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); line-height:40px;}
+  .m6-seg{position:absolute; top:0; bottom:0; border-right:2px solid var(--outline); font:700 .66rem var(--font-ui); color:var(--ink); padding:2px 4px; overflow:hidden; line-height:1.2; cursor:pointer; background:none; text-align:left; border-top:0; border-bottom:0; border-left:0; border-radius:0;}
+  .m6-seg:focus-visible{outline:3px solid var(--plum); outline-offset:-3px;}
+  .m6-seg[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--cobalt);}
+  .m6-r-measured{background:var(--vermil-soft);} .m6-r-maybe{background:var(--ochre-soft);} .m6-r-low, .m6-r-pre{background:var(--forest-soft);} .m6-r-effects{background:var(--plum-soft);} .m6-r-none{background:var(--sunken);}
+  .m6-b0{background:var(--cobalt-soft);}
+  .m6-head{position:absolute; top:0; bottom:0; width:0; border-left:3px solid var(--vermil); pointer-events:none; z-index:2;}
+  .m6-music{position:absolute; inset:0;} .m6-music svg{width:100%; height:100%; display:block;}
+  .m6-mtext{position:absolute; left:6px; top:2px; font:700 .64rem var(--font-ui); color:var(--ink-mute);}
+
+  /* demo b: flow */
+  .m6-flow{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:6px 0 12px;}
+  @media(max-width:900px){.m6-flow{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:560px){.m6-flow{grid-template-columns:minmax(0,1fr);}}
+  .m6-st{border:2px solid var(--line-strong); border-radius:10px; padding:8px 9px; background:var(--paper); color:var(--ink); font:600 .78rem var(--font-ui); line-height:1.35; text-align:left; cursor:pointer;}
+  .m6-st b{display:block; font-size:.8rem; margin-bottom:2px;}
+  .m6-st[aria-pressed="true"]{border-color:var(--forest); background:var(--forest-soft);}
+  .m6-st[aria-pressed="false"]{border-style:dashed; border-color:var(--vermil); background:var(--vermil-soft);}
+  .m6-st:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m6-st small{display:block; margin-top:4px; font:700 .68rem var(--font-ui); color:var(--ink-mute);}
+  .m6-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui); line-height:1.45;}
+  .m6-out ul{margin:6px 0 0; padding-left:1.2em; max-width:none;} .m6-out li{margin:3px 0;}
+
+  /* options box and demo c */
+  .m6-opts{border:3px dashed var(--ink-mute); border-radius:14px; padding:14px 16px; margin:16px 0; background:var(--surface); color:var(--ink); font-family:var(--font-ui);}
+  .m6-opts h3{margin:0 0 6px; font:800 1rem var(--font-ui);}
+  .m6-opts p, .m6-opts li{font-size:.9rem; line-height:1.5; max-width:none;}
+  .m6-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:10px 0;}
+  @media(max-width:760px){.m6-three{grid-template-columns:minmax(0,1fr);}}
+  .m6-opt{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); font:600 .84rem var(--font-ui); line-height:1.45;}
+  .m6-opt b{display:block; margin-bottom:3px;}
+  .m6-frames{display:grid; grid-template-columns:repeat(30,minmax(0,1fr)); gap:2px; margin:4px 0 8px;}
+  .m6-frames i{display:block; height:18px; border-radius:2px; background:var(--forest);} .m6-frames i.m6-held{background:var(--vermil);}
+  .m6-cmp{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:8px;}
+  @media(max-width:700px){.m6-cmp{grid-template-columns:minmax(0,1fr);}}
+  .m6-cmp > div{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); font:600 .84rem var(--font-ui); line-height:1.45; color:var(--ink);}
+  .m6-cmp h4{margin:0 0 4px; font:800 .9rem var(--font-ui);}
+  details.m6-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.m6-solid summary{cursor:pointer; font-weight:800;} details.m6-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  details.m6-solid p{max-width:none; margin:8px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m6-root">
+  <h1 data-testid="m6-title">6. From the room to a film</h1>
+  <p class="subtitle">Key wanted a film of the Mandir: a short, choreographed, sharable video of the room and its journey. This lesson explains the process he set up for it, from his own notes. The film and its poster frame were never finished, so this is a plan and some groundwork, not a result.</p>
+
+  <div class="m6-here" data-testid="m6-here">
+    <div data-testid="m6-here-shows"><b>The project shows</b>The film process: choreograph, prewarm, record, encode.</div>
+    <div data-testid="m6-here-learn"><b>You learn</b>How to turn a live 3D page into a video.</div>
+    <div data-testid="m6-here-next"><b>Next time you</b>Build the film rig as a separate pass, and prewarm first.</div>
+  </div>
+
+  <div class="toc" data-testid="m6-toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#sec1">The brief, and what is unfinished</a></li>
+      <li><a href="#sec2">Choreography first, in low quality</a></li>
+      <li><a href="#sec3">The process as Key set it up</a></li>
+      <li><a href="#sec4">Why a hitch would ruin the take</a></li>
+      <li><a href="#sec5">Music that ducks</a></li>
+      <li><a href="#sec6">Options that exist for recording</a></li>
+      <li><a href="#sec7">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The brief, and what is unfinished</h2>
+  <p>Key's brief, as his notes record it, was a high-resolution render: 1K, 16:9, choreographed <span data-testid="m6-cite-brief">[[mandir-history: p. 7]]</span>. These are the beats he listed, in order.</p>
+  <figure class="m6-pic" data-testid="m6-pic-view"><img src="../media/kit-base-desktop-clean.jpg" alt="The room at the page's default camera on desktop, canvas only, with no labels"><figcaption class="m6-note">The starting view: the page's default camera, canvas only. A real render from the capture kit.</figcaption></figure>
+  <ol class="m6-beats" data-testid="m6-beats">
+    <li>Move forward slowly.</li>
+    <li>Pan left, then right.</li>
+    <li>Look up slightly.</li>
+    <li>Hover the lingam for a second and a half.</li>
+    <li>Click, so the real journey sequence plays.</li>
+    <li>Cut at the end.</li>
+    <li>Replay the journey in a side panel with the music ducked, while credits scroll: what it is, how it was built, and that the creator is Key Clark.</li>
+  </ol>
+  <p>He set some rules for the words. His own quotes could be used. The part about a museum executive is left out. Say how the space is used, and that it inspired a digital shrine as a digital liminal space. Do not claim the museum show is open <span data-testid="m6-cite-words">[[mandir-history: p. 7]]</span>.</p>
+  <div class="m6-status" data-testid="m6-status">Not finished. The film and the poster frame were not completed; the choreography was still being written <span data-testid="m6-cite-unfinished">[[mandir-history: p. 8]]</span>. Everything below is what Key's notes say was built or planned.</div>
+
+  <h2 id="sec2"><span class="num">2</span> Choreography first, in low quality</h2>
+  <p>Two rules came from Key. Pans ease, and they stop short of the back wall: far enough to see the objects on the sides. And choreograph with a low-quality render first, so full frames are not burned while the camera is still being found <span data-testid="m6-cite-chor">[[mandir-history: p. 7]]</span>.</p>
+  <p>The technique is a cheap draft pass: find the moves on a light render, then spend the full render once. Scrub the sequence below.</p>
+
+  <div class="m6-stage" data-testid="m6-tl-stage">
+    <div class="m6-btns" role="group" aria-label="Hitch risk assumption">
+      <span class="m6-lbl">Prewarm</span>
+      <button type="button" class="m6-btn" id="m6-tl-pre" aria-pressed="false" data-testid="m6-tl-prewarm">Off</button>
+      <button type="button" class="m6-btn" id="m6-tl-prev" data-testid="m6-tl-prev">Previous beat</button>
+      <button type="button" class="m6-btn" id="m6-tl-next" data-testid="m6-tl-next">Next beat</button>
+    </div>
+    <div class="m6-tl">
+      <div>
+        <div class="m6-view" id="m6-view" data-testid="m6-view">
+          <div class="m6-layer" id="m6-la"></div>
+          <div class="m6-layer" id="m6-lb"></div>
+          <img class="m6-jimg" id="m6-jimg" alt="A real render from the journey" data-testid="m6-jimg">
+          <div class="m6-side" id="m6-sidep" data-testid="m6-sidepanel"><div class="m6-credits" id="m6-cred"><div id="m6-credin">
+            <p>[ what it is ]</p><p>[ how it was built ]</p><p>Creator: Key Clark</p></div></div><img id="m6-simg" alt="Journey replay frame"></div>
+          <div class="m6-cut" id="m6-cutc">CUT</div>
+        </div>
+        <label class="m6-lbl" for="m6-scrub" style="display:block;margin-top:8px">Scrub: <span id="m6-time" data-testid="m6-time">0.0 s</span></label>
+        <input type="range" class="m6-rng" id="m6-scrub" min="0" max="96" step="0.5" value="0" data-testid="m6-scrub">
+      </div>
+      <dl class="m6-read" id="m6-read" data-testid="m6-read"></dl>
+    </div>
+    <div class="m6-lanes" id="m6-lanes" data-testid="m6-lanes">
+      <div class="m6-lane" id="m6-lane-beats"><span class="m6-lname">Beat</span></div>
+      <div class="m6-lane" id="m6-lane-music"><span class="m6-lname">Music</span><div class="m6-music" id="m6-music"></div></div>
+      <div class="m6-lane" id="m6-lane-risk"><span class="m6-lname">Hitch risk</span></div>
+      <div class="m6-head" id="m6-head"></div>
+    </div>
+    <p class="m6-note">Real frames from the capture kit, crossfaded between the kit's five pan frames and picked from its journey frames by nearest time. The beat lengths are illustrative; only the 1.5 s hover comes from Key's brief. The kit's pan at yaw plus and minus 1.2 stands in for the real pan limits, which the notes do not give. The credits lines name the topics Key listed, not final wording. The music levels 0.22 and 0.5 are the live page's real gain values; the ducked level is illustrative. Not a measurement.</p>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> The process as Key set it up</h2>
+  <p>Key's notes describe these parts. Toggle each stage off to see what goes wrong without it.</p>
+
+  <div class="m6-stage" data-testid="m6-flow-stage">
+    <div class="m6-btns">
+      <button type="button" class="m6-btn" id="m6-all-on" data-testid="m6-flow-all-on">All stages on</button>
+      <button type="button" class="m6-btn" id="m6-all-off" data-testid="m6-flow-all-off">All stages off</button>
+    </div>
+    <div class="m6-flow" id="m6-flow" data-testid="m6-flow"></div>
+    <div class="m6-out" id="m6-flow-out" data-testid="m6-flow-out"></div>
+    <p class="m6-note">The outcomes are text, not footage. They follow from Key's notes and the kit's counts; none was recorded.</p>
+  </div>
+
+  <p>One more split matters. The interactive site keeps its lighter lighting. The film rig is a separate, higher one <span data-testid="m6-cite-rig">[[mandir-history: p. 8]]</span>. That keeps the phone-aimed site small, and lets the film spend what the site cannot. Baking or pre-rendering was allowed if it genuinely helped.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Why a hitch would ruin the take</h2>
+  <p>A recording keeps whatever the page drew. If a frame stalls, the stall is in the file. Key saw moving left and right still hitch, and wanted it detected before anyone claimed the film would be smooth <span data-testid="m6-cite-detect">[[mandir-history: p. 7]]</span>.</p>
+  <p>The cause is first use: the first pan onto each wall uploads textures and compiles shaders. The prewarm does that work before the camera moves. In the kit, a first pan did 64 shader compiles and 54 texture allocations on desktop (64 and 82 on the phone); with a prewarm, zero. Lesson <a class="m6-go" data-open="mandir-5" href="../../../index.html#/mandir-5" data-testid="m6-link-m5">5. Seeing the cost</a> shows that measurement and its memory price. Try it on a toy: <a class="m6-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5" data-testid="m6-link-lab3d5">lab3d-5, Tricks the Mandir uses</a>.</p>
+  <p>Effect modules are different. They compile when they arrive, so a recorder waits for them before it starts <span data-testid="m6-cite-fx">[[mandir-history: p. 7]]</span>. Key started a remeasure of the prewarm and stopped it, so nobody has yet shown the film's pans are clean.</p>
+
+  <h2 id="sec5"><span class="num">5</span> Music that ducks</h2>
+  <p>To duck music is to lower it under something else, then raise it again. The Mandir does it with a gain node: a volume control in the Web Audio graph, set with scheduled changes so there are no clicks. When the journey starts, its track ramps up:</p>
+  <div class="m6-code" data-testid="m6-audio-code">journeyGain.gain.setValueAtTime(0.22, start);
+journeyGain.gain.linearRampToValueAtTime(0.5, start + 0.8);</div>
+  <p class="m6-note" style="margin-top:-4px">From the project's index.html, lines 401-402. The chant's gain is faded out as the journey begins.</p>
+  <p>Phones were the hard part. Key's fix, which is live: play inside the tap, attach each audio element to the audio context only once it is running, prime both tracks on the first tap, and let the gains set the levels. Maestro on an iPhone simulator checked it. Nothing plays until a tap <span data-testid="m6-cite-audio">[[mandir-history: p. 7]]</span>. The ducked side-panel level in the film is planned and was not built.</p>
+
+  <h2 id="sec6"><span class="num">6</span> Options that exist for recording</h2>
+  <div class="m6-opts" data-testid="m6-opts">
+    <h3>General methods. These are not the Mandir's pipeline.</h3>
+    <p>Key's notes say only this: the recording plan was the page itself, capturing the canvas and the audio, then encoding <span data-testid="m6-cite-plan">[[mandir-history: p. 8]]</span>. They do not name a method, so the choice is undecided. These are the common ways to do it.</p>
+    <div class="m6-three">
+      <div class="m6-opt" data-testid="m6-opt-realtime"><b>Real-time capture</b>A canvas can give a live stream of its contents, and MediaRecorder records a stream (MDN: captureStream, MediaRecorder). It records what the page really drew, as it drew it. Audio can join through a stream node on the audio context (MDN: createMediaStreamDestination).</div>
+      <div class="m6-opt" data-testid="m6-opt-webcodecs"><b>WebCodecs</b>Hand each canvas frame to a video encoder with an explicit timestamp in microseconds (MDN: WebCodecs). You control the frame times yourself.</div>
+      <div class="m6-opt" data-testid="m6-opt-stepped"><b>Frame by frame</b>Step the page's clock a fixed slice, draw, save the frame, repeat. Then join the numbered images into a video with ffmpeg, which reads an image sequence at a frame rate you give it (ffmpeg docs: image2).</div>
+    </div>
+    <p>The kit's lab did the stepped idea for its journey pictures, with a lab-only time hook that is not part of the project. It needs a page clock you can drive; see <a class="m6-go" data-open="gameloops" href="../../../index.html#/gameloops" data-testid="m6-link-gameloops">Game Loops &amp; Fixed Timestep</a>. Audio then has to be mixed separately, because real audio cannot be stepped. That is my own synthesis, not Key's plan.</p>
+    <p><b>Where Key's plan sits:</b> "capture the canvas and the audio, then encode" reads most directly as the real-time route. Frame by frame is the safer fit when frames can hitch. The notes decide neither.</p>
+
+    <div class="m6-stage" data-testid="m6-cmp-stage" style="margin-bottom:0">
+      <label class="m6-lbl" for="m6-hitch">A hitch of <span id="m6-hitch-val" data-testid="m6-hitch-val">200</span> ms, during one second of a 30 fps clip</label>
+      <input type="range" class="m6-rng" id="m6-hitch" min="0" max="600" step="20" value="200" data-testid="m6-hitch">
+      <div class="m6-cmp">
+        <div data-testid="m6-cmp-realtime"><h4>Real-time capture</h4><div class="m6-frames" id="m6-fr-a"></div><span id="m6-sa"></span></div>
+        <div data-testid="m6-cmp-stepped"><h4>Frame by frame</h4><div class="m6-frames" id="m6-fr-b"></div><span id="m6-sb"></span></div>
+      </div>
+      <p class="m6-note">Illustrative arithmetic: 30 frames a second, one frame every 33.3 ms. Not a measurement of any device or of the Mandir.</p>
+    </div>
+  </div>
+
+  <h2 id="sec7"><span class="num">7</span> Do this next time</h2>
+  <ul data-testid="m6-donext">
+    <li>Write the beats first, and find them on a low-quality render. Spend full frames once.</li>
+    <li>Build the film rig as its own pass, with its own lighting, apart from the phone-aimed site.</li>
+    <li>Prewarm first, wait for effect modules, and measure the pans before you promise a smooth film.</li>
+    <li>Pick the recording method early, and decide how the audio will be captured alongside it.</li>
+    <li>Plan the poster frame and the credits wording with the shot list, not after it.</li>
+  </ul>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A film of a live page needs a choreography, a clean first-use pass and a recording method. Key's notes cover the first two and name the third only loosely.</li>
+    <li>The film and poster were not finished. The plan was the page itself as the rig.</li>
+    <li>A recording keeps every stall, so detect hitches before the film.</li>
+  </ul>
+  <details class="m6-solid" data-testid="m6-solid">
+    <summary>How solid is this?</summary>
+    <p>The brief, the rules, the measurement paragraph, the audio fix and the plan are Key's account, and the project holds no film code to check them against. The kit's counts are real counts from a software renderer, not phone timings. The three recording methods are general documentation and my own synthesis, never the Mandir's pipeline. The timeline's beat lengths and the ducked level are illustrative.</p>
+  </details>
+  <p class="src"><b>Key's account.</b> How A Digital Mandir was made, Key Clark's notes: [[mandir-history: pp. 6-8]].</p>
+  <p class="src"><b>Capture kit and project.</b> Pan strip and journey frames in <code>sections/project-studies/media/</code>; the gain code is from the project's <code>index.html</code>.</p>
+  <p class="src"><b>Outside.</b> <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream" target="_blank" rel="noopener">MDN: canvas captureStream</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder" target="_blank" rel="noopener">MDN: MediaRecorder</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API" target="_blank" rel="noopener">MDN: WebCodecs API</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/createMediaStreamDestination" target="_blank" rel="noopener">MDN: createMediaStreamDestination</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/GainNode" target="_blank" rel="noopener">MDN: GainNode</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices" target="_blank" rel="noopener">MDN: Web Audio best practices</a> &middot; <a href="https://ffmpeg.org/ffmpeg-formats.html#image2-1" target="_blank" rel="noopener">ffmpeg: image2</a>.</p>
+
+  <footer>6. From the room to a film &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+
+<script>
+(function(){
+  var M = "../media/";
+  var T = 96;
+  var S = { pre:false, flow:[true,true,true,true,true,true] };
+
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+
+  /* ---- demo a: choreography timeline ---- */
+  var B = [
+    { id:"fwd",   name:"Move forward slowly", a:0,    b:6,    risk:"maybe",   note:"The camera eases forward from the widest view. The notes give no distance." },
+    { id:"left",  name:"Pan left",            a:6,    b:10,   risk:"measured", note:"The first look at the left wall. In the kit, a first pan did the shader and texture work." },
+    { id:"right", name:"Pan right",           a:10,   b:18,   risk:"measured", note:"Across to the right wall, which is also seen for the first time. Pans ease and stop short of the back wall." },
+    { id:"up",    name:"Look up slightly",    a:18,   b:21,   risk:"maybe",    note:"A small tilt. The kit never captured a look-up frame, so the picture stays at the home view." },
+    { id:"hover", name:"Hover the lingam, 1.5 s", a:21, b:22.5, risk:"low",    note:"Hold still. Key's measurement: holding still costs a few milliseconds." },
+    { id:"click", name:"Click: the journey plays", a:22.5, b:58.5, risk:"effects", note:"The real sequence plays. Effect modules compile when they arrive, so the recorder waits for them." },
+    { id:"cut",   name:"Cut",                 a:58.5, b:60,   risk:"none",     note:"The film cuts at the end of the journey." },
+    { id:"side",  name:"Side-panel replay, credits", a:60, b:96, risk:"effects", note:"The journey replays in a panel with the music ducked while credits scroll." }
+  ];
+  var JF = [[1,"kit-journey-desktop-t1_glass.jpg"],[3,"kit-journey-desktop-t3.jpg"],[4.5,"kit-journey-desktop-t4_5.jpg"],[28,"kit-journey-desktop-t28.jpg"],[33,"kit-journey-desktop-t33.jpg"]];
+  var STRIP = M + "kit-pan-strip-desktop.jpg";
+  var RISKTXT = {
+    measured: ["High without a prewarm", "Kit, first pan: 64 shader compiles and 54 texture allocations on desktop (82 on the phone). With a prewarm: zero."],
+    maybe: ["Possible, not measured", "New things can come into view, and the kit measured pans only."],
+    low: ["Low", "Nothing new comes into view."],
+    pre: ["Low after a prewarm", "Kit, with a prewarm: zero shader compiles and zero texture allocations in the pans. Effect modules are still separate."],
+    effects: ["Waits on effect modules", "Effect modules compile when they arrive, so a recorder waits for them."],
+    none: ["None", "A cut. Nothing is being drawn."]
+  };
+  function ease(p){ return p * p * (3 - 2 * p); }
+  function beatAt(t){ for(var i = 0; i < B.length; i++){ if(t < B[i].b) return i; } return B.length - 1; }
+  function riskOf(b){
+    if(S.pre && (b.risk === "measured" || b.risk === "maybe")) return "pre";
+    return b.risk;
+  }
+  function yawAt(bi, t){
+    var b = B[bi], p = Math.min(1, Math.max(0, (t - b.a) / (b.b - b.a)));
+    if(b.id === "left") return ease(p) * 1.2;
+    if(b.id === "right") return 1.2 - 2.4 * ease(p);
+    if(b.id === "fwd" || b.id === "up" || b.id === "hover") return b.id === "fwd" ? 0 : (b.id === "up" ? -1.2 : -1.2);
+    return 0;
+  }
+  function levelAt(t){
+    if(t < 22.5) return null;
+    if(t < 58.5){ return t < 23.3 ? 0.22 + (t - 22.5) / 0.8 * 0.28 : 0.5; }
+    if(t < 60) return null;
+    return 0.15;
+  }
+  function el(id){ return document.getElementById(id); }
+  function buildLanes(){
+    var bl = el("m6-lane-beats"), rl = el("m6-lane-risk");
+    bl.querySelectorAll(".m6-seg").forEach(function(n){ n.remove(); }); rl.querySelectorAll(".m6-seg").forEach(function(n){ n.remove(); });
+    B.forEach(function(b, i){
+      var w = (b.b - b.a) / T * 100, l = b.a / T * 100;
+      var s = document.createElement("button"); s.type = "button"; s.className = "m6-seg m6-b0"; s.style.left = l + "%"; s.style.width = w + "%"; s.textContent = (i + 1); s.title = b.name;
+      s.setAttribute("data-testid", "m6-beat-" + b.id); s.setAttribute("aria-label", "Beat " + (i + 1) + ": " + b.name); s.setAttribute("aria-pressed", "false"); s.setAttribute("data-i", i);
+      s.addEventListener("click", function(){ el("m6-scrub").value = b.a; render(); });
+      bl.appendChild(s);
+      var r = document.createElement("div"); r.className = "m6-seg"; r.style.left = l + "%"; r.style.width = w + "%"; r.style.cursor = "default"; r.setAttribute("data-i", i); r.setAttribute("data-testid", "m6-risk-" + b.id);
+      rl.appendChild(r);
+    });
+    var svg = "<svg viewBox='0 0 100 40' preserveAspectRatio='none' aria-hidden='true'>";
+    function y(v){ return 40 - v / 0.6 * 36; }
+    svg += "<line x1='0' y1='20' x2='" + (22.5 / T * 100) + "' y2='20' stroke='currentColor' stroke-width='0.6' stroke-dasharray='2 2' opacity='.5' vector-effect='non-scaling-stroke'/>";
+    svg += "<polyline fill='none' stroke='var(--cobalt)' stroke-width='3' vector-effect='non-scaling-stroke' points='" + [[22.5,0.22],[23.3,0.5],[58.5,0.5]].map(function(p){ return (p[0] / T * 100) + "," + y(p[1]); }).join(" ") + "'/>";
+    svg += "<polyline fill='none' stroke='var(--plum)' stroke-width='3' stroke-dasharray='5 3' vector-effect='non-scaling-stroke' points='" + [[60,0.15],[96,0.15]].map(function(p){ return (p[0] / T * 100) + "," + y(p[1]); }).join(" ") + "'/>";
+    svg += "</svg><span class='m6-mtext'>before the click: not specified in the notes</span>";
+    el("m6-music").innerHTML = svg;
+  }
+  function pose(bi, t){
+    var b = B[bi];
+    if(b.id === "left" || b.id === "right") return "Yaw about " + (yawAt(bi, t) >= 0 ? "+" : "") + yawAt(bi, t).toFixed(2) + " (plus is left). Kit frames only; the film's limits are not in the notes.";
+    if(b.id === "fwd") return "Moving forward from the widest view. Distance not stated.";
+    if(b.id === "up") return "Pitch rising slightly. No kit frame exists for it.";
+    if(b.id === "hover") return "Still, aimed at the lingam.";
+    if(b.id === "click") return "The journey's own camera moves.";
+    return "Not applicable.";
+  }
+  function render(){
+    var t = +el("m6-scrub").value, bi = beatAt(t), b = B[bi];
+    el("m6-time").textContent = t.toFixed(1) + " s";
+    el("m6-head").style.left = "calc(" + (t / T * 100) + "%)";
+    var head = el("m6-head"); head.style.left = (t / T * 100) + "%";
+    /* picture */
+    var la = el("m6-la"), lb = el("m6-lb"), j = el("m6-jimg"), sp = el("m6-sidep"), cu = el("m6-cutc");
+    [la, lb].forEach(function(n){ n.style.display = "none"; }); j.style.display = "none"; sp.style.display = "none"; cu.style.display = "none";
+    var jr = function(p){ var tk = p * 36, best = JF[0]; JF.forEach(function(f){ if(Math.abs(f[0] - tk) < Math.abs(best[0] - tk)) best = f; }); return best; };
+    var frameTxt = "";
+    if(b.id === "click"){
+      var f = jr((t - b.a) / (b.b - b.a)); j.src = M + f[1]; j.style.display = "block"; frameTxt = "Nearest kit journey frame, at about journey second " + f[0] + " of 36.";
+    } else if(b.id === "cut"){ cu.style.display = "flex"; frameTxt = "Black."; }
+    else if(b.id === "side"){
+      var p = (t - b.a) / (b.b - b.a), f2 = jr(p); el("m6-simg").src = M + f2[1]; sp.style.display = "block";
+      el("m6-credin").style.top = (100 - p * 150) + "%"; el("m6-credin").style.position = "absolute";
+      frameTxt = "Journey replay in the panel, credits scrolling on the left.";
+    } else {
+      var yaw = yawAt(bi, t), pos = Math.min(4, Math.max(0, (1.2 - yaw) / 0.6)), lo = Math.floor(pos), hi = Math.min(4, lo + 1), fr = pos - lo;
+      la.style.display = "block"; lb.style.display = "block";
+      la.style.backgroundImage = "url(" + STRIP + ")"; lb.style.backgroundImage = "url(" + STRIP + ")";
+      la.style.backgroundPosition = (lo / 4 * 100) + "% 0"; lb.style.backgroundPosition = (hi / 4 * 100) + "% 0"; lb.style.opacity = fr;
+      frameTxt = (b.id === "fwd" || b.id === "up" || b.id === "hover") ? "The kit has no frame for this move, so the home view stands in." : "Crossfade between the kit's real pan frames.";
+      if(b.id === "fwd" || b.id === "up" || b.id === "hover"){ pos = 2; la.style.backgroundPosition = "50% 0"; lb.style.opacity = 0; }
+    }
+    var lv = levelAt(t), rk = RISKTXT[riskOf(b)];
+    var music = lv === null ? (t < 22.5 ? "Not specified in Key's notes." : "Not specified.") : (t >= 60 ? "Ducked (level illustrative, about 0.15)." : (lv < 0.5 ? "Journey track ramping up, " + lv.toFixed(2) + " (real ramp from 0.22 to 0.5)." : "Journey track at 0.5, the page's real level."));
+    el("m6-read").innerHTML = "<dt>Beat " + (bi + 1) + " of " + B.length + "</dt><dd><b>" + b.name + "</b> " + b.note + "</dd><dt>Camera</dt><dd>" + pose(bi, t) + "</dd><dt>Picture</dt><dd>" + frameTxt + "</dd><dt>Music</dt><dd>" + music + "</dd><dt>Hitch risk</dt><dd><b>" + rk[0] + ".</b> " + rk[1] + "</dd>";
+    document.querySelectorAll("#m6-lane-beats .m6-seg").forEach(function(n){ n.setAttribute("aria-pressed", String(+n.getAttribute("data-i") === bi)); });
+    document.querySelectorAll("#m6-lane-risk .m6-seg").forEach(function(n){
+      var bb = B[+n.getAttribute("data-i")], r = riskOf(bb); n.className = "m6-seg m6-r-" + r; n.textContent = RISKTXT[r][0].split(" ")[0]; n.title = RISKTXT[r][1];
+    });
+  }
+  el("m6-scrub").addEventListener("input", render);
+  el("m6-tl-pre").addEventListener("click", function(){ S.pre = !S.pre; this.setAttribute("aria-pressed", String(S.pre)); this.textContent = S.pre ? "On" : "Off"; render(); });
+  el("m6-tl-prev").addEventListener("click", function(){ var t = +el("m6-scrub").value, bi = beatAt(t); el("m6-scrub").value = (t - B[bi].a > 0.6 || bi === 0) ? B[bi].a : B[bi - 1].a; render(); });
+  el("m6-tl-next").addEventListener("click", function(){ var bi = beatAt(+el("m6-scrub").value); el("m6-scrub").value = bi < B.length - 1 ? B[bi + 1].a : B[bi].a; render(); });
+  buildLanes(); render();
+
+  /* ---- demo b: the pipeline as a toggleable flow ---- */
+  var ST = [
+    { n:"Choreograph in low quality", s:"Rule set. The moves were still being written [[mandir-history: pp. 7-8]].", off:"The camera is found on full-quality frames. Every attempt burns a full render, so finding the moves is slow and costly." },
+    { n:"Prewarm, wait for effects", s:"Prewarm written; its remeasure was started, then stopped [[mandir-history: p. 7]].", off:"The first pan onto each wall uploads textures and compiles shaders mid-move (64 compiles, 54 to 82 allocations in the kit's first pan), and a late effect module compiles in the middle of the journey. The stall is baked into the recording." },
+    { n:"Separate film rig", s:"Planned: separate and higher than the site [[mandir-history: p. 8]].", off:"The film uses the interactive site's lighter lighting, aimed at a phone, so the final frames fall short of the quality Key asked for." },
+    { n:"Record canvas and audio", s:"The plan: the page itself is the rig [[mandir-history: p. 8]].", off:"There is nothing to encode. Without the canvas there is no picture; without the audio the film is silent." },
+    { n:"Encode", s:"Method not named in the notes [[mandir-history: p. 8]].", off:"You hold raw captured data, not a file anyone can share." },
+    { n:"Poster frame", s:"Wanted; not finished [[mandir-history: p. 8]].", off:"Nothing to show before play. A preview would be a random frame, not a chosen one." }
+  ];
+  function renderFlow(){
+    el("m6-flow").innerHTML = ST.map(function(s, i){
+      return "<button type='button' class='m6-st' data-st='" + i + "' aria-pressed='" + S.flow[i] + "' data-testid='m6-stage-" + i + "'><b>" + (i + 1) + ". " + s.n + "</b>" + (S.flow[i] ? "On" : "Off") + "<small>" + s.s + "</small></button>";
+    }).join("");
+    el("m6-flow").querySelectorAll("[data-st]").forEach(function(b){ b.addEventListener("click", function(){ var i = +b.getAttribute("data-st"); S.flow[i] = !S.flow[i]; renderFlow(); }); });
+    var off = []; ST.forEach(function(s, i){ if(!S.flow[i]) off.push(i); });
+    var h;
+    if(!off.length) h = "<b>All stages on.</b> This is the process as Key described it. It was never completed, so there is no finished film to show.";
+    else {
+      h = "<b>What goes wrong:</b><ul>" + off.map(function(i){ return "<li><b>" + ST[i].n + " off.</b> " + ST[i].off + "</li>"; }).join("") + "</ul>";
+      if(!S.flow[1] && S.flow[3]) h += "<p style='margin:8px 0 0'><b>Together:</b> recording is on and the prewarm is off, so the file keeps every stall.</p>";
+      if(!S.flow[3] && (S.flow[4] || S.flow[5])) h += "<p style='margin:8px 0 0'><b>Together:</b> with nothing recorded, encoding and the poster frame have nothing to work on.</p>";
+    }
+    el("m6-flow-out").innerHTML = h;
+  }
+  el("m6-all-on").addEventListener("click", function(){ S.flow = [true,true,true,true,true,true]; renderFlow(); });
+  el("m6-all-off").addEventListener("click", function(){ S.flow = [false,false,false,false,false,false]; renderFlow(); });
+  renderFlow();
+
+  /* ---- demo c: real-time versus frame by frame (illustrative) ---- */
+  function renderCmp(){
+    var h = +el("m6-hitch").value, held = Math.min(30, Math.floor(h / 33.3));
+    el("m6-hitch-val").textContent = h;
+    var a = "", b = "";
+    for(var i = 0; i < 30; i++){ a += "<i class='" + (i < held ? "m6-held" : "") + "'></i>"; b += "<i></i>"; }
+    el("m6-fr-a").innerHTML = a; el("m6-fr-b").innerHTML = b;
+    el("m6-sa").textContent = held === 0 ? "No frame is lost. A hitch under one frame is invisible." : held + " of 30 frames show the same picture or a jump: the stall is in the file.";
+    el("m6-sb").textContent = "All 30 frames are clean. The stall only makes the capture take " + h + " ms longer.";
+  }
+  el("m6-hitch").addEventListener("input", renderCmp);
+  renderCmp();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

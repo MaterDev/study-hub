@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. What the phone gave up</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m3-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  @media(max-width:700px){.m3-strip{grid-template-columns:minmax(0,1fr);}}
+  .m3-strip div{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui); min-width:0;}
+  .m3-strip b{display:block; font:700 .72rem var(--font-ui); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .m3-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; font-family:var(--font-ui); color:var(--ink);}
+  .m3-stage div{min-width:0;}
+  .m3-stage h3{margin:0 0 8px; font-size:1.05rem;}
+  .m3-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
+  .m3-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 11px; background:var(--paper); color:var(--ink); font:700 .84rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m3-btn:hover{border-color:var(--cobalt);}
+  .m3-btn[aria-pressed="true"],.m3-btn[aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m3-btn:focus-visible,.m3-rng:focus-visible,.m3-th:focus-visible,.m3-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m3-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px;}
+  @media(max-width:700px){.m3-two{grid-template-columns:minmax(0,1fr);}}
+  .m3-fig{margin:0; text-align:center;}
+  .m3-fig figcaption{font:600 .82rem var(--font-ui); color:var(--ink-mute); margin-top:6px;}
+  .m3-fig img{max-width:100%; height:auto; border:2px solid var(--outline); border-radius:8px; background:var(--sunken);}
+  .m3-pic{position:relative; display:inline-block; max-width:100%;}
+  .m3-pin{position:absolute; transform:translate(-50%,-50%); background:var(--paper); color:var(--ink); border:2px solid var(--vermil); border-radius:999px; font:700 .72rem var(--font-ui); padding:2px 8px; white-space:nowrap; box-shadow:2px 2px 0 rgba(0,0,0,.25);}
+  .m3-cmp{position:relative; width:min(100%,300px); aspect-ratio:780/1689; margin:0 auto; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:var(--sunken);}
+  .m3-cmp img,.m3-cmp canvas{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:fill;}
+  .m3-cmp-top{clip-path:inset(0 50% 0 0);}
+  .m3-cmp-bar{position:absolute; top:0; bottom:0; width:3px; background:var(--gold); box-shadow:0 0 0 1px var(--outline); pointer-events:none; left:50%;}
+  .m3-cmp-tag{position:absolute; top:6px; font:700 .7rem var(--font-ui); background:var(--paper); color:var(--ink); border:1px solid var(--outline); border-radius:6px; padding:1px 6px; z-index:2;}
+  .m3-rng{width:100%; max-width:300px; display:block; margin:8px auto;}
+  .m3-read{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); font:600 .88rem var(--font-ui); color:var(--ink); overflow-wrap:anywhere;}
+  .m3-read p{margin:0 0 6px; max-width:none;} .m3-read p:last-child{margin-bottom:0;}
+  .m3-kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:8px 0;}
+  .m3-kv div{border:1px solid var(--line-strong); border-radius:8px; padding:6px 8px; background:var(--surface); font:600 .8rem var(--font-ui);}
+  .m3-kv b{display:block; font-size:1.05rem;}
+  .m3-flags{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0;}
+  .m3-flag{border:2px solid var(--line-strong); border-radius:8px; padding:3px 8px; font:700 .76rem var(--font-ui); background:var(--paper); color:var(--ink-mute);}
+  .m3-flag[data-on="1"]{border-color:var(--forest); background:var(--forest-soft); color:var(--ink);}
+  .m3-meter{height:14px; border-radius:7px; background:var(--sunken); border:1px solid var(--line-strong); overflow:hidden; margin:4px 0;}
+  .m3-meter i{display:block; height:100%; background:var(--cobalt);}
+  .m3-lens-view{overflow:auto; max-height:440px; border:2px solid var(--outline); border-radius:8px; background:var(--sunken);}
+  .m3-lens-view img{display:block; max-width:none;}
+  .m3-bars{display:grid; gap:6px; margin:8px 0;}
+  .m3-bar-lab{font:700 .8rem var(--font-ui); color:var(--ink-mute);}
+  .m3-bar{display:flex; height:26px; border:2px solid var(--outline); border-radius:6px; overflow:hidden; background:var(--sunken);}
+  .m3-bar i{display:block; height:100%; border-right:1px solid var(--surface); min-width:1px;}
+  .m3-tblwrap{overflow-x:auto; border:2px solid var(--outline); border-radius:8px; margin:8px 0;}
+  table.m3-tbl{border-collapse:collapse; width:100%; font:600 .8rem var(--font-ui); color:var(--ink); min-width:560px;}
+  .m3-tbl th,.m3-tbl td{padding:5px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap;}
+  .m3-tbl th:first-child,.m3-tbl td:first-child{text-align:left;}
+  .m3-tbl thead th{background:var(--paper); position:sticky; top:0;}
+  .m3-th{background:none; border:0; font:700 .78rem var(--font-ui); color:var(--ink); cursor:pointer; padding:0;}
+  .m3-th[aria-sort="ascending"]::after{content:" \25B2";} .m3-th[aria-sort="descending"]::after{content:" \25BC";}
+  .m3-shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin:12px 0;}
+  .m3-item{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--surface); color:var(--ink); font:600 .86rem var(--font-ui); min-width:0; display:flex; flex-direction:column; gap:5px;}
+  .m3-item[data-used="1"]{border-left:8px solid var(--forest);}
+  .m3-item[data-used="0"]{border-left:8px solid var(--vermil);}
+  .m3-item h4{margin:0; font-size:.98rem;}
+  .m3-mark{font:800 .68rem var(--font-ui); letter-spacing:.08em; border-radius:6px; padding:2px 7px; align-self:flex-start; color:var(--ink); border:2px solid var(--line-strong); background:var(--paper);}
+  .m3-item[data-used="1"] .m3-mark{border-color:var(--forest); background:var(--forest-soft);}
+  .m3-item[data-used="0"] .m3-mark{border-color:var(--vermil); background:var(--vermil-soft);}
+  .m3-item p{margin:0; max-width:none;}
+  .m3-item .m3-where{color:var(--ink-mute); font-weight:600;}
+  .m3-try{margin:8px 0; font:700 .9rem var(--font-ui); max-width:none;}
+  .m3-item .m3-buys{color:var(--ink); font-weight:700;}
+  .m3-code{background:var(--sunken); color:var(--ink); border:1px solid var(--line-strong); border-radius:8px; padding:10px 12px; font:500 .78rem var(--font-mono); overflow-x:auto; white-space:pre; margin:10px 0; max-width:none;}
+  .m3-next{margin:12px 0; padding-left:1.2rem;} .m3-next li{margin:6px 0;}
+  details.m3-solid{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; margin:12px 0; background:var(--paper);}
+  details.m3-solid summary{cursor:pointer; font:700 .9rem var(--font-ui);}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m3-root">
+  <h1 data-testid="m3-title">3. What the phone gave up</h1>
+  <p class="subtitle">Six cuts took the desk room down to a phone. Here is what each one did, alone and stacked, in real renders.</p>
+
+  <div class="m3-strip" data-testid="m3-strip">
+    <div data-testid="m3-strip-shows"><b>The project shows</b>Each phone cut, alone and stacked, as real renders.</div>
+    <div data-testid="m3-strip-learn"><b>You learn</b>Where the cost comes from: pixels, shadows, lights, and heavy files.</div>
+    <div data-testid="m3-strip-next"><b>Next time you</b>Pick the cuts on purpose, and the ones this room never used.</div>
+  </div>
+
+  <div class="toc" data-testid="m3-toc">
+    <p><b>Contents</b></p>
+    <ol>
+      <li><a href="#sec1">The cut, in Key's words</a></li>
+      <li><a href="#sec2">Each cut, alone</a></li>
+      <li><a href="#sec3">All six, stacked</a></li>
+      <li><a href="#sec4">Look at the pixels</a></li>
+      <li><a href="#sec5">The same files</a></li>
+      <li><a href="#sec6">Used and not used</a></li>
+      <li><a href="#sec7">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The cut, in Key's words</h2>
+  <p>The phone cuts were made late, as a degradation of the desk room, aimed at an iPhone 14 with a tablet step between [[mandir-history: p. 7]]. The same models stay. The tier is chosen once, from a coarse pointer and the short side of the screen. It is not a GPU measurement.</p>
+  <p>The statues are the same files. The loss is in how they are drawn. The Mandir also used no mesh levels of detail, no Draco or Meshopt geometry compression, no KTX2 texture compression and no instancing. That is not a flaw to hide. It is the map of what is left to try on the next room.</p>
+  <p>Key experienced the result as a loss of quality [[mandir-history: p. 7]]. That is Key's account. The pictures below let you see what was lost, and what was not.</p>
+  <div class="m3-code" data-testid="m3-code-tier">scene.js 19-21
+const coarsePointer = matchMedia('(pointer: coarse)').matches;
+const shortSide = Math.min(screen.width, screen.height, innerWidth, innerHeight);
+const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePointer ? 'tablet' : 'desktop';</div>
+  <p>Read it as a plain rule: a touch screen under 540 pixels wide is a phone. Nothing here asks the device how fast it is.</p>
+
+  <div class="m3-stage" data-testid="m3-pair">
+    <h3>The same moment, desk and phone</h3>
+    <div class="m3-two">
+      <figure class="m3-fig" data-testid="m3-pair-desktop"><span class="m3-pic"><img src="../media/kit-base-desktop-clean.jpg" alt="The room drawn at desktop size and quality" loading="lazy"><span class="m3-pin" style="left:50%;top:14%">seven lights</span></span><figcaption>Desktop tier, 1600 x 900</figcaption></figure>
+      <figure class="m3-fig" data-testid="m3-pair-phone"><span class="m3-pic"><img src="../media/kit-base-phone-clean.jpg" alt="The room drawn by the phone tier, darker and narrower" style="max-height:420px; width:auto" loading="lazy"><span class="m3-pin" style="left:50%;top:14%">four lights</span></span><figcaption>Phone tier, 390 x 844 (enlarged 2x)</figcaption></figure>
+    </div>
+    <p style="font:600 .85rem var(--font-ui); color:var(--ink-mute); max-width:none;">Real renders from the page's own code, camera and time frozen. The phone sees a narrow slice, and it is visibly darker.</p>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Each cut, alone</h2>
+  <p>A <b>cut</b> is one setting turned down. The lab flipped each one on its own, on top of "everything desk-like" at phone size, and drew the room. Pick a cut, then drag the slider to compare it with the baseline.</p>
+  <div class="m3-stage" data-testid="m3-cuts">
+    <h3>Cut toggles</h3>
+    <div class="m3-row" role="group" aria-label="Choose one cut" data-testid="m3-cut-toggles"></div>
+    <div class="m3-cmp" data-testid="m3-cmp">
+      <img src="../media/kit-cuts-0-baseline.jpg" alt="Baseline render" data-testid="m3-cmp-base">
+      <img class="m3-cmp-top" src="../media/kit-cuts-0-baseline.jpg" alt="Render with the chosen cut" data-testid="m3-cmp-cut">
+      <canvas data-testid="m3-diff-canvas" hidden></canvas>
+      <span class="m3-cmp-tag" style="right:6px" data-testid="m3-cmp-tag-right">Baseline</span>
+      <span class="m3-cmp-tag" style="left:6px;display:none" data-testid="m3-cmp-tag-left">With cut</span>
+      <span class="m3-cmp-bar" data-testid="m3-cmp-bar"></span>
+    </div>
+    <input class="m3-rng" type="range" min="0" max="100" value="50" aria-label="Compare slider: with the cut on the left, baseline on the right" data-testid="m3-cmp-slider">
+    <div class="m3-row">
+      <label style="font:700 .84rem var(--font-ui);"><input class="m3-chk" type="checkbox" data-testid="m3-diff-toggle"> Show the difference</label>
+      <span role="group" aria-label="Difference gain" class="m3-row" style="margin:0">
+        <button type="button" class="m3-btn" data-gain="1" aria-pressed="false" data-testid="m3-gain-1">x1</button>
+        <button type="button" class="m3-btn" data-gain="4" aria-pressed="true" data-testid="m3-gain-4">x4</button>
+        <button type="button" class="m3-btn" data-gain="16" aria-pressed="false" data-testid="m3-gain-16">x16</button>
+      </span>
+    </div>
+    <div class="m3-read" data-testid="m3-cut-readout" aria-live="polite"></div>
+  </div>
+
+<p class="m3-try" data-testid="m3-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2.html">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
+  <p class="m3-try" data-testid="m3-try-lab3d-3"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-3.html">lab3d-3, Light and shadow on a budget</a></p>
+  <h2 id="sec3"><span class="num">3</span> All six, stacked</h2>
+  <p>Now add the cuts one at a time, in this order, until the frame is the phone tier. The last step is a render of the page itself with no lab flags, to prove the stack matches.</p>
+  <div class="m3-stage" data-testid="m3-stack">
+    <h3>Stack stepper</h3>
+    <div class="m3-row">
+      <button type="button" class="m3-btn" id="m3-prev" data-testid="m3-stack-prev">Back</button>
+      <button type="button" class="m3-btn" id="m3-next" data-testid="m3-stack-next">Add next cut</button>
+      <button type="button" class="m3-btn" id="m3-all" data-testid="m3-stack-all">All cuts on</button>
+      <button type="button" class="m3-btn" id="m3-reset" data-testid="m3-stack-reset">None (baseline)</button>
+    </div>
+    <input class="m3-rng" type="range" min="0" max="7" value="0" aria-label="Stack step" data-testid="m3-stack-slider" id="m3-stack-slider">
+    <div class="m3-two">
+      <figure class="m3-fig"><img id="m3-stack-img" src="../media/kit-cuts-0-baseline.jpg" alt="Stack render" style="max-height:480px; width:auto" data-testid="m3-stack-img"><figcaption id="m3-stack-cap" data-testid="m3-stack-cap"></figcaption></figure>
+      <div>
+        <div class="m3-flags" id="m3-flags" data-testid="m3-stack-flags"></div>
+        <div class="m3-kv" data-testid="m3-stack-kv">
+          <div>Drawing buffer<b id="m3-kv-buf"></b></div>
+          <div>Pixels per frame<b id="m3-kv-px"></b></div>
+          <div>Draw calls<b id="m3-kv-dc"></b></div>
+          <div>Triangles<b id="m3-kv-tri"></b></div>
+        </div>
+        <div class="m3-meter" aria-hidden="true"><i id="m3-px-meter"></i></div>
+        <div class="m3-read" id="m3-stack-note" data-testid="m3-stack-note" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <p>Three things stand out. The <b>lights</b> cut is the biggest visible change: the phone light set reads much darker. The <b>shadows</b> cut is nearly invisible at the default camera. And the pixel-ratio cap and edge cap cannot be told apart on this phone, because the code ends at ratio 1 either way.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Look at the pixels</h2>
+  <p>A <b>pixel</b> here is one dot in the drawing buffer. The lens shows real crops with no smoothing, so you can count dots. Zoom in on the edge of the lingam, or on the altar where the shadow should be.</p>
+  <div class="m3-stage" data-testid="m3-lens">
+    <h3>Pixel lens</h3>
+    <div class="m3-row" role="tablist" aria-label="Lens topic" id="m3-lens-tabs" data-testid="m3-lens-tabs"></div>
+    <div class="m3-row" role="group" aria-label="Lens picture" id="m3-lens-opts" data-testid="m3-lens-opts"></div>
+    <div class="m3-row" role="group" aria-label="Lens zoom" id="m3-lens-zoom" data-testid="m3-lens-zoom"></div>
+    <div class="m3-lens-view" data-testid="m3-lens-view"><img id="m3-lens-img" alt="Crop" data-testid="m3-lens-img"></div>
+    <div class="m3-read" id="m3-lens-note" data-testid="m3-lens-note" aria-live="polite" style="margin-top:8px"></div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> The same files</h2>
+  <p>The cuts are in the renderer. They are not in the files. The kit loaded the page as a desktop and as a phone and logged every request: the 28 model files are the same URLs and the same bytes on both. Key's notes say the same: the same models stay [[mandir-history: p. 7]].</p>
+  <div class="m3-stage" data-testid="m3-same">
+    <h3>Same files proof</h3>
+    <div class="m3-row" role="group" aria-label="Tier" data-testid="m3-same-tier">
+      <button type="button" class="m3-btn" data-tier="desktop" aria-pressed="true" data-testid="m3-same-desktop">Desktop</button>
+      <button type="button" class="m3-btn" data-tier="phone" aria-pressed="false" data-testid="m3-same-phone">Phone</button>
+    </div>
+    <div class="m3-bars" data-testid="m3-same-bars">
+      <div class="m3-bar-lab" id="m3-bar-lab-d">Desktop: 28 model files, 72,693,736 bytes</div>
+      <div class="m3-bar" id="m3-bar-d" data-testid="m3-bar-desktop"></div>
+      <div class="m3-bar-lab" id="m3-bar-lab-p">Phone: 28 model files, 72,693,736 bytes</div>
+      <div class="m3-bar" id="m3-bar-p" data-testid="m3-bar-phone"></div>
+    </div>
+    <div class="m3-read" id="m3-same-note" data-testid="m3-same-note" aria-live="polite"></div>
+    <h3 style="margin-top:14px">The heaviest files (click a heading to sort)</h3>
+    <div class="m3-tblwrap" data-testid="m3-tblwrap"><table class="m3-tbl" data-testid="m3-tbl"><thead id="m3-thead"></thead><tbody id="m3-tbody"></tbody></table></div>
+    <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Texture sizes are estimates (width x height x 4 bytes x 1.33 for mipmaps), not measurements. A plant's byte count includes its own .bin and texture files, so this table's total is larger than the 28-file total above.</p>
+  </div>
+  <p>The repeated files matter. <b>diya.glb</b> is placed 11 times, <b>bell.glb</b> 6 times and <b>trishul.glb</b> 2 times. The download happens once, but each placement is parsed again and makes its own geometry and textures. That is a real cost on both tiers.</p>
+
+<p class="m3-try" data-testid="m3-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4.html">lab3d-4, Make assets fit a phone</a></p>
+  <h2 id="sec6"><span class="num">6</span> Used and not used</h2>
+  <p>The Mandir used some well-known ways to cut cost and left others on the shelf. Each card says what the idea is, whether this room used it, and where. The line numbers are in scene.js.</p>
+  <div class="m3-stage" data-testid="m3-shelf-wrap">
+    <div class="m3-row" role="group" aria-label="Filter shelf">
+      <button type="button" class="m3-btn" data-f="all" aria-pressed="true" data-testid="m3-shelf-all">All</button>
+      <button type="button" class="m3-btn" data-f="1" aria-pressed="false" data-testid="m3-shelf-used">Used</button>
+      <button type="button" class="m3-btn" data-f="0" aria-pressed="false" data-testid="m3-shelf-notused">Not used</button>
+    </div>
+    <div class="m3-shelf" id="m3-shelf" data-testid="m3-shelf"></div>
+  </div>
+  <p>Look at the "not used" cards. They are all about <b>files</b>, not about the renderer. The cuts changed how much is drawn. Nothing changed how much is downloaded or held in memory. The kit estimates about 3,300 MB of textures once every model is resident. Key said the phone crashed [[mandir-history: p. 6]]; that estimate is a plausible cause, not a diagnosis.</p>
+
+<p class="m3-try" data-testid="m3-try-lab3d-1"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-1.html">lab3d-1, Draw less: calls, instancing and culling</a></p>
+  <p class="m3-try" data-testid="m3-try-lab3d-5"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-5.html">lab3d-5, Tricks the Mandir uses, and a few it doesn't</a></p>
+  <h2 id="sec7"><span class="num">7</span> Do this next time</h2>
+  <ol class="m3-next" data-testid="m3-next-list">
+    <li>Render each cut alone before keeping it. Keep a cut only if you cannot see it, and say which camera you looked from.</li>
+    <li>Do not cut the lights without checking the picture. Here it was the biggest visible loss.</li>
+    <li>Compress geometry and textures in the files, not only in the renderer, and shrink textures to the size the phone can show.</li>
+    <li>Place repeated objects once and reuse them, instead of parsing the same file again.</li>
+    <li>Fetch audio after the first tap, and measure on a real phone: the kit's numbers are counts, not frame times.</li>
+  </ol>
+
+<p class="m3-try" data-testid="m3-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6.html">lab3d-6, A mobile-first starter you can bend</a></p>
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The phone cuts were a late degradation of the desk room. The renderer was cut; the files were not.</li>
+    <li>The lights cut changed the picture most. Shadows barely showed at the default camera.</li>
+    <li>Cost lives in pixels, per-pixel work, and heavy files. Counts see the first and the last better than the middle.</li>
+  </ul>
+  <details class="m3-solid" data-testid="m3-solid"><summary>How solid is this?</summary>
+    <p>The renders are real, from the page's own code in headless Chromium with a software renderer, so they show how the room looks, not how fast it runs. Counts (draw calls, triangles, pixels, requests) are exact. Texture bytes are estimates. The shadow and lights findings are for one camera. The difference view in this page is computed in your browser from two JPEG files, so it carries a little compression noise. The history is Key's own account, not a measurement. The three.js pages cited are the current docs; the page uses r152.2, so details may differ.</p>
+  </details>
+  <p class="src">Key Clark, How A Digital Mandir was made (his account), [[mandir-history: p. 6]] and [[mandir-history: p. 7]]. Project code: <a href="https://github.com/MaterDev/digital-mandir">scene.js, lines cited on the cards</a>. Capture kit: sections/project-studies/media/kit-index.md and kit-metrics.json.</p>
+  <p class="src">three.js docs: <a href="https://threejs.org/docs/pages/WebGLRenderer.html">WebGLRenderer</a>, <a href="https://threejs.org/docs/pages/Texture.html">Texture</a>, <a href="https://threejs.org/docs/pages/InstancedMesh.html">InstancedMesh</a>, <a href="https://threejs.org/docs/pages/LOD.html">LOD</a>. MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio">devicePixelRatio</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices">WebGL best practices</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay">Autoplay guide</a>. Khronos: <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md">Draco</a>, <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md">Meshopt</a>, <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md">Basis texture</a>. <a href="https://gltf-transform.dev/cli">glTF-Transform CLI</a>.</p>
+  <p class="src">In this hub: <a href="../../web-realtime/lessons/game-loops-ticks.html">Game Loops &amp; Fixed Timestep</a> (the frame-rate cap), <a href="../../rendering-performance-motion/courses/fe-perf/clusters/01-core-web-vitals/1.1-the-three-vitals/lesson.html">The Three Vitals</a>.</p>
+
+  <footer>3. What the phone gave up &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  var M = "../media/";
+  function $(id){ return document.getElementById(id); }
+  function q(s, r){ return (r || document).querySelector(s); }
+  function fmt(n){ return Number(n).toLocaleString("en-US"); }
+  function setPressed(group, el){ Array.prototype.forEach.call(group.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b === el)); }); }
+
+  /* ---------- (a) cut toggles ---------- */
+  var BASE = {file:"kit-cuts-0-baseline.jpg", buf:"526 x 1139", px:599114, dc:117, tri:38906};
+  var CUTS = [
+    {id:"aa", label:"Antialias", file:"kit-cuts-single-aa.jpg", lines:"scene.js 25-27", px:599114, dc:117, tri:38906,
+     note:"Edges lose their smoothing. No draw call changes. At phone size the stair-steps are small; see the pixel lens."},
+    {id:"shadows", label:"Shadows", file:"kit-cuts-single-shadows.jpg", lines:"scene.js 37, 649, 934", px:599114, dc:117, tri:38906,
+     note:"Almost no visible change. On the desktop view only 137 of 1,440,000 pixels differ, all in the flame band. The shadow map costs one extra pass once (3 draw calls, 19,742 triangles), then nothing per frame."},
+    {id:"resolution", label:"Resolution caps", file:"kit-cuts-single-resolution.jpg", lines:"scene.js 1106-1112", px:329160, dc:117, tri:38906, buf:"390 x 844",
+     note:"Pixels per frame fall from 599,114 to 329,160. The pixel-ratio cap and the edge cap cannot be separated on this phone: both end at ratio 1 because the code takes the larger of 1 and the ratio (line 1112)."},
+    {id:"aniso", label:"Anisotropy", file:"kit-cuts-single-aniso.jpg", lines:"scene.js 72, 232", px:599114, dc:117, tri:38906,
+     note:"Sharpness of textures seen at a slant (the floor). No count changes, and the difference is small in this view."},
+    {id:"lights", label:"Light set", file:"kit-cuts-single-lights.jpg", lines:"scene.js 587, 643-646, 661", px:599114, dc:117, tri:38906,
+     note:"The biggest visible change. The phone light set (no lamp or niche point lights, a stronger overhead wash) reads much darker here. No draw calls change."},
+    {id:"smoke", label:"Smoke puffs", file:"kit-cuts-single-smoke.jpg", lines:"scene.js 622", px:599114, dc:101, tri:38874,
+     note:"Two puffs per incense stick instead of four. This is the one cut that changes the counts: 16 fewer draw calls."}
+  ];
+  var cur = null;
+  var togg = q("[data-testid=m3-cut-toggles]");
+  CUTS.forEach(function(c){
+    var b = document.createElement("button"); b.type = "button"; b.className = "m3-btn"; b.setAttribute("aria-pressed", "false");
+    b.setAttribute("data-testid", "m3-cut-" + c.id + "-toggle"); b.textContent = c.label + " off/down";
+    b.textContent = c.label;
+    b.addEventListener("click", function(){ cur = (cur === c) ? null : c; render(); });
+    togg.appendChild(b); c.btn = b;
+  });
+  var imgBase = q("[data-testid=m3-cmp-base]"), imgCut = q("[data-testid=m3-cmp-cut]"), slider = q("[data-testid=m3-cmp-slider]");
+  var bar = q("[data-testid=m3-cmp-bar]"), tagR = q("[data-testid=m3-cmp-tag-right]"), tagL = q("[data-testid=m3-cmp-tag-left]");
+  var cvs = q("[data-testid=m3-diff-canvas]"), diffChk = q("[data-testid=m3-diff-toggle]"), readout = q("[data-testid=m3-cut-readout]");
+  var gain = 4, diffStat = "";
+  function setSlider(){ var v = +slider.value; imgCut.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)"; bar.style.left = v + "%"; }
+  slider.addEventListener("input", setSlider);
+  function loadImg(src){ return new Promise(function(res, rej){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = rej; i.src = src; }); }
+  function drawDiff(){
+    diffStat = "";
+    if (!diffChk.checked || !cur || !cvs.getContext) { cvs.hidden = true; render2(); return; }
+    var W = 390, H = 844;
+    Promise.all([loadImg(M + BASE.file), loadImg(M + cur.file)]).then(function(p){
+      try {
+        cvs.width = W; cvs.height = H;
+        var c = cvs.getContext("2d", {willReadFrequently:true});
+        c.drawImage(p[0], 0, 0, W, H); var a = c.getImageData(0, 0, W, H);
+        c.drawImage(p[1], 0, 0, W, H); var b = c.getImageData(0, 0, W, H);
+        var out = c.createImageData(W, H), over = 0, n = W * H;
+        for (var i = 0; i < n; i++) {
+          var d = 0;
+          for (var k = 0; k < 3; k++) { var x = Math.abs(a.data[i*4+k] - b.data[i*4+k]); if (x > d) d = x; }
+          if (d > 8) over++;
+          var v = Math.min(255, d * gain);
+          out.data[i*4] = v; out.data[i*4+1] = v; out.data[i*4+2] = v; out.data[i*4+3] = 255;
+        }
+        c.putImageData(out, 0, 0);
+        cvs.hidden = false;
+        diffStat = "Computed here from the two images: " + fmt(over) + " of " + fmt(n) + " pixels differ by more than 8 out of 255 (" + (100 * over / n).toFixed(1) + " percent). Brighter means a bigger difference; gain x" + gain + ".";
+      } catch (e) { cvs.hidden = true; diffStat = "The difference view could not read the images in this setting."; }
+      render2();
+    }, function(){ cvs.hidden = true; diffStat = "The images did not load."; render2(); });
+  }
+  function render(){
+    CUTS.forEach(function(c){ c.btn.setAttribute("aria-pressed", String(c === cur)); });
+    imgCut.src = M + (cur ? cur.file : BASE.file);
+    imgCut.alt = cur ? "Render with only " + cur.label + " changed" : "Baseline render";
+    tagL.style.display = cur ? "" : "none"; tagL.textContent = cur ? cur.label : "";
+    drawDiff();
+  }
+  function render2(){
+    var h = "";
+    if (!cur) h = "<p>Baseline: everything desktop-like at the phone viewport. Antialias on, shadows on, ratio cap 1.35, edge cap 1440, anisotropy 4, desktop lights, 4 smoke puffs. Drawing buffer 526 x 1139 (" + fmt(BASE.px) + " pixels), " + BASE.dc + " draw calls, " + fmt(BASE.tri) + " triangles.</p><p>Pick a cut above.</p>";
+    else h = "<p><b>" + cur.label + "</b> (" + cur.lines + "). Buffer " + (cur.buf || "526 x 1139") + ", " + fmt(cur.px) + " pixels, " + cur.dc + " draw calls, " + fmt(cur.tri) + " triangles.</p><p>" + cur.note + "</p>";
+    if (diffStat) h += "<p>" + diffStat + "</p>";
+    readout.innerHTML = h;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gain]"), function(b){
+    b.addEventListener("click", function(){ gain = +b.dataset.gain; setPressed(b.parentNode, b); drawDiff(); });
+  });
+  diffChk.addEventListener("change", drawDiff);
+  setSlider(); render();
+
+  /* ---------- (b) stack stepper ---------- */
+  var FLAGS = ["Antialias off", "Shadows off", "Anisotropy 1", "2 smoke puffs", "Phone lights", "Ratio 1, edge 780"];
+  var STEPS = [
+    {file:"kit-cuts-0-baseline.jpg", name:"Baseline (desktop-like)", buf:"526 x 1139", px:599114, dc:117, tri:38906, note:"Where the stack starts: every setting desktop-like at phone size."},
+    {file:"kit-cuts-stack-1-aa.jpg", name:"+ antialias off", buf:"526 x 1139", px:599114, dc:117, tri:38906, note:"Counts do not move. Edges are the only thing that changes."},
+    {file:"kit-cuts-stack-2-shadows.jpg", name:"+ shadows off", buf:"526 x 1139", px:599114, dc:117, tri:38906, note:"Nearly invisible at the default camera: 137 of 1,440,000 pixels differ on the desktop view (use the lens, tab Shadow)."},
+    {file:"kit-cuts-stack-3-aniso.jpg", name:"+ anisotropy 1", buf:"526 x 1139", px:599114, dc:117, tri:38906, note:"No count changes."},
+    {file:"kit-cuts-stack-4-smoke.jpg", name:"+ 2 smoke puffs", buf:"526 x 1139", px:599114, dc:101, tri:38874, note:"The only cut that changes the draw count: 16 fewer."},
+    {file:"kit-cuts-stack-5-lights.jpg", name:"+ phone light set", buf:"526 x 1139", px:599114, dc:101, tri:38874, note:"The biggest visible change in the stack: the room goes darker."},
+    {file:"kit-cuts-stack-6-resolution.jpg", name:"+ ratio 1 and edge 780: all cuts", buf:"390 x 844", px:329160, dc:101, tri:38874, note:"Pixels fall from 599,114 to 329,160. Both caps land on the same result here, so they cannot be shown apart."},
+    {file:"kit-cuts-true-phone.jpg", name:"The real phone tier, no lab flags", buf:"390 x 844", px:329160, dc:101, tri:38874, note:"The page run as shipped. It differs from the full stack in 124 of 329,160 pixels, all in the flame band, so the lab flags reproduce the real tier."}
+  ];
+  var st = $("m3-stack-slider"), fl = $("m3-flags");
+  FLAGS.forEach(function(f, i){ var s = document.createElement("span"); s.className = "m3-flag"; s.textContent = f; s.setAttribute("data-testid", "m3-flag-" + i); fl.appendChild(s); });
+  function stepTo(n){
+    n = Math.max(0, Math.min(7, n)); st.value = n;
+    var s = STEPS[n];
+    $("m3-stack-img").src = M + s.file; $("m3-stack-img").alt = "Render: " + s.name;
+    $("m3-stack-cap").textContent = s.name;
+    $("m3-kv-buf").textContent = s.buf; $("m3-kv-px").textContent = fmt(s.px); $("m3-kv-dc").textContent = s.dc; $("m3-kv-tri").textContent = fmt(s.tri);
+    $("m3-px-meter").style.width = (100 * s.px / 599114) + "%";
+    Array.prototype.forEach.call(fl.children, function(c, i){ c.setAttribute("data-on", (i < n && n <= 6) || n === 7 ? "1" : "0"); });
+    $("m3-stack-note").innerHTML = "<p>" + s.note + "</p>";
+  }
+  st.addEventListener("input", function(){ stepTo(+st.value); });
+  $("m3-prev").addEventListener("click", function(){ stepTo(+st.value - 1); });
+  $("m3-next").addEventListener("click", function(){ stepTo(+st.value + 1); });
+  $("m3-all").addEventListener("click", function(){ stepTo(6); });
+  $("m3-reset").addEventListener("click", function(){ stepTo(0); });
+  stepTo(0);
+
+  /* ---------- (c) pixel lens ---------- */
+  var LENS = [
+    {id:"density", tab:"Density", zooms:[["fit","Fit"],["1","1:1"],["3","3x"]], defz:"fit",
+     opts:[
+       {id:"d1", label:"Ratio 1, edge 780 (the phone's real setting)", file:"kit-crop-density-dpr1-edge780.png", w:390},
+       {id:"d135", label:"Ratio 1.35, edge 1440 (desktop caps)", file:"kit-crop-density-dpr1p35-edge1440.png", w:526},
+       {id:"d3", label:"Ratio 3, uncapped (the screen's own 3x)", file:"kit-crop-density-dpr3-uncapped.jpg", w:1170}],
+     note:"The same strip of the room at three buffer sizes. At Fit they look alike; at 1:1 you see how many more dots the larger buffers hold. The phone's screen would show 1,170 dots across; the page draws 390 and the browser stretches them."},
+    {id:"aa", tab:"Edges (antialias)", zooms:[["1","1x"],["2","2x"],["4","4x"]], defz:"4",
+     opts:[
+       {id:"p-off", label:"Phone crop, antialias off", file:"kit-crop-aa-phone-off.png", w:130},
+       {id:"p-on", label:"Phone crop, antialias on", file:"kit-crop-aa-phone-on.png", w:130},
+       {id:"d-off", label:"Desktop crop, antialias off", file:"kit-crop-aa-desktop-off.png", w:200},
+       {id:"d-on", label:"Desktop crop, antialias on", file:"kit-crop-aa-desktop-on.png", w:200}],
+     note:"The lingam's edge at the buffer's own pixels, enlarged with no smoothing. Antialias off shows stair-steps along the edge; on blends them. At the phone's real size one stair-step is one dot on a screen that has three dots per CSS pixel."},
+    {id:"shadow", tab:"Shadow", zooms:[["fit","Fit"],["1","1x"],["2","2x"]], defz:"fit",
+     opts:[
+       {id:"s-off", label:"Shadows off", file:"kit-crop-shadow-desktop-off.png", w:560},
+       {id:"s-on", label:"Shadows on", file:"kit-crop-shadow-desktop-on.png", w:560},
+       {id:"s-diff", label:"Difference, amplified 16x", file:"kit-crop-shadow-diff-x16.jpg", w:1400}],
+     note:"The altar with and without the shadow map: indistinguishable. The difference picture is the two full frames subtracted and amplified 16 times; it is nearly black. 137 of 1,440,000 pixels differ, all in the flame band."}
+  ];
+  var lt = null, lo = null, lz = null;
+  var tabsEl = $("m3-lens-tabs"), optsEl = $("m3-lens-opts"), zoomEl = $("m3-lens-zoom"), limg = $("m3-lens-img");
+  LENS.forEach(function(t){
+    var b = document.createElement("button"); b.type = "button"; b.className = "m3-btn"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", "false");
+    b.textContent = t.tab; b.setAttribute("data-testid", "m3-lens-tab-" + t.id);
+    b.addEventListener("click", function(){ lensTab(t); }); tabsEl.appendChild(b); t.btn = b;
+  });
+  function lensTab(t){
+    lt = t; lo = t.opts[0]; lz = t.defz;
+    LENS.forEach(function(x){ x.btn.setAttribute("aria-selected", String(x === t)); });
+    optsEl.innerHTML = ""; zoomEl.innerHTML = "";
+    t.opts.forEach(function(o){ var b = document.createElement("button"); b.type = "button"; b.className = "m3-btn"; b.textContent = o.label; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-testid", "m3-lens-opt-" + o.id);
+      b.addEventListener("click", function(){ lo = o; lensDraw(); }); optsEl.appendChild(b); o.btn = b; });
+    t.zooms.forEach(function(z){ var b = document.createElement("button"); b.type = "button"; b.className = "m3-btn"; b.textContent = z[1]; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-testid", "m3-lens-zoom-" + z[0]);
+      b.addEventListener("click", function(){ lz = z[0]; lensDraw(); }); zoomEl.appendChild(b); z.btn = b; });
+    lensDraw();
+  }
+  function lensDraw(){
+    lt.opts.forEach(function(o){ o.btn.setAttribute("aria-pressed", String(o === lo)); });
+    lt.zooms.forEach(function(z){ z.btn.setAttribute("aria-pressed", String(z[0] === lz)); });
+    limg.src = M + lo.file; limg.alt = lt.tab + ": " + lo.label;
+    if (lz === "fit") { limg.style.width = "100%"; limg.style.imageRendering = "auto"; }
+    else { limg.style.width = (lo.w * +lz) + "px"; limg.style.imageRendering = "pixelated"; }
+    $("m3-lens-note").innerHTML = "<p>" + lt.note + "</p>";
+  }
+  lensTab(LENS[0]);
+
+  /* ---------- (d) same files ---------- */
+  var WIRE = [["guanyin.glb",12450540],["nataraja.glb",2618112],["bell.glb",20164],["vishnu-garuda.glb",3149132],["lingam.glb",482356],["ganesha.glb",2185936],["trishul.glb",127336],["stupa.glb",3087732],["diya.glb",855160],["durga.glb",953164],["saraswati.glb",8198916],["avalokiteshvara.glb",5733220],["hanuman.glb",3625908],["lakshmi.glb",4929144],["krishna.glb",1924496],["green-tara.glb",7032612],["uma.glb",6704496],["potted_plant_02_1k.gltf",6653],["pachira_aquatica_01_1k.gltf",13730],["anthurium_botany_01_1k.gltf",10675],["potted_plant_04_1k.gltf",7081],["calathea_orbifolia_01_1k.gltf",9309],["tabla.glb",2284808],["potted_plant_02.bin",1852244],["pachira_aquatica_01.bin",2036788],["anthurium_botany_01.bin",1744256],["potted_plant_04.bin",241800],["calathea_orbifolia_01.bin",407968]];
+  var ROWS = [{"f":"guanyin.glb","b":12450540,"p":1,"t":13935,"m":2,"tx":4,"edge":4096,"te":357019156,"tall":357019156,"c2":89254789,"c1":22313697,"calc":357019156},{"f":"saraswati.glb","b":8198916,"p":1,"t":22216,"m":2,"tx":10,"edge":2048,"te":223136973,"tall":223136973,"c2":223136973,"c1":55784243,"calc":223136973},{"f":"green-tara.glb","b":7032612,"p":1,"t":19879,"m":4,"tx":2,"edge":4096,"te":178509578,"tall":178509578,"c2":44627395,"c1":11156849,"calc":178509578},{"f":"uma.glb","b":6704496,"p":1,"t":11752,"m":2,"tx":4,"edge":4096,"te":357019156,"tall":357019156,"c2":89254789,"c1":22313697,"calc":357019156},{"f":"avalokiteshvara.glb","b":5733220,"p":1,"t":11999,"m":2,"tx":3,"edge":4096,"te":267764367,"tall":267764367,"c2":66941092,"c1":16735273,"calc":267764367},{"f":"pachira_aquatica_01_1k.gltf","b":5138831,"p":1,"t":5091,"m":2,"tx":6,"edge":1024,"te":33470546,"tall":33470546,"c2":33470546,"c1":33470546,"calc":33470546},{"f":"lakshmi.glb","b":4929144,"p":1,"t":10736,"m":2,"tx":4,"edge":2048,"te":89254789,"tall":89254789,"c2":89254789,"c1":22313697,"calc":89254789},{"f":"hanuman.glb","b":3625908,"p":1,"t":11570,"m":5,"tx":3,"edge":4096,"te":267764367,"tall":267764367,"c2":66941092,"c1":16735273,"calc":267764367},{"f":"anthurium_botany_01_1k.gltf","b":3240341,"p":1,"t":15544,"m":1,"tx":3,"edge":1024,"te":16735273,"tall":16735273,"c2":16735273,"c1":16735273,"calc":16735273},{"f":"vishnu-garuda.glb","b":3149132,"p":1,"t":14078,"m":1,"tx":3,"edge":4096,"te":267764367,"tall":267764367,"c2":66941092,"c1":16735273,"calc":267764367},{"f":"stupa.glb","b":3087732,"p":1,"t":18636,"m":1,"tx":3,"edge":2048,"te":66941092,"tall":66941092,"c2":66941092,"c1":16735273,"calc":66941092},{"f":"potted_plant_02_1k.gltf","b":2634698,"p":1,"t":69806,"m":3,"tx":6,"edge":1024,"te":33470546,"tall":33470546,"c2":33470546,"c1":33470546,"calc":33470546},{"f":"nataraja.glb","b":2618112,"p":1,"t":14078,"m":1,"tx":3,"edge":1024,"te":16735273,"tall":16735273,"c2":16735273,"c1":16735273,"calc":16735273},{"f":"tabla.glb","b":2284808,"p":1,"t":19656,"m":1,"tx":3,"edge":2048,"te":66941092,"tall":66941092,"c2":66941092,"c1":16735273,"calc":66941092},{"f":"ganesha.glb","b":2185936,"p":1,"t":18852,"m":1,"tx":3,"edge":2048,"te":66941092,"tall":66941092,"c2":66941092,"c1":16735273,"calc":66941092},{"f":"potted_plant_04_1k.gltf","b":2122625,"p":1,"t":8929,"m":4,"tx":3,"edge":1024,"te":16735273,"tall":16735273,"c2":16735273,"c1":16735273,"calc":16735273},{"f":"krishna.glb","b":1924496,"p":1,"t":29600,"m":5,"tx":1,"edge":4096,"te":89254789,"tall":89254789,"c2":22313697,"c1":5578424,"calc":89254789},{"f":"calathea_orbifolia_01_1k.gltf","b":1876209,"p":1,"t":3446,"m":1,"tx":3,"edge":1024,"te":16735273,"tall":16735273,"c2":16735273,"c1":16735273,"calc":16735273},{"f":"durga.glb","b":953164,"p":1,"t":13354,"m":8,"tx":3,"edge":2048,"te":66941092,"tall":66941092,"c2":66941092,"c1":16735273,"calc":66941092},{"f":"diya.glb","b":855160,"p":11,"t":3044,"m":1,"tx":3,"edge":2048,"te":66941092,"tall":736352012,"c2":736352010,"c1":184088003,"calc":736352010},{"f":"lingam.glb","b":482356,"p":1,"t":878,"m":1,"tx":1,"edge":1024,"te":5578424,"tall":5578424,"c2":5578424,"c1":5578424,"calc":5578424},{"f":"trishul.glb","b":127336,"p":2,"t":452,"m":1,"tx":3,"edge":512,"te":4183818,"tall":8367636,"c2":8367636,"c1":8367636,"calc":8367636},{"f":"bell.glb","b":20164,"p":6,"t":779,"m":1,"tx":0,"edge":0,"te":0,"tall":0,"c2":0,"c1":0,"calc":0}];
+  var palette = ["var(--cobalt)", "var(--vermil)", "var(--ochre)", "var(--forest)", "var(--plum)"];
+  function drawBar(el){
+    var tot = 0; WIRE.forEach(function(w){ tot += w[1]; });
+    el.innerHTML = "";
+    WIRE.forEach(function(w, i){ var s = document.createElement("i"); s.style.width = (100 * w[1] / tot) + "%"; s.style.background = palette[i % palette.length]; s.title = w[0] + ", " + fmt(w[1]) + " bytes"; el.appendChild(s); });
+  }
+  drawBar($("m3-bar-d")); drawBar($("m3-bar-p"));
+  var sameNote = $("m3-same-note");
+  function sameTier(t){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tier]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.tier === t)); });
+    if (t === "desktop") sameNote.innerHTML = "<p>Desktop also fetches <b>effects/glass.js</b> (31,471 bytes) and <b>effects/blackhole.js</b> (16,159 bytes), then <b>glitch.js</b> (11,228), <b>glyphs.js</b> (10,509) and <b>edges.js</b> (16,988). Total served at load: 122,110,474 bytes.</p>";
+    else sameNote.innerHTML = "<p>Phone fetches <b>glitch.js</b> (11,228), <b>glyphs.js</b> (10,509) and <b>edges.js</b> (16,988). It does not fetch glass.js or blackhole.js (scene.js 2594-2597) and runs the inline versions. Total served at load: 122,062,844 bytes. That is 47,630 bytes less, the only difference in every request.</p>";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tier]"), function(b){ b.addEventListener("click", function(){ sameTier(b.dataset.tier); }); });
+  sameTier("desktop");
+  var COLS = [["f","File",0],["b","Bytes",1],["t","Triangles",1],["edge","Largest texture (px)",1],["te","Est. texture MiB, each",1],["p","Placed",1],["tall","Est. texture MiB, all",1]];
+  var sortK = "b", sortD = -1;
+  function mib(n){ return (n / 1048576).toFixed(n < 1048576 * 10 ? 1 : 0); }
+  function tbl(){
+    var th = $("m3-thead"); th.innerHTML = "";
+    var tr = document.createElement("tr");
+    COLS.forEach(function(c){
+      var h = document.createElement("th"); var b = document.createElement("button"); b.type = "button"; b.className = "m3-th"; b.textContent = c[1]; b.setAttribute("data-testid", "m3-sort-" + c[0]);
+      h.setAttribute("aria-sort", sortK === c[0] ? (sortD > 0 ? "ascending" : "descending") : "none");
+      if (sortK === c[0]) b.setAttribute("aria-sort", sortD > 0 ? "ascending" : "descending");
+      b.addEventListener("click", function(){ if (sortK === c[0]) sortD = -sortD; else { sortK = c[0]; sortD = c[2] ? -1 : 1; } tbl(); });
+      h.appendChild(b); tr.appendChild(h);
+    });
+    th.appendChild(tr);
+    var rows = ROWS.slice().sort(function(a, b){ var x = a[sortK], y = b[sortK]; return (x < y ? -1 : x > y ? 1 : 0) * sortD; });
+    var tb = $("m3-tbody"); tb.innerHTML = "";
+    rows.slice(0, 12).forEach(function(r){
+      var t = document.createElement("tr"); t.setAttribute("data-testid", "m3-row-" + r.f.replace(/[^a-z0-9]+/gi, "-"));
+      t.innerHTML = "<td>" + r.f + "</td><td>" + fmt(r.b) + "</td><td>" + fmt(r.t) + "</td><td>" + (r.edge || "none") + "</td><td>" + mib(r.te) + "</td><td>" + r.p + "</td><td>" + mib(r.tall) + "</td>";
+      tb.appendChild(t);
+    });
+  }
+  tbl();
+
+  /* ---------- the shelf ---------- */
+  var LABBASE = "../../web-realtime/lessons/";
+  var BUYS = {"Pixel-ratio cap": ["Cap the pixel ratio", "Fewer dots to shade each frame.", "lab3d-2"], "Edge cap": ["Cap the buffer edge", "A hard ceiling on pixels per frame.", "lab3d-2"], "Antialias off": ["MSAA off", "Less per-pixel work and memory, with jagged edges as the price.", "lab3d-2"], "Shadow map off, and static": ["Static shadow map", "A shadow pass once instead of every frame.", "lab3d-3"], "Lower anisotropy": ["Anisotropic filtering", "Fewer texture samples on slanted surfaces.", "lab3d-2"], "Light compensation": ["Fewer dynamic lights", "Less lighting work, if the look can be rebuilt without them.", "lab3d-3"], "Fewer smoke puffs": ["Fewer sprites", "Fewer draw calls: 16 here.", "lab3d-1"], "Frame-rate cap": ["Render cap", "Fewer frames drawn when little moves.", "lab3d-5"], "Freeze what does not move": ["Static matrices", "No per-frame position math for still objects.", "lab3d-5"], "Smaller render targets for the journey": ["Capped render targets", "Effect passes on a fraction of the pixels.", "lab3d-2"], "Load effect code lazily": ["Lazy modules", "Phone skips 47,630 bytes of code it would not use.", "lab3d-5"], "Geometry compression (Draco or Meshopt)": ["Compressed geometry", "Smaller downloads for the same shapes.", "lab3d-4"], "Texture compression (KTX2 or Basis)": ["GPU texture formats", "Smaller download and smaller memory.", "lab3d-4"], "Downsize embedded textures": ["Texture budgets", "Memory and download scale with the square of the edge.", "lab3d-4"], "Instancing for repeated models": ["Instancing", "One copy of the data, many placements.", "lab3d-1"], "Level of detail": ["Mesh LOD", "Fewer triangles for far objects.", "lab3d-1"], "Audio after the first tap": ["Deferred loading", "About 21.7 MB not downloaded at load.", "lab3d-5"]};
+  var SHELF = [
+    {u:1, t:"Pixel-ratio cap", d:"Draw fewer dots than the screen has, then let the browser stretch them.", w:"scene.js 1108, 1112: ratio capped, never below 1.", s:"WebGLRenderer.setPixelRatio", l:"https://threejs.org/docs/pages/WebGLRenderer.html"},
+    {u:1, t:"Edge cap", d:"Limit the longest side of the drawing buffer in pixels.", w:"scene.js 1109-1111: 780 on a phone, 1080 tablet, 1440 desktop.", s:"MDN devicePixelRatio", l:"https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio"},
+    {u:1, t:"Antialias off", d:"Skip the smoothing of jagged edges to save per-pixel work and memory.", w:"scene.js 27: on only for the desktop tier.", s:"WebGLRenderer (antialias)", l:"https://threejs.org/docs/pages/WebGLRenderer.html"},
+    {u:1, t:"Shadow map off, and static", d:"Do not draw shadows on the phone; on desktop draw them once, not every frame.", w:"scene.js 37, 39 (autoUpdate false), 2658 (one update).", s:"WebGLRenderer shadowMap", l:"https://threejs.org/docs/pages/WebGLRenderer.html"},
+    {u:1, t:"Lower anisotropy", d:"Take fewer texture samples for surfaces seen at a slant.", w:"scene.js 72, 232: 1 on phone, 2 tablet, 4 desktop.", s:"three.js Texture (anisotropy)", l:"https://threejs.org/docs/pages/Texture.html"},
+    {u:1, t:"Light compensation", d:"Drop the point lights and make up the brightness with one wash and an ambient light.", w:"scene.js 587-592, 643-646, 661-665. The result still read darker.", s:"three.js PointLight", l:"https://threejs.org/docs/pages/PointLight.html"},
+    {u:1, t:"Fewer smoke puffs", d:"A sprite is a flat picture that faces the camera; use fewer of them.", w:"scene.js 622: 2 per stick on phone, 4 otherwise.", s:"three.js Sprite", l:"https://threejs.org/docs/pages/Sprite.html"},
+    {u:1, t:"Frame-rate cap", d:"Skip frames the eye will not miss when little moves.", w:"scene.js 2752-2758: still room at 1/18 s on phone. The page loop uses requestAnimationFrame.", s:"MDN requestAnimationFrame", l:"https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"},
+    {u:1, t:"Freeze what does not move", d:"Stop recomputing positions for objects that never change.", w:"scene.js 2644-2659 (freezeStatic).", s:"three.js Object3D (matrixAutoUpdate)", l:"https://threejs.org/docs/pages/Object3D.html"},
+    {u:1, t:"Smaller render targets for the journey", d:"An off-screen picture the effects draw into, kept small.", w:"scene.js 1698-1711: long edge 560 on phone, 1280 desktop.", s:"three.js WebGLRenderTarget", l:"https://threejs.org/docs/pages/WebGLRenderTarget.html"},
+    {u:1, t:"Load effect code lazily", d:"Fetch a code module only when it is wanted.", w:"scene.js 2586-2620: glass and black hole skipped on phone.", s:"MDN dynamic import()", l:"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import"},
+    {u:0, t:"Geometry compression (Draco or Meshopt)", d:"Store the shape data in a smaller coded form that the browser expands after download.", w:"No loader for either. Models arrive uncompressed.", s:"Khronos Draco extension", l:"https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md", s2:"Meshopt", l2:"https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md"},
+    {u:0, t:"Texture compression (KTX2 or Basis)", d:"Ship textures in a format the GPU can hold smaller, saving download and memory.", w:"No KTX2 loader. Textures are plain JPEG or PNG that expand to full size in memory.", s:"Khronos KHR_texture_basisu", l:"https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md"},
+    {u:0, t:"Downsize embedded textures", d:"Resize each picture to the largest size the phone can show.", w:"The kit found several 4096 px textures inside the models.", s:"glTF-Transform CLI (resize)", l:"https://gltf-transform.dev/cli"},
+    {u:0, t:"Instancing for repeated models", d:"Draw many copies of one shape from one set of data.", w:"diya.glb placed 11 times, bell.glb 6, each parsed again. No instancing or clone sharing.", s:"three.js InstancedMesh", l:"https://threejs.org/docs/pages/InstancedMesh.html"},
+    {u:0, t:"Level of detail", d:"Swap in a simpler version of a model when it is far away.", w:"None. A narrow phone view still draws the full models it can see.", s:"three.js LOD", l:"https://threejs.org/docs/pages/LOD.html"},
+    {u:0, t:"Audio after the first tap", d:"Do not fetch sound until the person can hear it, which browsers require a tap for anyway.", w:"om.mp3 (19.2 MB) and journey.mp3 (2.47 MB) are fetched at load on both tiers.", s:"MDN Autoplay guide", l:"https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay"}
+  ];
+  var shelf = $("m3-shelf");
+  SHELF.forEach(function(c, i){
+    var d = document.createElement("div"); d.className = "m3-item"; d.setAttribute("data-used", String(c.u)); d.setAttribute("data-testid", "m3-card-" + i);
+    var by = BUYS[c.t]; d.innerHTML = "<span class='m3-mark' data-testid='m3-card-" + i + "-mark'>" + (c.u ? "USED" : "NOT USED") + "</span><h4>" + c.t + "</h4><p class='m3-buys'>Technique: " + by[0] + ". Buys: " + by[1] + "</p><p>" + c.d + "</p><p class='m3-where'>" + c.w + "</p><p><a href='" + c.l + "'>" + c.s + "</a> &middot; Try it: <a href='" + LABBASE + by[2] + ".html'>" + by[2] + "</a>" + (c.l2 ? " &middot; <a href='" + c.l2 + "'>" + c.s2 + "</a>" : "") + "</p>";
+    shelf.appendChild(d);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function(b){
+    b.addEventListener("click", function(){
+      setPressed(b.parentNode, b);
+      Array.prototype.forEach.call(shelf.children, function(c){ c.style.display = (b.dataset.f === "all" || c.dataset.used === b.dataset.f) ? "" : "none"; });
+    });
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
