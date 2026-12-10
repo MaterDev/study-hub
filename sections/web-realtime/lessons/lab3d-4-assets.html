@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Make assets fit a phone</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  :root{ --accent:var(--cobalt); --accent-soft:var(--cobalt-soft); }
+  .l4-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 22px;}
+  .l4-cell{background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-lg); padding:10px 12px; font-size:.92rem; line-height:1.4; box-shadow:var(--shadow-sm);}
+  .l4-cell b{display:block; font-family:var(--font-ui); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-text); margin-bottom:4px;}
+  @media(max-width:640px){.l4-strip{grid-template-columns:1fr;}}
+  .l4-toy{background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-lg); padding:14px; margin:14px 0; box-shadow:var(--shadow-sm);}
+  .l4-toy-title{font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-text); margin:0 0 8px;}
+  .l4-cap{font-size:.85rem; color:var(--ink-mute); margin:8px 0 0;}
+  .l4-ctl{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:8px 0; font-family:var(--font-ui); font-size:.85rem; color:var(--ink-soft);}
+  .l4-ctl label{display:flex; flex-direction:column; gap:3px; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+  .l4-ctl select,.l4-ctl input[type=number]{font:inherit; font-size:.85rem; padding:4px 6px; background:var(--paper); color:var(--ink); border:1px solid var(--line-strong); border-radius:5px;}
+  .l4-ctl input[type=range]{accent-color:var(--cobalt); width:min(260px,70vw);}
+  .l4-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .l4-chip{font-family:var(--font-mono); font-size:.8rem; padding:6px 10px; min-height:36px; border-radius:6px; border:1px solid var(--line-strong); background:var(--paper); color:var(--ink); cursor:pointer;}
+  .l4-chip[aria-pressed="true"]{background:var(--cobalt); color:#fff; border-color:var(--cobalt);}
+  .l4-btn{font-family:var(--font-ui); font-weight:700; font-size:.85rem; padding:8px 14px; min-height:38px; border-radius:7px; border:1px solid var(--cobalt); background:var(--cobalt); color:#fff; cursor:pointer;}
+  .l4-btn[aria-pressed="false"]{background:var(--paper); color:var(--ink);}
+  .l4-read{font-family:var(--font-mono); font-size:.8rem; line-height:1.55; background:var(--sunken); border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:8px 0; color:var(--ink); overflow-wrap:anywhere;}
+  .l4-read b{color:var(--accent-text);}
+  .l4-host{position:relative; width:100%; height:300px; border-radius:8px; overflow:hidden; background:#141826; touch-action:pan-y;}
+  .l4-two{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start;}
+  @media(max-width:700px){.l4-two{grid-template-columns:1fr;}}
+  .l4-mandir{background:var(--accent-soft); border:1px solid var(--line-strong); border-left:5px solid var(--cobalt); border-radius:var(--r-lg); padding:12px 14px; margin:14px 0; font-size:.92rem;}
+  .l4-mandir h3{margin:0 0 6px; font-family:var(--font-ui); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-text);}
+  .l4-mandir p{margin:6px 0;}
+  .l4-fig{position:relative; margin:8px 0; border-radius:6px; overflow:hidden; border:1px solid var(--line-strong); background:#0e0b0a;}
+  .l4-fig img{display:block; width:100%; height:auto;}
+  .l4-fig .l4-tag{position:absolute; font-family:var(--font-ui); font-size:.72rem; font-weight:700; padding:3px 7px; border-radius:5px; background:rgba(10,12,22,.82); color:#fff; max-width:70%;}
+  .l4-code{font-family:var(--font-mono); font-size:.76rem; line-height:1.5; background:var(--sunken); border:1px solid var(--line); border-radius:6px; padding:8px 10px; overflow-x:auto; white-space:pre; color:var(--ink);}
+  .l4-annot{border:1px dashed var(--ochre); background:var(--ochre-soft); border-radius:var(--r-lg); padding:8px 12px; font-size:.88rem; margin:10px 0;}
+  .l4-annot b{color:var(--warn);}
+  .l4-bars{margin:10px 0;}
+  .l4-brow{display:grid; grid-template-columns:150px 1fr; gap:8px; align-items:center; margin:5px 0; font-size:.8rem;}
+  .l4-bname{font-family:var(--font-mono); overflow-wrap:anywhere;}
+  .l4-btrack{position:relative; height:22px; background:var(--sunken); border-radius:4px;}
+  .l4-bfill{height:100%; border-radius:4px;}
+  .l4-bmeta{font-size:.7rem; color:var(--ink-mute); font-family:var(--font-mono);}
+  @media(max-width:560px){.l4-brow{grid-template-columns:1fr;}}
+  .l4-tl{display:flex; height:30px; border-radius:6px; overflow:hidden; border:1px solid var(--line-strong); background:var(--sunken); margin:4px 0;}
+  .l4-tl span{height:100%; flex:none;}
+  .l4-tlabel{font-family:var(--font-mono); font-size:.76rem; color:var(--ink-soft); margin:2px 0 10px;}
+  .l4-sw{display:inline-block; width:11px; height:11px; border-radius:2px; vertical-align:-1px; margin-right:4px;}
+  .l4-tbl{width:100%; border-collapse:collapse; font-size:.82rem; font-family:var(--font-mono); margin:8px 0;}
+  .l4-tbl th,.l4-tbl td{border:1px solid var(--line); padding:5px 8px; text-align:right;}
+  .l4-tbl th:first-child,.l4-tbl td:first-child{text-align:left;}
+  .l4-tbl th{background:var(--sunken); font-family:var(--font-ui);}
+  .l4-canv{display:block; max-width:100%; height:auto; background:#000; border:1px solid var(--line-strong); border-radius:4px; touch-action:none;}
+  .l4-sq{width:100%; max-width:440px; height:auto; display:block;}
+  .l4-budget{position:relative; height:18px; background:var(--sunken); border:1px solid var(--line-strong); border-radius:5px; overflow:hidden; margin:3px 0;}
+  .l4-budget i{display:block; height:100%;}
+  details.l4-det{margin:10px 0; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:8px 12px; font-size:.9rem;}
+  details.l4-det summary{cursor:pointer; font-weight:700;}
+  .l4-links a{margin-right:10px;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="lab3d-4-lesson">
+  <h1>4. Make assets fit a phone</h1>
+  <p class="subtitle">Most of a 3D page's weight is files: pictures glued to models, and sound. Learn to shrink them before they enter the scene.</p>
+
+  <div class="l4-strip" data-testid="l4-strip">
+    <div class="l4-cell" data-testid="l4-strip-shows"><b>The project shows</b>72.7 MB of models, 21.7 MB of audio, several 4096 px textures, no compression.</div>
+    <div class="l4-cell" data-testid="l4-strip-learn"><b>You learn</b>The weight of a 3D page lives in its files, and how geometry, texture and loading strategies shrink it.</div>
+    <div class="l4-cell" data-testid="l4-strip-next"><b>Next time you</b>Prepare assets for the phone before they enter the scene.</div>
+  </div>
+
+  <div class="toc" data-testid="l4-toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#sec1">Where the weight is</a></li>
+      <li><a href="#sec2">Texture memory: width times height times four</a></li>
+      <li><a href="#sec3">Textures: when more pixels stop showing</a></li>
+      <li><a href="#sec4">Geometry: fewer bits per coordinate</a></li>
+      <li><a href="#sec5">Repeats: share one model</a></li>
+      <li><a href="#sec6">Loading: the room first, the rest later</a></li>
+      <li><a href="#sec7">All savings together, and the tools</a></li>
+      <li><a href="#sec8">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <p class="l4-links">Related lessons: <a href="#/mandir-3" data-open="mandir-3">What the phone gave up</a> <a href="#/mandir-5" data-open="mandir-5">Seeing the cost</a> <a href="#/fe-1.1" data-open="fe-1.1">The Three Vitals</a> (loading is the first vital) <a href="#/fe-9.4" data-open="fe-9.4">Performance Budgets</a> (planned).</p>
+
+  <h2 id="sec1"><span class="num">1</span> Where the weight is</h2>
+  <p>A <b>glTF</b> model (a .glb file) holds its shapes and its pictures in one file. The shapes are small. The pictures, called <b>textures</b> (images wrapped onto the surface), are not. Here are the Mandir's heaviest model files. Bar colour is the biggest picture inside.</p>
+  <div class="l4-toy" data-testid="l4-heavy">
+    <p class="l4-toy-title">The Mandir's heaviest files (from the capture kit)</p>
+    <div class="l4-bars" id="l4-heavy-bars" data-testid="l4-heavy-bars"></div>
+    <p class="l4-bmeta"><span class="l4-sw" style="background:var(--vermil)"></span>4096 px picture inside &nbsp; <span class="l4-sw" style="background:var(--ochre)"></span>2048 px &nbsp; <span class="l4-sw" style="background:var(--forest)"></span>1024 px or smaller. Plant rows include their JPEG pictures.</p>
+    <div class="l4-read" data-testid="l4-heavy-geom">Illustrative: at about 16 bytes per triangle, the shapes in all 23 rows would be near <b id="l4-geom-mb">5.4</b> MB of <b id="l4-all-mb">81.4</b> MB, so the rest is mostly pictures. That 16 is my rough guess, not a measurement.</div>
+  </div>
+  <div class="l4-mandir" data-testid="l4-mandir-1">
+    <h3>In the Mandir</h3>
+    <div class="l4-fig"><img src="../../project-studies/media/kit-layers-iso-models.jpg" alt="The Mandir's statues and plants drawn alone on black" loading="lazy"><span class="l4-tag" style="left:8px;top:8px">Statues and plants alone: about 99 percent of the room's triangles (kit)</span></div>
+    <p>The phone and the desktop load the <b>same 28 model files</b>: identical addresses, identical bytes (72,693,736 bytes). The loss on the phone is in how things are drawn, not in the files. Audio is 19,201,044 and 2,472,960 bytes, and the kit saw both requested with no tap at all.</p>
+    <div class="l4-code" data-testid="l4-code-loader">scene.js
+  2   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+ 67   const gltfLoader = new GLTFLoader(mgr);
+917   function placeGLB(path, x, y, z, height, rotY, dress) {
+918     gltfLoader.load(asset(path), (gltf) => {</div>
+    <p>Only <code class="inline">GLTFLoader</code> is imported. There is no Draco, Meshopt or KTX2 loader, so the Mandir could not read compressed files even if it had them.</p>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Texture memory: width times height times four</h2>
+  <p>On the graphics chip a texture is not a JPEG. It is unpacked to raw colour: <b>4 bytes per pixel</b> (red, green, blue, alpha). Add the <b>mipmap chain</b>, the smaller copies (half, quarter, and so on) the chip uses for far-away surfaces, and you add about one third more. The formula is <code class="inline">width x height x 4</code>, then the chain.</p>
+  <div class="l4-toy" data-testid="l4-tex-toy">
+    <p class="l4-toy-title">Toy: texture memory calculator</p>
+    <div class="l4-two">
+      <svg class="l4-sq" viewBox="0 0 4300 4300" role="img" aria-label="Squares drawn to scale for 256, 512, 1024, 2048 and 4096 pixel textures" data-testid="l4-tex-squares" id="l4-sq"></svg>
+      <div>
+        <div class="l4-ctl"><div class="l4-chips" id="l4-tex-size" role="group" aria-label="Texture edge in pixels">
+          <button type="button" class="l4-chip" data-v="256" aria-pressed="false" data-testid="l4-tex-size-256">256</button>
+          <button type="button" class="l4-chip" data-v="512" aria-pressed="false" data-testid="l4-tex-size-512">512</button>
+          <button type="button" class="l4-chip" data-v="1024" aria-pressed="false" data-testid="l4-tex-size-1024">1024</button>
+          <button type="button" class="l4-chip" data-v="2048" aria-pressed="false" data-testid="l4-tex-size-2048">2048</button>
+          <button type="button" class="l4-chip" data-v="4096" aria-pressed="true" data-testid="l4-tex-size-4096">4096</button></div></div>
+        <div class="l4-ctl"><label>GPU-compressed bits per pixel<select id="l4-tex-bpp" data-testid="l4-tex-bpp"><option value="8">8 (ASTC 4x4 class)</option><option value="4">4</option><option value="2">2 (ASTC 8x8)</option></select></label>
+          <label><span><input type="checkbox" id="l4-tex-mips" checked data-testid="l4-tex-mips"> include mipmap chain</span></label></div>
+        <div class="l4-ctl"><label><span>How many such textures: <b id="l4-tex-n-v">1</b></span><input type="range" id="l4-tex-n" min="1" max="40" value="1" data-testid="l4-tex-count"></label>
+          <label><span>Your budget: <b id="l4-tex-b-v">512</b> MB</span><input type="range" id="l4-tex-b" min="64" max="2048" step="64" value="512" data-testid="l4-tex-budget"></label></div>
+      </div>
+    </div>
+    <div class="l4-read" id="l4-tex-read" data-testid="l4-tex-readout"></div>
+    <div>Uncompressed (32 bits per pixel)<div class="l4-budget"><i id="l4-bar-raw" data-testid="l4-bar-raw"></i></div><span class="l4-bmeta" id="l4-bar-raw-t"></span></div>
+    <div>GPU-compressed<div class="l4-budget"><i id="l4-bar-cmp" data-testid="l4-bar-cmp"></i></div><span class="l4-bmeta" id="l4-bar-cmp-t"></span></div>
+    <p class="l4-cap">Toy. Look at how the 4096 square swallows the others, then pull the budget line: the bar turns red past it. The budget is yours to set; this lesson does not know any phone's real limit. Mip sizes ignore tiny padding on the last levels.</p>
+  </div>
+  <p>A <b>GPU-compressed</b> format (KTX2 with Basis Universal, which the chip reads as ASTC, BC7 and similar block formats) stays compressed in graphics memory. Basis Universal documents 0.89 to 8 bits per pixel for ASTC, against 32 for raw colour, so memory falls by 4 times up to about 36 times. The Khronos extension says it cuts GPU memory but gives no number, so treat the range as a range.</p>
+  <div class="l4-mandir" data-testid="l4-mandir-2">
+    <h3>In the Mandir</h3>
+    <p>Across the 23 model rows the kit counts <b id="l4-m-slots"></b> texture slots. The 4096 px ones sit in seven files (guanyin, green-tara, uma, avalokiteshvara, hanuman, vishnu-garuda, krishna). Twenty slots at 4096 px come to about <b>1.79 GB</b> uncompressed with mips, counted once each (computed here; the kit's own estimate used a 1.33 factor and gave the same order).</p>
+    <p>No texture in the Mandir is GPU-compressed. Would likely gain: 4 times less texture memory at 8 bits per pixel, if every texture were converted.</p>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Textures: when more pixels stop showing</h2>
+  <p>A statue that covers 90 pixels of the screen cannot show a 2048 pixel picture. The chip already picks a small mip level, so the big levels sit in memory unused. Pick how big the object appears and compare.</p>
+  <div class="l4-toy" data-testid="l4-resize-toy">
+    <p class="l4-toy-title">Toy: texture resize (a drawn pattern, not a Mandir texture)</p>
+    <div class="l4-ctl"><div class="l4-chips" id="l4-rs-size" role="group" aria-label="Texture size in pixels">
+      <button type="button" class="l4-chip" data-v="2048" aria-pressed="false" data-testid="l4-rs-2048">2048</button>
+      <button type="button" class="l4-chip" data-v="1024" aria-pressed="true" data-testid="l4-rs-1024">1024</button>
+      <button type="button" class="l4-chip" data-v="512" aria-pressed="false" data-testid="l4-rs-512">512</button>
+      <button type="button" class="l4-chip" data-v="256" aria-pressed="false" data-testid="l4-rs-256">256</button>
+      <button type="button" class="l4-chip" data-v="128" aria-pressed="false" data-testid="l4-rs-128">128</button></div></div>
+    <div class="l4-ctl"><label><span>Object width on a 390 px wide phone: <b id="l4-rs-w-v">120</b> CSS px</span><input type="range" id="l4-rs-w" min="40" max="390" value="120" data-testid="l4-rs-width"></label>
+      <label>Pixels per CSS pixel<select id="l4-rs-dpr" data-testid="l4-rs-dpr"><option value="1">1 (the Mandir's phone buffer)</option><option value="2">2</option><option value="3" selected>3 (iPhone 14 screen)</option></select></label></div>
+    <div class="l4-two">
+      <div><canvas id="l4-rs-view" class="l4-canv" style="width:260px" data-testid="l4-rs-view" aria-label="The texture as drawn at the chosen size"></canvas><p class="l4-cap">Touch or move over the picture to move the lens.</p></div>
+      <div><canvas id="l4-rs-lens" class="l4-canv" width="288" height="288" style="width:288px;image-rendering:pixelated" data-testid="l4-rs-lens" aria-label="Lens: forty-eight device pixels enlarged six times"></canvas><p class="l4-cap">Lens: 48 device pixels, enlarged 6 times.</p></div>
+    </div>
+    <div class="l4-read" id="l4-rs-read" data-testid="l4-rs-readout"></div>
+    <p class="l4-cap">Toy. Drag the width down: at some point 1024 and 128 look the same. The pattern is drawn at 2048 here, and 4096 is not drawn (it would be the same, only bigger in memory: 89,478,484 bytes with mips).</p>
+  </div>
+  <div class="l4-mandir" data-testid="l4-mandir-3">
+    <h3>In the Mandir</h3>
+    <div class="l4-fig"><img src="../../project-studies/media/kit-crop-density-dpr1-edge780.png" alt="A strip of the phone view at 1:1 showing Ganesha and the lingam" loading="lazy"><span class="l4-tag" style="left:6px;bottom:6px">Real phone-tier pixels at 1:1 (kit). Ganesha is about 90 px tall here (my reading of the picture)</span></div>
+    <p>The phone tier draws at ratio 1 (scene.js 1106-1117), so a statue is only tens of pixels tall. Ganesha's file holds three 2048 px textures. About 2048 over 90 is more than 20 texels for every screen pixel (computed, approximate).</p>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Geometry: fewer bits per coordinate</h2>
+  <p>Every corner of every triangle is stored as three decimal numbers, 32 bits each. <b>Quantizing</b> snaps each coordinate to one of a few thousand steps inside the model's box, so 16 or 12 bits will do. Below, left is the original and right is snapped.</p>
+  <div class="l4-toy" data-testid="l4-geom-toy">
+    <p class="l4-toy-title">Toy: geometry precision (live 3D)</p>
+    <div class="l4-host" id="l4-geom-host"></div>
+    <div class="l4-ctl"><div class="l4-chips" id="l4-g-bits" role="group" aria-label="Bits per coordinate">
+      <button type="button" class="l4-chip" data-v="16" aria-pressed="true" data-testid="l4-g-bits-16">16</button>
+      <button type="button" class="l4-chip" data-v="12" aria-pressed="false" data-testid="l4-g-bits-12">12</button>
+      <button type="button" class="l4-chip" data-v="10" aria-pressed="false" data-testid="l4-g-bits-10">10</button>
+      <button type="button" class="l4-chip" data-v="8" aria-pressed="false" data-testid="l4-g-bits-8">8</button>
+      <button type="button" class="l4-chip" data-v="6" aria-pressed="false" data-testid="l4-g-bits-6">6</button>
+      <button type="button" class="l4-chip" data-v="4" aria-pressed="false" data-testid="l4-g-bits-4">4</button></div>
+      <label><span><input type="checkbox" id="l4-g-flat" checked data-testid="l4-g-flat"> show facets</span></label>
+      <button type="button" class="l4-btn" id="l4-g-anim" aria-pressed="true" data-testid="l4-g-anim">Animation on</button></div>
+    <div class="l4-read" id="l4-g-read" data-testid="l4-g-readout"></div>
+    <p class="l4-cap">Toy. Step down to 8, then 6 bits and watch the right knot lose its curve. The size line is illustrative: plain bit packing of positions only, not what any real compressor produces. Normals are left unsnapped.</p>
+  </div>
+  <p><b>KHR_draco_mesh_compression</b> packs a mesh (positions, normals, texture coordinates, triangle indices) with Google's Draco library; the viewer must unpack it with a Draco decoder. <b>EXT_meshopt_compression</b> compresses the raw buffers instead, assumes the data was already quantized, decodes very fast, and still gains from gzip. Neither touches textures; <b>KHR_texture_basisu</b> does that. In three.js each needs a helper attached to <code class="inline">GLTFLoader</code>: <code class="inline">setDRACOLoader</code>, <code class="inline">setMeshoptDecoder</code>, <code class="inline">setKTX2Loader</code>. This page runs no decoder.</p>
+  <div class="l4-annot" data-testid="l4-annot-r184-a"><b>r184 vs r152.2.</b> The toys use lights in r184's physical units. In r152.2 <code class="inline">useLegacyLights</code> was still on (the default turned off in r155), and scene.js does not set it, so the same light numbers look different there. Colour management (<code class="inline">ColorManagement.enabled</code>, <code class="inline">outputColorSpace</code>) became the default in r152, so it does apply to the Mandir.</div>
+  <div class="l4-mandir" data-testid="l4-mandir-4">
+    <h3>In the Mandir</h3>
+    <p>The big statues carry roughly 10,000 to 30,000 triangles each, 373,097 triangles placed across the whole room (kit). Same triangles on phone and desktop. No compression, no quantizing and no mesh LODs (simpler copies for far away); this toy shows only the precision idea. By my estimate the shapes are a small part of the file weight, so geometry compression would help less than texture work.</p>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> Repeats: share one model</h2>
+  <p>The Mandir places <code class="inline">diya.glb</code> (an oil lamp) 11 times and <code class="inline">bell.glb</code> 6 times. Each placement calls the loader again, so the file is parsed again. The browser fetched each file once (kit: one request) but the work and the memory repeat.</p>
+  <div class="l4-toy" data-testid="l4-inst-toy">
+    <p class="l4-toy-title">Toy: instancing for repeats (live 3D, stand-in shapes)</p>
+    <div class="l4-host" id="l4-inst-host"></div>
+    <div class="l4-ctl"><div class="l4-chips" id="l4-i-mode" role="group" aria-label="How the repeats are made">
+      <button type="button" class="l4-chip" data-v="load" aria-pressed="true" data-testid="l4-i-mode-load">Parse each placement</button>
+      <button type="button" class="l4-chip" data-v="share" aria-pressed="false" data-testid="l4-i-mode-share">Parse once, share</button>
+      <button type="button" class="l4-chip" data-v="inst" aria-pressed="false" data-testid="l4-i-mode-inst">Instanced draw</button></div>
+      <button type="button" class="l4-btn" id="l4-i-anim" aria-pressed="true" data-testid="l4-i-anim">Animation on</button></div>
+    <div class="l4-read" id="l4-i-read" data-testid="l4-i-readout"></div>
+    <p class="l4-cap">Toy: 11 bowl shapes and 6 bell shapes of about 3,000 and 800 triangles. Compare parses and geometries across the three modes. The counts come from the toy itself.</p>
+  </div>
+  <div class="l4-mandir" data-testid="l4-mandir-5">
+    <h3>In the Mandir</h3>
+    <p>Kit: diya.glb parsed 11 times (3,044 triangles each), bell.glb 6 (779 each), one request each. The estimate for diya's textures is 736,352,012 bytes parsed 11 times, against 66,941,092 once (kit estimates). Each diya also gets its own flame (scene.js 965-967), which sharing geometry would not prevent. Would likely gain: far less repeated parsing and texture memory. The Mandir did not use instancing.</p>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> Loading: the room first, the rest later</h2>
+  <p>Same bytes, different order. Staged loading shows the altar first, brings the other models in after, and fetches audio only after a tap. Pick a speed.</p>
+  <div class="l4-toy" data-testid="l4-load-toy">
+    <p class="l4-toy-title">Toy: loading strategy (a simulation, not a measurement)</p>
+    <div class="l4-ctl"><label><span>Simulated connection: <b id="l4-l-v">10</b> megabits per second</span><input type="range" id="l4-l" min="0" max="7" step="1" value="4" data-testid="l4-load-speed"></label></div>
+    <div><b>Everything at load</b></div><div class="l4-tl" id="l4-tl-a" data-testid="l4-tl-all"></div><div class="l4-tlabel" id="l4-tl-a-t"></div>
+    <div><b>Room first, models in stages, audio after the first tap</b></div><div class="l4-tl" id="l4-tl-b" data-testid="l4-tl-staged"></div><div class="l4-tlabel" id="l4-tl-b-t"></div>
+    <div class="l4-read" id="l4-l-read" data-testid="l4-load-readout"></div>
+    <p class="l4-cap"><span class="l4-sw" style="background:var(--forest)"></span>altar models <span class="l4-sw" style="background:var(--cobalt)"></span>other models <span class="l4-sw" style="background:var(--ochre)"></span>chant <span class="l4-sw" style="background:var(--plum)"></span>journey audio. Simulation: bytes times 8 divided by speed. It ignores delay, parallel requests and the other files (scripts, textures, fonts).</p>
+  </div>
+  <div class="l4-mandir" data-testid="l4-mandir-6">
+    <h3>In the Mandir</h3>
+    <p>Kit: all 72,693,736 bytes of model files and both audio files were requested at load, with no tap. The model files are glb, gltf and bin; the plants' JPEGs add 8,682,200 more bytes. The altar group in this toy is lingam, Ganesha, diya, trishul and bell, 3,670,952 bytes, my choice of what the first view needs.</p>
+  </div>
+
+  <h2 id="sec7"><span class="num">7</span> All savings together, and the tools</h2>
+  <p>Turn everything on at once. The button also sets the toys above to a saving state.</p>
+  <div class="l4-toy" data-testid="l4-master-toy">
+    <p class="l4-toy-title">Master: prepare for the phone (computed from kit numbers)</p>
+    <div class="l4-ctl"><button type="button" class="l4-btn" id="l4-master" aria-pressed="false" data-testid="l4-master">Prepare for the phone: off</button></div>
+    <div class="l4-ctl">
+      <label><span><input type="checkbox" id="l4-f-resize" data-testid="l4-f-resize"> cap textures at</span><select id="l4-f-cap" data-testid="l4-f-cap"><option value="2048">2048</option><option value="1024" selected>1024</option><option value="512">512</option></select></label>
+      <label><span><input type="checkbox" id="l4-f-ktx" data-testid="l4-f-ktx"> GPU-compressed textures</span><span>GPU bits <select id="l4-f-gpu" data-testid="l4-f-gpu"><option value="8" selected>8</option><option value="4">4</option></select> file bits <input type="number" id="l4-f-file" min="0.3" max="8" step="0.1" value="2" style="width:70px" data-testid="l4-f-file"></span></label>
+      <label><span><input type="checkbox" id="l4-f-share" data-testid="l4-f-share"> parse repeats once</span></label>
+      <label><span><input type="checkbox" id="l4-f-geom" data-testid="l4-f-geom"> compress geometry (assume 4 times)</span></label>
+      <label><span><input type="checkbox" id="l4-f-audio" data-testid="l4-f-audio"> audio after the first tap</span></label>
+    </div>
+    <table class="l4-tbl" data-testid="l4-master-table"><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody id="l4-f-body"></tbody></table>
+    <p class="l4-cap">Computed, not measured. Texture file size is assumed to scale with pixels; compressed file bits (0.3 to 3 documented for the ETC1S mode) and the 4 times geometry factor are assumptions you can change. Texture memory is the kit's all-parsed estimate redone with exact mip sums (3.26 GB vs the kit's 3.25 GB). The 81.4 MB is the 72.7 MB of model files plus the plants' 8.7 MB of JPEGs.</p>
+  </div>
+  <p><b>glTF-Transform</b> is a command line tool for these steps. This is from its documentation, not something the Mandir did:</p>
+  <div class="l4-code" data-testid="l4-gt-code">gltf-transform optimize in.glb out.glb --compress draco --texture-compress webp
+gltf-transform resize ...    # resizes PNG or JPEG textures
+gltf-transform instance ...  # makes GPU instances from shared meshes
+gltf-transform draco | meshopt ...   # compress geometry
+gltf-transform etc1s | uastc ...     # KTX2 with Basis textures</div>
+  <p><code class="inline">optimize</code> runs the available methods in one go; its own docs warn the defaults may not suit every scene, and run <code class="inline">gltf-transform help &lt;command&gt;</code> for flags. The docs list <code class="inline">etc1s</code> and <code class="inline">uastc</code> for KTX2 and no single command named <code class="inline">ktx</code>.</p>
+  <div class="l4-mandir" data-testid="l4-cf">
+    <h3>Deploying: Cloudflare Pages limits (docs, checked 2026-12-10)</h3>
+    <p>One file may be at most <b>25 MiB</b>. A site may hold <b>20,000 files</b> on the free plan; paid plans allow 100,000 once you set <code class="inline">PAGES_WRANGLER_MAJOR_VERSION=4</code>. The Mandir's largest files (guanyin.glb, 12,450,540 bytes, and om.mp3, 19,201,044 bytes) fit under that (computed). The limit is not the problem; phone memory and the first load are.</p>
+  </div>
+
+  <h2 id="sec8"><span class="num">8</span> Do this next time</h2>
+  <ol data-testid="l4-do">
+    <li>Choose a texture size from how many screen pixels the object covers, not from the source file. Resize before the model enters the scene.</li>
+    <li>Convert textures to KTX2 and geometry to Meshopt or Draco, and add the matching loaders in the first version.</li>
+    <li>Place repeats from one parsed model, or as an instanced draw.</li>
+    <li>Load the first view alone, the rest in stages, and audio after the first tap.</li>
+    <li>Write a byte and texture-memory budget first and check each new file against it.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">9</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Pictures, not shapes, carry most of a model's weight and nearly all of its graphics memory.</li>
+    <li>Raw texture memory is width x height x 4, plus about a third for mips; GPU-compressed formats cut it by a documented 4 to about 36 times.</li>
+    <li>Quantizing, sharing repeats and staging the load are separate, stackable savings.</li>
+  </ul>
+  <details class="l4-det" data-testid="l4-solid"><summary>How solid is this?</summary>
+    <p>Solid: the kit's file sizes, triangles, texture slots and parse counts; the arithmetic; the extension behaviours and Cloudflare limits as the pages state them. Illustrative: every toy, the 16 bytes per triangle, the 2 and 4 times assumptions, the staged-loading order. Not checked: how iPhone memory behaves, and real compressed file sizes for these textures. Texture memory is an upper estimate that assumes every parsed texture is uploaded.</p></details>
+  <p class="src">Khronos, <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md" target="_blank" rel="noopener">KHR_draco_mesh_compression</a>; <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md" target="_blank" rel="noopener">EXT_meshopt_compression</a>; <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md" target="_blank" rel="noopener">KHR_texture_basisu</a>; <a href="https://github.khronos.org/KTX-Specification/ktxspec.v2.html" target="_blank" rel="noopener">KTX 2.0 specification</a> (transcoded to a block-compressed GPU format).</p>
+  <p class="src"><a href="https://github.com/BinomialLLC/basis_universal/blob/master/README.md" target="_blank" rel="noopener">Basis Universal README</a> (ETC1S about 0.3 to 3 bits per pixel; ASTC 0.89 to 8); <a href="https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression" target="_blank" rel="noopener">Wikipedia, ASTC</a> (128-bit blocks); <a href="https://gltf-transform.dev/cli" target="_blank" rel="noopener">glTF-Transform CLI</a>.</p>
+  <p class="src"><a href="https://threejs.org/docs/pages/GLTFLoader.html" target="_blank" rel="noopener">three.js GLTFLoader docs</a>; <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js Migration Guide</a>; <a href="https://developers.cloudflare.com/pages/platform/limits/" target="_blank" rel="noopener">Cloudflare Pages limits</a>. Numbers about the Mandir: the capture kit (kit-metrics.json) and scene.js.</p>
+
+  <footer>Immersive 3D Efficiency Lab &middot; lesson 4 &middot; part of your Study Hub</footer>
+</div>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-open]'); if(!a) return;
+  e.preventDefault();
+  if(window.parent !== window){ try{ parent.postMessage({hub:'open', id:a.getAttribute('data-open')}, '*'); }catch(err){} }
+});
+</script>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const ROWS = [["models/guanyin.glb",12450540,1,13935,[4096,4096,4096,4096]],["models/saraswati.glb",8198916,1,22216,[2048,2048,2048,2048,2048,2048,2048,2048,2048,2048]],["models/green-tara.glb",7032612,1,19879,[4096,4096]],["models/uma.glb",6704496,1,11752,[4096,4096,4096,4096]],["models/avalokiteshvara.glb",5733220,1,11999,[4096,4096,4096]],["models/plants/pachira_aquatica_01/pachira_aquatica_01_1k.gltf",5138831,1,5091,[1024,1024,1024,1024,1024,1024]],["models/lakshmi.glb",4929144,1,10736,[2048,2048,2048,2048]],["models/hanuman.glb",3625908,1,11570,[4096,4096,4096]],["models/plants/anthurium_botany_01/anthurium_botany_01_1k.gltf",3240341,1,15544,[1024,1024,1024]],["models/vishnu-garuda.glb",3149132,1,14078,[4096,4096,4096]],["models/stupa.glb",3087732,1,18636,[2048,2048,2048]],["models/plants/potted_plant_02/potted_plant_02_1k.gltf",2634698,1,69806,[1024,1024,1024,1024,1024,1024]],["models/nataraja.glb",2618112,1,14078,[1024,1024,1024]],["models/tabla.glb",2284808,1,19656,[2048,2048,2048]],["models/ganesha.glb",2185936,1,18852,[2048,2048,2048]],["models/plants/potted_plant_04/potted_plant_04_1k.gltf",2122625,1,8929,[1024,1024,1024]],["models/krishna.glb",1924496,1,29600,[4096]],["models/plants/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",1876209,1,3446,[1024,1024,1024]],["models/durga.glb",953164,1,13354,[2048,2048,2048]],["models/diya.glb",855160,11,3044,[2048,2048,2048]],["models/lingam.glb",482356,1,878,[1024]],["models/trishul.glb",127336,2,452,[512,512,512]],["models/bell.glb",20164,6,779,[]]]; // [file, bytes, placed, tris, slotEdges[]]
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const MB = n => (n / 1e6).toFixed(1);
+function chainPx(w, h) { let s = 0; for (;;) { s += w * h; if (w === 1 && h === 1) break; w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); } return s; }
+function chips(id, onSet) {
+  const root = $(id); const btns = [...root.querySelectorAll('button')];
+  function set(v) { btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); onSet(String(v)); }
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
+  return set;
+}
+const toys = {};
+function safe(name, fn) { try { toys[name] = fn() || {}; } catch (e) { console.error('toy ' + name + ' failed', e); toys[name] = {}; } }
+
+/* ---------- 1 heaviest files ---------- */
+safe('heavy', () => {
+  const sorted = ROWS.slice().sort((a, b) => b[1] - a[1]);
+  const max = sorted[0][1]; const host = $('l4-heavy-bars');
+  sorted.slice(0, 10).forEach(r => {
+    const name = r[0].split('/').pop().replace(/_1k\.gltf$/, '').replace(/\.glb$/, '');
+    const edge = Math.max(0, ...r[4]);
+    const col = edge >= 4096 ? 'var(--vermil)' : edge >= 2048 ? 'var(--ochre)' : 'var(--forest)';
+    const d = document.createElement('div'); d.className = 'l4-brow'; d.setAttribute('data-testid', 'l4-heavy-row-' + name);
+    d.innerHTML = '<div class="l4-bname">' + name + '</div><div><div class="l4-btrack"><div class="l4-bfill" style="width:' + (r[1] / max * 100).toFixed(1) + '%;background:' + col + '"></div></div><div class="l4-bmeta">' + MB(r[1]) + ' MB &middot; ' + fmt(r[3]) + ' triangles &middot; ' + r[4].length + ' textures, up to ' + (edge || 'none') + (edge ? ' px' : '') + '</div></div>';
+    host.appendChild(d);
+  });
+  const total = ROWS.reduce((s, r) => s + r[1], 0), geom = ROWS.reduce((s, r) => s + r[3] * 16, 0);
+  $('l4-geom-mb').textContent = MB(geom); $('l4-all-mb').textContent = MB(total);
+});
+
+/* ---------- 2 texture memory calculator ---------- */
+safe('tex', () => {
+  const st = { size: 4096, bpp: 8, mips: true, n: 1, budget: 512 };
+  const svg = $('l4-sq'); const sizes = [256, 512, 1024, 2048, 4096];
+  const cols = ['var(--forest)', 'var(--cobalt)', 'var(--plum)', 'var(--ochre)', 'var(--vermil)'];
+  function bytes(edge, bpp, mips) { return (mips ? chainPx(edge, edge) : edge * edge) * bpp / 8; }
+  function draw() {
+    let h = '';
+    for (let i = sizes.length - 1; i >= 0; i--) {
+      const s = sizes[i]; const sel = s === st.size;
+      h += '<rect x="20" y="' + (4120 - s) + '" width="' + s + '" height="' + s + '" style="fill:' + cols[i] + ';fill-opacity:' + (sel ? .55 : .2) + ';stroke:' + cols[i] + '" stroke-width="' + (sel ? 40 : 14) + '"/>';
+      h += '<text x="' + (50) + '" y="' + (4120 - s + (s > 600 ? 170 : 0) + (s > 600 ? 0 : -25)) + '" style="fill:var(--ink)" font-size="' + (s > 600 ? 150 : 110) + '" font-family="monospace" font-weight="700">' + s + '</text>';
+    }
+    svg.innerHTML = h;
+  }
+  function upd() {
+    const e = st.size, one = bytes(e, 32, st.mips), oneC = bytes(e, st.bpp, st.mips);
+    $('l4-tex-n-v').textContent = st.n; $('l4-tex-b-v').textContent = st.budget;
+    $('l4-tex-read').innerHTML = '<b>' + e + ' x ' + e + ' x 4</b> = ' + fmt(e * e * 4) + ' bytes' + (st.mips ? '; with mip chain <b>' + fmt(one) + '</b> bytes = ' + (one / 1e6).toFixed(1) + ' MB = ' + (one / 1048576).toFixed(1) + ' MiB' : '') +
+      '<br>compressed at ' + st.bpp + ' bits per pixel: ' + fmt(oneC) + ' bytes = ' + (oneC / 1e6).toFixed(1) + ' MB (' + (32 / st.bpp) + ' times smaller)' +
+      '<br>' + st.n + (st.n === 1 ? ' texture' : ' textures') + ': <b>' + (one * st.n / 1e6).toFixed(0) + ' MB</b> raw, <b>' + (oneC * st.n / 1e6).toFixed(0) + ' MB</b> compressed. Budget ' + st.budget + ' MB.';
+    const B = st.budget * 1e6;
+    [['raw', one * st.n], ['cmp', oneC * st.n]].forEach(p => {
+      const bar = $('l4-bar-' + p[0]); bar.style.width = Math.min(100, p[1] / B * 100) + '%'; bar.style.background = p[1] > B ? 'var(--bad)' : 'var(--good)';
+      $('l4-bar-' + p[0] + '-t').textContent = (p[1] / 1e6).toFixed(0) + ' MB of ' + st.budget + ' MB budget' + (p[1] > B ? ' (over)' : '');
+    });
+    draw();
+  }
+  chips('l4-tex-size', v => { st.size = +v; upd(); })(4096);
+  $('l4-tex-bpp').addEventListener('change', e => { st.bpp = +e.target.value; upd(); });
+  $('l4-tex-mips').addEventListener('change', e => { st.mips = e.target.checked; upd(); });
+  $('l4-tex-n').addEventListener('input', e => { st.n = +e.target.value; upd(); });
+  $('l4-tex-b').addEventListener('input', e => { st.budget = +e.target.value; upd(); });
+  upd();
+  let slots = 0; ROWS.forEach(r => slots += r[4].length); $('l4-m-slots').textContent = slots;
+});
+
+/* ---------- 3 texture resize ---------- */
+safe('resize', () => {
+  const master = document.createElement('canvas'); master.width = master.height = 2048; const g = master.getContext('2d');
+  let seed = 7; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const grd = g.createRadialGradient(1024, 1024, 50, 1024, 1024, 1500); grd.addColorStop(0, '#3a1f5c'); grd.addColorStop(1, '#0d1030');
+  g.fillStyle = grd; g.fillRect(0, 0, 2048, 2048);
+  g.strokeStyle = '#f2c14e'; g.lineWidth = 1;
+  for (let r = 40; r < 1000; r += 7) { g.beginPath(); g.arc(1024, 1024, r, 0, 7); g.stroke(); }
+  g.strokeStyle = '#7fd1ff'; for (let a = 0; a < 360; a += .5) { const t = a * Math.PI / 180; g.beginPath(); g.moveTo(1024 + Math.cos(t) * 300, 1024 + Math.sin(t) * 300); g.lineTo(1024 + Math.cos(t) * 760, 1024 + Math.sin(t) * 760); g.stroke(); }
+  g.fillStyle = '#ff7a59'; for (let i = 0; i < 24; i++) { const t = i / 24 * 6.2832; g.beginPath(); g.ellipse(1024 + Math.cos(t) * 880, 1024 + Math.sin(t) * 880, 90, 28, t, 0, 7); g.fill(); }
+  g.fillStyle = '#fff'; for (let i = 0; i < 900; i++) { g.fillRect(rnd() * 2048, rnd() * 2048, 2, 2); }
+  g.fillStyle = '#f2c14e'; for (let y = 1880; y < 2020; y += 10) for (let x = 60; x < 1990; x += 6) if (rnd() > .45) g.fillRect(x, y, 3, 6);
+  const lv = { 2048: master }; let prev = master;
+  [1024, 512, 256, 128].forEach(n => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(prev, 0, 0, n, n); lv[n] = c; prev = c; });
+  const st = { n: 1024, w: 120, dpr: 3 }; const view = $('l4-rs-view'), vctx = view.getContext('2d'), lens = $('l4-rs-lens'), lctx = lens.getContext('2d');
+  let lx = 0.5, ly = 0.5;
+  function lensDraw() { const D = view.width, r = 48; const sx = Math.max(0, Math.min(D - r, Math.round(lx * D - r / 2))), sy = Math.max(0, Math.min(D - r, Math.round(ly * D - r / 2))); lctx.imageSmoothingEnabled = false; lctx.clearRect(0, 0, 288, 288); lctx.drawImage(view, sx, sy, Math.min(r, D), Math.min(r, D), 0, 0, 288, 288); }
+  function upd() {
+    $('l4-rs-w-v').textContent = st.w;
+    const D = Math.max(16, Math.min(1170, Math.round(st.w * st.dpr))); view.width = D; view.height = D;
+    vctx.imageSmoothingEnabled = true; vctx.imageSmoothingQuality = 'high'; vctx.drawImage(lv[st.n], 0, 0, D, D);
+    lensDraw();
+    const tpp = st.n / D, mem = chainPx(st.n, st.n) * 4;
+    $('l4-rs-read').innerHTML = 'Object covers <b>' + D + ' x ' + D + '</b> device pixels (' + st.w + ' x ' + st.dpr + '). Texture <b>' + st.n + '</b> px: <b>' + tpp.toFixed(2) + '</b> texels per device pixel along one edge.<br>' +
+      (tpp < 1 ? 'Fewer texels than pixels: the picture is stretched and soft.' : 'At least one texel per pixel: nothing more to gain' + (tpp > 2 ? '; about ' + (100 * (1 - 1 / (tpp * tpp))).toFixed(0) + ' percent of the texels are never shown on their own.' : '.')) +
+      '<br>Memory for this texture, raw with mips: ' + fmt(mem) + ' bytes (' + (mem / 1e6).toFixed(1) + ' MB).';
+  }
+  chips('l4-rs-size', v => { st.n = +v; upd(); });
+  $('l4-rs-w').addEventListener('input', e => { st.w = +e.target.value; upd(); });
+  $('l4-rs-dpr').addEventListener('change', e => { st.dpr = +e.target.value; upd(); });
+  function mv(e) { const r = view.getBoundingClientRect(); lx = (e.clientX - r.left) / r.width; ly = (e.clientY - r.top) / r.height; lensDraw(); }
+  view.addEventListener('pointermove', mv); view.addEventListener('pointerdown', mv);
+  upd();
+  return { set(n) { st.n = n; [...$('l4-rs-size').querySelectorAll('button')].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(n)))); upd(); } };
+});
+
+/* ---------- 4 geometry precision ---------- */
+safe('geom', () => {
+  const host = $('l4-geom-host');
+  const stage = createStage(host, { testid: 'l4-geom-stage', label: 'Toy: geometry precision', antialias: true, maxPixelRatio: 1.5 });
+  if (!stage.available) return {};
+  const T = stage.THREE;
+  const base = new T.TorusKnotGeometry(1, 0.34, 160, 24); base.computeBoundingBox();
+  const mat = new T.MeshStandardMaterial({ color: 0xd9a35a, roughness: 0.45, metalness: 0.1, flatShading: true });
+  const left = new T.Mesh(base, mat), right = new T.Mesh(base.clone(), mat);
+  left.position.x = -1.85; right.position.x = 1.85; left.scale.setScalar(0.9); right.scale.setScalar(0.9);
+  stage.scene.add(left, right, new T.AmbientLight(0xffffff, 0.9));
+  const dl = new T.DirectionalLight(0xffffff, 2.4); dl.position.set(3, 4, 5); stage.scene.add(dl);
+  stage.camera.position.set(0, 0.4, 6.4); stage.camera.lookAt(0, 0, 0);
+  stage.onFrame(dt => { left.rotation.y += dt * 0.5; right.rotation.y = left.rotation.y; right.rotation.x = left.rotation.x = 0.4; });
+  const st = { bits: 16 }; const verts = base.attributes.position.count;
+  function quant(bits) {
+    const g = base.clone(); const p = g.attributes.position, a = p.array, bb = base.boundingBox, lv = Math.pow(2, bits) - 1;
+    const mn = [bb.min.x, bb.min.y, bb.min.z], sz = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z];
+    for (let i = 0; i < a.length; i++) { const k = i % 3; a[i] = mn[k] + Math.round((a[i] - mn[k]) / sz[k] * lv) / lv * sz[k]; }
+    p.needsUpdate = true; return g;
+  }
+  function upd() {
+    right.geometry.dispose(); right.geometry = quant(st.bits);
+    const raw = verts * 12, q = Math.ceil(verts * 3 * st.bits / 8);
+    $('l4-g-read').innerHTML = '<b>' + st.bits + '</b> bits: ' + fmt(Math.pow(2, st.bits)) + ' steps per axis. On a 200 px tall object one step is about <b>' + (200 / (Math.pow(2, st.bits) - 1)).toFixed(2) + '</b> px.' +
+      '<br>Positions of ' + fmt(verts) + ' corners: ' + fmt(raw) + ' bytes as 32-bit floats, <b>' + fmt(q) + '</b> bytes packed at ' + st.bits + ' bits (illustrative: ' + (raw / q).toFixed(1) + ' times smaller, packing only).';
+    stage.requestRender();
+  }
+  chips('l4-g-bits', v => { st.bits = +v; upd(); });
+  $('l4-g-flat').addEventListener('change', e => { mat.flatShading = e.target.checked; mat.needsUpdate = true; stage.requestRender(); });
+  const ab = $('l4-g-anim');
+  function lab() { const on = stage.isAnimating(); ab.setAttribute('aria-pressed', String(on)); ab.textContent = on ? 'Animation on' : 'Animation off'; }
+  ab.addEventListener('click', () => { stage.setAnimating(!stage.isAnimating()); lab(); });
+  stage.start(); lab(); upd();
+  return { set(b) { st.bits = b; [...$('l4-g-bits').querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === String(b)))); upd(); }, stage };
+});
+
+/* ---------- 5 instancing ---------- */
+safe('inst', () => {
+  const host = $('l4-inst-host'); let counts = {};
+  const stage = createStage(host, { testid: 'l4-inst-stage', label: 'Toy: instancing', antialias: true, maxPixelRatio: 1.5, onReadout: c => { counts = c; show(); } });
+  if (!stage.available) return {};
+  const T = stage.THREE;
+  stage.scene.add(new T.AmbientLight(0xffffff, 0.9)); const dl = new T.DirectionalLight(0xffffff, 2.4); dl.position.set(2, 4, 5); stage.scene.add(dl);
+  stage.camera.position.set(0, 0.2, 6.2);
+  const mats = { d: new T.MeshStandardMaterial({ color: 0xe0814f, roughness: .5 }), b: new T.MeshStandardMaterial({ color: 0xd9b24a, roughness: .35, metalness: .4 }) };
+  const place = [];
+  for (let i = 0; i < 11; i++) place.push({ k: 'd', x: -2.75 + i * 0.55, y: 0.55 });
+  for (let i = 0; i < 6; i++) place.push({ k: 'b', x: -1.4 + i * 0.56, y: -0.6 });
+  let parses = 0; const made = []; let objs = []; let mode = 'load'; let spin = 0;
+  function parse(k) { parses++; const g = k === 'd' ? new T.SphereGeometry(0.24, 64, 25) : new T.SphereGeometry(0.2, 28, 15); g.scale(1, k === 'd' ? 0.55 : 1.2, 1); made.push(g); return g; }
+  function clear() { objs.forEach(o => { stage.scene.remove(o); if (o.isInstancedMesh) o.dispose(); }); objs = []; made.forEach(g => g.dispose()); made.length = 0; parses = 0; }
+  function build() {
+    clear();
+    if (mode === 'load') place.forEach(p => { const m = new T.Mesh(parse(p.k), mats[p.k]); m.position.set(p.x, p.y, 0); objs.push(m); stage.scene.add(m); });
+    else if (mode === 'share') { const gs = { d: parse('d'), b: parse('b') }; place.forEach(p => { const m = new T.Mesh(gs[p.k], mats[p.k]); m.position.set(p.x, p.y, 0); objs.push(m); stage.scene.add(m); }); }
+    else { const gs = { d: parse('d'), b: parse('b') }; ['d', 'b'].forEach(k => { const ps = place.filter(p => p.k === k); const im = new T.InstancedMesh(gs[k], mats[k], ps.length); const mtx = new T.Matrix4(); ps.forEach((p, i) => { mtx.makeTranslation(p.x, p.y, 0); im.setMatrixAt(i, mtx); }); objs.push(im); stage.scene.add(im); }); }
+    stage.requestRender(); show();
+  }
+  function show() {
+    let bytes = 0; made.forEach(g => { for (const k in g.attributes) bytes += g.attributes[k].array.byteLength; if (g.index) bytes += g.index.array.byteLength; });
+    $('l4-i-read').innerHTML = 'Parses (toy loader calls): <b>' + parses + '</b> &nbsp; geometries made: <b>' + made.length + '</b> &nbsp; geometry memory: <b>' + fmt(bytes) + '</b> bytes<br>draw calls: <b>' + (counts.calls != null ? counts.calls : '...') + '</b> &nbsp; geometries on the GPU: <b>' + (counts.geometries != null ? counts.geometries : '...') + '</b> &nbsp; triangles drawn: <b>' + (counts.triangles != null ? fmt(counts.triangles) : '...') + '</b>';
+  }
+  stage.onFrame(dt => { spin += dt; objs.forEach(o => { if (!o.isInstancedMesh) o.rotation.y = spin; else o.rotation.y = 0; }); });
+  const set = chips('l4-i-mode', v => { mode = v; build(); });
+  const ab = $('l4-i-anim');
+  function lab() { const on = stage.isAnimating(); ab.setAttribute('aria-pressed', String(on)); ab.textContent = on ? 'Animation on' : 'Animation off'; }
+  ab.addEventListener('click', () => { stage.setAnimating(!stage.isAnimating()); lab(); });
+  stage.start(); lab(); build();
+  return { set };
+});
+
+/* ---------- 6 loading strategy ---------- */
+safe('load', () => {
+  const speeds = [0.5, 1, 2, 5, 10, 20, 50, 100];
+  const MODELS = 72693736, OM = 19201044, JOUR = 2472960, ALTAR = 482356 + 2185936 + 855160 + 127336 + 20164, REST = MODELS - ALTAR;
+  function bar(id, segs, scaleT, bw) { const el = $(id); el.innerHTML = ''; segs.forEach(s => { const sp = document.createElement('span'); sp.style.width = (s[0] * 8 / (bw * 1e6) / scaleT * 100) + '%'; sp.style.background = s[1]; el.appendChild(sp); }); }
+  const tm = (b, bw) => b * 8 / (bw * 1e6);
+  const f = t => t < 100 ? t.toFixed(1) + ' s' : (t / 60).toFixed(1) + ' min';
+  function upd() {
+    const bw = speeds[+$('l4-l').value]; $('l4-l-v').textContent = bw;
+    const all = MODELS + OM + JOUR, T = tm(all, bw);
+    bar('l4-tl-a', [[MODELS, 'var(--cobalt)'], [OM, 'var(--ochre)'], [JOUR, 'var(--plum)']], T, bw);
+    $('l4-tl-a-t').textContent = 'all ' + fmt(all) + ' bytes arrive by ' + f(T) + ' (if the page waits for everything it asked for)';
+    bar('l4-tl-b', [[ALTAR, 'var(--forest)'], [REST, 'var(--cobalt)'], [OM, 'var(--ochre)'], [JOUR, 'var(--plum)']], T, bw);
+    const t1 = tm(ALTAR, bw), t2 = tm(MODELS, bw), t3 = tm(MODELS + OM, bw);
+    $('l4-tl-b-t').textContent = 'altar at ' + f(t1) + ' | all models at ' + f(t2) + ' | chant ready at ' + f(t3) + ' (if tapped by then) | journey audio on its own tap';
+    $('l4-l-read').innerHTML = 'At <b>' + bw + '</b> Mb/s: first view after <b>' + f(t1) + '</b> staged, versus <b>' + f(T) + '</b> for everything at load (computed arithmetic, simulated).<br>Bytes before the first view: <b>' + fmt(ALTAR) + '</b> staged, <b>' + fmt(all) + '</b> all at load.';
+  }
+  $('l4-l').addEventListener('input', upd); upd();
+});
+
+/* ---------- 7 master ---------- */
+safe('master', () => {
+  const ids = ['resize', 'ktx', 'share', 'geom', 'audio'];
+  const AUDIO = 19201044 + 2472960;
+  function calc(o) {
+    let dl = 0, mem = 0;
+    ROWS.forEach(r => {
+      const geom = r[3] * 16, texB = Math.max(0, r[1] - geom), slots = r[4];
+      const pB = slots.reduce((s, w) => s + w * w, 0), eff = slots.map(w => o.resize ? Math.min(w, o.cap) : w);
+      const pA = eff.reduce((s, w) => s + w * w, 0);
+      let tex = pB ? texB * pA / pB : texB;
+      if (o.ktx && pB) tex = eff.reduce((s, w) => s + chainPx(w, w), 0) * o.fileBpp / 8;
+      dl += (o.geom ? geom / 4 : geom) + tex;
+      mem += eff.reduce((s, w) => s + chainPx(w, w) * (o.ktx ? o.gpuBpp : 32) / 8, 0) * (o.share ? 1 : r[2]);
+    });
+    return { load: dl + (o.audio ? 0 : AUDIO), total: dl + AUDIO, mem };
+  }
+  const get = () => ({ resize: $('l4-f-resize').checked, cap: +$('l4-f-cap').value, ktx: $('l4-f-ktx').checked, gpuBpp: +$('l4-f-gpu').value, fileBpp: +$('l4-f-file').value || 2, share: $('l4-f-share').checked, geom: $('l4-f-geom').checked, audio: $('l4-f-audio').checked });
+  const none = { resize: false, cap: 1024, ktx: false, gpuBpp: 8, fileBpp: 2, share: false, geom: false, audio: false };
+  function upd() {
+    const o = get(), a = calc(none), b = calc(o); const on = ids.every(k => $('l4-f-' + k).checked);
+    const row = (n, x, y, u) => '<tr><td>' + n + '</td><td>' + (x / 1e6).toFixed(1) + ' ' + u + '</td><td><b>' + (y / 1e6).toFixed(1) + ' ' + u + '</b></td></tr>';
+    $('l4-f-body').innerHTML = row('Download at load (models + audio)', a.load, b.load, 'MB') + row('Download, everything eventually', a.total, b.total, 'MB') + row('Texture memory estimate (all parses)', a.mem, b.mem, 'MB');
+    const m = $('l4-master'); m.setAttribute('aria-pressed', String(on)); m.textContent = 'Prepare for the phone: ' + (on ? 'on' : 'off');
+  }
+  ['resize', 'ktx', 'share', 'geom', 'audio'].forEach(k => $('l4-f-' + k).addEventListener('change', upd));
+  ['l4-f-cap', 'l4-f-gpu', 'l4-f-file'].forEach(i => $(i).addEventListener('input', upd));
+  $('l4-master').addEventListener('click', () => {
+    const on = !ids.every(k => $('l4-f-' + k).checked);
+    ids.forEach(k => { $('l4-f-' + k).checked = on; });
+    if (toys.resize.set) toys.resize.set(on ? 512 : 1024);
+    if (toys.geom.set) toys.geom.set(on ? 12 : 16);
+    if (toys.inst.set) toys.inst.set(on ? 'inst' : 'load');
+    upd();
+  });
+  upd();
+});
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

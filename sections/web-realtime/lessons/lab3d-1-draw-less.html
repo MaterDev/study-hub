@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Draw less: calls, instancing and culling</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+:root{ --accent:var(--cobalt); --accent-soft:var(--cobalt-soft); }
+.l1-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 22px;}
+.l1-cell{background:var(--paper); border:2px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; font-size:.92rem; color:var(--ink-soft);}
+.l1-cell b{display:block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:6px;}
+@media(max-width:700px){.l1-strip{grid-template-columns:1fr;}}
+.l1-toy{background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); padding:14px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+.l1-toytag{display:inline-block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; background:var(--gold); color:#1d2238; border:2px solid var(--outline); border-radius:3px; padding:4px 8px; margin-bottom:8px;}
+.l1-toy h3{margin:2px 0 8px; font-size:1.05rem;}
+.l1-pair{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; align-items:start; margin:10px 0;}
+@media(max-width:860px){.l1-pair{grid-template-columns:minmax(0,1fr);}}
+.l1-row{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:10px 0; font-family:var(--font-ui); font-size:.85rem; color:var(--ink-soft);}
+.l1-row label{display:flex; flex-direction:column; gap:3px; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+.l1-row input[type=range]{accent-color:var(--cobalt); min-width:150px; max-width:100%;}
+.l1-seg{display:inline-flex; flex-wrap:wrap; gap:4px;}
+.l1-b,.l1-seg button{font-family:var(--font-ui); font-weight:700; font-size:.82rem; color:var(--ink); background:var(--paper); border:2px solid var(--outline); border-radius:5px; padding:6px 10px; cursor:pointer; min-height:34px;}
+.l1-b:hover,.l1-seg button:hover{filter:brightness(1.07);}
+.l1-seg button[aria-pressed="true"],.l1-b[aria-pressed="true"],.l1-b.l1-on{background:var(--cobalt); color:#fff; border-color:var(--outline);}
+.l1-b:disabled{opacity:.5; cursor:default;}
+.l1-stagehost{position:relative; width:390px; max-width:100%; height:300px; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#141826; touch-action:manipulation;}
+.l1-stagehost.l1-tall{height:420px;}
+.l1-cap{font-size:.88rem; color:var(--ink-mute); margin:8px 0 0;}
+.l1-read{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin:10px 0;}
+.l1-stat{background:var(--paper); border:2px solid var(--line-strong); border-radius:6px; padding:6px 8px; text-align:center; min-width:0;}
+.l1-stat small{display:block; font-family:var(--font-ui); font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+.l1-stat span{font-family:var(--font-mono); font-size:1.1rem; color:var(--ink); overflow-wrap:anywhere;}
+.l1-tbl{width:100%; border-collapse:collapse; font-size:.85rem; margin:8px 0;}
+.l1-tbl th,.l1-tbl td{border:2px solid var(--line-strong); padding:5px 8px; text-align:left; color:var(--ink-soft); background:var(--surface);}
+.l1-tbl th{background:var(--paper); color:var(--ink); font-family:var(--font-ui); font-size:.72rem; text-transform:uppercase; letter-spacing:.04em;}
+.l1-tbl tr.l1-cur td{background:var(--cobalt-soft); color:var(--ink); font-weight:700;}
+.l1-tblwrap{overflow-x:auto;}
+.l1-mandir{background:var(--paper); border:3px solid var(--outline); border-left-width:10px; border-left-color:var(--vermil); border-radius:var(--r-md); padding:12px 14px; font-size:.92rem; color:var(--ink-soft); min-width:0;}
+.l1-mandir > b:first-child{display:block; font-family:var(--font-pixel); font-size:.52rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:8px;}
+.l1-mandir p{margin:6px 0;}
+.l1-fig{position:relative; margin:8px 0; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#000; line-height:0;}
+.l1-fig img{width:100%; height:auto; display:block;}
+.l1-pin{position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; background:var(--gold); color:#1d2238; border:2px solid #1d2238; font:700 12px/18px var(--font-ui); text-align:center;}
+.l1-figcap{font-size:.82rem; color:var(--ink-mute); line-height:1.4; margin:4px 0 8px;}
+.l1-keys{margin:4px 0 8px; padding-left:20px; font-size:.86rem; color:var(--ink-soft);}
+.l1-note{background:var(--warn-soft); border:2px solid var(--warn); border-radius:var(--r-md); padding:8px 12px; margin:12px 0; font-size:.9rem; color:var(--ink-soft);}
+.l1-note b{font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-right:6px;}
+.l1-code{position:relative; margin:8px 0; background:#14182b; color:#e6ebff; border:2px solid var(--outline); border-radius:6px; padding:10px 12px; font:12.5px/1.55 var(--font-mono); overflow-x:auto; white-space:pre; tab-size:2;}
+.l1-code .l1-ln{color:#7d89b8; user-select:none;}
+.l1-verdict{font-family:var(--font-ui); font-weight:800; padding:8px 12px; border-radius:6px; border:2px solid var(--line-strong); margin:8px 0;}
+.l1-verdict.l1-ok{background:var(--good-soft); color:var(--good); border-color:var(--good);}
+.l1-verdict.l1-bad{background:var(--bad-soft); color:var(--bad); border-color:var(--bad);}
+.l1-bar{margin:6px 0;}
+.l1-bar > div:first-child{display:flex; justify-content:space-between; gap:8px; font:600 .78rem var(--font-ui); color:var(--ink-soft);}
+.l1-track{position:relative; height:14px; background:var(--sunken); border:2px solid var(--line-strong); border-radius:4px; overflow:visible;}
+.l1-fill{height:100%; background:var(--good); transition:width .15s;}
+.l1-fill.l1-over{background:var(--bad);}
+.l1-tick{position:absolute; top:-5px; width:2px; height:20px; background:var(--ink);}
+.l1-tick i{position:absolute; top:-13px; left:-3px; font:700 9px var(--font-ui); color:var(--ink); white-space:nowrap; font-style:normal;}
+.l1-solid{margin:16px 0;} .l1-solid summary{cursor:pointer; font-weight:700; color:var(--ink);} .l1-solid p{font-size:.92rem;}
+.l1-lens{width:160px; height:160px; border:2px solid var(--outline); border-radius:4px; background:#000; image-rendering:pixelated; max-width:100%;}
+.l1-do{counter-reset:do;} .l1-do li{margin:8px 0;}
+.l1-chip{display:inline-block; font:700 .72rem var(--font-ui); border:2px solid var(--line-strong); border-radius:12px; padding:1px 8px; margin:0 4px 4px 0; color:var(--ink-soft); background:var(--surface);}
+.l1-chip.l1-y{border-color:var(--good); color:var(--good);} .l1-chip.l1-n{border-color:var(--bad); color:var(--bad);}
+@media(max-width:600px){.l1-stagehost{height:260px;} .l1-stagehost.l1-tall{height:380px;}}
+
+.l1-stagehost .lab3d-hud{white-space:pre-wrap; right:8px;}
+.l1-stagehost .lab3d-label{max-width:calc(100% - 16px);}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 data-testid="l1-title">1. Draw less: calls, instancing and culling</h1>
+<p class="subtitle">Immersive 3D Efficiency Lab. A scene is paid for one draw call at a time. Four toys show how to need fewer of them.</p>
+
+<div class="l1-strip" data-testid="l1-strip">
+  <div class="l1-cell" data-testid="l1-strip-shows"><b>The project shows</b>314 meshes, 220 draw calls, one statue file placed eleven times.</div>
+  <div class="l1-cell" data-testid="l1-strip-learn"><b>You learn</b>A draw call is the unit of cost for a scene, and how to reduce them.</div>
+  <div class="l1-cell" data-testid="l1-strip-next"><b>Next time you</b>Decide what to merge, instance or cull before choosing models.</div>
+</div>
+
+<div class="toc" data-testid="l1-toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#sec1">The unit of cost: one draw call</a></li>
+    <li><a href="#sec2">One field, three ways: separate, instanced, merged</a></li>
+    <li><a href="#sec3">Do not draw what the camera cannot see</a></li>
+    <li><a href="#sec4">Fewer triangles far away: level of detail</a></li>
+    <li><a href="#sec5">All the savings together</a></li>
+    <li><a href="#sec6">What instancing would change in the Mandir</a></li>
+    <li><a href="#sec7">Do this next time</a></li>
+    <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+  </ol>
+</div>
+
+<p class="lead">Every toy here is a toy: a small scene for one idea. It is not the Mandir and not a phone measurement. Its numbers are counts from the toy's own renderer.</p>
+
+<h2 id="sec1"><span class="num">1</span> The unit of cost: one draw call</h2>
+<p>A <strong>draw call</strong> is one instruction to the graphics chip: draw this mesh with this material. Each has a fixed cost, so many small meshes can be slow even when triangles are few. Three.js counts them in <code class="inline">renderer.info.render.calls</code>.</p>
+<p>The Mandir from one camera: a flat colour per mesh (left) and triangle edges (right). Real capture-kit renders, materials replaced.</p>
+<div class="l1-pair">
+  <div data-testid="l1-view-calls">
+    <div class="l1-fig"><img src="../../project-studies/media/kit-special-desktop-drawcalls.jpg" alt="The Mandir room in flat colours, one colour per mesh" loading="lazy" data-testid="l1-view-calls-img">
+      <span class="l1-pin" style="left:50%;top:40%">1</span><span class="l1-pin" style="left:62%;top:51%">2</span><span class="l1-pin" style="left:22%;top:22%">3</span><span class="l1-pin" style="left:50%;top:86%">4</span></div>
+    <ol class="l1-keys"><li>The lingam: one call.</li><li>Each small lamp: one call.</li><li>Each panel and frame piece: one call.</li><li>The floor: one call.</li></ol>
+    <p class="l1-figcap">Kit: kit-special-desktop-drawcalls.jpg</p>
+  </div>
+  <div data-testid="l1-view-wire">
+    <div class="l1-fig"><img src="../../project-studies/media/kit-special-desktop-wireframe.jpg" alt="The same view as triangle edges" loading="lazy" data-testid="l1-view-wire-img">
+      <span class="l1-pin" style="left:34%;top:43%">A</span><span class="l1-pin" style="left:50%;top:37%">B</span><span class="l1-pin" style="left:50%;top:75%">C</span></div>
+    <ol class="l1-keys" type="A"><li>A dense statue: many triangles, few calls.</li><li>The lingam: 878 triangles.</li><li>The floor: two triangles, still a call.</li></ol>
+    <p class="l1-figcap">Kit: kit-special-desktop-wireframe.jpg</p>
+  </div>
+</div>
+<div class="l1-pair">
+  <div class="l1-mandir" data-testid="l1-mandir-counts"><b>In the Mandir (kit counts)</b>
+    <p>Default camera: desktop <strong>220 calls</strong>, 129,404 triangles per frame; phone tier <strong>101 calls</strong>, 38,874 triangles. The whole scene: <strong>314 meshes</strong>, 383,167 triangles. The phone draws fewer mostly because its narrow view leaves objects out.</p>
+  </div>
+  <div class="l1-mandir" data-testid="l1-mandir-line"><b>The line</b><p>Calls and triangles are separate bills. Check both before fixing either.</p><p>Frames:  <a href="../../../index.html#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a>, <a href="../../../index.html#/gameloops" data-open="gameloops">Game Loops &amp; Fixed Timestep</a>; feel: <a href="../../../index.html#/latency" data-open="latency">Latency &amp; the Feel Ceiling</a>.</p></div>
+</div>
+
+<h2 id="sec2"><span class="num">2</span> One field, three ways: separate, instanced, merged</h2>
+<p>The same boxes, three ways. <strong>Separate</strong>: a mesh each. <strong>Instanced</strong>: one <code class="inline">InstancedMesh</code>, one shape drawn many times at different positions. <strong>Merged</strong>: all baked into one geometry. Try 2,000.</p>
+<div class="l1-toy" id="l1-a" data-testid="l1-a">
+  <span class="l1-toytag">Toy</span>
+  <div class="l1-row">
+    <div class="l1-seg" data-testid="l1-a-mode" id="l1-a-mode"><button data-v="separate" aria-pressed="true" data-testid="l1-a-mode-separate">Separate meshes</button><button data-v="instanced" aria-pressed="false" data-testid="l1-a-mode-instanced">One InstancedMesh</button><button data-v="merged" aria-pressed="false" data-testid="l1-a-mode-merged">One merged geometry</button></div>
+    <label>boxes: <b id="l1-a-n-val">1,000</b><input type="range" id="l1-a-n" min="50" max="3000" step="50" value="1000" data-testid="l1-a-count"></label>
+    <button class="l1-b" id="l1-a-freeze" aria-pressed="false" data-testid="l1-a-freeze">Freeze</button>
+  </div>
+  <div class="l1-pair">
+    <div id="l1-a-wrap" data-testid="l1-a-wrap"></div>
+    <div>
+      <div class="l1-tblwrap"><table class="l1-tbl" data-testid="l1-a-table"><thead><tr><th>Drawn as</th><th>Draw calls</th><th>Triangles</th></tr></thead>
+      <tbody><tr data-mode="separate"><td>Separate</td><td data-k="calls">-</td><td data-k="tris">-</td></tr><tr data-mode="instanced"><td>Instanced</td><td data-k="calls">-</td><td data-k="tris">-</td></tr><tr data-mode="merged"><td>Merged</td><td data-k="calls">-</td><td data-k="tris">-</td></tr></tbody></table></div>
+      <p class="l1-figcap" data-testid="l1-a-tradeoff" id="l1-a-tradeoff"></p>
+    </div>
+  </div>
+  <p class="l1-cap">Look at: calls fall to one, triangles stay the same. The table renders the field in each mode and reads <code class="inline">renderer.info</code>. Culling is off here. It cannot show time.</p>
+</div>
+<div class="l1-pair">
+  <div class="l1-mandir" data-testid="l1-mandir-repeat"><b>In the Mandir: the same file, placed again and again</b>
+    <p><code class="inline">diya.glb</code> is placed <strong>11 times</strong>, <code class="inline">bell.glb</code> <strong>6</strong>, <code class="inline">trishul.glb</code> <strong>2</strong>. Each placement calls <code class="inline">placeGLB</code> (scene.js 917 to 921) and parses its own copy. The file downloads once (kit, E). Each diya is one mesh of 3,044 triangles: 11 calls. scene.js has no <code class="inline">InstancedMesh</code>.</p>
+  </div>
+  <div class="l1-mandir" data-testid="l1-mandir-merge"><b>What each way costs you</b>
+    <p>Instances can each move; a merged geometry cannot.</p>
+    <p>Related: the habit of looking at the cost before fixing it is in <a href="../../../index.html#/anim-04" data-open="anim-04">CSS Animation Performance &amp; Debugging</a>, and a 3D page still has to pass <a href="../../../index.html#/fe-1.1" data-open="fe-1.1">The Three Vitals</a> on load.</p>
+  </div>
+</div>
+
+<h2 id="sec3"><span class="num">3</span> Do not draw what the camera cannot see</h2>
+<p><strong>Frustum culling</strong>: the renderer skips objects outside the camera's view (the <em>frustum</em>, a pyramid-shaped volume). Three.js does it by default, using each object's bounding sphere. 270 pillars stand in three rings around you. Turn the view.</p>
+<div class="l1-toy" data-testid="l1-b">
+  <span class="l1-toytag">Toy</span>
+  <div class="l1-row">
+    <button class="l1-b l1-on" id="l1-b-cull" aria-pressed="true" data-testid="l1-b-cull">frustumCulled: on</button>
+    <label>turn the view: <b id="l1-b-yaw-val">0°</b><input type="range" id="l1-b-yaw" min="0" max="359" value="0" data-testid="l1-b-yaw"></label>
+    <button class="l1-b" id="l1-b-spin" aria-pressed="false" data-testid="l1-b-spin">Spin</button>
+  </div>
+  <div class="l1-pair">
+    <div id="l1-b-wrap" data-testid="l1-b-wrap"></div>
+    <div>
+      <div class="l1-read" data-testid="l1-b-read">
+        <div class="l1-stat"><small>submitted</small><span id="l1-b-sub">-</span></div>
+        <div class="l1-stat"><small>drawn (calls)</small><span id="l1-b-drawn">-</span></div>
+        <div class="l1-stat"><small>skipped</small><span id="l1-b-skip">-</span></div>
+      </div>
+      <canvas id="l1-b-map" width="180" height="180" style="width:180px;height:180px;border:2px solid var(--outline);border-radius:5px;background:var(--sunken)" data-testid="l1-b-map" aria-label="Top view of the ring with the camera's view wedge"></canvas>
+      <p class="l1-figcap" id="l1-b-mapnote"></p>
+    </div>
+  </div>
+  <p class="l1-cap">Look at: calls follow the wedge; with culling off every pillar is drawn. Drawn is read from <code class="inline">renderer.info</code>; the map re-runs the same test only for the picture. It cannot show time saved, the cost of the tests, or pillars hidden behind others (still drawn).</p>
+</div>
+<div class="l1-pair">
+  <div class="l1-mandir" data-testid="l1-mandir-cull"><b>In the Mandir (kit)</b>
+    <p>At the default camera, 190 of 369 objects put a pixel on screen on desktop; on the phone <strong>52 of 353</strong>. One camera, not every view. scene.js turns culling off only on three full-screen effect quads (lines 1180, 1515, 2346).</p>
+  </div>
+  <div class="l1-mandir"><b>The catch with instances</b>
+    <p>An <code class="inline">InstancedMesh</code> is culled as one lump. A few instances in view keep all the rest drawn. The last toy shows a way round it.</p>
+  </div>
+</div>
+
+<h2 id="sec4"><span class="num">4</span> Fewer triangles far away: level of detail</h2>
+<p><strong>Level of detail</strong> (LOD) swaps a mesh for a cheaper copy when it is far and small. Three.js has <code class="inline">THREE.LOD</code>. Each ball has three levels; colour shows the one drawn. Slide the camera back.</p>
+<div class="l1-note" data-testid="l1-c-warning"><b>Generic technique</b>The Mandir has no mesh LODs. This toy is here to learn the idea, not to describe the project.</div>
+<div class="l1-toy" data-testid="l1-c">
+  <span class="l1-toytag">Toy</span>
+  <div class="l1-row">
+    <button class="l1-b l1-on" id="l1-c-on" aria-pressed="true" data-testid="l1-c-lod">LOD: on</button>
+    <button class="l1-b l1-on" id="l1-c-colour" aria-pressed="true" data-testid="l1-c-colour">Colour by level: on</button>
+    <label>camera distance: <b id="l1-c-d-val">6</b><input type="range" id="l1-c-d" min="6" max="60" value="6" data-testid="l1-c-distance"></label>
+  </div>
+  <div class="l1-pair">
+    <div id="l1-c-wrap" data-testid="l1-c-wrap"></div>
+    <div>
+      <div class="l1-read" data-testid="l1-c-read">
+        <div class="l1-stat"><small>high (1,280 tris)</small><span id="l1-c-l0">-</span></div>
+        <div class="l1-stat"><small>mid (180)</small><span id="l1-c-l1">-</span></div>
+        <div class="l1-stat"><small>low (20)</small><span id="l1-c-l2">-</span></div>
+        <div class="l1-stat"><small>triangles</small><span id="l1-c-tris">-</span></div>
+      </div>
+      <p class="l1-figcap">Levels switch at distance 14 and 30 from the camera. Counts are of the 24 balls (6 rows of 4); triangles are read from <code class="inline">renderer.info</code>.</p>
+    </div>
+  </div>
+  <p class="l1-cap">Look at: triangles fall as the balls shrink. Switch colour off: the picture barely changes. That is the point.</p>
+</div>
+<div class="l1-pair">
+  <div>
+    <div class="l1-fig"><img src="../../project-studies/media/kit-special-desktop-triangles-per-mesh.jpg" alt="The Mandir coloured by triangles per mesh" loading="lazy" data-testid="l1-mandir-tris-img"><span class="l1-pin" style="left:30%;top:42%">1</span><span class="l1-pin" style="left:20%;top:93%">2</span></div>
+    <ol class="l1-keys"><li>Cream is the heaviest: a statue of tens of thousands of triangles.</li><li>The corner plant is heavy too.</li></ol>
+    <p class="l1-figcap">Kit: kit-special-desktop-triangles-per-mesh.jpg, log colour scale.</p>
+  </div>
+  <div class="l1-mandir" data-testid="l1-mandir-lod"><b>In the Mandir (kit)</b>
+    <p>Models are about <strong>99 percent</strong> of all triangles, and one set of files serves every tier. Heaviest: the large potted plant (69,806), krishna (29,600), saraswati (22,216). No mesh LODs were used. Heavy models seen small would likely gain; that is a guess, not measured.</p>
+  </div>
+</div>
+
+<h2 id="sec5"><span class="num">5</span> All the savings together</h2>
+<p>The three savings together: 900 balls at all distances. Switch each yourself, or press the master button, which measures everything off, then everything on.</p>
+<div class="l1-toy" data-testid="l1-d">
+  <span class="l1-toytag">Toy</span>
+  <div class="l1-row">
+    <button class="l1-b" id="l1-d-inst" aria-pressed="false" data-testid="l1-d-instancing">Instancing: off</button>
+    <button class="l1-b" id="l1-d-cull" aria-pressed="false" data-testid="l1-d-culling">Culling: off</button>
+    <button class="l1-b" id="l1-d-lod" aria-pressed="false" data-testid="l1-d-lod">LOD: off</button>
+    <button class="l1-b" id="l1-d-master" data-testid="l1-d-master">Turn all savings on</button>
+    <button class="l1-b" id="l1-d-off" data-testid="l1-d-alloff">All off</button>
+  </div>
+  <div class="l1-row">
+    <label>turn the view: <b id="l1-d-yaw-val">0°</b><input type="range" id="l1-d-yaw" min="0" max="359" value="0" data-testid="l1-d-yaw"></label>
+    <button class="l1-b" id="l1-d-measure" data-testid="l1-d-measure">Measure all 8 combinations</button>
+  </div>
+  <div class="l1-pair">
+    <div id="l1-d-wrap" data-testid="l1-d-wrap"></div>
+    <div>
+      <div class="l1-read" data-testid="l1-d-read">
+        <div class="l1-stat"><small>draw calls</small><span id="l1-d-calls">-</span></div>
+        <div class="l1-stat"><small>triangles</small><span id="l1-d-tris">-</span></div>
+      </div>
+      <p class="l1-figcap" id="l1-d-before" data-testid="l1-d-before"></p>
+      <div class="l1-tblwrap"><table class="l1-tbl" data-testid="l1-d-table" id="l1-d-table"><thead><tr><th>Inst.</th><th>Cull</th><th>LOD</th><th>Calls</th><th>Triangles</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <p class="l1-cap">Look at: instancing cuts calls; culling and LOD cut triangles. With instancing on, this toy tests each instance on the CPU and draws only those in view. That CPU time is not measured here.</p>
+</div>
+<div class="l1-note" data-testid="l1-r184"><b>r184 vs r152.2</b>The Mandir runs r152.2, these toys r184. <code class="inline">InstancedMesh</code>, <code class="inline">LOD</code> and <code class="inline">frustumCulled</code> work the same here in both. <code class="inline">BatchedMesh</code> (many shapes in one call, each piece cullable) is not in r152.2; it came later and was still changing by r159.</div>
+
+<h2 id="sec6"><span class="num">6</span> What instancing would change in the Mandir</h2>
+<p>Only what the kit and code support. The 19 placements are 19 meshes; instanced they would be at most 3 calls, up to <strong>16 fewer</strong> of the 220 (fewer if some are off screen). Triangles per frame would not change.</p>
+<p>The bigger gain is memory: parsing each file once cuts the estimated texture total from about 3.25 GB to 2.58 GB (kit estimate, about 674 MB, nearly all the 11 diyas). An estimate, not a phone measurement.</p>
+<div class="l1-note" data-testid="l1-mandir-r152"><b>r184 vs r152.2</b>r152.2 has <code class="inline">InstancedMesh</code>, so this needs no upgrade. <code class="inline">BatchedMesh</code> would.</div>
+
+<h2 id="sec7"><span class="num">7</span> Do this next time</h2>
+<ol class="l1-do" data-testid="l1-do">
+  <li>Log <code class="inline">renderer.info.render.calls</code> and triangles first. Set a calls budget for the phone before choosing models.</li>
+  <li>Load each model file once and instance repeated objects (candles, bells, tiles).</li>
+  <li>Merge things that never move: floor, walls, shelves.</li>
+  <li>Keep frustum culling on. For a big instanced group, split it into zones or cull the instances yourself.</li>
+  <li>Use LOD only for heavy models that appear small, and look to see that nothing visibly changes.</li>
+</ol>
+
+<h2 id="sec-src"><span class="num">8</span> Takeaways &amp; sources</h2>
+<ul>
+  <li>A draw call is the unit of cost for a scene, and it is separate from triangles.</li>
+  <li>Instance repeats, merge statics, keep culling on, and use LOD for heavy distant models.</li>
+  <li>The Mandir has no instancing and no mesh LOD; its 19 repeated placements are the clearest gain.</li>
+</ul>
+<details class="l1-solid" data-testid="l1-solid"><summary>How solid is this?</summary>
+<p>Counts for the Mandir come from the capture kit, a software renderer in headless Chromium, so they are counts and not phone timings. Texture bytes are estimates. The toys' counts are read live from three.js r184's own counters. The statement that BatchedMesh is not in r152.2 rests on the three.js migration notes, which show it changing by r159. The savings from instancing the Mandir are reasoned from the kit and have not been tried.</p></details>
+<p class="src"><b>Outside.</b> <a href="https://threejs.org/docs/pages/InstancedMesh.html" target="_blank" rel="noopener">three.js: InstancedMesh</a> &middot; <a href="https://threejs.org/docs/pages/LOD.html" target="_blank" rel="noopener">three.js: LOD</a> &middot; <a href="https://threejs.org/docs/pages/Object3D.html" target="_blank" rel="noopener">three.js: Object3D (frustumCulled)</a> &middot; <a href="https://threejs.org/docs/pages/BatchedMesh.html" target="_blank" rel="noopener">three.js: BatchedMesh</a> &middot; <a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">three.js: WebGLRenderer (info)</a> &middot; <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js migration guide</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices" target="_blank" rel="noopener">MDN: WebGL best practices (batch draw calls)</a>.</p>
+<p class="src"><b>Inside the project.</b> Capture kit: sections/project-studies/media (kit-index.md, kit-metrics.json). Code: digital-mandir shiva-shakti-assets/scene.js lines 917 to 921, 1003 to 1036. Next in the lab: <a href="../../../index.html#/lab3d-2" data-open="lab3d-2">2. Pixels</a>.</p>
+
+<footer>Immersive 3D Efficiency Lab &middot; toys are not measurements</footer>
+
+</div>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function setSeg(root, v) { $$('button[data-v]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); }
+function seg(root, onChange) {
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b || !root.contains(b)) return;
+    setSeg(root, b.dataset.v); onChange(b.dataset.v);
+  });
+}
+function mountStage(wrap, opts) {
+  const host = document.createElement('div');
+  host.className = 'l1-stagehost' + (opts.tall ? ' l1-tall' : '');
+  wrap.appendChild(host);
+  const stage = createStage(host, opts);
+  return { stage, host, remove() { try { if (stage.available) { stage.renderer.forceContextLoss(); stage.dispose(); } } catch (e) {} host.remove(); } };
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-open]'); if (!a) return;
+  if (window.parent !== window) { e.preventDefault(); parent.postMessage({ hub: 'open', id: a.dataset.open }, '*'); }
+});
+function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+window.__labErrors = []; window.addEventListener('error', e => window.__labErrors.push(String(e.message)));
+
+/* ===== Toy A: one field, three ways ===== */
+(function () {
+  const M = mountStage($('#l1-a-wrap'), { testid: 'l1-a-stage', label: 'Toy: one field, three ways', maxPixelRatio: 1.5 });
+  const stage = M.stage; if (!stage.available) return;
+  const { scene, camera, renderer } = stage;
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x202838, 1.4));
+  const dl = new THREE.DirectionalLight(0xffffff, 2.4); dl.position.set(4, 8, 5); scene.add(dl);
+  const mat = new THREE.MeshLambertMaterial({ color: 0x6fa8e8 });
+  const box = new THREE.BoxGeometry(0.3, 1, 0.3); box.translate(0, 0.5, 0);
+  const MAX = 3000, rnd = seeded(7), hs = [];
+  for (let i = 0; i < MAX; i++) hs.push(0.4 + rnd() * 1.4);
+  let N = 1000, mode = 'separate', ang = 0.6, camR = 10;
+  const holder = new THREE.Group(); scene.add(holder);
+  let sep = null, inst = null, merged = null;
+  const TRADE = {
+    separate: 'Separate: each box has its own position, visibility and material. The price is one draw call each.',
+    instanced: 'Instanced: each box keeps its own position (and can take its own colour), but all share one shape and one material. The group is culled as one.',
+    merged: 'Merged: cheapest to draw. Nothing inside can move, hide or be culled alone; changing one box means rebuilding the geometry.'
+  };
+  function xz(i, side) { return [((i % side) - (side - 1) / 2) * 0.5, (Math.floor(i / side) - (side - 1) / 2) * 0.5]; }
+  function show(m) { if (sep) sep.visible = m === 'separate'; if (inst) inst.visible = m === 'instanced'; if (merged) merged.visible = m === 'merged'; }
+  function build() {
+    if (sep) holder.remove(sep);
+    if (inst) { holder.remove(inst); inst.dispose(); }
+    if (merged) { holder.remove(merged); merged.geometry.dispose(); }
+    const side = Math.ceil(Math.sqrt(N));
+    sep = new THREE.Group();
+    inst = new THREE.InstancedMesh(box, mat, N);
+    const d = new THREE.Object3D();
+    const pa = box.attributes.position, na = box.attributes.normal, ia = box.index, vc = pa.count, ic = ia.count;
+    const P = new Float32Array(N * vc * 3), Nn = new Float32Array(N * vc * 3), I = new Uint32Array(N * ic);
+    for (let i = 0; i < N; i++) {
+      const [x, z] = xz(i, side), h = hs[i];
+      const m = new THREE.Mesh(box, mat); m.position.set(x, 0, z); m.scale.y = h; m.frustumCulled = false; sep.add(m);
+      d.position.set(x, 0, z); d.scale.set(1, h, 1); d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
+      for (let v = 0; v < vc; v++) {
+        const o = (i * vc + v) * 3;
+        P[o] = pa.getX(v) + x; P[o + 1] = pa.getY(v) * h; P[o + 2] = pa.getZ(v) + z;
+        Nn[o] = na.getX(v); Nn[o + 1] = na.getY(v); Nn[o + 2] = na.getZ(v);
+      }
+      for (let k = 0; k < ic; k++) I[i * ic + k] = ia.getX(k) + i * vc;
+    }
+    inst.instanceMatrix.needsUpdate = true; inst.frustumCulled = false;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); g.setIndex(new THREE.BufferAttribute(I, 1));
+    merged = new THREE.Mesh(g, mat); merged.frustumCulled = false;
+    holder.add(sep, inst, merged);
+    camR = (side * 0.36 + 1) * 1.8;
+    measure();
+  }
+  function measure() {
+    const out = {};
+    ['separate', 'instanced', 'merged'].forEach(m => { show(m); updateCam(); renderer.render(scene, camera); out[m] = { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; });
+    show(mode);
+    $$('#l1-a [data-mode]').forEach(tr => { const o = out[tr.dataset.mode]; tr.querySelector('[data-k=calls]').textContent = fmt(o.calls); tr.querySelector('[data-k=tris]').textContent = fmt(o.tris); tr.classList.toggle('l1-cur', tr.dataset.mode === mode); });
+    $('#l1-a-tradeoff').textContent = TRADE[mode];
+    window.__l1a = out;
+    stage.requestRender();
+  }
+  function updateCam() { const e = 0.75; camera.position.set(Math.cos(ang) * camR * Math.cos(e), Math.sin(e) * camR, Math.sin(ang) * camR * Math.cos(e)); camera.lookAt(0, 0.5, 0); }
+  stage.onFrame(dt => { ang += dt * 0.25; updateCam(); });
+  seg($('#l1-a-mode'), v => { mode = v; show(v); $$('#l1-a [data-mode]').forEach(tr => tr.classList.toggle('l1-cur', tr.dataset.mode === v)); $('#l1-a-tradeoff').textContent = TRADE[v]; stage.requestRender(); });
+  let pend = 0;
+  $('#l1-a-n').addEventListener('input', e => { N = +e.target.value; $('#l1-a-n-val').textContent = fmt(N); if (!pend) pend = requestAnimationFrame(() => { pend = 0; build(); }); });
+  const fz = $('#l1-a-freeze');
+  function lab() { const a = stage.isAnimating(); fz.textContent = a ? 'Freeze' : 'Resume'; fz.setAttribute('aria-pressed', String(!a)); }
+  fz.addEventListener('click', () => { stage.setAnimating(!stage.isAnimating()); lab(); });
+  build(); lab(); stage.start();
+})();
+
+/* ===== Toy B: frustum culling ===== */
+(function () {
+  const M = mountStage($('#l1-b-wrap'), { testid: 'l1-b-stage', label: 'Toy: frustum culling', maxPixelRatio: 1.5, animate: false, onReadout: onRead });
+  const stage = M.stage; if (!stage.available) return;
+  const { scene, camera } = stage;
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x202838, 1.5));
+  const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(3, 6, 4); scene.add(dl);
+  const PER = 90, RINGS = [8, 11, 14], meshes = [], rb = seeded(5);
+  const geo = new THREE.BoxGeometry(0.5, 1, 0.5); geo.translate(0, 0.5, 0);
+  const mats = []; for (let i = 0; i < PER; i++) mats.push(new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(i / PER, 0.65, 0.58) }));
+  RINGS.forEach((R, ri) => { for (let i = 0; i < PER; i++) { const a = (i + ri / 3) / PER * Math.PI * 2, m = new THREE.Mesh(geo, mats[i]); m.position.set(-Math.sin(a) * R, 0, -Math.cos(a) * R); m.scale.y = 1 + rb() * 2.5; m.userData.ring = ri; scene.add(m); meshes.push(m); } });
+  camera.position.set(0, 1.4, 0);
+  let yaw = 0, cull = true, spin = false;
+  const frustum = new THREE.Frustum(), pm = new THREE.Matrix4();
+  const map = $('#l1-b-map'), mc = map.getContext('2d');
+  stage.onFrame(dt => { if (spin && dt > 0) { yaw = (yaw + dt * 25) % 360; $('#l1-b-yaw').value = Math.round(yaw); $('#l1-b-yaw-val').textContent = Math.round(yaw) + '°'; } camera.rotation.y = yaw * Math.PI / 180; });
+  function onRead(r) {
+    const total = meshes.length;
+    camera.updateMatrixWorld(); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
+    let inside = 0; const css = getComputedStyle(document.documentElement);
+    const ink = (css.getPropertyValue('--ink') || '#222').trim() || '#222';
+    mc.clearRect(0, 0, 180, 180); const cx = 90, cy = 90, sc = 7;
+    const th = Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect), fy = yaw * Math.PI / 180;
+    mc.fillStyle = 'rgba(80,140,255,.22)'; mc.beginPath(); mc.moveTo(cx, cy);
+    for (const s of [-1, 1]) { const ang = fy + s * th; mc.lineTo(cx - Math.sin(ang) * 80, cy - Math.cos(ang) * 80); } mc.closePath(); mc.fill();
+    meshes.forEach(m => {
+      const inn = frustum.intersectsObject(m); if (inn) inside++;
+      if (m.userData.ring !== 1) return;
+      mc.fillStyle = inn ? '#2fa56a' : '#9aa3bd'; mc.beginPath(); mc.arc(cx + m.position.x * sc * 1.0, cy + m.position.z * sc * 1.0, inn ? 2.6 : 1.8, 0, 7); mc.fill();
+    });
+    mc.fillStyle = ink; mc.beginPath(); mc.arc(cx, cy, 3, 0, 7); mc.fill();
+    $('#l1-b-sub').textContent = fmt(total); $('#l1-b-drawn').textContent = fmt(r.calls); $('#l1-b-skip').textContent = fmt(total - r.calls);
+    $('#l1-b-mapnote').textContent = 'Map (top view, middle ring): green dots are inside the view by the same bounding-sphere test. All three rings: ' + inside + ' inside. ' + (cull ? (inside === r.calls ? 'Matches the calls drawn.' : 'Does not match the calls drawn.') : 'Culling is off, so every box is drawn anyway.');
+    window.__l1b = { total, drawn: r.calls, inside };
+  }
+  $('#l1-b-yaw').addEventListener('input', e => { yaw = +e.target.value; $('#l1-b-yaw-val').textContent = yaw + '°'; stage.requestRender(); });
+  $('#l1-b-cull').addEventListener('click', e => { cull = !cull; meshes.forEach(m => m.frustumCulled = cull); e.target.textContent = 'frustumCulled: ' + (cull ? 'on' : 'off'); e.target.classList.toggle('l1-on', cull); e.target.setAttribute('aria-pressed', String(cull)); stage.requestRender(); });
+  $('#l1-b-spin').addEventListener('click', e => { spin = !spin; e.target.setAttribute('aria-pressed', String(spin)); e.target.classList.toggle('l1-on', spin); e.target.textContent = spin ? 'Stop' : 'Spin'; stage.setAnimating(spin); stage.requestRender(); });
+  stage.start(); stage.requestRender();
+})();
+
+/* ===== Toy C: LOD ===== */
+(function () {
+  const M = mountStage($('#l1-c-wrap'), { testid: 'l1-c-stage', label: 'Toy: LOD (a generic technique, not used by the Mandir)', maxPixelRatio: 1.5, animate: false, onReadout: onRead });
+  const stage = M.stage; if (!stage.available) return;
+  const { scene, camera } = stage;
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x202838, 1.5));
+  const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(3, 6, 4); scene.add(dl);
+  const G = [new THREE.IcosahedronGeometry(1.2, 7), new THREE.IcosahedronGeometry(1.2, 2), new THREE.IcosahedronGeometry(1.2, 0)];
+  const cols = [0x4fb477, 0xe0b040, 0xd8645c];
+  const colMats = cols.map(c => new THREE.MeshLambertMaterial({ color: c, flatShading: true }));
+  const plain = new THREE.MeshLambertMaterial({ color: 0x8aa0c8, flatShading: true });
+  const lods = [], meshes = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) {
+    const lod = new THREE.LOD();
+    [0, 14, 30].forEach((d, l) => { const m = new THREE.Mesh(G[l], colMats[l]); meshes.push({ m, l }); lod.addLevel(m, d); });
+    lod.position.set((c - 1.5) * (3.6 + r * 2.0), 1.2, -r * 5); scene.add(lod); lods.push(lod);
+  }
+  let lodOn = true, colour = true, D = 8;
+  function cam() { camera.position.set(0, 6, D); camera.lookAt(0, 0, D - 24); }
+  function apply() {
+    meshes.forEach(o => o.m.material = colour ? colMats[o.l] : plain);
+    lods.forEach(l => { l.autoUpdate = lodOn; if (!lodOn) l.levels.forEach((lv, i) => lv.object.visible = i === 0); });
+    cam(); stage.requestRender();
+  }
+  function onRead(r) {
+    const n = [0, 0, 0]; lods.forEach(l => n[lodOn ? l.getCurrentLevel() : 0]++);
+    $('#l1-c-l0').textContent = n[0]; $('#l1-c-l1').textContent = n[1]; $('#l1-c-l2').textContent = n[2]; $('#l1-c-tris').textContent = fmt(r.triangles);
+    window.__l1c = { n, tris: r.triangles };
+  }
+  $('#l1-c-on').addEventListener('click', e => { lodOn = !lodOn; e.target.textContent = 'LOD: ' + (lodOn ? 'on' : 'off'); e.target.classList.toggle('l1-on', lodOn); e.target.setAttribute('aria-pressed', String(lodOn)); apply(); });
+  $('#l1-c-colour').addEventListener('click', e => { colour = !colour; e.target.textContent = 'Colour by level: ' + (colour ? 'on' : 'off'); e.target.classList.toggle('l1-on', colour); e.target.setAttribute('aria-pressed', String(colour)); apply(); });
+  $('#l1-c-d').addEventListener('input', e => { D = +e.target.value; $('#l1-c-d-val').textContent = D; cam(); stage.requestRender(); });
+  apply(); stage.start();
+})();
+
+/* ===== Toy D: all the savings together ===== */
+(function () {
+  const M = mountStage($('#l1-d-wrap'), { testid: 'l1-d-stage', label: 'Toy: all the savings together', maxPixelRatio: 1.5, animate: false, onReadout: onRead });
+  const stage = M.stage; if (!stage.available) return;
+  const { scene, camera, renderer } = stage;
+  scene.fog = new THREE.Fog(0x141826, 35, 75);
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x202838, 1.5));
+  const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(3, 6, 4); scene.add(dl);
+  const N = 900, rnd = seeded(11), items = [];
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * Math.PI * 2, r = 6 + Math.sqrt(rnd()) * 54, s = 0.5 + rnd() * 0.6;
+    const it = { x: -Math.sin(a) * r, z: -Math.cos(a) * r, s, m: new THREE.Matrix4() };
+    it.m.compose(new THREE.Vector3(it.x, s, it.z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)); items.push(it);
+  }
+  const G = [new THREE.IcosahedronGeometry(1, 4), new THREE.IcosahedronGeometry(1, 1), new THREE.IcosahedronGeometry(1, 0)];
+  const mats = [0x4fb477, 0xe0b040, 0xd8645c].map(c => new THREE.MeshLambertMaterial({ color: c, flatShading: true }));
+  const DIST = [0, 15, 35], st = { inst: false, cull: false, lod: false };
+  const world = new THREE.Group(); scene.add(world);
+  let im = null, yaw = 0;
+  const frustum = new THREE.Frustum(), pm = new THREE.Matrix4(), sph = new THREE.Sphere(), cp = new THREE.Vector3(0, 1.6, 0);
+  function clear() { world.children.slice().forEach(c => { world.remove(c); if (c.isInstancedMesh) c.dispose(); }); im = null; }
+  function rebuild() {
+    clear();
+    if (st.inst) {
+      im = G.map((g, l) => { const m = new THREE.InstancedMesh(g, mats[l], N); m.frustumCulled = false; m.count = 0; world.add(m); return m; });
+    } else {
+      items.forEach(it => {
+        if (st.lod) {
+          const lod = new THREE.LOD();
+          G.forEach((g, l) => { const m = new THREE.Mesh(g, mats[l]); m.frustumCulled = st.cull; lod.addLevel(m, DIST[l]); });
+          lod.position.set(it.x, it.s, it.z); lod.scale.setScalar(it.s); world.add(lod);
+        } else {
+          const m = new THREE.Mesh(G[0], mats[0]); m.frustumCulled = st.cull; m.position.set(it.x, it.s, it.z); m.scale.setScalar(it.s); world.add(m);
+        }
+      });
+    }
+  }
+  function placeCam() { camera.position.copy(cp); camera.rotation.set(0, yaw * Math.PI / 180, 0); camera.updateMatrixWorld(); }
+  function update() {
+    placeCam();
+    if (!st.inst) return;
+    pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
+    const n = [0, 0, 0];
+    for (const it of items) {
+      if (st.cull) { sph.center.set(it.x, it.s, it.z); sph.radius = it.s; if (!frustum.intersectsSphere(sph)) continue; }
+      let l = 0;
+      if (st.lod) { const dx = it.x - cp.x, dy = it.s - cp.y, dz = it.z - cp.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz); l = d < DIST[1] ? 0 : d < DIST[2] ? 1 : 2; }
+      im[l].setMatrixAt(n[l]++, it.m);
+    }
+    im.forEach((m, l) => { m.count = n[l]; m.instanceMatrix.needsUpdate = true; });
+  }
+  stage.onFrame(() => update());
+  function read() { update(); renderer.render(scene, camera); return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }
+  function labels() {
+    [['inst', 'Instancing'], ['cull', 'Culling'], ['lod', 'LOD']].forEach(([k, t]) => { const b = $('#l1-d-' + k); b.textContent = t + ': ' + (st[k] ? 'on' : 'off'); b.classList.toggle('l1-on', st[k]); b.setAttribute('aria-pressed', String(st[k])); });
+  }
+  function setState(s) { Object.assign(st, s); rebuild(); labels(); stage.requestRender(); }
+  function onRead(r) { $('#l1-d-calls').textContent = fmt(r.calls); $('#l1-d-tris').textContent = fmt(r.triangles); window.__l1d = { calls: r.calls, tris: r.triangles, st: Object.assign({}, st) }; }
+  ['inst', 'cull', 'lod'].forEach(k => $('#l1-d-' + k).addEventListener('click', () => setState({ [k]: !st[k] })));
+  $('#l1-d-master').addEventListener('click', () => {
+    setState({ inst: false, cull: false, lod: false }); const a = read();
+    setState({ inst: true, cull: true, lod: true }); const b = read();
+    $('#l1-d-before').textContent = 'All off: ' + fmt(a.calls) + ' calls, ' + fmt(a.tris) + ' triangles. All on: ' + fmt(b.calls) + ' calls, ' + fmt(b.tris) + ' triangles. Both read from the renderer at this view.';
+  });
+  $('#l1-d-off').addEventListener('click', () => setState({ inst: false, cull: false, lod: false }));
+  $('#l1-d-yaw').addEventListener('input', e => { yaw = +e.target.value; $('#l1-d-yaw-val').textContent = yaw + '°'; stage.requestRender(); });
+  $('#l1-d-measure').addEventListener('click', () => {
+    const keep = Object.assign({}, st), tb = $('#l1-d-table tbody'); tb.innerHTML = '';
+    for (let i = 0; i < 8; i++) {
+      const s = { inst: !!(i & 1), cull: !!(i & 2), lod: !!(i & 4) }; Object.assign(st, s); rebuild(); const o = read();
+      const tr = document.createElement('tr'); tr.setAttribute('data-testid', 'l1-d-row-' + i);
+      tr.innerHTML = '<td>' + (s.inst ? 'on' : 'off') + '</td><td>' + (s.cull ? 'on' : 'off') + '</td><td>' + (s.lod ? 'on' : 'off') + '</td><td>' + fmt(o.calls) + '</td><td>' + fmt(o.tris) + '</td>'; tb.appendChild(tr);
+    }
+    setState(keep);
+  });
+  rebuild(); labels(); stage.start(); stage.requestRender();
+})();
+
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
