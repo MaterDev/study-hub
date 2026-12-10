@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Pixels: resolution, antialiasing and scale</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+:root{ --accent:var(--cobalt); --accent-soft:var(--cobalt-soft); }
+.l2-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 22px;}
+.l2-cell{background:var(--paper); border:2px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; font-size:.92rem; color:var(--ink-soft);}
+.l2-cell b{display:block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:6px;}
+@media(max-width:700px){.l2-strip{grid-template-columns:1fr;}}
+.l2-toy{background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); padding:14px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+.l2-toytag{display:inline-block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; background:var(--gold); color:#1d2238; border:2px solid var(--outline); border-radius:3px; padding:4px 8px; margin-bottom:8px;}
+.l2-toy h3{margin:2px 0 8px; font-size:1.05rem;}
+.l2-pair{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; align-items:start; margin:10px 0;}
+@media(max-width:860px){.l2-pair{grid-template-columns:minmax(0,1fr);}}
+.l2-row{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:10px 0; font-family:var(--font-ui); font-size:.85rem; color:var(--ink-soft);}
+.l2-row label{display:flex; flex-direction:column; gap:3px; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+.l2-row input[type=range]{accent-color:var(--cobalt); min-width:150px; max-width:100%;}
+.l2-seg{display:inline-flex; flex-wrap:wrap; gap:4px;}
+.l2-b,.l2-seg button{font-family:var(--font-ui); font-weight:700; font-size:.82rem; color:var(--ink); background:var(--paper); border:2px solid var(--outline); border-radius:5px; padding:6px 10px; cursor:pointer; min-height:34px;}
+.l2-b:hover,.l2-seg button:hover{filter:brightness(1.07);}
+.l2-seg button[aria-pressed="true"],.l2-b[aria-pressed="true"],.l2-b.l2-on{background:var(--cobalt); color:#fff; border-color:var(--outline);}
+.l2-b:disabled{opacity:.5; cursor:default;}
+.l2-stagehost{position:relative; width:390px; max-width:100%; height:300px; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#141826; touch-action:manipulation;}
+.l2-stagehost.l2-tall{height:420px;}
+.l2-cap{font-size:.88rem; color:var(--ink-mute); margin:8px 0 0;}
+.l2-read{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin:10px 0;}
+.l2-stat{background:var(--paper); border:2px solid var(--line-strong); border-radius:6px; padding:6px 8px; text-align:center; min-width:0;}
+.l2-stat small{display:block; font-family:var(--font-ui); font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);}
+.l2-stat span{font-family:var(--font-mono); font-size:1.1rem; color:var(--ink); overflow-wrap:anywhere;}
+.l2-tbl{width:100%; border-collapse:collapse; font-size:.85rem; margin:8px 0;}
+.l2-tbl th,.l2-tbl td{border:2px solid var(--line-strong); padding:5px 8px; text-align:left; color:var(--ink-soft); background:var(--surface);}
+.l2-tbl th{background:var(--paper); color:var(--ink); font-family:var(--font-ui); font-size:.72rem; text-transform:uppercase; letter-spacing:.04em;}
+.l2-tbl tr.l2-cur td{background:var(--cobalt-soft); color:var(--ink); font-weight:700;}
+.l2-tblwrap{overflow-x:auto;}
+.l2-mandir{background:var(--paper); border:3px solid var(--outline); border-left-width:10px; border-left-color:var(--vermil); border-radius:var(--r-md); padding:12px 14px; font-size:.92rem; color:var(--ink-soft); min-width:0;}
+.l2-mandir > b:first-child{display:block; font-family:var(--font-pixel); font-size:.52rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:8px;}
+.l2-mandir p{margin:6px 0;}
+.l2-fig{position:relative; margin:8px 0; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#000; line-height:0;}
+.l2-fig img{width:100%; height:auto; display:block;}
+.l2-pin{position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; border-radius:50%; background:var(--gold); color:#1d2238; border:2px solid #1d2238; font:700 12px/18px var(--font-ui); text-align:center;}
+.l2-figcap{font-size:.82rem; color:var(--ink-mute); line-height:1.4; margin:4px 0 8px;}
+.l2-keys{margin:4px 0 8px; padding-left:20px; font-size:.86rem; color:var(--ink-soft);}
+.l2-note{background:var(--warn-soft); border:2px solid var(--warn); border-radius:var(--r-md); padding:8px 12px; margin:12px 0; font-size:.9rem; color:var(--ink-soft);}
+.l2-note b{font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-right:6px;}
+.l2-code{position:relative; margin:8px 0; background:#14182b; color:#e6ebff; border:2px solid var(--outline); border-radius:6px; padding:10px 12px; font:12.5px/1.55 var(--font-mono); overflow-x:auto; white-space:pre; tab-size:2;}
+.l2-code .l2-ln{color:#7d89b8; user-select:none;}
+.l2-verdict{font-family:var(--font-ui); font-weight:800; padding:8px 12px; border-radius:6px; border:2px solid var(--line-strong); margin:8px 0;}
+.l2-verdict.l2-ok{background:var(--good-soft); color:var(--good); border-color:var(--good);}
+.l2-verdict.l2-bad{background:var(--bad-soft); color:var(--bad); border-color:var(--bad);}
+.l2-bar{margin:6px 0;}
+.l2-bar > div:first-child{display:flex; justify-content:space-between; gap:8px; font:600 .78rem var(--font-ui); color:var(--ink-soft);}
+.l2-track{position:relative; height:14px; background:var(--sunken); border:2px solid var(--line-strong); border-radius:4px; overflow:visible;}
+.l2-fill{height:100%; background:var(--good); transition:width .15s;}
+.l2-fill.l2-over{background:var(--bad);}
+.l2-tick{position:absolute; top:-5px; width:2px; height:20px; background:var(--ink);}
+.l2-tick i{position:absolute; top:-13px; left:-3px; font:700 9px var(--font-ui); color:var(--ink); white-space:nowrap; font-style:normal;}
+.l2-solid{margin:16px 0;} .l2-solid summary{cursor:pointer; font-weight:700; color:var(--ink);} .l2-solid p{font-size:.92rem;}
+.l2-lens{width:160px; height:160px; border:2px solid var(--outline); border-radius:4px; background:#000; image-rendering:pixelated; max-width:100%;}
+.l2-do{counter-reset:do;} .l2-do li{margin:8px 0;}
+.l2-chip{display:inline-block; font:700 .72rem var(--font-ui); border:2px solid var(--line-strong); border-radius:12px; padding:1px 8px; margin:0 4px 4px 0; color:var(--ink-soft); background:var(--surface);}
+.l2-chip.l2-y{border-color:var(--good); color:var(--good);} .l2-chip.l2-n{border-color:var(--bad); color:var(--bad);}
+@media(max-width:600px){.l2-stagehost{height:260px;} .l2-stagehost.l2-tall{height:380px;}}
+
+.l2-stagehost .lab3d-hud{white-space:pre-wrap; right:8px;}
+.l2-stagehost .lab3d-label{max-width:calc(100% - 16px);}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 data-testid="l2-title">2. Pixels: resolution, antialiasing and scale</h1>
+<p class="subtitle">Immersive 3D Efficiency Lab. After draw calls, the other big bill is how many pixels you ask the graphics chip to colour.</p>
+
+<div class="l2-strip" data-testid="l2-strip">
+  <div class="l2-cell" data-testid="l2-strip-shows"><b>The project shows</b>A phone asked for 329,160 pixels, a desktop for 1,440,000.</div>
+  <div class="l2-cell" data-testid="l2-strip-learn"><b>You learn</b>Pixels are the other big cost, and pixel ratio, edge caps and antialiasing control them.</div>
+  <div class="l2-cell" data-testid="l2-strip-next"><b>Next time you</b>Set the phone pixel budget first.</div>
+</div>
+
+<div class="toc" data-testid="l2-toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#sec1">Pixels are a bill too</a></li>
+    <li><a href="#sec2">Pixel ratio</a></li>
+    <li><a href="#sec3">Antialiasing</a></li>
+    <li><a href="#sec4">Render scale that follows the frame</a></li>
+    <li><a href="#sec5">The arithmetic card</a></li>
+    <li><a href="#sec6">Phone settings together</a></li>
+    <li><a href="#sec7">Do this next time</a></li>
+    <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+  </ol>
+</div>
+
+<h2 id="sec1"><span class="num">1</span> Pixels are a bill too</h2>
+<p>Every frame, the graphics chip works out a colour for each pixel of the <strong>drawing buffer</strong>, the grid it paints before the browser puts it on screen. Double the width and height and you ask for four times the pixels. Draw calls (lesson 1) are one cost, and pixels are the other. Which one binds depends on the scene.</p>
+<p>The <strong>pixel ratio</strong> is how many drawing-buffer pixels sit across one CSS pixel. A recent iPhone reports 3, so a full-resolution canvas has nine buffer pixels behind each CSS pixel. You choose the ratio, and you can choose less. These toys are toys: counts come from the toy's own renderer, and nothing here is a phone measurement.</p>
+<div class="l2-pair">
+  <div class="l2-mandir" data-testid="l2-mandir-numbers"><b>In the Mandir (kit)</b>
+    <p>The phone tier draws a 390 by 844 buffer: <strong>329,160 pixels</strong>. The desktop view draws 1600 by 900: <strong>1,440,000</strong>. The phone buffer is 22.9 percent of the desktop's.</p>
+  </div>
+  <div class="l2-mandir"><b>The line</b><p>Decide the pixel count first. Everything else is arithmetic on it.</p><p>Frames and their time budget: <a href="../../../index.html#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a> and <a href="../../../index.html#/gameloops" data-open="gameloops">Game Loops &amp; Fixed Timestep</a>.</p></div>
+</div>
+
+<h2 id="sec2"><span class="num">2</span> Pixel ratio</h2>
+<p>One scene at five ratios. The readout is exact: buffer width times height. The lens shows 20 by 20 real buffer pixels, enlarged. Click or drag on the stage to move it.</p>
+<div class="l2-toy" id="l2-a" data-testid="l2-a">
+  <span class="l2-toytag">Toy</span>
+  <div class="l2-row">
+    <div class="l2-seg" id="l2-a-ratio" data-testid="l2-a-ratio"><button data-v="0.5" aria-pressed="false" data-testid="l2-a-ratio-0.5">0.5</button><button data-v="1" aria-pressed="true" data-testid="l2-a-ratio-1">1</button><button data-v="1.5" aria-pressed="false" data-testid="l2-a-ratio-1.5">1.5</button><button data-v="2" aria-pressed="false" data-testid="l2-a-ratio-2">2</button><button data-v="3" aria-pressed="false" data-testid="l2-a-ratio-3">3</button></div>
+    <button class="l2-b" id="l2-a-spin" aria-pressed="false" data-testid="l2-a-spin">Spin</button>
+  </div>
+  <div class="l2-pair">
+    <div id="l2-a-wrap" data-testid="l2-a-wrap"></div>
+    <div>
+      <canvas class="l2-lens" id="l2-a-lens" width="160" height="160" data-testid="l2-a-lens" aria-label="Magnifier showing 20 by 20 drawing-buffer pixels"></canvas>
+      <p class="l2-figcap">Lens: 20 by 20 buffer pixels, each drawn 8 wide. The small box on the stage is the area it shows.</p>
+    </div>
+  </div>
+  <div class="l2-verdict" id="l2-a-sum" data-testid="l2-a-sum"></div>
+  <p class="l2-cap">Look at: the pixel count grows with the square of the ratio, and the lens edges soften as the ratio rises. The stage is about 390 CSS pixels wide, like a phone, and the toy sets the ratio itself, whatever your screen is.</p>
+</div>
+<div class="l2-pair">
+  <div data-testid="l2-mandir-density">
+    <div class="l2-row"><div class="l2-seg" id="l2-dens-fit" data-testid="l2-dens-fit"><button data-v="fit" aria-pressed="true" data-testid="l2-dens-fit-fit">Same width</button><button data-v="real" aria-pressed="false" data-testid="l2-dens-fit-real">1:1 pixels</button></div></div>
+    <div id="l2-dens" style="overflow-x:auto">
+      <div class="l2-fig" style="display:inline-block;width:100%"><img src="../../project-studies/media/kit-crop-density-dpr1-edge780.png" data-w="390" alt="Crop of the Mandir at ratio 1, buffer 390 wide" data-testid="l2-dens-1" style="image-rendering:pixelated"></div>
+      <p class="l2-figcap">Ratio 1, edge cap 780: the Mandir phone's real setting. 390 pixels across.</p>
+      <div class="l2-fig" style="display:inline-block;width:100%"><img src="../../project-studies/media/kit-crop-density-dpr1p35-edge1440.png" data-w="526" alt="Crop at ratio 1.35, buffer 526 wide" data-testid="l2-dens-135" style="image-rendering:pixelated"></div>
+      <p class="l2-figcap">Ratio 1.35, edge cap 1440: the desktop caps. 526 across.</p>
+      <div class="l2-fig" style="display:inline-block;width:100%"><img src="../../project-studies/media/kit-crop-density-dpr3-uncapped.jpg" data-w="1170" alt="Crop at ratio 3, buffer 1170 wide" data-testid="l2-dens-3" style="image-rendering:pixelated"></div>
+      <p class="l2-figcap">Ratio 3, no caps: the screen's own density. 1,170 across.</p>
+    </div>
+  </div>
+  <div class="l2-mandir" data-testid="l2-mandir-caps"><b>In the Mandir (kit and scene.js)</b>
+    <p>The same room strip at three densities: real renders at the phone's 390 by 844 view. The page chooses the first.</p>
+    <p><strong>Finding:</strong> the pixel-ratio cap and the edge cap cannot be told apart on this phone. <code class="inline">Math.max(1, dpr)</code> (line 1112) pins both to 1, so each alone gives the same 390 by 844 buffer. The code is in section 5.</p>
+  </div>
+</div>
+
+<h2 id="sec3"><span class="num">3</span> Antialiasing</h2>
+<p><strong>Antialiasing</strong> softens stair-stepped edges. The common kind, MSAA (multisample antialiasing), takes several samples per pixel along edges. It is a choice made when the renderer is created, so this toy builds a fresh stage each time you flip it. The browser decides what it actually gives you, so the toy asks the context.</p>
+<div class="l2-toy" id="l2-b" data-testid="l2-b">
+  <span class="l2-toytag">Toy</span>
+  <div class="l2-row">
+    <button class="l2-b" id="l2-b-aa" aria-pressed="false" data-testid="l2-b-aa">Antialias: off</button>
+    <div class="l2-seg" id="l2-b-ratio" data-testid="l2-b-ratio"><button data-v="1" aria-pressed="true" data-testid="l2-b-ratio-1">ratio 1</button><button data-v="2" aria-pressed="false" data-testid="l2-b-ratio-2">ratio 2</button></div>
+  </div>
+  <div class="l2-pair">
+    <div id="l2-b-wrap" data-testid="l2-b-wrap"></div>
+    <div>
+      <canvas class="l2-lens" id="l2-b-lens" width="160" height="160" data-testid="l2-b-lens" aria-label="Magnifier showing 20 by 20 drawing-buffer pixels"></canvas>
+      <p class="l2-figcap">Lens: 20 by 20 buffer pixels. Move it onto a thin spoke or the slanted square's edge.</p>
+    </div>
+  </div>
+  <div class="l2-verdict" id="l2-b-sum" data-testid="l2-b-sum"></div>
+  <p class="l2-cap">Look at: thin spokes break into dashes with antialiasing off; on, the edges blend. At ratio 2 the steps are already half the size. Antialiasing adds work that the pixel counts here do not show.</p>
+</div>
+<div class="l2-pair">
+  <div data-testid="l2-mandir-aa">
+    <div class="l2-row"><div class="l2-seg" id="l2-aa-set" data-testid="l2-aa-set"><button data-v="phone" aria-pressed="true" data-testid="l2-aa-set-phone">Phone, ratio 1</button><button data-v="desktop" aria-pressed="false" data-testid="l2-aa-set-desktop">Desktop</button></div><button class="l2-b" id="l2-aa-flip" aria-pressed="false" data-testid="l2-aa-flip">Antialias: off</button></div>
+    <div class="l2-fig"><img id="l2-aa-img" src="../../project-studies/media/kit-crop-aa-phone-off-x4.png" alt="The lingam enlarged 4 times, antialias off" data-testid="l2-aa-img" style="image-rendering:pixelated"></div>
+    <p class="l2-figcap">Kit crops, enlarged 4 times with nearest-neighbour. The lingam's outline.</p>
+  </div>
+  <div class="l2-mandir" data-testid="l2-mandir-aa-note"><b>In the Mandir (scene.js)</b>
+    <p>Antialiasing is on only for the desktop tier (<code class="inline">antialias: tier === 'desktop'</code>, line 27). Phone and tablet run with it off.</p>
+    <p>The kit rendered both. Flip the button and see whether the phone's edges are worth a multisampled buffer.</p>
+  </div>
+</div>
+
+<h2 id="sec4"><span class="num">4</span> Render scale that follows the frame</h2>
+<p><strong>Dynamic resolution</strong> lowers the pixel ratio when frames run long, and raises it again when there is room. This toy adds a per-pixel load you control, and the controller watches this device's frame time.</p>
+<div class="l2-note" data-testid="l2-c-warning"><b>This device</b>The frame times here are this computer's, right now. This is a toy of the idea, not a measurement of any phone.</div>
+<div class="l2-toy" id="l2-c" data-testid="l2-c">
+  <span class="l2-toytag">Toy</span>
+  <div class="l2-row">
+    <button class="l2-b l2-on" id="l2-c-auto" aria-pressed="true" data-testid="l2-c-auto">Auto scale: on</button>
+    <div class="l2-seg" id="l2-c-manual" data-testid="l2-c-manual"><button data-v="0.5" aria-pressed="false" data-testid="l2-c-ratio-0.5">0.5</button><button data-v="1" aria-pressed="false" data-testid="l2-c-ratio-1">1</button><button data-v="1.5" aria-pressed="false" data-testid="l2-c-ratio-1.5">1.5</button><button data-v="2" aria-pressed="true" data-testid="l2-c-ratio-2">2</button></div>
+    <label>extra work per pixel: <b id="l2-c-load-val">0</b><input type="range" id="l2-c-load" min="0" max="100" value="0" data-testid="l2-c-load"></label>
+    <label>target frame time (ms): <b id="l2-c-target-val">20</b><input type="range" id="l2-c-target" min="12" max="40" value="20" data-testid="l2-c-target"></label>
+    <button class="l2-b" id="l2-c-run" aria-pressed="true" data-testid="l2-c-run">Pause</button>
+  </div>
+  <div class="l2-pair">
+    <div id="l2-c-wrap" data-testid="l2-c-wrap"></div>
+    <div>
+      <div class="l2-read" data-testid="l2-c-read">
+        <div class="l2-stat"><small>pixel ratio</small><span id="l2-c-ratio">-</span></div>
+        <div class="l2-stat"><small>pixels</small><span id="l2-c-px">-</span></div>
+        <div class="l2-stat"><small>frame ms (this device)</small><span id="l2-c-ms">-</span></div>
+        <div class="l2-stat"><small>steps down / up</small><span id="l2-c-steps">0 / 0</span></div>
+      </div>
+      <p class="l2-figcap" id="l2-c-state" data-testid="l2-c-state"></p>
+    </div>
+  </div>
+  <p class="l2-cap">Look at: slide the load up until the frame time passes the target; the ratio steps down in quarters, with a pause between steps. Take the load away and it creeps back up, one careful try at a time. It works here because this load is per pixel. A scene limited by draw calls would not improve.</p>
+</div>
+
+<h2 id="sec5"><span class="num">5</span> The arithmetic card</h2>
+<p>Pixels equal width times height times ratio squared. The Mandir's <code class="inline">resize()</code> function applies a ratio cap and an edge cap per tier. The card below runs that same formula, so try other screens.</p>
+<div class="l2-toy" id="l2-d" data-testid="l2-d">
+  <span class="l2-toytag">Card</span>
+  <div class="l2-row">
+    <label>CSS width<input type="number" id="l2-d-w" value="390" min="100" max="4000" data-testid="l2-d-w" style="width:80px"></label>
+    <label>CSS height<input type="number" id="l2-d-h" value="844" min="100" max="4000" data-testid="l2-d-h" style="width:80px"></label>
+    <label>screen pixel ratio<input type="number" id="l2-d-r" value="3" min="1" max="4" step="0.25" data-testid="l2-d-r" style="width:70px"></label>
+    <div class="l2-seg" id="l2-d-tier" data-testid="l2-d-tier"><button data-v="phone" aria-pressed="true" data-testid="l2-d-tier-phone">phone tier</button><button data-v="tablet" aria-pressed="false" data-testid="l2-d-tier-tablet">tablet tier</button><button data-v="desktop" aria-pressed="false" data-testid="l2-d-tier-desktop">desktop tier</button></div>
+    <button class="l2-b" id="l2-d-iphone" data-testid="l2-d-iphone">iPhone 14</button>
+    <button class="l2-b" id="l2-d-desk" data-testid="l2-d-desk">1600 x 900 at ratio 2</button>
+  </div>
+  <div class="l2-tblwrap"><table class="l2-tbl" data-testid="l2-d-table"><thead><tr><th>Case</th><th>Ratio</th><th>Buffer</th><th>Pixels</th></tr></thead><tbody>
+    <tr><td>Native, no cap</td><td id="l2-d-r1">-</td><td id="l2-d-b1">-</td><td id="l2-d-p1">-</td></tr>
+    <tr class="l2-cur"><td>What the Mandir draws</td><td id="l2-d-r2">-</td><td id="l2-d-b2">-</td><td id="l2-d-p2">-</td></tr></tbody></table></div>
+  <div class="l2-verdict l2-ok" id="l2-d-x" data-testid="l2-d-x"></div>
+  <p class="l2-cap">The iPhone 14 button uses the figures Apple publishes: 2532 by 1170 pixels. Dividing by the screen ratio of 3 gives 844 by 390 CSS pixels. A real Safari tab is a little shorter because of its bars; the kit used 390 by 844. Computed from the formula, not measured.</p>
+</div>
+<div class="l2-pair">
+  <div data-testid="l2-code">
+    <pre class="l2-code" data-testid="l2-code-resize"><span class="l2-ln">1106</span> function resize() {
+<span class="l2-ln">1107</span>   const w = window.innerWidth, h = window.innerHeight;
+<span class="l2-ln">1108</span>   const maxDpr = tier === 'phone' ? 1 : tier === 'tablet' ? 1.1 : 1.35;
+<span class="l2-ln">1109</span>   const maxEdge = tier === 'phone' ? 780 : tier === 'tablet' ? 1080 : 1440;
+<span class="l2-ln">1110</span>   let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+<span class="l2-ln">1111</span>   if (Math.max(w, h) * dpr &gt; maxEdge) dpr = maxEdge / Math.max(w, h);
+<span class="l2-ln">1112</span>   renderer.setPixelRatio(Math.max(1, dpr));
+<span class="l2-ln">1113</span>   renderer.setSize(w, h, false);</pre>
+    <ol class="l2-keys"><li>Lines 1108 and 1109: two caps, one ratio and one long-edge.</li><li>Line 1110: the screen's own ratio, limited by the first cap.</li><li>Line 1111: the long-edge cap can lower it further.</li><li>Line 1112: but never below 1. On a 390 by 844 phone both caps give 1, so you cannot tell them apart.</li></ol>
+  </div>
+  <div class="l2-mandir" data-testid="l2-mandir-targets"><b>In the Mandir (scene.js and kit)</b>
+    <p>The journey effects draw into smaller render targets (<code class="inline">drawingSize()</code>, lines 1698 to 1711): long edge capped at <strong>560</strong> on phone, <strong>800</strong> on tablet, <strong>1280</strong> on desktop.</p>
+    <p>Kit: phone target 259 by 560 = 145,040 pixels; desktop 1280 by 720 = 921,600. The phone's is 16 percent of the desktop's.</p>
+  </div>
+</div>
+<div class="l2-note" data-testid="l2-r184"><b>r184 vs r152.2</b>The toys run r184, the Mandir r152.2. <code class="inline">setPixelRatio</code> and the <code class="inline">antialias</code> option work the same in both for what is shown here; I found no migration-guide entry for them. The Mandir's own numbers always come from its r152.2 code.</div>
+
+<h2 id="sec6"><span class="num">6</span> Phone settings together</h2>
+<p>One switch applies the Mandir's phone choices to the toys above: ratio 1, antialias off, auto scale on. The other switch puts them back to a desk-like state.</p>
+<div class="l2-toy" data-testid="l2-master">
+  <span class="l2-toytag">Master</span>
+  <div class="l2-row"><button class="l2-b" id="l2-m-phone" data-testid="l2-master-phone">Apply phone settings</button><button class="l2-b" id="l2-m-desk" data-testid="l2-master-desk">Desk-like (ratio 3, antialias on)</button></div>
+  <div class="l2-read" data-testid="l2-master-read"><div class="l2-stat"><small>toy 1 ratio</small><span id="l2-m-r">-</span></div><div class="l2-stat"><small>toy 1 pixels</small><span id="l2-m-px">-</span></div><div class="l2-stat"><small>toy 2 antialias</small><span id="l2-m-aa">-</span></div><div class="l2-stat"><small>toy 3 auto scale</small><span id="l2-m-auto">-</span></div></div>
+  <p class="l2-figcap" id="l2-m-note"></p>
+</div>
+
+<h2 id="sec7"><span class="num">7</span> Do this next time</h2>
+<ol class="l2-do" data-testid="l2-do">
+  <li>Set the phone pixel budget first. At 390 by 844 and ratio 1 it is 329,160; ask what each step up costs.</li>
+  <li>Cap the ratio and the long edge in one <code class="inline">resize()</code>, and know which cap bites on the phone.</li>
+  <li>Start with antialiasing off on phones. Judge it on the device before paying for it.</li>
+  <li>Add auto scale as a safety net, not the plan. It only helps when pixels are the bottleneck.</li>
+  <li>Keep render targets for effects small, as the Mandir's 560, 800 and 1280 caps do.</li>
+</ol>
+
+<h2 id="sec-src"><span class="num">8</span> Takeaways &amp; sources</h2>
+<ul>
+  <li>Pixels grow with the square of the ratio; ratio 3 is nine times the pixels of ratio 1.</li>
+  <li>The Mandir caps the ratio and edge, turns antialiasing off on phones, and keeps effect targets small.</li>
+  <li>Auto scale needs a bottleneck that scales with pixels.</li>
+</ul>
+<details class="l2-solid" data-testid="l2-solid"><summary>How solid is this?</summary>
+<p>The Mandir's pixel counts and crops come from the capture kit, rendered by a software renderer, so they are counts and not phone timings. The arithmetic card is computed from the code's formula. The iPhone 14 resolution is Apple's published figure; the 390 by 844 CSS size is that divided by the screen ratio, and real Safari viewports are shorter. The dynamic-resolution toy measures this computer only. How many samples the browser gives for antialiasing is its own choice and is not measured here.</p></details>
+<p class="src"><b>Outside.</b> <a href="https://support.apple.com/en-us/111850" target="_blank" rel="noopener">Apple: iPhone 14 tech specs (display)</a> &middot; <a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">three.js: WebGLRenderer (antialias, setPixelRatio)</a> &middot; <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices" target="_blank" rel="noopener">MDN: WebGL best practices (devicePixelRatio, smaller back buffer)</a> &middot; <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js migration guide</a>.</p>
+<p class="src"><b>Inside the project.</b> Capture kit: sections/project-studies/media. Code: digital-mandir shiva-shakti-assets/scene.js lines 25 to 31, 1106 to 1113, 1698 to 1711. Previous: <a href="../../../index.html#/lab3d-1" data-open="lab3d-1">1. Draw less</a>.</p>
+
+<footer>Immersive 3D Efficiency Lab &middot; toys are not measurements</footer>
+
+</div>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function setSeg(root, v) { $$('button[data-v]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); }
+function seg(root, onChange) {
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]'); if (!b || !root.contains(b)) return;
+    setSeg(root, b.dataset.v); onChange(b.dataset.v);
+  });
+}
+function mountStage(wrap, opts) {
+  const host = document.createElement('div');
+  host.className = 'l2-stagehost' + (opts.tall ? ' l2-tall' : '');
+  wrap.appendChild(host);
+  const stage = createStage(host, opts);
+  return { stage, host, remove() { try { if (stage.available) { stage.renderer.forceContextLoss(); stage.dispose(); } } catch (e) {} host.remove(); } };
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-open]'); if (!a) return;
+  if (window.parent !== window) { e.preventDefault(); parent.postMessage({ hub: 'open', id: a.dataset.open }, '*'); }
+});
+function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+window.__labErrors = []; window.addEventListener('error', e => window.__labErrors.push(String(e.message)));
+
+function thinScene(stage) {
+  const { scene, camera } = stage; camera.position.set(0, 0, 5); camera.lookAt(0, 0, 0);
+  const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const g = new THREE.Group(); scene.add(g);
+  const sp = new THREE.PlaneGeometry(3.2, 0.02);
+  for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(sp, white); m.rotation.z = i * Math.PI / 12; g.add(m); }
+  const sq = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ color: 0x6fa8e8 })); sq.rotation.z = 0.5; sq.position.set(1.2, 0.3, -0.1); g.add(sq);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 0.875, 72), white); ring.position.set(-1.25, -0.25, 0); g.add(ring);
+  return g;
+}
+function makeLens(canvas, getM, startX, startY) {
+  const ctx = canvas.getContext('2d'); let fx = startX, fy = startY, marker = null, bound = null;
+  function attach() {
+    const M = getM(); if (!M || !M.stage.available) return;
+    marker = document.createElement('div'); marker.style.cssText = 'position:absolute;z-index:3;border:1px solid #ffd23f;box-shadow:0 0 0 1px #000;pointer-events:none;min-width:3px;min-height:3px';
+    M.host.appendChild(marker);
+    const mv = e => { const r = M.host.getBoundingClientRect(); fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); draw(true); };
+    M.host.addEventListener('pointerdown', mv); M.host.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) mv(e); });
+    draw(true);
+  }
+  function draw(renderFirst) {
+    const M = getM(); if (!M || !M.stage.available) return; const st = M.stage;
+    if (renderFirst) st.renderer.render(st.scene, st.camera);
+    const sz = st.renderer.getDrawingBufferSize(new THREE.Vector2()), bw = sz.x, bh = sz.y;
+    const sx = Math.max(0, Math.min(bw - 20, Math.round(fx * bw) - 10)), sy = Math.max(0, Math.min(bh - 20, Math.round(fy * bh) - 10));
+    ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 160, 160);
+    ctx.drawImage(st.canvas, sx, sy, 20, 20, 0, 0, 160, 160);
+    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 1; i < 20; i++) { ctx.moveTo(i * 8 + .5, 0); ctx.lineTo(i * 8 + .5, 160); ctx.moveTo(0, i * 8 + .5); ctx.lineTo(160, i * 8 + .5); } ctx.stroke();
+    if (marker) { marker.style.left = (sx / bw * 100) + '%'; marker.style.top = (sy / bh * 100) + '%'; marker.style.width = (20 / bw * 100) + '%'; marker.style.height = (20 / bh * 100) + '%'; }
+  }
+  return { attach, draw };
+}
+
+/* ===== Toy A: pixel ratio ===== */
+let A = null;
+(function () {
+  const M = mountStage($('#l2-a-wrap'), { testid: 'l2-a-stage', label: 'Toy: pixel ratio', maxPixelRatio: 3, animate: false, antialias: false });
+  A = M; const stage = M.stage; if (!stage.available) return;
+  const g = thinScene(stage); let ratio = 1, spin = false;
+  const lens = makeLens($('#l2-a-lens'), () => M, 0.62, 0.4);
+  stage.onFrame(dt => { if (spin) { g.rotation.z += dt * 0.4; queueMicrotask(() => lens.draw(false)); } });
+  function sum() {
+    const s = stage.stats(), w = M.host.clientWidth, h = M.host.clientHeight;
+    $('#l2-a-sum').textContent = w + ' x ' + h + ' CSS px, ratio ' + ratio + ' (squared: ' + (ratio * ratio) + ') gives ' + s.width + ' x ' + s.height + ' = ' + fmt(s.pixels) + ' pixels';
+    window.__l2a = { ratio, pixels: s.pixels, w: s.width, h: s.height }; $('#l2-m-r').textContent = ratio; $('#l2-m-px').textContent = fmt(s.pixels);
+  }
+  function setRatio(r) { ratio = +r; stage.setPixelRatio(ratio); setSeg($('#l2-a-ratio'), r); stage.requestRender(); sum(); lens.draw(true); }
+  seg($('#l2-a-ratio'), v => setRatio(v));
+  $('#l2-a-spin').addEventListener('click', e => { spin = !spin; e.target.classList.toggle('l2-on', spin); e.target.setAttribute('aria-pressed', String(spin)); e.target.textContent = spin ? 'Stop' : 'Spin'; stage.setAnimating(spin); stage.requestRender(); });
+  window.__setA = setRatio;
+  stage.setPixelRatio(1); stage.start(); lens.attach(); sum();
+  new ResizeObserver(() => { sum(); lens.draw(true); }).observe(M.host);
+})();
+
+/* ===== Toy B: antialiasing ===== */
+let Bm = null;
+(function () {
+  const wrap = $('#l2-b-wrap'); let M = null, aa = false, r = 1;
+  const lens = makeLens($('#l2-b-lens'), () => M, 0.62, 0.34);
+  function make() {
+    if (M) M.remove();
+    M = mountStage(wrap, { testid: 'l2-b-stage', label: 'Toy: antialiasing ' + (aa ? 'on' : 'off'), antialias: aa, maxPixelRatio: 3, animate: false });
+    if (!M.stage.available) return;
+    thinScene(M.stage); M.stage.setPixelRatio(r); M.stage.start(); M.stage.requestRender(); lens.attach();
+    let got = '?'; try { got = String(M.stage.renderer.getContext().getContextAttributes().antialias); } catch (e) {}
+    const s = M.stage.stats();
+    $('#l2-b-sum').textContent = 'Asked for antialias: ' + aa + '. The browser gave: ' + got + '. Ratio ' + r + ', ' + fmt(s.pixels) + ' pixels (the same count either way).';
+    window.__l2b = { asked: aa, got, ratio: r, pixels: s.pixels }; $('#l2-m-aa').textContent = aa ? 'on' : 'off';
+    const b = $('#l2-b-aa'); b.textContent = 'Antialias: ' + (aa ? 'on' : 'off'); b.classList.toggle('l2-on', aa); b.setAttribute('aria-pressed', String(aa)); setSeg($('#l2-b-ratio'), r);
+  }
+  $('#l2-b-aa').addEventListener('click', () => { aa = !aa; make(); });
+  seg($('#l2-b-ratio'), v => { r = +v; make(); });
+  Bm = { set(a, rr) { aa = a; r = rr; make(); } };
+  make();
+})();
+
+/* ===== Toy C: render scale that follows the frame ===== */
+let Cm = null;
+(function () {
+  const M = mountStage($('#l2-c-wrap'), { testid: 'l2-c-stage', label: 'Toy: dynamic resolution (this device)', maxPixelRatio: 2, animate: true, antialias: false });
+  const stage = M.stage; if (!stage.available) return;
+  const { scene, camera } = stage;
+  scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x202838, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(3, 5, 4); scene.add(dl);
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.9, 0.3, 120, 16), new THREE.MeshStandardMaterial({ color: 0x6fa8e8, roughness: 0.5 })); scene.add(knot);
+  camera.position.set(0, 0, 4.2);
+  const heavy = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { uLoops: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'uniform int uLoops; varying vec2 vUv; void main(){ float a = 0.0; for (int i = 0; i < uLoops; i++) { a += sin(float(i) * 0.37 + vUv.x * 40.0) * cos(vUv.y * 30.0 + float(i)); } gl_FragColor = vec4(0.2, 0.4, 0.9, 0.04 + 0.0001 * fract(a)); }'
+  }));
+  heavy.frustumCulled = false; heavy.renderOrder = 10; scene.add(heavy);
+  let auto = true, ratio = 2, running = true, down = 0, up = 0, ema = 0, lastChange = 0, lastUp = -99, stableSince = 0, holdUp = 3, now = 0, loops = 0, samples = 0;
+  function setRatio(r) { ratio = r; stage.setPixelRatio(r); setSeg($('#l2-c-manual'), r); }
+  function state(txt) { $('#l2-c-state').textContent = txt; }
+  function readout() {
+    const s = stage.stats(); $('#l2-c-ratio').textContent = ratio; $('#l2-c-px').textContent = fmt(s.pixels); $('#l2-c-ms').textContent = ema ? (ema * 1000).toFixed(1) : '-'; $('#l2-c-steps').textContent = down + ' / ' + up;
+    window.__l2c = { ratio, pixels: s.pixels, ms: ema * 1000, down, up, loops, target };
+  }
+  let target = 20, prevDt = 0.016;
+  stage.onFrame((dt, t) => {
+    knot.rotation.y = t * 0.5; knot.rotation.x = t * 0.3; now = t; heavy.material.uniforms.uLoops.value = loops;
+    if (!(dt > 0)) return;
+    const spike = dt >= 0.099 && prevDt < 0.05; prevDt = dt; if (spike) return;
+    ema = ema ? ema * 0.9 + dt * 0.1 : dt; samples++;
+    if (samples < 15) return;
+    if (!auto) { state('Auto is off. The ratio stays where you set it.'); return; }
+    if (t - lastChange < 1.5) return;
+    if (ema * 1000 > target * 1.15 && ratio > 0.5) { setRatio(Math.max(0.5, ratio - 0.25)); down++; if (t - lastUp < 4) holdUp = Math.min(holdUp * 1.6, 30); lastChange = t; stableSince = t; samples = 8; state('Frames are over the target: stepped down.'); }
+    else if (ema * 1000 <= target && t - stableSince > holdUp && ratio < 2) { setRatio(Math.min(2, ratio + 0.25)); up++; lastChange = t; lastUp = t; stableSince = t; samples = 8; state('Frames are under the target for a while: tried one step up.'); }
+    else if (ema * 1000 <= target * 1.15) { state('Frames are holding at the target. Waiting before the next try.'); }
+  });
+  stage.onFrame(() => { if (Math.random() < 0.1) readout(); });
+  const refresh = setInterval(readout, 400);
+  $('#l2-c-load').addEventListener('input', e => { const v = +e.target.value; loops = Math.round(v * v * 3); $('#l2-c-load-val').textContent = fmt(loops); stableSince = now; holdUp = 3; stage.requestRender(); });
+  $('#l2-c-target').addEventListener('input', e => { target = +e.target.value; $('#l2-c-target-val').textContent = target; });
+  $('#l2-c-auto').addEventListener('click', e => { auto = !auto; e.target.textContent = 'Auto scale: ' + (auto ? 'on' : 'off'); e.target.classList.toggle('l2-on', auto); e.target.setAttribute('aria-pressed', String(auto)); $('#l2-m-auto').textContent = auto ? 'on' : 'off'; if (!auto) state('Auto is off. The ratio stays where you set it.'); });
+  seg($('#l2-c-manual'), v => { setRatio(+v); if (auto) state('You set the ratio. Auto will adjust from here.'); stage.requestRender(); });
+  $('#l2-c-run').addEventListener('click', e => { running = !running; stage.setAnimating(running); e.target.textContent = running ? 'Pause' : 'Run'; e.target.setAttribute('aria-pressed', String(running)); e.target.classList.toggle('l2-on', running); ema = 0; samples = 0; });
+  Cm = { setAuto(a) { if (auto !== a) $('#l2-c-auto').click(); }, setRatio(r) { setRatio(r); stage.requestRender(); }, get ratio() { return ratio; } };
+  if (!stage.isAnimating()) { running = false; $('#l2-c-run').textContent = 'Run'; $('#l2-c-run').setAttribute('aria-pressed', 'false'); $('#l2-c-run').classList.remove('l2-on'); state('Animation is off (reduced motion). Press Run to try it.'); }
+  setRatio(2); $('#l2-m-auto').textContent = 'on'; readout(); stage.start();
+})();
+
+/* ===== Arithmetic card ===== */
+(function () {
+  const TIER = { phone: { dpr: 1, edge: 780 }, tablet: { dpr: 1.1, edge: 1080 }, desktop: { dpr: 1.35, edge: 1440 } };
+  let tier = 'phone';
+  function mandirRatio(w, h, dev) { const t = TIER[tier]; let d = Math.min(dev || 1, t.dpr); if (Math.max(w, h) * d > t.edge) d = t.edge / Math.max(w, h); return Math.max(1, d); }
+  function calc() {
+    const w = +$('#l2-d-w').value, h = +$('#l2-d-h').value, dev = +$('#l2-d-r').value;
+    const r2 = mandirRatio(w, h, dev), bw1 = Math.floor(w * dev), bh1 = Math.floor(h * dev), bw2 = Math.floor(w * r2), bh2 = Math.floor(h * r2);
+    const p1 = bw1 * bh1, p2 = bw2 * bh2;
+    $('#l2-d-r1').textContent = dev; $('#l2-d-b1').textContent = bw1 + ' x ' + bh1; $('#l2-d-p1').textContent = fmt(p1);
+    $('#l2-d-r2').textContent = +r2.toFixed(3); $('#l2-d-b2').textContent = bw2 + ' x ' + bh2; $('#l2-d-p2').textContent = fmt(p2);
+    $('#l2-d-x').textContent = (p2 ? (p1 / p2).toFixed(1) : '-') + ' times fewer pixels than native (' + fmt(p1) + ' against ' + fmt(p2) + ').';
+    window.__l2d = { p1, p2, r2, bw1, bh1, bw2, bh2 };
+  }
+  ['w', 'h', 'r'].forEach(k => $('#l2-d-' + k).addEventListener('input', calc));
+  seg($('#l2-d-tier'), v => { tier = v; calc(); });
+  $('#l2-d-iphone').addEventListener('click', () => { $('#l2-d-w').value = 390; $('#l2-d-h').value = 844; $('#l2-d-r').value = 3; tier = 'phone'; setSeg($('#l2-d-tier'), 'phone'); calc(); });
+  $('#l2-d-desk').addEventListener('click', () => { $('#l2-d-w').value = 1600; $('#l2-d-h').value = 900; $('#l2-d-r').value = 2; tier = 'desktop'; setSeg($('#l2-d-tier'), 'desktop'); calc(); });
+  calc();
+})();
+
+/* ===== Kit pictures ===== */
+(function () {
+  seg($('#l2-dens-fit'), v => { $$('#l2-dens img').forEach(im => { const f = im.closest('.l2-fig'); if (v === 'real') { im.style.width = im.dataset.w + 'px'; im.style.maxWidth = 'none'; f.style.width = 'auto'; } else { im.style.width = ''; im.style.maxWidth = ''; f.style.width = '100%'; } }); });
+  let set = 'phone', on = false;
+  function show() { $('#l2-aa-img').src = '../../project-studies/media/kit-crop-aa-' + set + '-' + (on ? 'on' : 'off') + '-x4.png'; $('#l2-aa-flip').textContent = 'Antialias: ' + (on ? 'on' : 'off'); $('#l2-aa-flip').classList.toggle('l2-on', on); $('#l2-aa-flip').setAttribute('aria-pressed', String(on)); }
+  seg($('#l2-aa-set'), v => { set = v; show(); });
+  $('#l2-aa-flip').addEventListener('click', () => { on = !on; show(); });
+})();
+
+/* ===== Master ===== */
+(function () {
+  const note = $('#l2-m-note');
+  $('#l2-m-phone').addEventListener('click', () => {
+    if (window.__setA) window.__setA(1); if (Bm) Bm.set(false, 1); if (Cm) { Cm.setAuto(true); Cm.setRatio(1); }
+    const s = window.__l2a || {}; note.textContent = 'Phone settings applied: toy 1 now draws ' + fmt(s.pixels || 0) + ' pixels, toy 2 has antialias off at ratio 1, toy 3 has auto scale on from ratio 1.';
+  });
+  $('#l2-m-desk').addEventListener('click', () => {
+    if (window.__setA) window.__setA(3); if (Bm) Bm.set(true, 2); if (Cm) { Cm.setAuto(false); Cm.setRatio(2); }
+    const s = window.__l2a || {}; note.textContent = 'Desk-like state: toy 1 draws ' + fmt(s.pixels || 0) + ' pixels, nine times the phone setting for the same CSS size; toy 2 has antialias on at ratio 2; toy 3 has auto scale off at ratio 2.';
+  });
+})();
+
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

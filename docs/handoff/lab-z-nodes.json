@@ -1,0 +1,116 @@
+[
+  {
+    "type": "lesson",
+    "id": "lab3d-4",
+    "title": "4. Make assets fit a phone",
+    "pip": "#3d6fb4",
+    "blurb": "The weight of a 3D page lives in its files: texture memory arithmetic, resizing, geometry precision, instancing and staged loading, with the Mandir's real file numbers.",
+    "file": "sections/web-realtime/lessons/lab3d-4-assets.html",
+    "anchors": [
+      {
+        "id": "lab3d4-sec1",
+        "title": "Where the weight is",
+        "anchor": "sec1"
+      },
+      {
+        "id": "lab3d4-sec2",
+        "title": "Texture memory: width times height times four",
+        "anchor": "sec2"
+      },
+      {
+        "id": "lab3d4-sec3",
+        "title": "Textures: when more pixels stop showing",
+        "anchor": "sec3"
+      },
+      {
+        "id": "lab3d4-sec4",
+        "title": "Geometry: fewer bits per coordinate",
+        "anchor": "sec4"
+      },
+      {
+        "id": "lab3d4-sec5",
+        "title": "Repeats: share one model",
+        "anchor": "sec5"
+      },
+      {
+        "id": "lab3d4-sec6",
+        "title": "Loading: the room first, the rest later",
+        "anchor": "sec6"
+      },
+      {
+        "id": "lab3d4-sec7",
+        "title": "All savings together, and the tools",
+        "anchor": "sec7"
+      },
+      {
+        "id": "lab3d4-sec8",
+        "title": "Do this next time",
+        "anchor": "sec8"
+      },
+      {
+        "id": "lab3d4-src",
+        "title": "Takeaways & sources",
+        "anchor": "sec-src"
+      }
+    ],
+    "dates": {
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "verified": "2026-12-10"
+    },
+    "history": [
+      {
+        "date": "2026-12-10",
+        "note": "New lesson: texture memory calculator, texture resize lens, geometry quantization toy, instancing counts, staged-loading simulation and a master 'prepare for the phone' table, tied to the Mandir's real model, texture and audio numbers."
+      }
+    ],
+    "rebuild": {
+      "brief": "Teach that a 3D page's weight is in its files, with six small toys (texture memory, texture resize, geometry precision, instancing for repeats, loading strategy, combined savings) beside the Mandir's real kit numbers and scene.js lines. Toys are labelled as toys; estimates and assumptions are named; no device timings.",
+      "basis": [
+        {
+          "title": "Digital Mandir capture kit, kit-metrics.json (assetWeightTable, network, audioRequestedWithoutAnyTap)"
+        },
+        {
+          "title": "scene.js lines 2, 67, 917-918, 965-967 and 1106-1117 of the Digital Mandir project"
+        },
+        {
+          "title": "Khronos KHR_draco_mesh_compression",
+          "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md"
+        },
+        {
+          "title": "Khronos EXT_meshopt_compression",
+          "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md"
+        },
+        {
+          "title": "Khronos KHR_texture_basisu",
+          "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md"
+        },
+        {
+          "title": "KTX 2.0 specification",
+          "url": "https://github.khronos.org/KTX-Specification/ktxspec.v2.html"
+        },
+        {
+          "title": "Basis Universal README",
+          "url": "https://github.com/BinomialLLC/basis_universal/blob/master/README.md"
+        },
+        {
+          "title": "glTF-Transform CLI",
+          "url": "https://gltf-transform.dev/cli"
+        },
+        {
+          "title": "three.js GLTFLoader docs",
+          "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+        },
+        {
+          "title": "three.js Migration Guide",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide"
+        },
+        {
+          "title": "Cloudflare Pages limits",
+          "url": "https://developers.cloudflare.com/pages/platform/limits/"
+        }
+      ]
+    },
+    "standard": "v1"
+  }
+]

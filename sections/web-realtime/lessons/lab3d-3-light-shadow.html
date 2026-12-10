@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Light and shadow on a budget</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .l3-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 22px;}
+  @media(max-width:700px){.l3-strip{grid-template-columns:minmax(0,1fr);}}
+  .l3-cell{border:2px solid var(--outline); border-radius:var(--r-lg); background:var(--surface); padding:10px 12px; font-family:var(--font-ui); font-size:.92rem; color:var(--ink); box-shadow:var(--shadow-sm);}
+  .l3-cell b{display:block; font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .l3-cell:nth-child(1){border-top:6px solid var(--vermil);} .l3-cell:nth-child(2){border-top:6px solid var(--cobalt);} .l3-cell:nth-child(3){border-top:6px solid var(--good);}
+  .l3-def{margin:10px 0; padding:8px 12px; border-left:5px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); border-radius:0 8px 8px 0; font-family:var(--font-ui); font-size:.92rem; max-width:none;}
+  .l3-toy{border:2px solid var(--outline); border-radius:var(--r-lg); background:var(--surface); padding:12px; margin:14px 0; box-shadow:var(--shadow-sm); min-width:0;}
+  .l3-toy h3{margin:0 0 8px; font-size:1.05rem;}
+  .l3-tag{display:inline-block; font:800 .66rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; border:2px solid var(--plum); color:var(--plum-deep); border-radius:6px; padding:1px 6px; margin-right:6px; vertical-align:2px;}
+  .l3-stage{position:relative; width:100%; height:clamp(230px,40vw,330px); border:2px solid var(--outline); border-radius:var(--r-lg); overflow:hidden; background:#141826; touch-action:pan-y;}
+  .l3-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 4px;}
+  .l3-row > span{font:800 .72rem var(--font-ui); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-mute);}
+  .l3-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 11px; background:var(--paper); color:var(--ink); font:700 .84rem var(--font-ui); cursor:pointer; min-height:38px;}
+  .l3-btn:hover{border-color:var(--cobalt);}
+  .l3-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .l3-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .l3-btn:focus-visible,.l3-range:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .l3-range{accent-color:var(--cobalt); width:min(260px,100%);}
+  .l3-cap{font:600 .84rem var(--font-ui); color:var(--ink-mute); margin:6px 0; max-width:none;}
+  .l3-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:4px 0; max-width:none;}
+  .l3-tbl{width:100%; border-collapse:collapse; font:600 .82rem var(--font-ui); color:var(--ink); margin:8px 0;}
+  .l3-tbl th,.l3-tbl td{border-bottom:1px solid var(--line); padding:5px 6px; text-align:left; vertical-align:top;}
+  .l3-tbl th{font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-mute);}
+  .l3-tbl tr.l3-on td{background:var(--cobalt-soft);}
+  .l3-tblwrap{overflow-x:auto;}
+  .l3-bars{display:grid; gap:5px; margin:8px 0; font:700 .78rem var(--font-ui); color:var(--ink);}
+  .l3-bar{display:grid; grid-template-columns:11rem minmax(0,1fr); gap:8px; align-items:center;}
+  @media(max-width:560px){.l3-bar{grid-template-columns:minmax(0,1fr);}}
+  .l3-track{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden;}
+  .l3-track i{display:block; height:100%; background:var(--cobalt); width:0; transition:width .2s;}
+  .l3-track i.l3-hot{background:var(--vermil);}
+  .l3-mandir{border:2px solid var(--outline); border-left:8px solid var(--plum); border-radius:0 var(--r-lg) var(--r-lg) 0; background:var(--paper); padding:10px 12px; margin:10px 0 18px; color:var(--ink); font-family:var(--font-ui); font-size:.9rem; min-width:0;}
+  .l3-mandir h4{margin:0 0 6px; font-size:.78rem; letter-spacing:.07em; text-transform:uppercase; color:var(--plum-deep);}
+  .l3-mandir p{margin:4px 0; max-width:none;}
+  .l3-annot{border:2px solid var(--warn); border-left-width:8px; border-radius:0 var(--r-lg) var(--r-lg) 0; background:var(--warn-soft); color:var(--ink); padding:8px 12px; margin:10px 0; font-family:var(--font-ui); font-size:.88rem; max-width:none;}
+  .l3-annot b:first-child{display:block; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; margin-bottom:3px;}
+  .l3-figs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:10px 0; align-items:start;}
+  .l3-fig{position:relative; margin:0; min-width:0;}
+  .l3-fig img{display:block; width:100%; height:auto; border:2px solid var(--outline); border-radius:var(--r-lg); background:#100c09;}
+  .l3-fig figcaption{font:600 .78rem var(--font-ui); color:var(--ink-mute); margin-top:4px;}
+  .l3-chip{position:absolute; left:6px; top:6px; max-width:calc(100% - 12px); font:700 .68rem/1.25 var(--font-ui); background:rgba(10,12,22,.82); color:#f2f4ff; padding:3px 7px; border-radius:6px; pointer-events:none;}
+  .l3-cmp{position:relative; max-width:360px; margin:6px 0;}
+  .l3-cmp img{display:block; width:100%; height:auto; border:2px solid var(--outline); border-radius:var(--r-lg);}
+  .l3-cmp img + img{position:absolute; left:0; top:0;}
+  pre.l3-code{font-size:.74rem; line-height:1.5; overflow-x:auto; margin:8px 0; padding:8px 10px; white-space:pre;}
+  .l3-sticky{position:sticky; top:0; z-index:20; background:var(--surface); border:2px solid var(--outline); border-radius:var(--r-lg); padding:8px 10px; margin:10px 0; box-shadow:var(--shadow-sm);}
+  .l3-sticky .l3-row{margin:0;}
+  @media(max-width:700px){.l3-sticky{position:static;}}
+  .l3-sticky{display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; padding:4px 10px;}
+  .l3-live{font:700 .72rem var(--font-ui); color:var(--ink-mute); flex:1 1 260px;}
+  .l3-do{margin:8px 0; padding-left:1.2rem; font-family:var(--font-ui); color:var(--ink);} .l3-do li{margin:5px 0;}
+  details.l3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font-family:var(--font-ui); font-size:.9rem;}
+  details.l3-solid summary{cursor:pointer; font-weight:800;}
+  details.l3-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  a.l3-go{font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>3. Light and shadow on a budget</h1>
+  <p class="subtitle">Lights and shadows are costs. A shadow can be real, frozen, faked or painted on, and a light can often be a picture. Three small toys let you swap them and watch the counts.</p>
+
+  <div class="l3-strip" data-testid="l3-strip">
+    <div class="l3-cell" data-testid="l3-strip-shows"><b>The project shows</b>A phone with no shadow map and brighter lights, a desktop with seven lights.</div>
+    <div class="l3-cell" data-testid="l3-strip-learn"><b>You learn</b>Lights and shadows are costs you can swap for cheaper looks.</div>
+    <div class="l3-cell" data-testid="l3-strip-next"><b>Next time you</b>Decide which lights and shadows are worth a frame.</div>
+  </div>
+
+  <div class="toc" data-testid="l3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">What the Mandir changed for the phone</a></li>
+      <li><a href="#sec2">Toy: five ways to make a shadow</a></li>
+      <li><a href="#sec3">Toy: how many lights</a></li>
+      <li><a href="#sec4">Toy: lights that are really pictures</a></li>
+      <li><a href="#sec5">All three together</a></li>
+      <li><a href="#sec6">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> What the Mandir changed for the phone</h2>
+  <p>The room is lit differently on a phone. The pair below is the same room at the same moment; the phone version is visibly darker. The toys further down are small scenes made to show one idea each. They are not the Mandir and their numbers are not measurements of it.</p>
+  <div class="l3-figs" data-testid="l3-view-pair">
+    <figure class="l3-fig"><img src="../../project-studies/media/kit-base-desktop-clean.jpg" alt="The Mandir as drawn on the desktop tier: warm, with soft shadows on the altar" loading="lazy" data-testid="l3-view-desktop"><span class="l3-chip">Desktop: 7 lights, one frozen shadow map</span><figcaption>Desktop tier (kit render, software renderer).</figcaption></figure>
+    <figure class="l3-fig"><img src="../../project-studies/media/kit-base-phone-clean.jpg" alt="The Mandir as drawn on the phone tier: a narrower slice of the room, visibly darker" loading="lazy" data-testid="l3-view-phone"><span class="l3-chip">Phone: 4 lights, no shadow map, darker</span><figcaption>Phone tier, canvas only, enlarged 2x (kit render).</figcaption></figure>
+  </div>
+  <div class="l3-tblwrap"><table class="l3-tbl" data-testid="l3-mandir-lights-table">
+    <tr><th>Light or setting</th><th>Desktop</th><th>Phone</th><th>scene.js</th></tr>
+    <tr><td>Lights in the scene</td><td>7</td><td>4</td><td>kit count</td></tr>
+    <tr><td>Hanging-lamp point lights (3) and niche point light</td><td>4</td><td>0</td><td>587-592, 661-665</td></tr>
+    <tr><td>Hemisphere light</td><td>0.22</td><td>0.62</td><td>643</td></tr>
+    <tr><td>Extra ambient light</td><td>none</td><td>0.38</td><td>645</td></tr>
+    <tr><td>Directional (overhead) light</td><td>0.42</td><td>0.82</td><td>646</td></tr>
+    <tr><td>Shadow map</td><td>on, updated once</td><td>off</td><td>37-39, 649, 934</td></tr>
+  </table></div>
+  <p class="l3-note">Desktop's seven are 3 lamp lights, the niche light, the hemisphere, the overhead light and the lingam's glow light (line 719). The phone's four are the hemisphere, the ambient light, the overhead light and the lingam's glow light.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Toy: five ways to make a shadow</h2>
+  <div class="l3-def" data-testid="l3-def-shadowmap"><b>Shadow map</b>: the scene drawn once from the light's point of view and kept as a picture of depths. When the real scene is drawn, each pixel checks that picture to learn whether it is in shadow. Drawing it is the extra pass.</div>
+
+  <div class="l3-sticky" data-testid="l3-master">
+    <div class="l3-row" role="group" aria-label="Lighting style for all three toys">
+      <span>All three toys</span>
+      <button type="button" class="l3-btn" aria-pressed="true" data-v="desk" data-testid="l3-master-desk">Desktop-style</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="phone" data-testid="l3-master-phone">Phone-style lighting</button>
+    </div>
+    <div class="l3-live" data-testid="l3-master-live" aria-live="off">&nbsp;</div>
+  </div>
+
+  <div class="l3-toy" data-testid="l3-toy-shadow">
+    <h3><span class="l3-tag">Toy</span>Shadow modes</h3>
+    <div class="l3-stage" data-testid="l3-shadow-stage"></div>
+    <div class="l3-row" role="group" aria-label="Shadow mode" data-testid="l3-shadow-modes">
+      <span>Mode</span>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="none" data-testid="l3-shadow-mode-none">None</button>
+      <button type="button" class="l3-btn" aria-pressed="true" data-v="realtime" data-testid="l3-shadow-mode-realtime">Real-time map</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="static" data-testid="l3-shadow-mode-static">Static map</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="blob" data-testid="l3-shadow-mode-blob">Blob</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="baked" data-testid="l3-shadow-mode-baked">Baked texture</button>
+    </div>
+    <div class="l3-row">
+      <button type="button" class="l3-btn" aria-pressed="true" data-testid="l3-shadow-ball">Ball moves</button>
+      <button type="button" class="l3-btn" aria-pressed="true" data-testid="l3-shadow-animate">Animate</button>
+      <button type="button" class="l3-btn" data-testid="l3-shadow-rebake">Update the static map once</button>
+    </div>
+    <p class="l3-cap" data-testid="l3-shadow-caption">Watch the orbiting ball's shadow in each mode, then compare the table. The corner readout is three.js's own counter and leaves the shadow pass out; the table counts every draw at the GL context.</p>
+    <div class="l3-tblwrap"><table class="l3-tbl" data-testid="l3-shadow-table">
+      <tr><th>Mode</th><th>Draw calls</th><th>Triangles</th><th>Shadow-map pixels drawn</th><th>What it cannot do</th></tr>
+    </table></div>
+    <p class="l3-note">Table counts are this toy's own, from drawing it once in each mode. Static shows its first frame in brackets, the one frame that pays for the shadow pass.</p>
+  </div>
+
+  <div class="l3-annot" data-testid="l3-annot-shadow"><b>r184 vs r152.2</b>The toy runs three.js r184; the Mandir runs r152.2. Both use <code>PCFShadowMap</code>, <code>shadowMap.autoUpdate</code> and <code>needsUpdate</code> the same way. What changed: <code>PCFSoftShadowMap</code> is deprecated for the WebGL renderer from r182 (the migration guide says <code>PCFShadowMap</code> is now soft too), and the Mandir already uses <code>PCFShadowMap</code>.</div>
+
+  <div class="l3-mandir" data-testid="l3-mandir-shadow">
+    <h4>In the Mandir</h4>
+    <p>The Mandir freezes its shadow map: <code>autoUpdate = false</code> at load, then <code>needsUpdate = true</code> once when the room is frozen. Only two models cast shadows, and only on desktop.</p>
+    <div class="l3-figs">
+      <figure class="l3-fig"><img src="../../project-studies/media/kit-crop-shadow-desktop-off.png" alt="Crop of the altar with shadows off" loading="lazy" data-testid="l3-mandir-shadow-off"><span class="l3-chip">Shadows off</span><figcaption>Desktop crop, 560x120.</figcaption></figure>
+      <figure class="l3-fig"><img src="../../project-studies/media/kit-crop-shadow-desktop-on.png" alt="The same crop with shadows on" loading="lazy" data-testid="l3-mandir-shadow-on"><span class="l3-chip">Shadows on</span><figcaption>Same crop. Hard to tell apart.</figcaption></figure>
+    </div>
+    <figure class="l3-fig" style="max-width:700px"><img src="../../project-studies/media/kit-crop-shadow-diff-x16.jpg" alt="The difference between the two frames, amplified 16 times, nearly black" loading="lazy" data-testid="l3-mandir-shadow-diff"><span class="l3-chip">Difference x16: nearly black</span><figcaption>Computed in the kit: 137 of 1,440,000 pixels differ, all in the flame band.</figcaption></figure>
+    <p>The shadow pass costs 3 draw calls and 19,742 extra triangles, once. It is nearly invisible at the default camera, so the Mandir paid a shadow map for very little picture. It would likely have gained most from dropping it, or from a blob under the two statues.</p>
+<pre class="l3-code" data-testid="l3-code-shadow">37  renderer.shadowMap.enabled = tier === 'desktop';
+39  renderer.shadowMap.autoUpdate = false;
+649 day.castShadow = tier === 'desktop';
+2658 renderer.shadowMap.needsUpdate = true;  // in freezeStatic()</pre>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Toy: how many lights</h2>
+  <div class="l3-def" data-testid="l3-def-light">Each light is a calculation the shader repeats <b>for every pixel it paints</b>. In the common forward way of drawing, more lights does not draw more pixels or more objects. It makes every pixel do more work.</div>
+
+  <div class="l3-toy" data-testid="l3-toy-lights">
+    <h3><span class="l3-tag">Toy</span>Light count</h3>
+    <div class="l3-stage" data-testid="l3-lights-stage"></div>
+    <div class="l3-row">
+      <span>Lights</span>
+      <input class="l3-range" type="range" min="1" max="8" step="1" value="7" aria-label="Number of lights" data-testid="l3-lights-count">
+      <b data-testid="l3-lights-count-out">7</b>
+    </div>
+    <div class="l3-row" role="group" aria-label="Light type" data-testid="l3-lights-types">
+      <span>Type</span>
+      <button type="button" class="l3-btn" aria-pressed="true" data-v="point" data-testid="l3-lights-type-point">Point</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="spot" data-testid="l3-lights-type-spot">Spot</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="dir" data-testid="l3-lights-type-dir">Directional</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="mixed" data-testid="l3-lights-type-mixed">Mixed</button>
+      <button type="button" class="l3-btn" aria-pressed="true" data-testid="l3-lights-animate">Animate</button>
+    </div>
+    <div class="l3-bars" data-testid="l3-lights-bars">
+      <div class="l3-bar"><span>Pixels drawn</span><div class="l3-track"><i data-testid="l3-lights-bar-pixels" style="width:100%"></i></div></div>
+      <div class="l3-bar"><span data-testid="l3-lights-bar-evals-label">Light calculations</span><div class="l3-track"><i class="l3-hot" data-testid="l3-lights-bar-evals" style="width:0"></i></div></div>
+    </div>
+    <p class="l3-cap" data-testid="l3-lights-caption">Slide from 1 to 8. The draw calls and triangles in the corner stay put. The light calculations climb.</p>
+    <p class="l3-note" data-testid="l3-lights-computed">&nbsp;</p>
+    <p class="l3-note">The toy splits a roughly fixed brightness among the lights, so the picture stays readable while the cost changes. Changing the count makes three build a new shader, so the first change can hitch.</p>
+  </div>
+
+  <div class="l3-annot" data-testid="l3-annot-light"><b>r184 vs r152.2</b>Light units changed in r155. Before it, the renderer's legacy mode was on; from r155 <code>useLegacyLights</code> is off by default and deprecated, and the switch was scheduled for removal in r165 (it is not in the r184 build this lesson vendors). Per the three.js forum announcement, old ambient, hemisphere and directional intensities need multiplying by pi to look the same, and point and spot lights are in candela and usually need much higher values. The Mandir is on r152.2 with legacy lights, so its numbers (hemisphere 0.22, point lights 2.2 and 1.1) are <b>not</b> r184 numbers. The toys here use r184 units.</div>
+
+  <div class="l3-mandir" data-testid="l3-mandir-lights">
+    <h4>In the Mandir</h4>
+    <p>Drag the slider to compare one frame with desktop lights and the same frame with the phone light set. Nothing else differs between the two images.</p>
+    <div class="l3-cmp" data-testid="l3-mandir-cmp">
+      <img src="../../project-studies/media/kit-cuts-0-baseline.jpg" alt="Phone-viewport frame with desktop lights" data-testid="l3-mandir-cmp-desktop">
+      <img src="../../project-studies/media/kit-cuts-single-lights.jpg" alt="Same frame with the phone light set, much darker" data-testid="l3-mandir-cmp-phone" style="opacity:1">
+      <span class="l3-chip" data-testid="l3-mandir-cmp-chip">Phone lights</span>
+    </div>
+    <div class="l3-row"><span>Desktop lights</span><input class="l3-range" type="range" min="0" max="100" value="100" aria-label="Blend from desktop lights to phone lights" data-testid="l3-mandir-cmp-slider"><span>Phone lights</span></div>
+    <p>The lights cut is the largest visible change in the kit's cut-by-cut renders, and it changes no draw call (117 before and after). Lights cost pixel work, not objects. The phone's brighter hemisphere and ambient lights did not make up for losing the lamp lights.</p>
+<pre class="l3-code" data-testid="l3-code-lights">587 if (tier === 'desktop') {  // each hanging lamp
+588   const light = new THREE.PointLight(0xffb15a, 2.2, 5.2, 2);
+643 const hemi = new THREE.HemisphereLight(0x6a5040, 0x1a100c, tier === 'desktop' ? 0.22 : 0.62);
+645 if (tier !== 'desktop') scene.add(new THREE.AmbientLight(0xffd2a8, 0.38));</pre>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Toy: lights that are really pictures</h2>
+  <p>Some lights do not need to be lights. A glow can be a bright material plus a soft picture, a fill can be one light instead of three, and fog can hide the far end of a room.</p>
+
+  <div class="l3-toy" data-testid="l3-toy-tricks">
+    <h3><span class="l3-tag">Toy</span>Cheap light tricks</h3>
+    <div class="l3-stage" data-testid="l3-tricks-stage"></div>
+    <div class="l3-row" role="group" aria-label="Flame light" data-testid="l3-tricks-flame">
+      <span>Flame</span>
+      <button type="button" class="l3-btn" aria-pressed="true" data-v="point" data-testid="l3-tricks-flame-point">Point light</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="glow" data-testid="l3-tricks-flame-glow">Emissive + glow sprite</button>
+    </div>
+    <div class="l3-row" role="group" aria-label="Fill light" data-testid="l3-tricks-fill">
+      <span>Fill</span>
+      <button type="button" class="l3-btn" aria-pressed="true" data-v="three" data-testid="l3-tricks-fill-three">Ambient + 2 directional</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-v="hemi" data-testid="l3-tricks-fill-hemi">One hemisphere light</button>
+    </div>
+    <div class="l3-row">
+      <span>Far end</span>
+      <button type="button" class="l3-btn" aria-pressed="false" data-testid="l3-tricks-fog">Fog 6.5 to 11</button>
+      <button type="button" class="l3-btn" aria-pressed="false" data-testid="l3-tricks-cull">Skip what the fog hides</button>
+      <button type="button" class="l3-btn" aria-pressed="true" data-testid="l3-tricks-animate">Animate</button>
+    </div>
+    <p class="l3-cap" data-testid="l3-tricks-caption">Compare the pool of warm light on the floor, then the lights count below, in each choice.</p>
+    <p class="l3-note" data-testid="l3-tricks-computed">&nbsp;</p>
+    <p class="l3-note">The glow version lights nothing around it by itself, so the toy adds a soft warm patch on the floor. Fog alone costs no draw calls; only the extra switch, which hides objects, removes them.</p>
+  </div>
+
+  <div class="l3-mandir" data-testid="l3-mandir-tricks">
+    <h4>In the Mandir</h4>
+    <p>The flames are the glow trick already. Each diya flame is an additive <b>sprite</b> (a flat picture that always faces the camera) that flips through five pictures drawn once in a canvas, about ten times a second. Smoke is sprites too: 4 puffs per incense stick on desktop, 2 on phone, which removes 16 draw calls. Fog runs from 6.5 to 11 units.</p>
+    <figure class="l3-fig" style="max-width:640px"><img src="../../project-studies/media/kit-layers-iso-live.jpg" alt="Only the flames, smoke and lingam glow drawn on black: tiny flame sprites and soft smoke columns" loading="lazy" data-testid="l3-mandir-live"><span class="l3-chip">Flames and smoke, alone (desktop)</span><figcaption>The live layer by itself: 55 sprites on desktop, 39 on phone (kit counts).</figcaption></figure>
+    <p>Lamp point lights are desktop only. The Mandir did not fake the lamp's pool of light on the phone, so the phone lost it. A floor patch like the toy's would likely have restored some warmth for about one draw call.</p>
+<pre class="l3-code" data-testid="l3-code-tricks">43  scene.fog = new THREE.Fog(0x100c09, 6.5, 11);
+571 map: flameMaps[0], transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+622 const puffs = tier === 'phone' ? 2 : 4;
+2691 const i = Math.floor(t * 10 + sp.userData.phase) % flameMaps.length;</pre>
+    <p class="l3-note">The camera far plane is 30 (line 45), so the Mandir uses fog for look only and still draws objects the fog has hidden.</p>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> All three together</h2>
+  <p>Use the switch at the top of the toys, or here. The table is computed by drawing each toy once in each style, so it shows what the cheap choices change in counts.</p>
+  <div class="l3-row" role="group" aria-label="Lighting style for all three toys, repeated" data-testid="l3-master-2">
+    <button type="button" class="l3-btn" aria-pressed="true" data-v="desk" data-testid="l3-master2-desk">Desktop-style</button>
+    <button type="button" class="l3-btn" aria-pressed="false" data-v="phone" data-testid="l3-master2-phone">Phone-style lighting</button>
+  </div>
+  <div class="l3-tblwrap"><table class="l3-tbl" data-testid="l3-combined-table">
+    <tr><th>Toy</th><th>Desktop-style</th><th>Phone-style</th></tr>
+  </table></div>
+  <p class="l3-note">Desktop-style here means a real-time shadow map, seven point lights, a point-light flame with three fill lights, and no fog. Phone-style means blob shadows, two lights, a glow flame with one hemisphere light, and fog. Counts are the toys' own.</p>
+  <div class="l3-mandir" data-testid="l3-mandir-combined">
+    <h4>In the Mandir (kit counts)</h4>
+    <p>Desktop: 7 lights, 220 draw calls, 129,404 triangles per frame. Phone: 4 lights, 101 draw calls, 38,874 triangles. Most of the drop is the narrower phone view culling objects; the light and shadow cuts alone changed no draw call. The visible cost of the phone set is a darker room.</p>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> Do this next time</h2>
+  <ol class="l3-do" data-testid="l3-do">
+    <li>Start with no shadows and look. If you cannot see them at your default camera, leave them off.</li>
+    <li>For a still room, use one static shadow map or blobs, and update it only when something moves.</li>
+    <li>Set a light budget before building: count what each light adds to every pixel, and cap it per device.</li>
+    <li>Make flames and lamps emissive materials and glow sprites, with a floor patch, before reaching for a point light.</li>
+    <li>If you cut lights for a phone, check brightness on the phone too, and rebalance the fill so it does not go dark.</li>
+  </ol>
+  <p>Related lessons: <a class="l3-go" href="#/mandir-3" data-open="mandir-3">What the phone gave up</a> and <a class="l3-go" href="#/mandir-5" data-open="mandir-5">Seeing the cost</a> study the same cuts in the Mandir. The browser side of a frame is in <a class="l3-go" href="#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a>; the GPU side is planned as <a class="l3-go" href="#/anim-13" data-open="anim-13">WebGL &amp; the GPU Pipeline</a> and <a class="l3-go" href="#/fe-8.5" data-open="fe-8.5">Three.js / R3F Performance</a>.</p>
+
+  <h2 id="sec-src"><span class="num">7</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A shadow is a pass, a frozen picture, a fake disc or a painted texture. Pick the cheapest that the camera can see.</li>
+    <li>A light costs every pixel it touches, not every object. Count lights like a budget.</li>
+    <li>A glow, a fill and a fog can stand in for lights. They need a little balancing by eye.</li>
+  </ul>
+  <details class="l3-solid" data-testid="l3-solid">
+    <summary>How solid is this?</summary>
+    <p>The toy counts are real counts from three.js r184 on this device. The Mandir numbers come from the capture kit (a software renderer, so no frame times) and from scene.js. That lights cost per pixel is standard forward rendering; I checked it against the shader source in the vendored build, where each light type is a loop whose length is baked in when the shader is built. The kit shows no draw-call change from lights or shadows, but it cannot show a phone GPU's timing. The r155 unit change and the r165 removal date are from the three.js forum announcement; I confirmed the switch is absent from r184 in the vendored build. The advice to try a blob or floor patch in the Mandir is my own suggestion, not something that was tested.</p>
+  </details>
+  <p class="src"><b>three.js docs.</b> <a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">WebGLRenderer</a> (shadowMap.autoUpdate, compile) · <a href="https://threejs.org/docs/pages/Fog.html" target="_blank" rel="noopener">Fog</a> · <a href="https://threejs.org/docs/pages/Sprite.html" target="_blank" rel="noopener">Sprite</a></p>
+  <p class="src"><b>Light units and removal.</b> <a href="https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733" target="_blank" rel="noopener">Updates to lighting in three.js r155</a> · <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js Migration Guide</a> (r154 to r155 legacy lights default; r181 to r182 PCFSoftShadowMap)</p>
+  <p class="src"><b>The Mandir.</b> Capture kit <code>sections/project-studies/media/kit-index.md</code> and <code>kit-metrics.json</code>; <code>shiva-shakti-assets/scene.js</code> lines 37-45, 540-579, 587-592, 622, 643-665, 934, 2658, 2691. Key's history of the build, pages 6 and 7, for the freeze and the phone tier.</p>
+
+  <footer>3. Light and shadow on a budget &middot; Immersive 3D Efficiency Lab &middot; part of your Study Hub</footer>
+</div>
+
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[data-open]'); if(!a) return;
+  e.preventDefault(); var id = a.getAttribute('data-open');
+  if(window.parent !== window) window.parent.postMessage({hub:'open', id:id}, '*');
+  else location.href = '../../../index.html#/' + id;
+});
+</script>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const T = id => document.querySelector('[data-testid="' + id + '"]');
+const BTNS = g => [].slice.call(g.querySelectorAll('button[data-v]'));
+function seg(group, pick){
+  const b = BTNS(group);
+  const set = v => b.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === String(v))));
+  b.forEach(x => x.addEventListener('click', () => { set(x.dataset.v); pick(x.dataset.v); }));
+  return set;
+}
+function toggle(btn, on){ btn.addEventListener('click', () => { const v = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', String(v)); on(v); }); return v => btn.setAttribute('aria-pressed', String(!!v)); }
+function radialTex(stops, size){
+  size = size || 128; const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+  stops.forEach(s => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const fmt = n => Math.round(n).toLocaleString();
+/* Draws are counted at the GL context (every drawElements / drawArrays), so a shadow pass is included. three's own
+   renderer.info (shown in each toy's corner) leaves the shadow pass out in r184. */
+const GLC = new WeakMap();
+function glMeter(renderer){
+  let c = GLC.get(renderer); if(c) return c;
+  const gl = renderer.getContext(); c = { calls: 0, tris: 0 };
+  const tri = (mode, n) => mode === 4 ? n / 3 : (mode === 5 || mode === 6) ? Math.max(0, n - 2) : 0;
+  const de = gl.drawElements.bind(gl), da = gl.drawArrays.bind(gl);
+  gl.drawElements = function(mode, count, type, off){ c.calls++; c.tris += tri(mode, count); return de(mode, count, type, off); };
+  gl.drawArrays = function(mode, first, count){ c.calls++; c.tris += tri(mode, count); return da(mode, first, count); };
+  GLC.set(renderer, c); return c;
+}
+function once(renderer, scene, camera){
+  const c = glMeter(renderer); c.calls = 0; c.tris = 0;
+  renderer.render(scene, camera);
+  return { calls: c.calls, tris: Math.round(c.tris) };
+}
+const live = { A: null, B: null, C: null, lightsB: 7, lightsC: 4 };
+function paintMasterLive(){
+  const a = live.A, b = live.B, c = live.C; if(!a || !b || !c) return;
+  T('l3-master-live').textContent = 'Now, all three toys (three.js corner counters): ' + fmt(a.calls + b.calls + c.calls) + ' draw calls, ' + fmt(a.triangles + b.triangles + c.triangles) + ' triangles, ' + (live.lightsB + live.lightsC + 2) + ' lights (toy counts).';
+}
+
+/* ---------- Toy A: shadow modes ---------- */
+const A = (function(){
+  const st = createStage(T('l3-shadow-stage'), { testid: 'l3-shadow-stage', label: 'Toy: shadow modes', maxPixelRatio: 1.5,
+    onReadout: s => { live.A = s; paintMasterLive(); } });
+  if(!st.available) return null;
+  const { scene, camera, renderer } = st;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  camera.position.set(0, 4.4, 7.4); camera.lookAt(0, 0.35, 0);
+  scene.add(new THREE.HemisphereLight(0x9aa8c8, 0x2a2118, 1.6));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(3.5, 6, 2.5); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); const sc = sun.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; sc.near = 0.5; sc.far = 16;
+  sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; scene.add(sun);
+  const matPlain = new THREE.MeshStandardMaterial({ color: 0x6b5a4a, roughness: 0.95 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), matPlain); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const objs = [];
+  function add(geo, color, x, y, z, r){ const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.6 })); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); objs.push({ m, r }); return m; }
+  add(new THREE.BoxGeometry(1, 1, 1), 0xc4573e, -1.8, 0.5, 0.2, 0.7);
+  add(new THREE.SphereGeometry(0.55, 24, 16), 0x4a8fc4, 0, 0.55, 0.4, 0.62);
+  add(new THREE.ConeGeometry(0.55, 1.2, 20), 0x6fae6a, 1.8, 0.6, -0.2, 0.6);
+  const ball = add(new THREE.SphereGeometry(0.3, 18, 12), 0xf0c24a, 2.2, 0.85, 0, 0.4);
+  // baked floor: soft ellipses for the three static objects, none for the ball
+  const bc = document.createElement('canvas'); bc.width = bc.height = 512; const bg = bc.getContext('2d');
+  bg.fillStyle = '#6b5a4a'; bg.fillRect(0, 0, 512, 512);
+  [[-1.8, 0.2, 0.7, 1.0], [0, 0.4, 0.62, 1.1], [1.8, -0.2, 0.6, 1.2]].forEach(o => {
+    const cx = ((o[0] - 0.58 * o[3] * 0.9 + 5) / 10) * 512, cy = ((o[1] - 0.42 * o[3] * 0.9 + 5) / 10) * 512, rr = o[2] * 51 * 1.5;
+    bg.save(); bg.translate(cx, cy); bg.scale(1.35, 1); const g = bg.createRadialGradient(0, 0, 0, 0, 0, rr);
+    g.addColorStop(0, 'rgba(0,0,0,.72)'); g.addColorStop(.6, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); bg.fillStyle = g; bg.beginPath(); bg.arc(0, 0, rr, 0, 7); bg.fill(); bg.restore();
+  });
+  const bakedTex = new THREE.CanvasTexture(bc); bakedTex.colorSpace = THREE.SRGBColorSpace;
+  const matBaked = new THREE.MeshStandardMaterial({ map: bakedTex, roughness: 0.95 });
+  const blobTex = radialTex([[0, 'rgba(0,0,0,.75)'], [0.55, 'rgba(0,0,0,.35)'], [1, 'rgba(0,0,0,0)']]);
+  const blobs = new THREE.Group(); blobs.visible = false; scene.add(blobs);
+  objs.forEach(o => { const b = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.scale.setScalar(o.r * 3.1); b.position.set(o.m.position.x, 0.008, o.m.position.z); o.blob = b; blobs.add(b); });
+  const state = { mode: 'realtime', move: true };
+  const modes = ['none', 'realtime', 'static', 'blob', 'baked'];
+  function apply(m){
+    state.mode = m;
+    const cast = m === 'realtime' || m === 'static';
+    sun.castShadow = cast;
+    renderer.shadowMap.autoUpdate = m !== 'static';
+    if(m === 'static') renderer.shadowMap.needsUpdate = true;
+    blobs.visible = m === 'blob';
+    floor.material = m === 'baked' ? matBaked : matPlain;
+    floor.receiveShadow = cast;
+    T('l3-shadow-rebake').disabled = m !== 'static';
+    [].forEach.call(T('l3-shadow-table').querySelectorAll('tr[data-m]'), r => r.classList.toggle('l3-on', r.dataset.m === m));
+    st.requestRender();
+  }
+  st.onFrame((dt, t) => {
+    if(state.move && dt > 0){ ball.position.x = Math.cos(t * 0.9) * 2.6; ball.position.z = Math.sin(t * 0.9) * 1.4; }
+    objs.forEach(o => { o.blob.position.x = o.m.position.x; o.blob.position.z = o.m.position.z; });
+  });
+  const rows = {
+    none: ['None', 'Nothing is drawn extra. Objects look like they float.'],
+    realtime: ['Real-time map', 'Every shadow caster is drawn again each frame from the light. Costs the most.'],
+    static: ['Static map', 'Moving things leave their old shadow behind until you update it.'],
+    blob: ['Blob', 'No shape: a round dark disc, fine only on a flat floor.'],
+    baked: ['Baked texture', 'Anything that moves has no shadow at all.']
+  };
+  const tbl = T('l3-shadow-table'); const res = {};
+  modes.forEach(m => { apply(m); const f = once(renderer, scene, camera), s = once(renderer, scene, camera); res[m] = { first: f, later: s }; });
+  modes.forEach(m => {
+    const r = res[m], extra = (r.first.calls !== r.later.calls) ? ' (' + r.first.calls + ' first)' : '', extraT = (r.first.tris !== r.later.tris) ? ' (' + fmt(r.first.tris) + ' first)' : '';
+    const tr = document.createElement('tr'); tr.dataset.m = m; tr.setAttribute('data-testid', 'l3-shadow-row-' + m);
+    tr.innerHTML = '<td><b>' + rows[m][0] + '</b></td><td data-testid="l3-shadow-calls-' + m + '">' + r.later.calls + extra + '</td><td data-testid="l3-shadow-tris-' + m + '">' + fmt(r.later.tris) + extraT + '</td><td>' + ({ realtime: '1,048,576 every frame', static: '1,048,576 once' }[m] || '0') + '</td><td>' + rows[m][1] + '</td>';
+    tbl.appendChild(tr);
+  });
+  apply('realtime'); renderer.shadowMap.needsUpdate = true;
+  const setMode = seg(T('l3-shadow-modes'), apply);
+  toggle(T('l3-shadow-ball'), v => { state.move = v; });
+  const setAnim = toggle(T('l3-shadow-animate'), v => st.setAnimating(v));
+  setAnim(st.isAnimating());
+  T('l3-shadow-rebake').addEventListener('click', () => { renderer.shadowMap.needsUpdate = true; st.requestRender(); });
+  st.start();
+  return { st, res, set: m => { setMode(m); apply(m); },
+    measure: m => { const p = state.mode; apply(m); once(renderer, scene, camera); const s = once(renderer, scene, camera); apply(p); return s; } };
+})();
+
+/* ---------- Toy B: light count ---------- */
+const B = (function(){
+  const outN = T('l3-lights-count-out');
+  const st = createStage(T('l3-lights-stage'), { testid: 'l3-lights-stage', label: 'Toy: light count', maxPixelRatio: 1.5,
+    onReadout: s => { live.B = s; paint(s); paintMasterLive(); } });
+  if(!st.available) return null;
+  const { scene, camera, renderer } = st;
+  camera.position.set(0, 4.6, 7.2); camera.lookAt(0, 0.4, 0);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: 0x8a7a6a, roughness: 0.9 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const shapes = [[-2.4, 0.55, -0.6, 'b'], [-1.2, 0.5, 1.2, 's'], [0, 0.6, 0, 'c'], [1.3, 0.5, 1.1, 's'], [2.5, 0.55, -0.4, 'b'], [0.2, 0.45, -1.8, 's']];
+  const cols = [0xe8e0d0, 0xd8b8a0, 0xc8d4e0, 0xe0d0e8, 0xd0e8d0, 0xe8e8b8];
+  const world = new THREE.Group(); scene.add(world); world.add(floor);
+  shapes.forEach((o, i) => {
+    const geo = o[3] === 'b' ? new THREE.BoxGeometry(1.1, 1.1, 1.1) : o[3] === 'c' ? new THREE.ConeGeometry(0.6, 1.3, 20) : new THREE.SphereGeometry(0.5, 24, 16);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: cols[i], roughness: 0.55 })); m.position.set(o[0], o[1], o[2]); world.add(m);
+  });
+  const COL = [0xff9a5a, 0x5aa0ff, 0xffd25a, 0xff5a9a, 0x6aff9a, 0xb07aff, 0xfff0d8, 0x5affe0];
+  const L = { point: [], spot: [], dir: [] };
+  for(let i = 0; i < 8; i++){
+    const a = i / 8 * Math.PI * 2 + 0.3, x = Math.cos(a) * 3.4, z = Math.sin(a) * 2.4;
+    const p = new THREE.PointLight(COL[i], 1, 0, 2); p.position.set(x, 2.4, z);
+    const s = new THREE.SpotLight(COL[i], 1, 0, 0.75, 0.5, 2); s.position.set(x * 1.3, 4, z * 1.4 + 1);
+    const d = new THREE.DirectionalLight(COL[i], 1); d.position.set(x * 1.5, 5, z * 1.5);
+    [p, s, d].forEach(l => { l.visible = false; scene.add(l); });
+    L.point.push(p); L.spot.push(s); L.dir.push(d);
+  }
+  const BUDGET = { point: 34, spot: 58, dir: 2.0 };
+  const state = { n: 7, type: 'point' };
+  function apply(){
+    ['point', 'spot', 'dir'].forEach(k => L[k].forEach(l => { l.visible = false; }));
+    for(let i = 0; i < state.n; i++){
+      const k = state.type === 'mixed' ? ['point', 'spot', 'dir'][i % 3] : state.type;
+      const l = L[k][i]; l.visible = true; l.intensity = BUDGET[k] / Math.sqrt(state.n);
+    }
+    outN.textContent = state.n; T('l3-lights-count').value = state.n; live.lightsB = state.n;
+    st.requestRender();
+  }
+  function paint(s){
+    const evals = s.pixels * state.n;
+    T('l3-lights-bar-evals').style.width = (state.n / 8 * 100) + '%';
+    T('l3-lights-bar-evals-label').textContent = 'Light calculations (x' + state.n + ')';
+    T('l3-lights-computed').textContent = 'Computed: ' + fmt(s.pixels) + ' pixels x ' + state.n + ' light' + (state.n > 1 ? 's' : '') + ' = about ' + fmt(evals) + ' light calculations per frame. An upper bound: it ignores hidden pixels and early exits.';
+  }
+  T('l3-lights-count').addEventListener('input', e => { state.n = +e.target.value; apply(); });
+  const setType = seg(T('l3-lights-types'), v => { state.type = v; apply(); });
+  const setAnim = toggle(T('l3-lights-animate'), v => st.setAnimating(v)); setAnim(st.isAnimating());
+  st.onFrame((dt, t) => { world.rotation.y = Math.sin(t * 0.25) * 0.35; });
+  apply(); st.start();
+  return { st, set(n, type){ state.n = n; if(type){ state.type = type; setType(type); } apply(); },
+    measure(n, type){ const pn = state.n, pt = state.type; state.n = n; if(type) state.type = type; apply(); once(renderer, scene, camera); const r = once(renderer, scene, camera); const px = renderer.getDrawingBufferSize(new THREE.Vector2()); const out = { calls: r.calls, tris: r.tris, evals: px.x * px.y * n, n }; state.n = pn; state.type = pt; apply(); return out; } };
+})();
+
+/* ---------- Toy C: cheap light tricks ---------- */
+const C = (function(){
+  const st = createStage(T('l3-tricks-stage'), { testid: 'l3-tricks-stage', label: 'Toy: cheap light tricks', maxPixelRatio: 1.5, background: 0x100c09,
+    onReadout: s => { live.C = s; paint(s); paintMasterLive(); } });
+  if(!st.available) return null;
+  const { scene, camera, renderer } = st;
+  scene.background = new THREE.Color(0x100c09);
+  const fog = new THREE.Fog(0x100c09, 6.5, 11);
+  camera.position.set(0, 1.5, 4.2); camera.lookAt(0, 0.9, -8);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 34), new THREE.MeshStandardMaterial({ color: 0x4a3a30, roughness: 0.9 })); floor.rotation.x = -Math.PI / 2; floor.position.z = -10; scene.add(floor);
+  const pillars = [];
+  const pm = new THREE.MeshStandardMaterial({ color: 0x8a6a4a, roughness: 0.8 }), pg = new THREE.CylinderGeometry(0.22, 0.26, 2.6, 10);
+  for(let k = 0; k < 10; k++) [-2.1, 2.1].forEach(x => { const m = new THREE.Mesh(pg, pm); m.position.set(x, 1.3, 1 - 2 * k); scene.add(m); pillars.push(m); });
+  const bowl = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.001, 0), new THREE.Vector2(0.26, 0), new THREE.Vector2(0.34, 0.13), new THREE.Vector2(0.2, 0.15), new THREE.Vector2(0.001, 0.12)], 16), new THREE.MeshStandardMaterial({ color: 0xb08a3a, metalness: 0.5, roughness: 0.45, side: THREE.DoubleSide }));
+  bowl.position.set(0, 0, 1.0); scene.add(bowl);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.34, 10), new THREE.MeshBasicMaterial({ color: 0xffc060 })); flame.position.set(0, 0.32, 1.0); scene.add(flame);
+  const glowTex = radialTex([[0, 'rgba(255,190,100,.95)'], [0.25, 'rgba(255,140,50,.45)'], [1, 'rgba(255,110,30,0)']]);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.set(1.3, 1.3, 1); halo.position.set(0, 0.36, 1.0); scene.add(halo);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,150,70,.5)'], [0.5, 'rgba(255,120,40,.18)'], [1, 'rgba(255,100,30,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.012, -1.2); scene.add(pool);
+  const flameLight = new THREE.PointLight(0xffb15a, 26, 0, 2); flameLight.position.set(0, 0.55, 1.0); scene.add(flameLight);
+  const amb = new THREE.AmbientLight(0x6a5a78, 0.7), d1 = new THREE.DirectionalLight(0x8a96c8, 0.7), d2 = new THREE.DirectionalLight(0xffc89a, 0.5), hemi = new THREE.HemisphereLight(0x7a6890, 0x2a1a14, 1.5);
+  d1.position.set(-3, 4, 2); d2.position.set(3, 3, -2); [amb, d1, d2, hemi].forEach(l => scene.add(l));
+  const state = { flame: 'point', fill: 'three', fog: false, cull: false };
+  function apply(){
+    flameLight.visible = state.flame === 'point'; halo.visible = pool.visible = state.flame === 'glow';
+    amb.visible = d1.visible = d2.visible = state.fill === 'three'; hemi.visible = state.fill === 'hemi';
+    scene.fog = state.fog ? fog : null;
+    pillars.forEach(p => { const d = camera.position.distanceTo(p.position); p.visible = !(state.cull && d > 11.4); });
+    live.lightsC = (state.flame === 'point' ? 1 : 0) + (state.fill === 'three' ? 3 : 1);
+    st.requestRender();
+  }
+  function paint(){
+    const hidden = pillars.filter(p => !p.visible).length;
+    T('l3-tricks-computed').textContent = 'Lights in this toy: ' + live.lightsC + '.  Fog: ' + (state.fog ? 'on' : 'off') + '.  Objects skipped because of fog: ' + hidden + '.';
+  }
+  const setFlame = seg(T('l3-tricks-flame'), v => { state.flame = v; apply(); });
+  const setFill = seg(T('l3-tricks-fill'), v => { state.fill = v; apply(); });
+  const setFog = toggle(T('l3-tricks-fog'), v => { state.fog = v; apply(); });
+  const setCull = toggle(T('l3-tricks-cull'), v => { state.cull = v; apply(); });
+  const setAnim = toggle(T('l3-tricks-animate'), v => st.setAnimating(v)); setAnim(st.isAnimating());
+  st.onFrame((dt, t) => { const f = 0.92 + Math.sin(t * 14) * 0.08; flame.scale.y = f; halo.scale.setScalar(1.3 * (0.96 + Math.sin(t * 11) * 0.04)); flameLight.intensity = 26 * f; });
+  apply(); st.start();
+  function set(o){ Object.assign(state, o); setFlame(state.flame); setFill(state.fill); setFog(state.fog); setCull(state.cull); apply(); }
+  return { st, set,
+    measure(o){ const p = Object.assign({}, state); Object.assign(state, o); apply(); once(renderer, scene, camera); const r = once(renderer, scene, camera); const lights = live.lightsC; Object.assign(state, p); apply(); return { calls: r.calls, tris: r.tris, lights }; } };
+})();
+
+/* ---------- master and the combined table ---------- */
+if(A && B && C){
+  const DESK = { A: 'realtime', B: [7, 'point'], C: { flame: 'point', fill: 'three', fog: false, cull: false } };
+  const PHONE = { A: 'blob', B: [2, 'point'], C: { flame: 'glow', fill: 'hemi', fog: true, cull: false } };
+  const mA = {}, mB = {}, mC = {};
+  const tb = T('l3-combined-table');
+  [['desk', DESK], ['phone', PHONE]].forEach(([k, S]) => { mA[k] = A.measure(S.A); mB[k] = B.measure(S.B[0], S.B[1]); mC[k] = C.measure(S.C); });
+  function row(name, f, id){ const tr = document.createElement('tr'); tr.setAttribute('data-testid', id); tr.innerHTML = '<td><b>' + name + '</b></td><td>' + f('desk') + '</td><td>' + f('phone') + '</td>'; tb.appendChild(tr); }
+  row('Shadows', k => mA[k].calls + ' draw calls, ' + fmt(mA[k].tris) + ' triangles', 'l3-combined-a');
+  row('Lights', k => mB[k].n + ' lights: ' + mB[k].calls + ' draw calls, ' + fmt(mB[k].evals) + ' light calculations', 'l3-combined-b');
+  row('Flame, fill, fog', k => mC[k].lights + ' lights: ' + mC[k].calls + ' draw calls, ' + fmt(mC[k].tris) + ' triangles', 'l3-combined-c');
+  row('Sum of draw calls', k => String(mA[k].calls + mB[k].calls + mC[k].calls), 'l3-combined-sum');
+  const g1 = T('l3-master'), g2 = T('l3-master-2');
+  function setAll(v){
+    const S = v === 'phone' ? PHONE : DESK;
+    A.set(S.A); B.set(S.B[0], S.B[1]); C.set(S.C);
+    [g1, g2].forEach(g => [].forEach.call(g.querySelectorAll('button[data-v]'), b => b.setAttribute('aria-pressed', String(b.dataset.v === v))));
+  }
+  [g1, g2].forEach(g => [].forEach.call(g.querySelectorAll('button[data-v]'), b => b.addEventListener('click', () => setAll(b.dataset.v))));
+  setAll('desk');
+}
+
+/* ---------- Mandir lights blend ---------- */
+T('l3-mandir-cmp-slider').addEventListener('input', e => {
+  const v = +e.target.value; T('l3-mandir-cmp-phone').style.opacity = String(v / 100);
+  T('l3-mandir-cmp-chip').textContent = v > 50 ? 'Phone lights' : 'Desktop lights';
+});
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
