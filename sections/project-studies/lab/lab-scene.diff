@@ -1,0 +1,519 @@
+--- a/shiva-shakti-assets/scene.js	2026-12-10 11:38:33
++++ b/shiva-shakti-assets/scene.js	2026-12-10 11:51:19
+@@ -22,9 +22,47 @@
+   document.documentElement.dataset.tier = tier;
+   window.SHRINE_TIER = tier;
+ 
++  /* ===== LAB PATCH: query flags that override one tier setting at a time ===== */
++  const LABQ = new URLSearchParams(location.search);
++  const labBool = (k, d) => (LABQ.has(k) ? LABQ.get(k) === '1' : d);
++  const labNum = (k, d) => (LABQ.has(k) ? parseFloat(LABQ.get(k)) : d);
++  const isDesk = tier === 'desktop';
++  const L = {
++    aa: labBool('aa', isDesk),
++    shadows: labBool('shadows', isDesk),
++    dpr: labNum('dpr', tier === 'phone' ? 1 : tier === 'tablet' ? 1.1 : 1.35),
++    edge: labNum('edge', tier === 'phone' ? 780 : tier === 'tablet' ? 1080 : 1440),
++    aniso: labNum('aniso', tier === 'phone' ? 1 : tier === 'tablet' ? 2 : 4),
++    lights: LABQ.get('lights') || (isDesk ? 'desktop' : 'phone'),
++    smoke: labNum('smoke', tier === 'phone' ? 2 : 4),
++    fixdt: LABQ.has('fixdt') ? parseFloat(LABQ.get('fixdt')) : null,
++    t0: labNum('t0', 1.0),
++    manual: LABQ.get('manual') === '1',
++    seed: labNum('seed', 12345)
++  };
++  L.cadence = LABQ.get('cadence') || (L.fixdt !== null || L.manual ? 'off' : 'tier');
++  let labCat = 'shell';
++  let labStep = false;
++  let labDt = L.fixdt;
++  let labT = L.t0;
++  let labCap = L.cadence;
++  let labLive = true;
++  let labRenders = 0;
++  (function seedRandom() {
++    let a = L.seed >>> 0;
++    Math.random = function () {
++      a = (a + 0x6D2B79F5) >>> 0;
++      let t = a;
++      t = Math.imul(t ^ (t >>> 15), t | 1);
++      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
++      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++    };
++  })();
++  /* ===== end LAB PATCH config ===== */
++
+   const renderer = new THREE.WebGLRenderer({
+     canvas,
+-    antialias: tier === 'desktop',
++    antialias: L.aa,
+     alpha: false,
+     powerPreference: tier === 'desktop' ? 'high-performance' : 'low-power',
+     stencil: false,
+@@ -34,7 +72,7 @@
+   renderer.outputColorSpace = THREE.SRGBColorSpace;
+   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure = 0.78;
+-  renderer.shadowMap.enabled = tier === 'desktop';
++  renderer.shadowMap.enabled = L.shadows;
+   renderer.shadowMap.type = THREE.PCFShadowMap;
+   renderer.shadowMap.autoUpdate = false;
+ 
+@@ -69,7 +107,7 @@
+   function tex(url, repeat, srgb) {
+     const t = texLoader.load(asset(url));
+     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
+-    t.anisotropy = tier === 'phone' ? 1 : tier === 'tablet' ? 2 : 4;
++    t.anisotropy = L.aniso;
+     if (repeat) {
+       t.wrapS = t.wrapT = THREE.RepeatWrapping;
+       t.repeat.set(repeat[0], repeat[1]);
+@@ -141,6 +179,7 @@
+     m.position.set(x, y, z);
+     m.castShadow = false;
+     m.receiveShadow = false;
++    m.userData.cat = labCat;
+     (parent || scene).add(m);
+     return m;
+   }
+@@ -229,7 +268,7 @@
+   })(rugCanvas.getContext('2d'));
+   const rugMap = new THREE.CanvasTexture(rugCanvas);
+   rugMap.colorSpace = THREE.SRGBColorSpace;
+-  rugMap.anisotropy = tier === 'phone' ? 1 : tier === 'tablet' ? 2 : 4;
++  rugMap.anisotropy = L.aniso;
+   const rug = put(new THREE.PlaneGeometry(4.4, 3.5), new THREE.MeshStandardMaterial({
+     map: rugMap, normalMap: rugN, roughnessMap: rugR, roughness: 0.92, metalness: 0
+   }), 0, 0.012, -0.2);
+@@ -238,6 +277,7 @@
+   rug.receiveShadow = true;
+ 
+   function hang(url, aspect, x, y, z, rotY, outerW, outerH) {
++    const prevCat = labCat; labCat = 'painting';
+     const g = new THREE.Group();
+     const t = 0.05;
+     const d = 0.038;
+@@ -260,6 +300,7 @@
+     g.position.set(x, y, z);
+     g.rotation.y = rotY;
+     scene.add(g);
++    labCat = prevCat;
+   }
+ 
+   // Three equal bays. Left is Vajrayana, center is the union, right is Shakti.
+@@ -328,6 +369,7 @@
+   asana.rotation.x = -Math.PI / 2;
+   asana.castShadow = false;
+ 
++  labCat = 'props';
+   // Lingam on its peetham. Spout toward the seat. Naga and bilva stay on the stone.
+   (function lingam() {
+     return;
+@@ -471,6 +513,7 @@
+     // Shallow board so the end face doesn't read as a black block from the side.
+     const board = put(boxG(0.24, 0.035, len), shelfWood, cx + sign * 0.06, y, z);
+     board.castShadow = false;
++    board.userData.cat = 'shell';
+     return cx;
+   }
+   const leftX = shelf(-1, 0.98, -0.58, 1.05);
+@@ -574,6 +617,7 @@
+     sprite.position.set(x, y, z);
+     sprite.scale.set(0.05 * s, 0.14 * s, 1);
+     sprite.userData.phase = Math.random() * 6;
++    sprite.userData.cat = 'live';
+     scene.add(sprite);
+     flames.push(sprite);
+   }
+@@ -584,7 +628,7 @@
+     put(cylG(0.06, 0.02, 0.025, 16), brass, x, 2.22, z);
+     put(lathe([[0.015, 0], [0.055, 0.01], [0.07, 0.035], [0.035, 0.05]], 16), brass, x, 2.16, z);
+     addFlame(x, 2.22, z, 1.15);
+-    if (tier === 'desktop') {
++    if (L.lights === 'desktop') {
+       const light = new THREE.PointLight(0xffb15a, 2.2, 5.2, 2);
+       light.position.set(x, 2.18, z);
+       scene.add(light);
+@@ -619,13 +663,14 @@
+   let smokeHeld = false;
+   incenseTips.forEach((tip, n) => {
+     addFlame(tip.x, tip.y, tip.z, 0.22);
+-    const puffs = tier === 'phone' ? 2 : 4;
++    const puffs = L.smoke;
+     for (let i = 0; i < puffs; i++) {
+       const s = new THREE.Sprite(new THREE.SpriteMaterial({
+         map: smokeMap, transparent: true, depthWrite: false, opacity: reduce ? 0.28 : 0,
+         color: 0xd2ccc2, depthTest: true
+       }));
+       s.center.set(0.5, 0.08);
++      s.userData.cat = 'live';
+       s.userData.life = (i / puffs + n * 0.17) % 1;
+       s.userData.tip = tip;
+       s.userData.phase = n * 1.7 + i * 0.85;
+@@ -640,13 +685,13 @@
+   });
+ 
+   // Light from above. A soft overhead wash, plus the three lamps.
+-  const hemi = new THREE.HemisphereLight(0x6a5040, 0x1a100c, tier === 'desktop' ? 0.22 : 0.62);
++  const hemi = new THREE.HemisphereLight(0x6a5040, 0x1a100c, L.lights === 'desktop' ? 0.22 : 0.62);
+   scene.add(hemi);
+-  if (tier !== 'desktop') scene.add(new THREE.AmbientLight(0xffd2a8, 0.38));
+-  const day = new THREE.DirectionalLight(0xffe2c4, tier === 'desktop' ? 0.42 : 0.82);
++  if (L.lights !== 'desktop') scene.add(new THREE.AmbientLight(0xffd2a8, 0.38));
++  const day = new THREE.DirectionalLight(0xffe2c4, L.lights === 'desktop' ? 0.42 : 0.82);
+   day.position.set(0.3, 6.2, -0.2);
+   day.target.position.set(0, 0.4, -1.2);
+-  day.castShadow = tier === 'desktop';
++  day.castShadow = L.shadows;
+   day.shadow.mapSize.set(1024, 1024);
+   day.shadow.camera.left = -4;
+   day.shadow.camera.right = 4;
+@@ -658,7 +703,7 @@
+   day.shadow.normalBias = 0.03;
+   scene.add(day);
+   scene.add(day.target);
+-  if (tier === 'desktop') {
++  if (L.lights === 'desktop') {
+     const niche = new THREE.PointLight(0xffc48a, 1.1, 3.4, 2);
+     niche.position.set(0, 2.35, -1.15);
+     scene.add(niche);
+@@ -718,6 +763,7 @@
+   const pointerNdc = new THREE.Vector2();
+   const lingamGlow = new THREE.PointLight(0xffd24a, 0, 2.6, 2);
+   lingamGlow.visible = false;
++  lingamGlow.userData.cat = 'live';
+   scene.add(lingamGlow);
+   const lingamRims = [];
+   function addLingamRim(root) {
+@@ -778,6 +824,7 @@
+       rim.castShadow = false;
+       rim.receiveShadow = false;
+       rim.renderOrder = 2;
++      rim.userData.cat = 'live';
+       rim.raycast = function () {};
+       o.add(rim);
+     });
+@@ -917,6 +964,7 @@
+   function placeGLB(path, x, y, z, height, rotY, dress) {
+     gltfLoader.load(asset(path), (gltf) => {
+       const root = gltf.scene;
++      root.userData.cat = 'model'; root.userData.path = path;
+       root.rotation.y = rotY || 0;
+       root.updateMatrixWorld(true);
+       const box = new THREE.Box3().setFromObject(root);
+@@ -931,7 +979,7 @@
+       root.position.set(x - center.x, y - fitted.min.y, z - center.z);
+       root.traverse((o) => {
+         if (!o.isMesh) return;
+-        const casts = tier === 'desktop' && (path === 'models/lingam.glb' || path === 'models/ganesha.glb');
++        const casts = L.shadows && (path === 'models/lingam.glb' || path === 'models/ganesha.glb');
+         o.castShadow = casts;
+         o.receiveShadow = false;
+       });
+@@ -988,11 +1036,13 @@
+   }
+ 
+   function chowki(x, z, w, d, h) {
++    const prevCat = labCat; labCat = 'shell';
+     put(boxG(w, 0.045, d), wood, x, h - 0.022, z);
+     const legH = h - 0.045;
+     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((s) => {
+       put(boxG(0.04, legH, 0.04), wood, x + s[0] * (w * 0.5 - 0.05), legH / 2, z + s[1] * (d * 0.5 - 0.05));
+     });
++    labCat = prevCat;
+     return h;
+   }
+ 
+@@ -1045,6 +1095,7 @@
+   function placePlant(path, x, y, z, maxHeight, maxSpan, rotY) {
+     gltfLoader.load(asset(path), (gltf) => {
+       const root = gltf.scene;
++      root.userData.cat = 'plants'; root.userData.path = path;
+       root.children.slice().forEach((ch) => {
+         if (Math.hypot(ch.position.x, ch.position.z) > 0.35) root.remove(ch);
+       });
+@@ -1105,8 +1156,8 @@
+ 
+   function resize() {
+     const w = window.innerWidth, h = window.innerHeight;
+-    const maxDpr = tier === 'phone' ? 1 : tier === 'tablet' ? 1.1 : 1.35;
+-    const maxEdge = tier === 'phone' ? 780 : tier === 'tablet' ? 1080 : 1440;
++    const maxDpr = L.dpr;
++    const maxEdge = L.edge;
+     let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+     if (Math.max(w, h) * dpr > maxEdge) dpr = maxEdge / Math.max(w, h);
+     renderer.setPixelRatio(Math.max(1, dpr));
+@@ -2421,6 +2472,7 @@
+   }
+ 
+   function renderView() {
++    labRenders++;
+     if (!journeyRun || !fx) {
+       renderer.setRenderTarget(null);
+       renderer.render(scene, camera);
+@@ -2662,9 +2714,12 @@
+   let renderWait = 0;
+   let labelShown = false;
+   function frame() {
+-    requestAnimationFrame(frame);
+-    const dt = Math.min(clock.getDelta(), 0.05);
+-    const t = clock.elapsedTime;
++    if (!labStep) requestAnimationFrame(frame);
++    if (L.manual && !labStep) return;
++    const rawDt = Math.min(clock.getDelta(), 0.05);
++    const dt = labDt !== null ? labDt : rawDt;
++    if (labDt !== null) labT += dt;
++    const t = labDt !== null ? labT : clock.elapsedTime;
+     let movingCam = false;
+     if (!journeyRun) {
+       if (!lookLocked) {
+@@ -2715,11 +2770,11 @@
+     if (lingamRoot) {
+       const hovered = lingamHover && !journeyRun;
+       const yellowWave = 0.5 + 0.5 * Math.sin(t * 0.9);
+-      lingamYellow = journeyRun ? 0 : yellowWave * (hovered ? 0.42 : 0.28);
++      lingamYellow = (journeyRun || !labLive) ? 0 : yellowWave * (hovered ? 0.42 : 0.28);
+       const kick = Math.pow(Math.max(0, Math.sin(t * 1.55)), 1.7);
+-      lingamWhite = journeyRun ? 0 : (0.16 + kick * 1.45 + (hovered ? 0.22 : 0));
++      lingamWhite = (journeyRun || !labLive) ? 0 : (0.16 + kick * 1.45 + (hovered ? 0.22 : 0));
+       lingamGlow.intensity = lingamYellow * 0.65;
+-      lingamGlow.visible = lingamGlow.intensity > 0.04;
++      lingamGlow.visible = lingamGlow.intensity > 0.04 && labLive;
+       lingamRims.forEach((m) => {
+         m.uniforms.uYellow.value = lingamYellow;
+         m.uniforms.uWhite.value = lingamWhite;
+@@ -2750,14 +2805,233 @@
+       }
+     }
+     const busy = !!(journeyRun || dragging || movingCam || poseAnim);
+-    const cap = tier === 'desktop'
++    const capTier = labCap === 'tier' ? tier : labCap;
++    const cap = labCap === 'off' ? 0 : capTier === 'desktop'
+       ? (busy ? 0 : 1 / 30)
+-      : (busy ? 1 / 30 : (tier === 'phone' ? 1 / 18 : 1 / 24));
++      : (busy ? 1 / 30 : (capTier === 'phone' ? 1 / 18 : 1 / 24));
+     renderWait += dt;
+     if (cap > 0 && renderWait < cap) return;
+     renderWait = 0;
+     if (scene.matrixWorldAutoUpdate === false) touchLive();
+     renderView();
+   }
++  /* ===== LAB PATCH: window.__lab (capture hooks; the project itself never reads it) ===== */
++  (function labHooks() {
++    const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
++    let neutral = null;
++    let saved = null; // restore info for special render modes
++    const drawn = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
++    const triCount = (o) => {
++      if (o.isSprite) return 2;
++      const g = o.geometry; if (!g) return 0;
++      const n = g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0);
++      return Math.floor(n / 3);
++    };
++    const ramp = (x) => { // x in 0..1, dark purple -> blue -> green -> yellow -> white
++      const st = [[0.15,0.02,0.30],[0.10,0.30,0.65],[0.10,0.65,0.45],[0.95,0.85,0.15],[1,1,1]];
++      const f = Math.min(0.9999, Math.max(0, x)) * (st.length - 1); const i = Math.floor(f); const k = f - i;
++      return st[i].map((v, j) => v + (st[i + 1][j] - v) * k);
++    };
++    function restore() {
++      if (!saved) return;
++      saved.objs.forEach((e) => { e.o.material = e.m; e.o.renderOrder = e.ro; });
++      saved.added.forEach((c) => { if (c.parent) c.parent.remove(c); });
++      (saved.hidden || []).forEach((o) => { o.visible = true; });
++      scene.background = saved.bg; scene.fog = saved.fog; scene.environment = saved.env;
++      renderer.toneMapping = saved.tm;
++      saved = null;
++    }
++    function layers(spec) {
++      // spec: { show: [cats], lights: 'real'|'neutral'|'none', atmosphere: bool }
++      const show = new Set(spec.show || []);
++      scene.traverse((o) => {
++        if (o === scene) return;
++        if (o.userData && o.userData.labNeutral) { o.visible = spec.lights === 'neutral'; return; }
++        if (o.isLight) { o.visible = spec.lights === 'real' && !(o === lingamGlow); return; }
++        const c = o.userData && o.userData.cat;
++        if (c) o.visible = show.has(c);
++      });
++      labLive = show.has('live');
++      if (spec.lights === 'neutral' && !neutral) {
++        neutral = new THREE.Group(); neutral.userData.labNeutral = true;
++        const a = new THREE.AmbientLight(0xfff4e6, 1.15); a.userData.labNeutral = true;
++        const d = new THREE.DirectionalLight(0xffffff, 1.7); d.userData.labNeutral = true;
++        d.position.set(1.2, 4, 3); d.target.position.set(0, 0.6, -1.2);
++        neutral.add(a, d, d.target);
++        scene.add(neutral);
++        neutral.traverse((o) => { o.matrixAutoUpdate = true; });
++        neutral.updateMatrixWorld(true);
++      }
++      if (neutral) neutral.visible = spec.lights === 'neutral';
++      scene.fog = spec.atmosphere === false ? null : labFog;
++      scene.environment = spec.atmosphere === false ? null : labEnv;
++      if (lingamGlow) lingamGlow.visible = labLive && lingamGlow.intensity > 0.04;
++    }
++    const labFog = scene.fog;
++    let labEnv = scene.environment;
++    function mode(name) {
++      restore();
++      if (!name || name === 'normal') return;
++      saved = { objs: [], added: [], bg: scene.background, fog: scene.fog, env: scene.environment, tm: renderer.toneMapping };
++      const targets = [];
++      scene.traverse((o) => { if ((o.isMesh || o.isSprite) && o.material && drawn(o)) targets.push(o); });
++      renderer.toneMapping = THREE.NoToneMapping;
++      scene.fog = null;
++      let idx = 0;
++      const BM = (props) => new THREE.MeshBasicMaterial(Object.assign({ toneMapped: false, fog: false }, props));
++      const SM = (props) => new THREE.SpriteMaterial(Object.assign({ toneMapped: false, fog: false }, props));
++      const colSRGB = (c, r, g, b) => c.setRGB(r, g, b, THREE.SRGBColorSpace);
++      const setMat = (o, make) => {
++        saved.objs.push({ o, m: o.material, ro: o.renderOrder });
++        o.material = Array.isArray(o.material) ? o.material.map((m) => make(m, o)) : make(o.material, o);
++      };
++      if (name === 'wire') {
++        scene.background = new THREE.Color(0x0b0907); scene.environment = null;
++        targets.forEach((o) => {
++          if (o.isSprite) { setMat(o, () => SM({ color: 0xffa040, map: null })); return; }
++          setMat(o, () => BM({ color: 0x15110d, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
++          if (!o.geometry) return;
++          const w = new THREE.Mesh(o.geometry, BM({ color: 0xe9c47c, wireframe: true }));
++          w.userData.labWire = true; w.matrixAutoUpdate = false; w.matrix.identity(); w.raycast = function () {};
++          o.add(w); saved.added.push(w);
++        });
++      } else if (name === 'ids' || name === 'ids-exact') {
++        scene.background = new THREE.Color(0x000000); scene.environment = null;
++        const ids = [];
++        const make = () => {
++          const i = idx++; let col;
++          const c = new THREE.Color();
++          if (name === 'ids-exact') { colSRGB(c, ((i + 1) % 32) * 8 / 255, (((i + 1) >> 5) % 32) * 8 / 255, (((i + 1) >> 10) % 32) * 8 / 255); }
++          else {
++            const hue = (i * 0.61803398875) % 1, sat = 0.55 + (i % 3) * 0.15, lig = 0.38 + ((i >> 2) % 3) * 0.12;
++            c.setHSL(hue, sat, lig, THREE.SRGBColorSpace);
++          }
++          return c;
++        };
++        targets.forEach((o) => setMat(o, (m, ob) => {
++          const c = make();
++          return ob.isSprite ? SM({ color: c, map: null, transparent: false, opacity: 1, depthWrite: true }) : BM({ color: c });
++        }));
++      } else if (name === 'tris') {
++        scene.background = new THREE.Color(0x0b0907); scene.environment = null;
++        targets.forEach((o) => {
++          const n = Math.max(1, triCount(o)); const x = (Math.log10(n) - 0.3) / (4.6 - 0.3);
++          const rgb = ramp(x); const c = new THREE.Color(); colSRGB(c, rgb[0], rgb[1], rgb[2]);
++          setMat(o, () => (o.isSprite ? SM({ color: c, map: null }) : BM({ color: c })));
++        });
++      } else if (name === 'overdraw-all' || name === 'overdraw-z') {
++        scene.background = new THREE.Color(0x000000); scene.environment = null;
++        const step = 8 / 255; // each fragment adds 8/255 to the OUTPUT value (blending happens after sRGB encoding); decode: count = value / 8
++        const useDepth = name === 'overdraw-z';
++        const byMat = new Map();
++        // one additive material per ORIGINAL material, created in original-id order, so three's sort (material id, then depth) matches the real draw order
++        const order = targets.slice().sort((a, b) => (Array.isArray(a.material) ? a.material[0].id : a.material.id) - (Array.isArray(b.material) ? b.material[0].id : b.material.id));
++        order.forEach((o) => {
++          const orig = Array.isArray(o.material) ? o.material : [o.material];
++          orig.forEach((m) => {
++            if (byMat.has(m)) return;
++            const mk = (o.isSprite ? SM : BM)({ blending: THREE.AdditiveBlending, transparent: false, opacity: 1, depthTest: useDepth, depthWrite: useDepth, map: null });
++            if (o.isSprite) { mk.transparent = false; mk.sizeAttenuation = true; }
++            mk.color.setRGB(step, step, step, THREE.SRGBColorSpace);
++            byMat.set(m, mk);
++          });
++        });
++        targets.forEach((o) => setMat(o, (m) => byMat.get(m)));
++      } else if (name === 'depth') {
++        scene.background = new THREE.Color(0x000000); scene.environment = null;
++        const dm = new THREE.ShaderMaterial({
++          vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix*mv; }',
++          fragmentShader: 'varying float vD; void main(){ float t = clamp(vD/7.0,0.0,1.0); gl_FragColor = vec4(vec3(1.0-t),1.0); }',
++          toneMapped: false
++        });
++        saved.hidden = [];
++        targets.forEach((o) => { if (o.isSprite) { o.visible = false; saved.hidden.push(o); return; } setMat(o, () => dm); });
++      }
++      scene.updateMatrixWorld(true);
++    }
++    const ensureDrawing = () => { const v = drawingSize(); return [v.x, v.y]; };
++    const lab = {
++      THREE, scene, camera, renderer, tier, L, flames, smokes,
++      get lingamRoot() { return lingamRoot; },
++      get loaded() { return !statusEl || statusEl.classList.contains('gone'); },
++      get renders() { return labRenders; },
++      layers, mode, restore,
++      step(n, dt) { const pd = labDt, ps = labStep; labStep = true; if (dt !== undefined && dt !== null) labDt = dt; else if (labDt === null) labDt = 0; for (let i = 0; i < n; i++) frame(); labDt = pd; labStep = ps; },
++      cap(v) { labCap = v; },
++      setT(v) { labT = v; },
++      setPose(p) { if (p.yaw !== undefined) yaw = p.yaw; if (p.pitch !== undefined) pitch = p.pitch; if (p.fov !== undefined) setFov(p.fov); if (p.x !== undefined) camera.position.x = p.x; if (p.z !== undefined) camera.position.z = p.z; camera.position.y = 1.02; camera.rotation.y = yaw; camera.rotation.x = pitch; camera.updateMatrixWorld(true); },
++      getPose() { return { yaw, pitch, fov, x: camera.position.x, y: camera.position.y, z: camera.position.z }; },
++      shotReal() { // one real frame (incl. the lingam halo pass), then read the drawing buffer in the same task
++        const pd = labDt, ps = labStep, pc = labCap; labStep = true; labDt = 0; labCap = 'off'; frame(); labStep = ps; labDt = pd; labCap = pc;
++        return canvas.toDataURL('image/png');
++      },
++      shotPlain() { // scene render only (no halo pass), used by the special render modes
++        camera.updateMatrixWorld(true);
++        renderer.setRenderTarget(null); renderer.render(scene, camera);
++        return canvas.toDataURL('image/png');
++      },
++      project(label) {
++        const pos = new THREE.Vector3();
++        if (label === 'lingam' && lingamRoot) new THREE.Box3().setFromObject(lingamRoot).getCenter(pos);
++        else if (label === 'ganesha') { scene.traverse((o) => { if (o.userData && o.userData.path === 'models/ganesha.glb') new THREE.Box3().setFromObject(o).getCenter(pos); }); }
++        pos.project(camera);
++        return { x: (pos.x * 0.5 + 0.5), y: (-pos.y * 0.5 + 0.5) };
++      },
++      bufferInfo() { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); return { w: v.x, h: v.y, pixelRatio: renderer.getPixelRatio(), css: [window.innerWidth, window.innerHeight] }; },
++      startJourney() { window.shrineStartJourney(); },
++      journeyState() { return journeyRun ? { t: journeyRun.t } : null; },
++      shadowOnce() { renderer.shadowMap.needsUpdate = true; },
++      prewarm() { // force shader compiles + texture uploads for every object, without moving the camera
++        const maps = new Set();
++        scene.traverse((o) => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { Object.keys(m).forEach((k) => { const t = m[k]; if (t && t.isTexture) maps.add(t); }); }); });
++        maps.forEach((t) => renderer.initTexture(t));
++        renderer.compile(scene, camera);
++        const culled = []; scene.traverse((o) => { if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
++        renderer.setRenderTarget(null); renderer.render(scene, camera);
++        culled.forEach((o) => { o.frustumCulled = true; });
++        return { textures: maps.size };
++      },
++      rtSize() { const r = (t) => (t ? [t.width, t.height] : null); return { sceneRT: r(sceneRT), savedRT: r(savedRT), rtA: r(rtA), rtB: r(rtB), drawing: ensureDrawing() }; },
++      phase() { return window.shrinePhase ? { t: window.shrinePhase.t, phase: window.shrinePhase.phase } : null; },
++      triCount,
++      stats() {
++        const out = { objects: 0, meshes: 0, sprites: 0, lights: 0, groups: 0, drawnMeshes: 0, drawnSprites: 0, trisAll: 0, trisDrawn: 0, geometries: 0, materials: 0, textureObjects: 0, uniqueImages: 0, textureBytesEst: 0, perModel: {}, perCat: {} };
++        const geos = new Set(), mats = new Set(), texs = new Set(), imgs = new Set();
++        const addTex = (t) => { if (t && t.isTexture && !texs.has(t.uuid)) { texs.add(t.uuid); const im = t.image; if (im && im.width) { out.textureBytesEst += im.width * im.height * 4 * 1.33; imgs.add(t.source ? t.source.uuid : t.uuid); } } };
++        scene.traverse((o) => {
++          out.objects++;
++          if (o.isGroup || (o.type === 'Object3D')) out.groups++;
++          if (o.isLight) out.lights++;
++          if (o.isSprite) { out.sprites++; if (drawn(o)) out.drawnSprites++; }
++          if (o.isMesh) {
++            out.meshes++; const t = triCount(o); out.trisAll += t; const d = drawn(o);
++            if (d) { out.drawnMeshes++; out.trisDrawn += t; }
++            geos.add(o.geometry.uuid);
++            const ms = Array.isArray(o.material) ? o.material : [o.material];
++            ms.forEach((m) => { mats.add(m.uuid); ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','alphaMap'].forEach((k) => addTex(m[k])); });
++            let a = o; let path = null; while (a) { if (a.userData && a.userData.path) { path = a.userData.path; break; } a = a.parent; }
++            if (path) { const e = out.perModel[path] || (out.perModel[path] = { tris: 0, meshes: 0 }); e.tris += t; e.meshes++; }
++            let c = o.userData.cat; if (!c) { let q = o.parent; while (q && !c) { c = q.userData && q.userData.cat; q = q.parent; } }
++            c = c || 'other'; const pc = out.perCat[c] || (out.perCat[c] = { meshes: 0, tris: 0 }); pc.meshes++; pc.tris += t;
++          }
++        });
++        out.geometries = geos.size; out.materials = mats.size; out.textureObjects = texs.size; out.uniqueImages = imgs.size;
++        out.textureBytesEst = Math.round(out.textureBytesEst);
++        out.rendererInfo = { memory: Object.assign({}, renderer.info.memory), render: Object.assign({}, renderer.info.render), programs: renderer.info.programs ? renderer.info.programs.length : null };
++        return out;
++      },
++      countFrame() { // GL calls for ONE real frame, all passes included
++        const c = window.__glc; const a = Object.assign({}, c.t); const r0 = labRenders;
++        const pd = labDt, ps = labStep, pc = labCap; labStep = true; labDt = 0; labCap = 'off'; frame(); labStep = ps; labDt = pd; labCap = pc;
++        const b = c.t; const d = {}; Object.keys(b).forEach((k) => { d[k] = b[k] - (a[k] || 0); }); d.renderViewCalls = labRenders - r0; return d;
++      },
++      countMainPassOnly() { // renderer.info for the scene pass alone
++        renderer.setRenderTarget(null); renderer.render(scene, camera); return Object.assign({}, renderer.info.render);
++      }
++    };
++    window.__lab = lab;
++  })();
++  /* ===== end LAB PATCH hooks ===== */
++
+   frame();
+ })();

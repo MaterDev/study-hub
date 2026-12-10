@@ -1,0 +1,4256 @@
+{
+ "_readme": "Counts are deterministic; frame timings are from a software renderer (SwiftShader in headless Chromium) and are NOT device speeds. Draw/triangle counts are per whole frame: scene pass plus the lingam halo mask pass. Texture bytes are estimates: width*height*4*1.33.",
+ "tiers": {
+  "desktop": {
+   "tier": "desktop",
+   "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "scene": {
+    "objects": 675,
+    "meshes": 314,
+    "sprites": 55,
+    "lights": 7,
+    "groups": 104,
+    "drawnMeshes": 314,
+    "drawnSprites": 55,
+    "trisAll": 383167,
+    "trisDrawn": 383167,
+    "geometries": 313,
+    "materials": 84,
+    "textureObjects": 139,
+    "uniqueImages": 139,
+    "textureBytesEst": 3335573723,
+    "perCat": {
+     "shell": {
+      "meshes": 62,
+      "tris": 1628
+     },
+     "painting": {
+      "meshes": 119,
+      "tris": 918
+     },
+     "props": {
+      "meshes": 64,
+      "tris": 6646
+     },
+     "model": {
+      "meshes": 57,
+      "tris": 270281
+     },
+     "live": {
+      "meshes": 1,
+      "tris": 878
+     },
+     "plants": {
+      "meshes": 11,
+      "tris": 102816
+     }
+    }
+   },
+   "drawingBuffer": {
+    "w": 1600,
+    "h": 900,
+    "pixelRatio": 1,
+    "css": [
+     1600,
+     900
+    ],
+    "pixels": 1440000
+   },
+   "pixelsPerFrame": 1440000,
+   "frameSteadyHomePose": {
+    "draws": 220,
+    "tris": 129404,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "frameWithShadowPass": {
+    "draws": 223,
+    "tris": 149146,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "frameAfterShadowPass": {
+    "draws": 220,
+    "tris": 129404,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "scenePassOnly": {
+    "glDelta": {
+     "draws": 217,
+     "tris": 128522,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0
+    },
+    "rendererInfoRender": {
+     "frame": 73,
+     "calls": 217,
+     "triangles": 128522,
+     "points": 0,
+     "lines": 0
+    }
+   },
+   "textureAllocationsAfterFirstFrames": {
+    "count": 113,
+    "texStorage2D": {
+     "n": 95,
+     "bytesEst": 1929954722
+    },
+    "texImage2DWithData": {
+     "n": 7,
+     "bytesEst": 37
+    },
+    "texImage2DNoData": {
+     "n": 11,
+     "bytesEst": 20273967
+    },
+    "sizeHistogram": {
+     "1024x1024": 26,
+     "2048x2048": 40,
+     "4096x4096": 9,
+     "1024x768": 1,
+     "1280x1502": 1,
+     "1280x1772": 1,
+     "1280x2090": 1,
+     "1920x245": 1,
+     "929x1505": 1,
+     "1312x1910": 1,
+     "715x941": 1,
+     "200x200": 1,
+     "1340x1675": 1,
+     "960x960": 1,
+     "512x512": 3,
+     "64x128": 5,
+     "64x160": 1,
+     "1x1": 7
+    }
+   },
+   "rendererInfoMemoryAfterJourney": {
+    "geometries": 297,
+    "textures": 111
+   },
+   "frameTimingNotRepresentative": {
+    "frames": 8,
+    "msPerFrame": 0.75,
+    "label": "software renderer (SwiftShader), not a device",
+    "warning": "software renderer, not a device; do not present as phone speed"
+   },
+   "renderCadenceStillScene_rendersPerSimulatedSecond": {
+    "phone": 15,
+    "tablet": 20,
+    "desktop": 30
+   },
+   "effectModulesState": {
+    "glass": "module",
+    "glitch": "module",
+    "glyphs": "module",
+    "edges": "module",
+    "blackhole": "module",
+    "kaleido": "inline"
+   }
+  },
+  "phone": {
+   "tier": "phone",
+   "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+   "scene": {
+    "objects": 656,
+    "meshes": 314,
+    "sprites": 39,
+    "lights": 4,
+    "groups": 104,
+    "drawnMeshes": 314,
+    "drawnSprites": 39,
+    "trisAll": 383167,
+    "trisDrawn": 383167,
+    "geometries": 313,
+    "materials": 84,
+    "textureObjects": 139,
+    "uniqueImages": 139,
+    "textureBytesEst": 3335573723,
+    "perCat": {
+     "shell": {
+      "meshes": 62,
+      "tris": 1628
+     },
+     "painting": {
+      "meshes": 119,
+      "tris": 918
+     },
+     "props": {
+      "meshes": 64,
+      "tris": 6646
+     },
+     "model": {
+      "meshes": 57,
+      "tris": 270281
+     },
+     "live": {
+      "meshes": 1,
+      "tris": 878
+     },
+     "plants": {
+      "meshes": 11,
+      "tris": 102816
+     }
+    }
+   },
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ],
+    "pixels": 329160
+   },
+   "pixelsPerFrame": 329160,
+   "frameSteadyHomePose": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "frameWithShadowPass": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "frameAfterShadowPass": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   },
+   "scenePassOnly": {
+    "glDelta": {
+     "draws": 98,
+     "tris": 37992,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0
+    },
+    "rendererInfoRender": {
+     "frame": 73,
+     "calls": 98,
+     "triangles": 37992,
+     "points": 0,
+     "lines": 0
+    }
+   },
+   "textureAllocationsAfterFirstFrames": {
+    "count": 82,
+    "texStorage2D": {
+     "n": 65,
+     "bytesEst": 1566395264
+    },
+    "texImage2DWithData": {
+     "n": 7,
+     "bytesEst": 37
+    },
+    "texImage2DNoData": {
+     "n": 10,
+     "bytesEst": 10742995
+    },
+    "sizeHistogram": {
+     "1024x1024": 17,
+     "2048x2048": 28,
+     "4096x4096": 9,
+     "1024x768": 1,
+     "1280x1502": 1,
+     "1280x1772": 1,
+     "1280x2090": 1,
+     "1920x245": 1,
+     "64x128": 5,
+     "64x160": 1,
+     "1x1": 7
+    }
+   },
+   "rendererInfoMemoryAfterJourney": {
+    "geometries": 96,
+    "textures": 81
+   },
+   "frameTimingNotRepresentative": {
+    "frames": 8,
+    "msPerFrame": 0.4375,
+    "label": "software renderer (SwiftShader), not a device",
+    "warning": "software renderer, not a device; do not present as phone speed"
+   },
+   "renderCadenceStillScene_rendersPerSimulatedSecond": {
+    "phone": 15,
+    "tablet": 20,
+    "desktop": 30
+   },
+   "effectModulesState": {
+    "glass": "inline",
+    "glitch": "module",
+    "glyphs": "module",
+    "edges": "module",
+    "blackhole": "inline",
+    "kaleido": "inline"
+   }
+  }
+ },
+ "cutsPhoneViewport": {
+  "0-baseline": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-aa": {
+   "flags": {
+    "aa": "0",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-shadows": {
+   "flags": {
+    "aa": "1",
+    "shadows": "0",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-resolution": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1",
+    "edge": "780",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 329160,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-dpr-only": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 329160,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-edge-only": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "780",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 329160,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-aniso": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "1",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-lights": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "phone",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "single-smoke": {
+   "flags": {
+    "aa": "1",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "2"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-1-aa": {
+   "flags": {
+    "aa": "0",
+    "shadows": "1",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-2-shadows": {
+   "flags": {
+    "aa": "0",
+    "shadows": "0",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "4",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-3-aniso": {
+   "flags": {
+    "aa": "0",
+    "shadows": "0",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "1",
+    "lights": "desktop",
+    "smoke": "4"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 117,
+    "tris": 38906,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-4-smoke": {
+   "flags": {
+    "aa": "0",
+    "shadows": "0",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "1",
+    "lights": "desktop",
+    "smoke": "2"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-5-lights": {
+   "flags": {
+    "aa": "0",
+    "shadows": "0",
+    "dpr": "1.35",
+    "edge": "1440",
+    "aniso": "1",
+    "lights": "phone",
+    "smoke": "2"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 526,
+    "h": 1139,
+    "pixelRatio": 1.35,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 599114,
+   "frameCounts": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "stack-6-resolution": {
+   "flags": {
+    "aa": "0",
+    "shadows": "0",
+    "dpr": "1",
+    "edge": "780",
+    "aniso": "1",
+    "lights": "phone",
+    "smoke": "2"
+   },
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 329160,
+   "frameCounts": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  },
+  "true-phone": {
+   "flags": {},
+   "tierDetected": "phone",
+   "drawingBuffer": {
+    "w": 390,
+    "h": 844,
+    "pixelRatio": 1,
+    "css": [
+     390,
+     844
+    ]
+   },
+   "pixels": 329160,
+   "frameCounts": {
+    "draws": 101,
+    "tris": 38874,
+    "lineDraws": 0,
+    "pointDraws": 0,
+    "instancedDraws": 0,
+    "renderViewCalls": 1
+   }
+  }
+ },
+ "pixelEqualityChecks": {
+  "stack6_vs_true_phone": {
+   "differentPixels": 124,
+   "totalPixels": 329160,
+   "bbox": [
+    6,
+    413,
+    373,
+    424
+   ]
+  },
+  "single_resolution_vs_dpr_only": {
+   "differentPixels": 156,
+   "totalPixels": 329160,
+   "bbox": [
+    5,
+    413,
+    373,
+    424
+   ]
+  },
+  "single_resolution_vs_edge_only": {
+   "differentPixels": 148,
+   "totalPixels": 329160,
+   "bbox": [
+    5,
+    413,
+    373,
+    424
+   ]
+  }
+ },
+ "shadowOnOffDesktop": {
+  "pixelsDifferentAnyAmount": 137,
+  "totalPixels": 1440000,
+  "pixelsDifferentOver8of255": 38
+ },
+ "specialRenderStats": {
+  "desktop-overdraw-all": {
+   "pixels": 1440000,
+   "coveredPixels": 1440000,
+   "meanLayersWhereCovered": 2.55,
+   "maxLayers": 18,
+   "saturatedAt32": 0,
+   "histogram_layers_to_pixels_8plus_merged": {
+    "1": 284073,
+    "2": 567725,
+    "3": 228448,
+    "4": 295662,
+    "5": 33779,
+    "6": 14430,
+    "7": 5525,
+    "8": 10358
+   }
+  },
+  "desktop-overdraw-z": {
+   "pixels": 1440000,
+   "coveredPixels": 1440000,
+   "meanLayersWhereCovered": 2.08,
+   "maxLayers": 9,
+   "saturatedAt32": 0,
+   "histogram_layers_to_pixels_8plus_merged": {
+    "1": 393124,
+    "2": 650278,
+    "3": 311845,
+    "4": 64872,
+    "5": 13150,
+    "6": 6350,
+    "7": 342,
+    "8": 39
+   }
+  },
+  "desktop-ids-exact": {
+   "objectsInTheScene(meshes+sprites)": 369,
+   "distinctIdsWithAtLeastOnePixel": 190,
+   "idsWithFewerThan10Pixels": 2,
+   "note": "ids not seen are culled, off-screen or fully hidden behind others; viewport and default camera only"
+  },
+  "phone-overdraw-all": {
+   "pixels": 329160,
+   "coveredPixels": 329160,
+   "meanLayersWhereCovered": 2.64,
+   "maxLayers": 8,
+   "saturatedAt32": 0,
+   "histogram_layers_to_pixels_8plus_merged": {
+    "1": 28045,
+    "2": 163120,
+    "3": 54339,
+    "4": 73239,
+    "5": 6186,
+    "6": 3446,
+    "7": 622,
+    "8": 163
+   }
+  },
+  "phone-overdraw-z": {
+   "pixels": 329160,
+   "coveredPixels": 329160,
+   "meanLayersWhereCovered": 2.32,
+   "maxLayers": 8,
+   "saturatedAt32": 0,
+   "histogram_layers_to_pixels_8plus_merged": {
+    "1": 28045,
+    "2": 192676,
+    "3": 89653,
+    "4": 14066,
+    "5": 2718,
+    "6": 1880,
+    "7": 118,
+    "8": 4
+   }
+  },
+  "phone-ids-exact": {
+   "objectsInTheScene(meshes+sprites)": 353,
+   "distinctIdsWithAtLeastOnePixel": 52,
+   "idsWithFewerThan10Pixels": 0,
+   "note": "ids not seen are culled, off-screen or fully hidden behind others; viewport and default camera only"
+  }
+ },
+ "network": {
+  "glbIdentical": true,
+  "modelFilesDesktop": 28,
+  "modelFilesPhone": 28,
+  "modelBytesUniqueDesktop": 72693736,
+  "modelBytesUniquePhone": 72693736,
+  "modelBytesTransferredDesktop": 72693736,
+  "onlyDesktop": [
+   "shiva-shakti-assets/effects/blackhole.js",
+   "shiva-shakti-assets/effects/glass.js"
+  ],
+  "onlyPhone": [],
+  "repeatedGlb": {},
+  "perTier": {
+   "desktop": {
+    "tier": "desktop",
+    "browserRequests": 177,
+    "serverHits": 85,
+    "perUrlServer": {
+     "index.html": {
+      "hits": 1,
+      "bytes": 18698
+     },
+     "shiva-shakti-assets/scene.js": {
+      "hits": 1,
+      "bytes": 122928
+     },
+     "shiva-shakti-assets/fonts/Amita-Bold-Devanagari.woff2": {
+      "hits": 1,
+      "bytes": 30308
+     },
+     "shiva-shakti-assets/audio/om.mp3": {
+      "hits": 1,
+      "bytes": 19201044
+     },
+     "shiva-shakti-assets/audio/journey.mp3": {
+      "hits": 1,
+      "bytes": 2472960
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_Color.jpg": {
+      "hits": 1,
+      "bytes": 1308332
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 1208429
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 338171
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 342388
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 182623
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_Metalness.jpg": {
+      "hits": 1,
+      "bytes": 4257
+     },
+     "shiva-shakti-assets/tex/fabric/Fabric030_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 2682952
+     },
+     "shiva-shakti-assets/tex/fabric/Fabric030_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 866950
+     },
+     "shiva-shakti-assets/tex/carpet/Carpet001_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 2392714
+     },
+     "shiva-shakti-assets/tex/carpet/Carpet001_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 642512
+     },
+     "shiva-shakti-assets/paint/avalokiteshvara.jpg": {
+      "hits": 1,
+      "bytes": 783742
+     },
+     "shiva-shakti-assets/paint/ardhanari.jpg": {
+      "hits": 1,
+      "bytes": 717331
+     },
+     "shiva-shakti-assets/paint/kali-bhairava.jpg": {
+      "hits": 1,
+      "bytes": 1012715
+     },
+     "shiva-shakti-assets/paint/lintel.jpg": {
+      "hits": 1,
+      "bytes": 216483
+     },
+     "shiva-shakti-assets/paint/bhairava.jpg": {
+      "hits": 1,
+      "bytes": 593194
+     },
+     "shiva-shakti-assets/paint/ganesha.jpg": {
+      "hits": 1,
+      "bytes": 424839
+     },
+     "shiva-shakti-assets/paint/sai.jpg": {
+      "hits": 1,
+      "bytes": 157109
+     },
+     "shiva-shakti-assets/paint/nath.jpg": {
+      "hits": 1,
+      "bytes": 856146
+     },
+     "shiva-shakti-assets/paint/yantra.jpg": {
+      "hits": 1,
+      "bytes": 333398
+     },
+     "shiva-shakti-assets/paint/shankara.png": {
+      "hits": 1,
+      "bytes": 2411869
+     },
+     "shiva-shakti-assets/paint/lahiri.jpg": {
+      "hits": 1,
+      "bytes": 445125
+     },
+     "shiva-shakti-assets/paint/yukteswar.jpg": {
+      "hits": 1,
+      "bytes": 216568
+     },
+     "shiva-shakti-assets/models/guanyin.glb": {
+      "hits": 1,
+      "bytes": 12450540
+     },
+     "shiva-shakti-assets/models/nataraja.glb": {
+      "hits": 1,
+      "bytes": 2618112
+     },
+     "shiva-shakti-assets/models/bell.glb": {
+      "hits": 1,
+      "bytes": 20164
+     },
+     "shiva-shakti-assets/models/vishnu-garuda.glb": {
+      "hits": 1,
+      "bytes": 3149132
+     },
+     "shiva-shakti-assets/models/lingam.glb": {
+      "hits": 1,
+      "bytes": 482356
+     },
+     "shiva-shakti-assets/models/ganesha.glb": {
+      "hits": 1,
+      "bytes": 2185936
+     },
+     "shiva-shakti-assets/models/trishul.glb": {
+      "hits": 1,
+      "bytes": 127336
+     },
+     "shiva-shakti-assets/models/stupa.glb": {
+      "hits": 1,
+      "bytes": 3087732
+     },
+     "shiva-shakti-assets/models/diya.glb": {
+      "hits": 1,
+      "bytes": 855160
+     },
+     "shiva-shakti-assets/models/durga.glb": {
+      "hits": 1,
+      "bytes": 953164
+     },
+     "shiva-shakti-assets/models/saraswati.glb": {
+      "hits": 1,
+      "bytes": 8198916
+     },
+     "shiva-shakti-assets/models/avalokiteshvara.glb": {
+      "hits": 1,
+      "bytes": 5733220
+     },
+     "shiva-shakti-assets/models/hanuman.glb": {
+      "hits": 1,
+      "bytes": 3625908
+     },
+     "shiva-shakti-assets/models/lakshmi.glb": {
+      "hits": 1,
+      "bytes": 4929144
+     },
+     "shiva-shakti-assets/models/krishna.glb": {
+      "hits": 1,
+      "bytes": 1924496
+     },
+     "shiva-shakti-assets/models/green-tara.glb": {
+      "hits": 1,
+      "bytes": 7032612
+     },
+     "shiva-shakti-assets/models/uma.glb": {
+      "hits": 1,
+      "bytes": 6704496
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/potted_plant_02_1k.gltf": {
+      "hits": 1,
+      "bytes": 6653
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/pachira_aquatica_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 13730
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/anthurium_botany_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 10675
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/potted_plant_04_1k.gltf": {
+      "hits": 1,
+      "bytes": 7081
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 9309
+     },
+     "shiva-shakti-assets/models/tabla.glb": {
+      "hits": 1,
+      "bytes": 2284808
+     },
+     "shiva-shakti-assets/effects/glass.js": {
+      "hits": 1,
+      "bytes": 31471
+     },
+     "shiva-shakti-assets/effects/glitch.js": {
+      "hits": 1,
+      "bytes": 11228
+     },
+     "shiva-shakti-assets/effects/glyphs.js": {
+      "hits": 1,
+      "bytes": 10509
+     },
+     "shiva-shakti-assets/effects/edges.js": {
+      "hits": 1,
+      "bytes": 16988
+     },
+     "shiva-shakti-assets/effects/blackhole.js": {
+      "hits": 1,
+      "bytes": 16159
+     },
+     "shiva-shakti-assets/paint/vivekananda.jpg": {
+      "hits": 1,
+      "bytes": 431581
+     },
+     "shiva-shakti-assets/paint/sarada.jpg": {
+      "hits": 1,
+      "bytes": 37934
+     },
+     "shiva-shakti-assets/paint/timalsina.jpg": {
+      "hits": 1,
+      "bytes": 17578
+     },
+     "shiva-shakti-assets/paint/ramakrishna.jpg": {
+      "hits": 1,
+      "bytes": 177305
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/potted_plant_02.bin": {
+      "hits": 1,
+      "bytes": 1852244
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 155244
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_rough_1k.jpg": {
+      "hits": 1,
+      "bytes": 114886
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 108343
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 167700
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.jpg": {
+      "hits": 1,
+      "bytes": 102396
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 127232
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/pachira_aquatica_01.bin": {
+      "hits": 1,
+      "bytes": 2036788
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 592488
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 588614
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 723624
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 320484
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 372937
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 490166
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/anthurium_botany_01.bin": {
+      "hits": 1,
+      "bytes": 1744256
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 448508
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 542795
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 494107
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/potted_plant_04.bin": {
+      "hits": 1,
+      "bytes": 241800
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 577545
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 478413
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 817786
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/calathea_orbifolia_01.bin": {
+      "hits": 1,
+      "bytes": 407968
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 455819
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 421555
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 581558
+     }
+    },
+    "totalBytesBrowser": 100428024,
+    "totalBytesServerHits": 122110474
+   },
+   "phone": {
+    "tier": "phone",
+    "browserRequests": 177,
+    "serverHits": 83,
+    "perUrlServer": {
+     "index.html": {
+      "hits": 1,
+      "bytes": 18698
+     },
+     "shiva-shakti-assets/scene.js": {
+      "hits": 1,
+      "bytes": 122928
+     },
+     "shiva-shakti-assets/fonts/Amita-Bold-Devanagari.woff2": {
+      "hits": 1,
+      "bytes": 30308
+     },
+     "shiva-shakti-assets/audio/om.mp3": {
+      "hits": 1,
+      "bytes": 19201044
+     },
+     "shiva-shakti-assets/audio/journey.mp3": {
+      "hits": 1,
+      "bytes": 2472960
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_Color.jpg": {
+      "hits": 1,
+      "bytes": 1308332
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 1208429
+     },
+     "shiva-shakti-assets/tex/wood/WoodFloor041_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 338171
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 342388
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 182623
+     },
+     "shiva-shakti-assets/tex/metal/Metal034_1K-JPG_Metalness.jpg": {
+      "hits": 1,
+      "bytes": 4257
+     },
+     "shiva-shakti-assets/tex/fabric/Fabric030_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 2682952
+     },
+     "shiva-shakti-assets/tex/fabric/Fabric030_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 866950
+     },
+     "shiva-shakti-assets/tex/carpet/Carpet001_1K-JPG_NormalGL.jpg": {
+      "hits": 1,
+      "bytes": 2392714
+     },
+     "shiva-shakti-assets/tex/carpet/Carpet001_1K-JPG_Roughness.jpg": {
+      "hits": 1,
+      "bytes": 642512
+     },
+     "shiva-shakti-assets/paint/avalokiteshvara.jpg": {
+      "hits": 1,
+      "bytes": 783742
+     },
+     "shiva-shakti-assets/paint/ardhanari.jpg": {
+      "hits": 1,
+      "bytes": 717331
+     },
+     "shiva-shakti-assets/paint/kali-bhairava.jpg": {
+      "hits": 1,
+      "bytes": 1012715
+     },
+     "shiva-shakti-assets/paint/lintel.jpg": {
+      "hits": 1,
+      "bytes": 216483
+     },
+     "shiva-shakti-assets/paint/bhairava.jpg": {
+      "hits": 1,
+      "bytes": 593194
+     },
+     "shiva-shakti-assets/paint/ganesha.jpg": {
+      "hits": 1,
+      "bytes": 424839
+     },
+     "shiva-shakti-assets/paint/sai.jpg": {
+      "hits": 1,
+      "bytes": 157109
+     },
+     "shiva-shakti-assets/paint/nath.jpg": {
+      "hits": 1,
+      "bytes": 856146
+     },
+     "shiva-shakti-assets/paint/yantra.jpg": {
+      "hits": 1,
+      "bytes": 333398
+     },
+     "shiva-shakti-assets/paint/shankara.png": {
+      "hits": 1,
+      "bytes": 2411869
+     },
+     "shiva-shakti-assets/paint/lahiri.jpg": {
+      "hits": 1,
+      "bytes": 445125
+     },
+     "shiva-shakti-assets/paint/yukteswar.jpg": {
+      "hits": 1,
+      "bytes": 216568
+     },
+     "shiva-shakti-assets/paint/vivekananda.jpg": {
+      "hits": 1,
+      "bytes": 431581
+     },
+     "shiva-shakti-assets/paint/sarada.jpg": {
+      "hits": 1,
+      "bytes": 37934
+     },
+     "shiva-shakti-assets/paint/timalsina.jpg": {
+      "hits": 1,
+      "bytes": 17578
+     },
+     "shiva-shakti-assets/paint/ramakrishna.jpg": {
+      "hits": 1,
+      "bytes": 177305
+     },
+     "shiva-shakti-assets/models/guanyin.glb": {
+      "hits": 1,
+      "bytes": 12450540
+     },
+     "shiva-shakti-assets/models/nataraja.glb": {
+      "hits": 1,
+      "bytes": 2618112
+     },
+     "shiva-shakti-assets/models/bell.glb": {
+      "hits": 1,
+      "bytes": 20164
+     },
+     "shiva-shakti-assets/models/vishnu-garuda.glb": {
+      "hits": 1,
+      "bytes": 3149132
+     },
+     "shiva-shakti-assets/models/lingam.glb": {
+      "hits": 1,
+      "bytes": 482356
+     },
+     "shiva-shakti-assets/models/ganesha.glb": {
+      "hits": 1,
+      "bytes": 2185936
+     },
+     "shiva-shakti-assets/models/trishul.glb": {
+      "hits": 1,
+      "bytes": 127336
+     },
+     "shiva-shakti-assets/models/stupa.glb": {
+      "hits": 1,
+      "bytes": 3087732
+     },
+     "shiva-shakti-assets/models/diya.glb": {
+      "hits": 1,
+      "bytes": 855160
+     },
+     "shiva-shakti-assets/models/durga.glb": {
+      "hits": 1,
+      "bytes": 953164
+     },
+     "shiva-shakti-assets/models/saraswati.glb": {
+      "hits": 1,
+      "bytes": 8198916
+     },
+     "shiva-shakti-assets/models/avalokiteshvara.glb": {
+      "hits": 1,
+      "bytes": 5733220
+     },
+     "shiva-shakti-assets/models/hanuman.glb": {
+      "hits": 1,
+      "bytes": 3625908
+     },
+     "shiva-shakti-assets/models/lakshmi.glb": {
+      "hits": 1,
+      "bytes": 4929144
+     },
+     "shiva-shakti-assets/models/krishna.glb": {
+      "hits": 1,
+      "bytes": 1924496
+     },
+     "shiva-shakti-assets/models/green-tara.glb": {
+      "hits": 1,
+      "bytes": 7032612
+     },
+     "shiva-shakti-assets/models/uma.glb": {
+      "hits": 1,
+      "bytes": 6704496
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/potted_plant_02_1k.gltf": {
+      "hits": 1,
+      "bytes": 6653
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/pachira_aquatica_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 13730
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/anthurium_botany_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 10675
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/potted_plant_04_1k.gltf": {
+      "hits": 1,
+      "bytes": 7081
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf": {
+      "hits": 1,
+      "bytes": 9309
+     },
+     "shiva-shakti-assets/models/tabla.glb": {
+      "hits": 1,
+      "bytes": 2284808
+     },
+     "shiva-shakti-assets/effects/glitch.js": {
+      "hits": 1,
+      "bytes": 11228
+     },
+     "shiva-shakti-assets/effects/glyphs.js": {
+      "hits": 1,
+      "bytes": 10509
+     },
+     "shiva-shakti-assets/effects/edges.js": {
+      "hits": 1,
+      "bytes": 16988
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/potted_plant_02.bin": {
+      "hits": 1,
+      "bytes": 1852244
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 155244
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_rough_1k.jpg": {
+      "hits": 1,
+      "bytes": 114886
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 108343
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 167700
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.jpg": {
+      "hits": 1,
+      "bytes": 102396
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 127232
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/pachira_aquatica_01.bin": {
+      "hits": 1,
+      "bytes": 2036788
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 592488
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 588614
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_bark_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 723624
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 320484
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 372937
+     },
+     "shiva-shakti-assets/models/plants/pachira_aquatica_01/textures/pachira_aquatica_01_leaves_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 490166
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/anthurium_botany_01.bin": {
+      "hits": 1,
+      "bytes": 1744256
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 448508
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 542795
+     },
+     "shiva-shakti-assets/models/plants/anthurium_botany_01/textures/anthurium_botany_01_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 494107
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/potted_plant_04.bin": {
+      "hits": 1,
+      "bytes": 241800
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 577545
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 478413
+     },
+     "shiva-shakti-assets/models/plants/potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 817786
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/calathea_orbifolia_01.bin": {
+      "hits": 1,
+      "bytes": 407968
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg": {
+      "hits": 1,
+      "bytes": 455819
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg": {
+      "hits": 1,
+      "bytes": 421555
+     },
+     "shiva-shakti-assets/models/plants/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg": {
+      "hits": 1,
+      "bytes": 581558
+     }
+    },
+    "totalBytesBrowser": 102853354,
+    "totalBytesServerHits": 122062844
+   }
+  }
+ },
+ "effectModulesRequested": {
+  "desktop": {
+   "shiva-shakti-assets/effects/glass.js": {
+    "hits": 1,
+    "bytes": 31471
+   },
+   "shiva-shakti-assets/effects/glitch.js": {
+    "hits": 1,
+    "bytes": 11228
+   },
+   "shiva-shakti-assets/effects/glyphs.js": {
+    "hits": 1,
+    "bytes": 10509
+   },
+   "shiva-shakti-assets/effects/edges.js": {
+    "hits": 1,
+    "bytes": 16988
+   },
+   "shiva-shakti-assets/effects/blackhole.js": {
+    "hits": 1,
+    "bytes": 16159
+   }
+  },
+  "phone": {
+   "shiva-shakti-assets/effects/glitch.js": {
+    "hits": 1,
+    "bytes": 11228
+   },
+   "shiva-shakti-assets/effects/glyphs.js": {
+    "hits": 1,
+    "bytes": 10509
+   },
+   "shiva-shakti-assets/effects/edges.js": {
+    "hits": 1,
+    "bytes": 16988
+   }
+  }
+ },
+ "audioRequestedWithoutAnyTap": {
+  "desktop": {
+   "shiva-shakti-assets/audio/om.mp3": {
+    "hits": 1,
+    "bytes": 19201044
+   },
+   "shiva-shakti-assets/audio/journey.mp3": {
+    "hits": 1,
+    "bytes": 2472960
+   }
+  },
+  "phone": {
+   "shiva-shakti-assets/audio/om.mp3": {
+    "hits": 1,
+    "bytes": 19201044
+   },
+   "shiva-shakti-assets/audio/journey.mp3": {
+    "hits": 1,
+    "bytes": 2472960
+   }
+  }
+ },
+ "firstPanHitch": {
+  "desktop-plain": {
+   "a_load_until_first_frames": {
+    "compileShader": 54,
+    "linkProgram": 27,
+    "texStorage2D": 95,
+    "texStorageMiB": 1841,
+    "texImage2D": 7,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 95,
+    "texSubMiB": 1384,
+    "bufferData": 720,
+    "bufferMiB": 8,
+    "generateMipmap": 95,
+    "draws": 712
+   },
+   "a_check_next_3_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 660
+   },
+   "b_first_pan_left_then_right": {
+    "total": {
+     "compileShader": 64,
+     "linkProgram": 32,
+     "texStorage2D": 54,
+     "texStorageMiB": 1468,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 66,
+     "texSubMiB": 1104,
+     "bufferData": 348,
+     "bufferMiB": 7,
+     "generateMipmap": 100,
+     "draws": 13778
+    },
+    "stepsWithAnyWork": [
+     {
+      "yaw": 0.1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 7,
+      "bufferData": 16
+     },
+     {
+      "yaw": 0.2,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 3,
+      "texSubMiB": 192,
+      "bufferData": 10
+     },
+     {
+      "yaw": 0.3,
+      "compile": 30,
+      "link": 15,
+      "texStorage": 4,
+      "texSubMiB": 112,
+      "bufferData": 8
+     },
+     {
+      "yaw": 0.4,
+      "compile": 8,
+      "link": 4,
+      "texStorage": 1,
+      "texSubMiB": 2,
+      "bufferData": 16
+     },
+     {
+      "yaw": 0.5,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 0,
+      "texSubMiB": 0,
+      "bufferData": 23
+     },
+     {
+      "yaw": 0.6,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 6
+     },
+     {
+      "yaw": 0.7,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 7,
+      "texSubMiB": 70,
+      "bufferData": 22
+     },
+     {
+      "yaw": 0.8,
+      "compile": 8,
+      "link": 4,
+      "texStorage": 7,
+      "texSubMiB": 60,
+      "bufferData": 37
+     },
+     {
+      "yaw": 0.9,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 3,
+      "bufferData": 12
+     },
+     {
+      "yaw": 1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 4,
+      "bufferData": 27
+     },
+     {
+      "yaw": -0.1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 6,
+      "bufferData": 19
+     },
+     {
+      "yaw": -0.2,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 192,
+      "bufferData": 13
+     },
+     {
+      "yaw": -0.3,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 2,
+      "texSubMiB": 32,
+      "bufferData": 10
+     },
+     {
+      "yaw": -0.4,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 38,
+      "bufferData": 22
+     },
+     {
+      "yaw": -0.5,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 1,
+      "texSubMiB": 64,
+      "bufferData": 18
+     },
+     {
+      "yaw": -0.6,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 0,
+      "texSubMiB": 0,
+      "bufferData": 8
+     },
+     {
+      "yaw": -0.7,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 6,
+      "texSubMiB": 60,
+      "bufferData": 10
+     },
+     {
+      "yaw": -0.8,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 4,
+      "texSubMiB": 19,
+      "bufferData": 28
+     },
+     {
+      "yaw": -0.9,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 3,
+      "texSubMiB": 192,
+      "bufferData": 24
+     },
+     {
+      "yaw": -1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 4,
+      "bufferData": 19
+     }
+    ],
+    "steps": 57
+   },
+   "c_second_identical_pan": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 13,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 46,
+     "draws": 13778
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   }
+  },
+  "desktop-prewarm": {
+   "a_load_until_first_frames": {
+    "compileShader": 54,
+    "linkProgram": 27,
+    "texStorage2D": 95,
+    "texStorageMiB": 1841,
+    "texImage2D": 7,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 95,
+    "texSubMiB": 1384,
+    "bufferData": 720,
+    "bufferMiB": 8,
+    "generateMipmap": 95,
+    "draws": 712
+   },
+   "a_check_next_3_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 660
+   },
+   "prewarmInfo": {
+    "textures": 148
+   },
+   "prewarm": {
+    "compileShader": 76,
+    "linkProgram": 38,
+    "texStorage2D": 54,
+    "texStorageMiB": 1468,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 54,
+    "texSubMiB": 1104,
+    "bufferData": 488,
+    "bufferMiB": 7,
+    "generateMipmap": 56,
+    "draws": 683
+   },
+   "after_prewarm_2_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 440
+   },
+   "b_first_pan_left_then_right": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 13,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 46,
+     "draws": 13778
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   },
+   "c_second_identical_pan": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 13,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 46,
+     "draws": 13778
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   }
+  },
+  "phone-plain": {
+   "a_load_until_first_frames": {
+    "compileShader": 44,
+    "linkProgram": 22,
+    "texStorage2D": 65,
+    "texStorageMiB": 1494,
+    "texImage2D": 7,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 65,
+    "texSubMiB": 1123,
+    "bufferData": 321,
+    "bufferMiB": 5,
+    "generateMipmap": 65,
+    "draws": 352
+   },
+   "a_check_next_3_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 303
+   },
+   "b_first_pan_left_then_right": {
+    "total": {
+     "compileShader": 64,
+     "linkProgram": 32,
+     "texStorage2D": 82,
+     "texStorageMiB": 1806,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 84,
+     "texSubMiB": 1358,
+     "bufferData": 685,
+     "bufferMiB": 9,
+     "generateMipmap": 102,
+     "draws": 5540
+    },
+    "stepsWithAnyWork": [
+     {
+      "yaw": 0.1,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 3,
+      "texSubMiB": 3,
+      "bufferData": 20
+     },
+     {
+      "yaw": 0.2,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 40
+     },
+     {
+      "yaw": 0.3,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 3,
+      "texSubMiB": 12,
+      "bufferData": 44
+     },
+     {
+      "yaw": 0.4,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 5,
+      "bufferData": 40
+     },
+     {
+      "yaw": 0.5,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 11,
+      "texSubMiB": 120,
+      "bufferData": 86
+     },
+     {
+      "yaw": 0.6,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 7,
+      "bufferData": 24
+     },
+     {
+      "yaw": 0.7,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 3,
+      "texSubMiB": 192,
+      "bufferData": 10
+     },
+     {
+      "yaw": 0.8,
+      "compile": 30,
+      "link": 15,
+      "texStorage": 1,
+      "texSubMiB": 64,
+      "bufferData": 10
+     },
+     {
+      "yaw": 0.9,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 10
+     },
+     {
+      "yaw": 1,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 1,
+      "texSubMiB": 2,
+      "bufferData": 20
+     },
+     {
+      "yaw": 1.1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 9
+     },
+     {
+      "yaw": 1.2,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 14
+     },
+     {
+      "yaw": 1.3,
+      "compile": 6,
+      "link": 3,
+      "texStorage": 8,
+      "texSubMiB": 70,
+      "bufferData": 35
+     },
+     {
+      "yaw": 1.4,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 6,
+      "texSubMiB": 15,
+      "bufferData": 22
+     },
+     {
+      "yaw": -0.1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 4,
+      "bufferData": 16
+     },
+     {
+      "yaw": -0.2,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 0,
+      "texSubMiB": 0,
+      "bufferData": 12
+     },
+     {
+      "yaw": -0.3,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 0,
+      "texSubMiB": 0,
+      "bufferData": 40
+     },
+     {
+      "yaw": -0.4,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 0,
+      "bufferData": 28
+     },
+     {
+      "yaw": -0.5,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 7,
+      "texSubMiB": 69,
+      "bufferData": 57
+     },
+     {
+      "yaw": -0.6,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 6,
+      "bufferData": 20
+     },
+     {
+      "yaw": -0.7,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 192,
+      "bufferData": 17
+     },
+     {
+      "yaw": -0.8,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 0,
+      "texSubMiB": 0,
+      "bufferData": 11
+     },
+     {
+      "yaw": -0.9,
+      "compile": 4,
+      "link": 2,
+      "texStorage": 4,
+      "texSubMiB": 64,
+      "bufferData": 12
+     },
+     {
+      "yaw": -1,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 1,
+      "texSubMiB": 6,
+      "bufferData": 20
+     },
+     {
+      "yaw": -1.1,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 1,
+      "texSubMiB": 64,
+      "bufferData": 14
+     },
+     {
+      "yaw": -1.2,
+      "compile": 0,
+      "link": 0,
+      "texStorage": 3,
+      "texSubMiB": 48,
+      "bufferData": 14
+     },
+     {
+      "yaw": -1.3,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 4,
+      "texSubMiB": 19,
+      "bufferData": 24
+     },
+     {
+      "yaw": -1.4,
+      "compile": 2,
+      "link": 1,
+      "texStorage": 6,
+      "texSubMiB": 204,
+      "bufferData": 16
+     }
+    ],
+    "steps": 57
+   },
+   "c_second_identical_pan": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 3,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 20,
+     "draws": 5540
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   }
+  },
+  "phone-prewarm": {
+   "a_load_until_first_frames": {
+    "compileShader": 44,
+    "linkProgram": 22,
+    "texStorage2D": 65,
+    "texStorageMiB": 1494,
+    "texImage2D": 7,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 65,
+    "texSubMiB": 1123,
+    "bufferData": 321,
+    "bufferMiB": 5,
+    "generateMipmap": 65,
+    "draws": 352
+   },
+   "a_check_next_3_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 303
+   },
+   "prewarmInfo": {
+    "textures": 148
+   },
+   "prewarm": {
+    "compileShader": 84,
+    "linkProgram": 42,
+    "texStorage2D": 84,
+    "texStorageMiB": 1815,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 84,
+    "texSubMiB": 1365,
+    "bufferData": 887,
+    "bufferMiB": 9,
+    "generateMipmap": 86,
+    "draws": 667
+   },
+   "after_prewarm_2_frames_at_home": {
+    "compileShader": 0,
+    "linkProgram": 0,
+    "texStorage2D": 0,
+    "texStorageMiB": 0,
+    "texImage2D": 0,
+    "compressedTexImage2D": 0,
+    "texSubImage2D": 0,
+    "texSubMiB": 0,
+    "bufferData": 0,
+    "bufferMiB": 0,
+    "generateMipmap": 0,
+    "draws": 202
+   },
+   "b_first_pan_left_then_right": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 3,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 20,
+     "draws": 5540
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   },
+   "c_second_identical_pan": {
+    "total": {
+     "compileShader": 0,
+     "linkProgram": 0,
+     "texStorage2D": 0,
+     "texStorageMiB": 0,
+     "texImage2D": 0,
+     "compressedTexImage2D": 0,
+     "texSubImage2D": 3,
+     "texSubMiB": 0,
+     "bufferData": 0,
+     "bufferMiB": 0,
+     "generateMipmap": 20,
+     "draws": 5540
+    },
+    "stepsWithAnyWork": [],
+    "steps": 57
+   }
+  }
+ },
+ "journey": {
+  "desktop": {
+   "samples": [
+    {
+     "phase": {
+      "t": 0.9999999999999999,
+      "phase": "glass"
+     },
+     "counts": {
+      "draws": 210,
+      "tris": 128734,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 1
+    },
+    {
+     "phase": {
+      "t": 3.0000000000000013,
+      "phase": "kaleidoscope"
+     },
+     "counts": {
+      "draws": 194,
+      "tris": 98222,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 3
+    },
+    {
+     "phase": {
+      "t": 4.500000000000002,
+      "phase": "kaleidoscope"
+     },
+     "counts": {
+      "draws": 147,
+      "tris": 73918,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 4.5
+    },
+    {
+     "phase": {
+      "t": 7.000000000000002,
+      "phase": "fire"
+     },
+     "counts": {
+      "draws": 133,
+      "tris": 60674,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 7
+    },
+    {
+     "phase": {
+      "t": 12.000000000000002,
+      "phase": "lightning"
+     },
+     "counts": {
+      "draws": 72,
+      "tris": 15648,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 12
+    },
+    {
+     "phase": {
+      "t": 17,
+      "phase": "water"
+     },
+     "counts": {
+      "draws": 130,
+      "tris": 50658,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 17
+    },
+    {
+     "phase": {
+      "t": 22,
+      "phase": "wind"
+     },
+     "counts": {
+      "draws": 164,
+      "tris": 104698,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 22
+    },
+    {
+     "phase": {
+      "t": 28,
+      "phase": "blackhole"
+     },
+     "counts": {
+      "draws": 66,
+      "tris": 24672,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 28
+    },
+    {
+     "phase": {
+      "t": 33,
+      "phase": "glass2"
+     },
+     "counts": {
+      "draws": 243,
+      "tris": 57296,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 33
+    },
+    {
+     "phase": {
+      "t": 36,
+      "phase": "fade"
+     },
+     "counts": {
+      "draws": 219,
+      "tris": 128526,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       1280,
+       720
+      ],
+      "savedRT": [
+       1280,
+       720
+      ],
+      "rtA": [
+       1280,
+       720
+      ],
+      "rtB": [
+       1280,
+       720
+      ],
+      "drawing": [
+       1280,
+       720
+      ]
+     },
+     "rtPixelsEach": 921600,
+     "rtBytesEst4Targets": 29491200,
+     "bufferInfo": {
+      "w": 1600,
+      "h": 900,
+      "pixelRatio": 1,
+      "css": [
+       1600,
+       900
+      ]
+     },
+     "target": 36
+    }
+   ],
+   "effectsLoaded": {
+    "glass": "module",
+    "glitch": "module",
+    "glyphs": "module",
+    "edges": "module",
+    "blackhole": "module",
+    "kaleido": "inline"
+   }
+  },
+  "phone": {
+   "samples": [
+    {
+     "phase": {
+      "t": 0.9999999999999999,
+      "phase": "glass"
+     },
+     "counts": {
+      "draws": 94,
+      "tris": 18768,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 1
+    },
+    {
+     "phase": {
+      "t": 3.0000000000000013,
+      "phase": "kaleidoscope"
+     },
+     "counts": {
+      "draws": 70,
+      "tris": 11988,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 3
+    },
+    {
+     "phase": {
+      "t": 4.500000000000002,
+      "phase": "kaleidoscope"
+     },
+     "counts": {
+      "draws": 66,
+      "tris": 11980,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 4.5
+    },
+    {
+     "phase": {
+      "t": 7.000000000000002,
+      "phase": "fire"
+     },
+     "counts": {
+      "draws": 73,
+      "tris": 8962,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 7
+    },
+    {
+     "phase": {
+      "t": 12.000000000000002,
+      "phase": "lightning"
+     },
+     "counts": {
+      "draws": 41,
+      "tris": 322,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 12
+    },
+    {
+     "phase": {
+      "t": 17,
+      "phase": "water"
+     },
+     "counts": {
+      "draws": 73,
+      "tris": 12004,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 17
+    },
+    {
+     "phase": {
+      "t": 22,
+      "phase": "wind"
+     },
+     "counts": {
+      "draws": 80,
+      "tris": 27662,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 22
+    },
+    {
+     "phase": {
+      "t": 28,
+      "phase": "blackhole"
+     },
+     "counts": {
+      "draws": 50,
+      "tris": 2062,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 28
+    },
+    {
+     "phase": {
+      "t": 33,
+      "phase": "glass2"
+     },
+     "counts": {
+      "draws": 65,
+      "tris": 11616,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 33
+    },
+    {
+     "phase": {
+      "t": 36,
+      "phase": "fade"
+     },
+     "counts": {
+      "draws": 100,
+      "tris": 37996,
+      "lineDraws": 0,
+      "pointDraws": 0,
+      "instancedDraws": 0,
+      "compileShader": 0,
+      "linkProgram": 0,
+      "bufferData": 0,
+      "bufferBytes": 0,
+      "texImage2D": 0,
+      "texImageBytes": 0,
+      "compressedTexImage2D": 0,
+      "texStorage2D": 0,
+      "texStorageBytesEst": 0,
+      "texSubImage2D": 0,
+      "texSubBytes": 0,
+      "generateMipmap": 0,
+      "renderViewCalls": 1
+     },
+     "rt": {
+      "sceneRT": [
+       259,
+       560
+      ],
+      "savedRT": [
+       259,
+       560
+      ],
+      "rtA": [
+       259,
+       560
+      ],
+      "rtB": [
+       259,
+       560
+      ],
+      "drawing": [
+       259,
+       560
+      ]
+     },
+     "rtPixelsEach": 145040,
+     "rtBytesEst4Targets": 4641280,
+     "bufferInfo": {
+      "w": 390,
+      "h": 844,
+      "pixelRatio": 1,
+      "css": [
+       390,
+       844
+      ]
+     },
+     "target": 36
+    }
+   ],
+   "effectsLoaded": {
+    "glass": "inline",
+    "glitch": "module",
+    "glyphs": "module",
+    "edges": "module",
+    "blackhole": "inline",
+    "kaleido": "inline"
+   }
+  }
+ },
+ "journeyEarlierSamples": {
+  "desktop": {
+   "t~1.0s": {
+    "state": {
+     "t": 0.9999999999999999
+    },
+    "counts": {
+     "draws": 210,
+     "tris": 128734,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 188,
+      "textures": 110
+     }
+    }
+   },
+   "t~3.0s": {
+    "state": {
+     "t": 3.0000000000000013
+    },
+    "counts": {
+     "draws": 194,
+     "tris": 98222,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 295,
+      "textures": 110
+     }
+    }
+   },
+   "t~8.0s": {
+    "state": {
+     "t": 7.999999999999988
+    },
+    "counts": {
+     "draws": 81,
+     "tris": 35514,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 297,
+      "textures": 111
+     }
+    }
+   },
+   "renderTargetCaps": {
+    "phone": 560,
+    "tablet": 800,
+    "desktop": 1280,
+    "note": "from scene.js drawingSize(); the effect chain runs at the drawing buffer shrunk so its long edge is <= cap"
+   },
+   "cadenceBusy": {
+    "phone": {
+     "simulatedSeconds": 1,
+     "renders": 30
+    },
+    "tablet": {
+     "simulatedSeconds": 1,
+     "renders": 30
+    },
+    "desktop": {
+     "simulatedSeconds": 1,
+     "renders": 60
+    }
+   }
+  },
+  "phone": {
+   "t~1.0s": {
+    "state": {
+     "t": 0.9999999999999999
+    },
+    "counts": {
+     "draws": 92,
+     "tris": 18764,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 86,
+      "textures": 79
+     }
+    }
+   },
+   "t~3.0s": {
+    "state": {
+     "t": 3.0000000000000013
+    },
+    "counts": {
+     "draws": 58,
+     "tris": 11964,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 89,
+      "textures": 79
+     }
+    }
+   },
+   "t~8.0s": {
+    "state": {
+     "t": 7.999999999999988
+    },
+    "counts": {
+     "draws": 52,
+     "tris": 5878,
+     "lineDraws": 0,
+     "pointDraws": 0,
+     "instancedDraws": 0,
+     "renderViewCalls": 1
+    },
+    "lastPassInfo": {
+     "calls": 1,
+     "tris": 2,
+     "memory": {
+      "geometries": 95,
+      "textures": 81
+     }
+    }
+   },
+   "renderTargetCaps": {
+    "phone": 560,
+    "tablet": 800,
+    "desktop": 1280,
+    "note": "from scene.js drawingSize(); the effect chain runs at the drawing buffer shrunk so its long edge is <= cap"
+   },
+   "cadenceBusy": {
+    "phone": {
+     "simulatedSeconds": 1,
+     "renders": 30
+    },
+    "tablet": {
+     "simulatedSeconds": 1,
+     "renders": 30
+    },
+    "desktop": {
+     "simulatedSeconds": 1,
+     "renders": 60
+    }
+   }
+  }
+ },
+ "assetWeightTable": [
+  {
+   "file": "models/guanyin.glb",
+   "bytes": 12450540,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 13935,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 4,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "normalMap:4096x4096",
+    "metalnessMap:4096x4096",
+    "metalnessMap:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 357019156,
+   "textureBytesEstAllInstances": 357019156,
+   "trianglesAllInstances": 13935
+  },
+  {
+   "file": "models/saraswati.glb",
+   "bytes": 8198916,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 22216,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 10,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "aoMap:2048x2048",
+    "normalMap:2048x2048",
+    "metalnessMap:2048x2048",
+    "specularColorMap:2048x2048",
+    "map:2048x2048",
+    "aoMap:2048x2048",
+    "normalMap:2048x2048",
+    "metalnessMap:2048x2048",
+    "specularColorMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 223136973,
+   "textureBytesEstAllInstances": 223136973,
+   "trianglesAllInstances": 22216
+  },
+  {
+   "file": "models/green-tara.glb",
+   "bytes": 7032612,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 19879,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 4,
+   "texturesPerInstance": 2,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "metalnessMap:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 178509578,
+   "textureBytesEstAllInstances": 178509578,
+   "trianglesAllInstances": 19879
+  },
+  {
+   "file": "models/uma.glb",
+   "bytes": 6704496,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 11752,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 4,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "normalMap:4096x4096",
+    "metalnessMap:4096x4096",
+    "specularColorMap:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 357019156,
+   "textureBytesEstAllInstances": 357019156,
+   "trianglesAllInstances": 11752
+  },
+  {
+   "file": "models/avalokiteshvara.glb",
+   "bytes": 5733220,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 11999,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "normalMap:4096x4096",
+    "metalnessMap:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 267764367,
+   "textureBytesEstAllInstances": 267764367,
+   "trianglesAllInstances": 11999
+  },
+  {
+   "file": "models/plants/pachira_aquatica_01/pachira_aquatica_01_1k.gltf",
+   "bytes": 5138831,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 5091,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 6,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024",
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 33470546,
+   "textureBytesEstAllInstances": 33470546,
+   "trianglesAllInstances": 5091
+  },
+  {
+   "file": "models/lakshmi.glb",
+   "bytes": 4929144,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 10736,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 2,
+   "texturesPerInstance": 4,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "normalMap:2048x2048",
+    "map:2048x2048",
+    "normalMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 89254789,
+   "textureBytesEstAllInstances": 89254789,
+   "trianglesAllInstances": 10736
+  },
+  {
+   "file": "models/hanuman.glb",
+   "bytes": 3625908,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 11570,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 5,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "map:4096x4096",
+    "map:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 267764367,
+   "textureBytesEstAllInstances": 267764367,
+   "trianglesAllInstances": 11570
+  },
+  {
+   "file": "models/plants/anthurium_botany_01/anthurium_botany_01_1k.gltf",
+   "bytes": 3240341,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 15544,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 16735273,
+   "textureBytesEstAllInstances": 16735273,
+   "trianglesAllInstances": 15544
+  },
+  {
+   "file": "models/vishnu-garuda.glb",
+   "bytes": 3149132,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 14078,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096",
+    "metalnessMap:4096x4096",
+    "normalMap:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 267764367,
+   "textureBytesEstAllInstances": 267764367,
+   "trianglesAllInstances": 14078
+  },
+  {
+   "file": "models/stupa.glb",
+   "bytes": 3087732,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 18636,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "normalMap:2048x2048",
+    "roughnessMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 66941092,
+   "textureBytesEstAllInstances": 66941092,
+   "trianglesAllInstances": 18636
+  },
+  {
+   "file": "models/plants/potted_plant_02/potted_plant_02_1k.gltf",
+   "bytes": 2634698,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 69806,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 3,
+   "texturesPerInstance": 6,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024",
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 33470546,
+   "textureBytesEstAllInstances": 33470546,
+   "trianglesAllInstances": 69806
+  },
+  {
+   "file": "models/nataraja.glb",
+   "bytes": 2618112,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 14078,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "metalnessMap:1024x1024",
+    "normalMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 16735273,
+   "textureBytesEstAllInstances": 16735273,
+   "trianglesAllInstances": 14078
+  },
+  {
+   "file": "models/tabla.glb",
+   "bytes": 2284808,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 19656,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "normalMap:2048x2048",
+    "metalnessMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 66941092,
+   "textureBytesEstAllInstances": 66941092,
+   "trianglesAllInstances": 19656
+  },
+  {
+   "file": "models/ganesha.glb",
+   "bytes": 2185936,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 18852,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "normalMap:2048x2048",
+    "metalnessMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 66941092,
+   "textureBytesEstAllInstances": 66941092,
+   "trianglesAllInstances": 18852
+  },
+  {
+   "file": "models/plants/potted_plant_04/potted_plant_04_1k.gltf",
+   "bytes": 2122625,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 8929,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 4,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 16735273,
+   "textureBytesEstAllInstances": 16735273,
+   "trianglesAllInstances": 8929
+  },
+  {
+   "file": "models/krishna.glb",
+   "bytes": 1924496,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 29600,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 5,
+   "texturesPerInstance": 1,
+   "largestTextureEdge": 4096,
+   "textureSlots": [
+    "map:4096x4096"
+   ],
+   "textureBytesEstPerInstance": 89254789,
+   "textureBytesEstAllInstances": 89254789,
+   "trianglesAllInstances": 29600
+  },
+  {
+   "file": "models/plants/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
+   "bytes": 1876209,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 3446,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024",
+    "normalMap:1024x1024",
+    "metalnessMap:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 16735273,
+   "textureBytesEstAllInstances": 16735273,
+   "trianglesAllInstances": 3446
+  },
+  {
+   "file": "models/durga.glb",
+   "bytes": 953164,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 13354,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 8,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "metalnessMap:2048x2048",
+    "emissiveMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 66941092,
+   "textureBytesEstAllInstances": 66941092,
+   "trianglesAllInstances": 13354
+  },
+  {
+   "file": "models/diya.glb",
+   "bytes": 855160,
+   "placedAndParsedTimes": 11,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 3044,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 2048,
+   "textureSlots": [
+    "map:2048x2048",
+    "normalMap:2048x2048",
+    "metalnessMap:2048x2048"
+   ],
+   "textureBytesEstPerInstance": 66941092,
+   "textureBytesEstAllInstances": 736352012,
+   "trianglesAllInstances": 33484
+  },
+  {
+   "file": "models/lingam.glb",
+   "bytes": 482356,
+   "placedAndParsedTimes": 1,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 878,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 1,
+   "largestTextureEdge": 1024,
+   "textureSlots": [
+    "map:1024x1024"
+   ],
+   "textureBytesEstPerInstance": 5578424,
+   "textureBytesEstAllInstances": 5578424,
+   "trianglesAllInstances": 878
+  },
+  {
+   "file": "models/trishul.glb",
+   "bytes": 127336,
+   "placedAndParsedTimes": 2,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 452,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 3,
+   "largestTextureEdge": 512,
+   "textureSlots": [
+    "map:512x512",
+    "emissiveMap:512x512",
+    "metalnessMap:512x512"
+   ],
+   "textureBytesEstPerInstance": 4183818,
+   "textureBytesEstAllInstances": 8367636,
+   "trianglesAllInstances": 904
+  },
+  {
+   "file": "models/bell.glb",
+   "bytes": 20164,
+   "placedAndParsedTimes": 6,
+   "wireRequestsDesktop": 1,
+   "wireRequestsPhone": 1,
+   "trianglesPerInstance": 779,
+   "trianglesIdenticalOnPhone": true,
+   "meshesPerInstance": 1,
+   "texturesPerInstance": 0,
+   "largestTextureEdge": 0,
+   "textureSlots": [],
+   "textureBytesEstPerInstance": 0,
+   "textureBytesEstAllInstances": 0,
+   "trianglesAllInstances": 4674
+  }
+ ],
+ "assetTotals": {
+  "bytesOfDistinctFiles": 81375936,
+  "trianglesAllPlaced": 373097,
+  "textureBytesEstAllParsedInstances": 3249432166,
+  "textureBytesEstIfEachFileParsedOnce": 2575837428,
+  "glbFileListsIdenticalDesktopVsPhone": true
+ },
+ "_note_journey_frames": "kit-metrics.json journey keys: samples at sim-times 1..36 s via window.__lab.step(); phase names from window.shrinePhase"
+}
