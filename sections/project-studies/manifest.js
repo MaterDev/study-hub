@@ -30,7 +30,10 @@
     "audience": "Key, studying his own work and other people's, as a visual learner.",
     "depth": "Short, picture-led, and tied back to lessons already studied. Claims about a project are read from that project. Measured numbers are labeled as measured, and unread numbers are not invented."
   },
-  "related": ["web-realtime", "software-craft"],
+  "related": [
+    "web-realtime",
+    "software-craft"
+  ],
   "notes": [
     "A project does not need a book. When it has a README or another short document, that document is the reading."
   ],
@@ -51,10 +54,19 @@
           "id": "mandir-readme",
           "kind": "pdf",
           "role": "summary",
-          "tab": "The project",
+          "tab": "The README",
           "title": "A Digital Mandir, in its own words",
           "file": "sections/project-studies/readings/a-digital-mandir.pdf",
-          "credit": "Key Clark, 2026. The project's README, set as a short document. Not a book."
+          "credit": "Key Clark, 2026. The project's README, set as a short document with its three pictures. Not a book."
+        },
+        {
+          "id": "mandir-history",
+          "kind": "pdf",
+          "role": "summary",
+          "tab": "How it was made",
+          "title": "How A Digital Mandir was made (Key's notes)",
+          "file": "sections/project-studies/readings/how-it-was-made.pdf",
+          "credit": "Key Clark, 2026-12-10. His own account of the project's history, set as a short reading; the wording is his and only the layout changed. It is an account of the work, not independent measurement."
         }
       ],
       "source": {
@@ -63,9 +75,16 @@
         "year": 2026,
         "url": "https://github.com/MaterDev/digital-mandir"
       },
-      "dates": { "created": "2026-12-10", "updated": "2026-12-10", "verified": "2026-12-10" },
+      "dates": {
+        "created": "2026-12-10",
+        "updated": "2026-12-10",
+        "verified": "2026-12-10"
+      },
       "history": [
-        { "date": "2026-12-10", "note": "Opened the study, then added the cuts the phone makes and how to profile a canvas instead of a page layout." }
+        {
+          "date": "2026-12-10",
+          "note": "Opened the study, then added the cuts the phone makes and how to profile a canvas instead of a page layout."
+        }
       ],
       "rebuild": {
         "brief": "Three picture-led lessons. Lesson 1 labels one wide capture and names page, scene, camera, and loop. Lesson 2 pairs that capture with an iPhone 14 frame and draws each phone cut, plus the two ladders (cut down from the desk, or build up from the phone). Lesson 3 shows why layout profiling goes quiet on a canvas, and how to read Chrome's Frames row and the r152 renderer counts. The reading is the README rendered as a two-page PDF.",
@@ -87,19 +106,50 @@
           "pip": "#8c4a32",
           "blurb": "One picture of the room, then the four parts of the program that make it, and what was never decided first.",
           "anchors": [
-            { "id": "mandir-shape-1", "title": "The view", "anchor": "sec1" },
-            { "id": "mandir-shape-2", "title": "The labels", "anchor": "sec2" },
-            { "id": "mandir-shape-3", "title": "Four parts", "anchor": "sec3" },
-            { "id": "mandir-shape-4", "title": "What was not decided first", "anchor": "sec4" },
-            { "id": "mandir-shape-src", "title": "Takeaways and sources", "anchor": "sec-src" }
+            {
+              "id": "mandir-shape-1",
+              "title": "The view",
+              "anchor": "sec1"
+            },
+            {
+              "id": "mandir-shape-2",
+              "title": "The labels",
+              "anchor": "sec2"
+            },
+            {
+              "id": "mandir-shape-3",
+              "title": "Four parts",
+              "anchor": "sec3"
+            },
+            {
+              "id": "mandir-shape-4",
+              "title": "What was not decided first",
+              "anchor": "sec4"
+            },
+            {
+              "id": "mandir-shape-src",
+              "title": "Takeaways and sources",
+              "anchor": "sec-src"
+            }
           ],
-          "dates": { "created": "2026-12-10", "updated": "2026-12-10", "verified": "2026-12-10" },
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
           "history": [
-            { "date": "2026-12-10", "note": "Built the first lesson: a labeled view of the shrine and the four parts of the program." }
+            {
+              "date": "2026-12-10",
+              "note": "Built the first lesson: a labeled view of the shrine and the four parts of the program."
+            }
           ],
           "rebuild": {
             "brief": "Wide capture of the loaded room with the page chrome hidden. Four toggle labels (whole picture, still, alive, lingam). A four-part diagram. Sources from scene.js and the README PDF.",
-            "basis": ["sections/project-studies/media/desk.jpg", "scene.js freeze and camera", "mandir-readme PDF page 1"]
+            "basis": [
+              "sections/project-studies/media/desk.jpg",
+              "scene.js freeze and camera",
+              "mandir-readme PDF page 1"
+            ]
           }
         },
         {
@@ -111,19 +161,50 @@
           "pip": "#8c4a32",
           "blurb": "The same shrine in an iPhone 14 frame: each cut the phone makes, drawn, and the difference between dressing the desk first and starting from the phone.",
           "anchors": [
-            { "id": "mandir-frame-1", "title": "The pair", "anchor": "sec1" },
-            { "id": "mandir-frame-2", "title": "A frame you already know", "anchor": "sec2" },
-            { "id": "mandir-frame-3", "title": "What was turned down", "anchor": "sec3" },
-            { "id": "mandir-frame-4", "title": "Down from the desk, or up from the phone", "anchor": "sec4" },
-            { "id": "mandir-frame-src", "title": "Takeaways and sources", "anchor": "sec-src" }
+            {
+              "id": "mandir-frame-1",
+              "title": "The pair",
+              "anchor": "sec1"
+            },
+            {
+              "id": "mandir-frame-2",
+              "title": "A frame you already know",
+              "anchor": "sec2"
+            },
+            {
+              "id": "mandir-frame-3",
+              "title": "What was turned down",
+              "anchor": "sec3"
+            },
+            {
+              "id": "mandir-frame-4",
+              "title": "Down from the desk, or up from the phone",
+              "anchor": "sec4"
+            },
+            {
+              "id": "mandir-frame-src",
+              "title": "Takeaways and sources",
+              "anchor": "sec-src"
+            }
           ],
-          "dates": { "created": "2026-12-10", "updated": "2026-12-10", "verified": "2026-12-10" },
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
           "history": [
-            { "date": "2026-12-10", "note": "Drew each phone cut (pixels, edges, shadows, lights, smoke and glow, the journey) and the two ladders: cut down from the desk, or build up from the phone." }
+            {
+              "date": "2026-12-10",
+              "note": "Drew each phone cut (pixels, edges, shadows, lights, smoke and glow, the journey) and the two ladders: cut down from the desk, or build up from the phone."
+            }
           ],
           "rebuild": {
             "brief": "Pair the wide capture with a phone capture from a 390×844 coarse-pointer window. A still/moving toggle for the draw caps. Six illustrated cuts. Two ladders, and five lines under the upward one. Same model files; environment map not cut.",
-            "basis": ["sections/project-studies/media/desk.jpg", "sections/project-studies/media/phone.jpg", "scene.js tier, pixel ratio, shadow map, lights, smoke, halo, journey buffer, murti cache, effect skips"]
+            "basis": [
+              "sections/project-studies/media/desk.jpg",
+              "sections/project-studies/media/phone.jpg",
+              "scene.js tier, pixel ratio, shadow map, lights, smoke, halo, journey buffer, murti cache, effect skips"
+            ]
           }
         },
         {
@@ -135,19 +216,51 @@
           "pip": "#8c4a32",
           "blurb": "Why paint flashing goes quiet on this canvas, and how to read a frame: main thread, GPU row, and the counts inside Three.js r152.",
           "anchors": [
-            { "id": "mandir-profile-1", "title": "The tools you know", "anchor": "sec1" },
-            { "id": "mandir-profile-2", "title": "Two workers in one frame", "anchor": "sec2" },
-            { "id": "mandir-profile-3", "title": "A recording, not a guess", "anchor": "sec3" },
-            { "id": "mandir-profile-4", "title": "Counts inside the picture", "anchor": "sec4" },
-            { "id": "mandir-profile-src", "title": "Takeaways and sources", "anchor": "sec-src" }
+            {
+              "id": "mandir-profile-1",
+              "title": "The tools you know",
+              "anchor": "sec1"
+            },
+            {
+              "id": "mandir-profile-2",
+              "title": "Two workers in one frame",
+              "anchor": "sec2"
+            },
+            {
+              "id": "mandir-profile-3",
+              "title": "A recording, not a guess",
+              "anchor": "sec3"
+            },
+            {
+              "id": "mandir-profile-4",
+              "title": "Counts inside the picture",
+              "anchor": "sec4"
+            },
+            {
+              "id": "mandir-profile-src",
+              "title": "Takeaways and sources",
+              "anchor": "sec-src"
+            }
           ],
-          "dates": { "created": "2026-12-10", "updated": "2026-12-10", "verified": "2026-12-10" },
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
           "history": [
-            { "date": "2026-12-10", "note": "Added how to profile the canvas: Chrome's Frames row and GPU section, and the r152 renderer counts. A real iPhone is inspected from Safari, not from a resized desktop window." }
+            {
+              "date": "2026-12-10",
+              "note": "Added how to profile the canvas: Chrome's Frames row and GPU section, and the r152 renderer counts. A real iPhone is inspected from Safari, not from a resized desktop window."
+            }
           ],
           "rebuild": {
             "brief": "A side-by-side of the layout pipeline and one canvas layer. A drawn Frames strip with a quiet-look and journey toggle, labeled as a drawing. Four count cards for calls, triangles, textures, and the shadow pass.",
-            "basis": ["Chrome DevTools Performance features reference", "Three.js r152 WebGLRenderer info", "Safari Inspecting iOS", "scene.js, same meshes and the desktop-only shadow map"]
+            "basis": [
+              "Chrome DevTools Performance features reference",
+              "Three.js r152 WebGLRenderer info",
+              "Safari Inspecting iOS",
+              "scene.js, same meshes and the desktop-only shadow map"
+            ]
           }
         }
       ]
