@@ -22,7 +22,9 @@ Written 2026-12-10 by Claude for Key Clark. The agent picking this up (Cursor) s
 
 Committed locally and **not pushed** (the last push was before the Mandir rebuild). Recent local commits include: the Project studies rebuild (`8c49810`), the toy engine (`4d8cf23`), the capture kit, the reformatted README reading plus Key's history reading, collapsible sidebar bands, and others. `git log origin/main..main` lists them all.
 
-**Uncommitted:** `sections/web-realtime/lessons/lab3d-1-draw-less.html`, `lab3d-2-pixels.html`, `lab3d-3-light-shadow.html`, `lab3d-4-assets.html`, and `docs/handoff/`. Two builder agents may *still have been writing files when this handoff was made*: they were building `lab3d-1`, `lab3d-2`, `lab3d-6` (one agent) and `lab3d-3`, `lab3d-5` (another). `lab3d-4` was reported finished and tested. So **some of the lab3d files may be complete, some half-written, some missing.** Part A step 1 tells you how to tell.
+**Status update after the builders were stopped (2026-12-10):** the two builders were stopped on request. `lab3d-1`, `lab3d-2`, `lab3d-3` and `lab3d-4` all end with `</body></html>`, so they are *complete in structure*, but `lab3d-3` was being edited when it was stopped (its last test was mid-run, a mode-switch test bug in the shadow-mode toy: the mode ended at real-time; confirm that the static shadow mode toy works and re-bakes correctly). Treat 1 to 3 as *drafts that have not passed Part A2*. `lab3d-5` and `lab3d-6` do not exist and must be built. No node JSON exists for lab3d-1/2/3/5/6 (generate them with the script in A6).
+
+**Earlier note:** `sections/web-realtime/lessons/lab3d-1-draw-less.html`, `lab3d-2-pixels.html`, `lab3d-3-light-shadow.html`, `lab3d-4-assets.html`, and `docs/handoff/`. Two builder agents may *still have been writing files when this handoff was made*: they were building `lab3d-1`, `lab3d-2`, `lab3d-6` (one agent) and `lab3d-3`, `lab3d-5` (another). `lab3d-4` was reported finished and tested. So **some of the lab3d files may be complete, some half-written, some missing.** Part A step 1 tells you how to tell.
 
 **Not in any manifest yet:** all lab lessons and the `immersive-lab` module.
 
