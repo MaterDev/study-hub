@@ -130,7 +130,7 @@ Key counts at the default camera, steady frame, scene plus lingam halo pass (the
 - Phone buffer is 22.9 percent of the desktop pixel count. The phone tier draws 46 percent of the desktop draw calls and 30 percent of the triangles, mostly because the narrow view culls objects, not because the geometry differs (the scene holds the same triangles).
 - Cut-by-cut counts are under `cutsPhoneViewport`: aa, shadows, aniso and lights flips change no draw count; smoke 2 puffs removes 16 draws; the resolution cut changes pixels per frame from 599,114 to 329,160 (baseline 526x1139 against 390x844).
 - Render cadence by tier (real `frame()` with simulated time): still 15 per second phone, 20 tablet, 30 desktop under the 1/18, 1/24, 1/30 caps. While the journey runs: 30 per second on phone and tablet, every frame (60) on desktop.
-- Texture memory is the standout: the page's .glb files embed 2048 and 4096 pixel textures (about 3.25 GB of estimated GPU texture bytes if every parsed instance is resident). By the end of the first-pan test the phone has allocated about 3.3 GiB estimated (1,494 + 1,815 MiB). This is an estimate (width x height x 4 x 1.33 for RGBA8 with mipmaps). It is why the context-lost handler says the room ran out of memory (scene.js 53-59).
+- Texture memory is the standout: the page's .glb files embed 2048 and 4096 pixel textures (about 3.25 GB of estimated GPU texture bytes if every parsed instance is resident). By the end of the first-pan test the phone has allocated 3,309 MiB estimated (1,494 + 1,815). This is an estimate (width x height x 4 x 1.33 for RGBA8 with mipmaps). It is why the context-lost handler says the room ran out of memory (scene.js 53-59).
 - Frame timing: recorded in the metrics as software renderer, not a device. Not for display.
 
 ### F2. First-pan hitch (counts, not milliseconds)
@@ -182,7 +182,7 @@ Reached by `window.shrineStartJourney()` after the effect modules loaded; time a
 
 ## G. Things a lesson should know (found while reading and measuring)
 
-- No Draco, Meshopt or KTX2 loader: models and textures arrive uncompressed in GPU memory (about 3.3 GiB estimated at full residency).
+- No Draco, Meshopt or KTX2 loader: models and textures arrive uncompressed in GPU memory (about 3.25 GB estimated at full residency, the asset-table figure above).
 - The same files serve every tier; the cuts are in the renderer, not the assets.
 - Repeated placements (diya 11, bell 6, trishul 2) parse repeatedly and duplicate geometry and textures (`textureBytesEstAllParsedInstances` 3.25 GB against 2.58 GB parsed once). No instancing or clone-sharing is used.
 - Two audio files (21.7 MB) download at load before any tap.

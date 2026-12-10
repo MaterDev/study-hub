@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Tricks the Mandir uses, and a few it doesn't</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+:root{ --accent:var(--cobalt); --accent-soft:var(--cobalt-soft); }
+.l5-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 22px;}
+.l5-cell{background:var(--paper); border:2px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; font-size:.92rem; color:var(--ink-soft);}
+.l5-cell b{display:block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:6px;}
+@media(max-width:700px){.l5-strip{grid-template-columns:1fr;}}
+.l5-toy{background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); padding:14px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0;}
+.l5-tag{display:inline-block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; background:var(--gold); color:#1d2238; border:2px solid var(--outline); border-radius:3px; padding:4px 8px; margin:0 8px 8px 0;}
+.l5-toy h3{margin:2px 0 8px; font-size:1.05rem;}
+.l5-pair{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:14px; align-items:start;}
+@media(max-width:860px){.l5-pair{grid-template-columns:minmax(0,1fr);}}
+.l5-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0;}
+.l5-b{font-family:var(--font-ui); font-weight:700; font-size:.82rem; color:var(--ink); background:var(--paper); border:2px solid var(--outline); border-radius:5px; padding:6px 10px; cursor:pointer; min-height:34px;}
+.l5-b[aria-pressed="true"]{background:var(--cobalt); color:#fff;}
+.l5-b:disabled{opacity:.45; cursor:default;}
+.l5-stage{position:relative; width:100%; max-width:420px; height:280px; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#141826;}
+.l5-cap{font-size:.88rem; color:var(--ink-mute); margin:8px 0 0;}
+.l5-read{font-family:var(--font-mono); font-size:.92rem; background:var(--paper); border:2px solid var(--outline); border-radius:6px; padding:8px 10px; color:var(--ink); margin-top:8px;}
+.l5-mandir{background:var(--paper); border:3px solid var(--outline); border-left:10px solid var(--vermil); border-radius:var(--r-md); padding:12px 14px; margin:12px 0; color:var(--ink-soft);}
+.l5-mandir h3{margin:0 0 8px; font-size:1rem; color:var(--ink);}
+.l5-fig{margin:8px 0; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#100c09; line-height:0;}
+.l5-fig img{width:100%; height:auto; display:block;}
+.l5-fig figcaption{font-size:.8rem; color:var(--ink-mute); line-height:1.35; padding:6px 8px; background:var(--paper);}
+.l5-code{margin:8px 0; background:#14182b; color:#e6ebff; border:2px solid var(--outline); border-radius:6px; padding:10px 12px; font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; overflow-x:auto; white-space:pre;}
+.l5-note{background:var(--sunken); border:2px solid var(--outline); border-radius:var(--r-md); padding:8px 12px; margin:10px 0; color:var(--ink-soft); font-size:.92rem;}
+.l5-walls{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:8px 0;}
+.l5-wall{border:2px solid var(--outline); border-radius:6px; min-height:72px; padding:8px; background:var(--paper); color:var(--ink-soft); font-size:.82rem;}
+.l5-wall.on{outline:3px solid var(--gold);}
+.l5-wall.done{background:var(--surface);}
+.l5-annot{border:2px dashed var(--outline); border-radius:6px; padding:8px 10px; margin:8px 0; font-size:.88rem; color:var(--ink-soft);}
+.l5-annot b{color:var(--ink);}
+details.l5-solid{margin:12px 0;}
+details.l5-solid summary{cursor:pointer; font-weight:700; color:var(--ink);}
+.l5-tier{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+@media(max-width:700px){.l5-tier{grid-template-columns:1fr;} .l5-stage{height:240px;}}
+.l5-tier div{border:2px solid var(--outline); border-radius:6px; padding:8px; background:var(--paper); color:var(--ink-soft); font-size:.82rem;}
+.l5-tier .on{outline:3px solid var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="lab3d-5-lesson">
+  <h1>5. Tricks the Mandir uses, and a few it doesn't</h1>
+  <p class="subtitle">Immersive 3D Efficiency Lab. A still room can skip a lot of work. These toys isolate the small tricks, one at a time.</p>
+  <div class="l5-strip" data-testid="l5-strip">
+    <div class="l5-cell" data-testid="l5-strip-shows"><b>The project shows</b>A room frozen after loading, flames that stay live, a frame-rate cap.</div>
+    <div class="l5-cell" data-testid="l5-strip-learn"><b>You learn</b>The small tricks that make an immersive page cheap.</div>
+    <div class="l5-cell" data-testid="l5-strip-next"><b>Next time you</b>Build them in from the start.</div>
+  </div>
+  <div class="toc" data-testid="l5-toc"><strong>Contents</strong>
+    <ol>
+      <li><a href="#sec1">A room that barely moves</a></li>
+      <li><a href="#sec2">Freeze what is still</a></li>
+      <li><a href="#sec3">A sprite instead of a model</a></li>
+      <li><a href="#sec4">Pay for the first look once</a></li>
+      <li><a href="#sec5">Choose a tier, then cap the frame</a></li>
+      <li><a href="#sec6">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways and sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> A room that barely moves</h2>
+  <p>A <strong>trick</strong> here is a small rule that skips work the picture does not need. The Mandir is a room you stand in. The walls, statues and shelves do not move. The flames, the smoke and the camera do.</p>
+  <div class="l5-pair">
+    <figure class="l5-fig"><img src="../../project-studies/media/kit-base-desktop-clean.jpg" alt="The shrine from the opening view, desktop tier" data-testid="l5-view-desk"><figcaption>The opening view. Kit render, software renderer. No labels.</figcaption></figure>
+    <figure class="l5-fig"><img src="../../project-studies/media/kit-pan-strip-desktop.jpg" alt="A strip of the room as the camera turns" data-testid="l5-view-pan"><figcaption>Turning to a new wall. The first turn pays for textures and shaders. The second turn of the same wall does not.</figcaption></figure>
+  </div>
+  <p class="l5-cap">The line: freeze the still parts, keep the flames live, and do not paint a new picture faster than the eye needs when nothing is moving.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Freeze what is still</h2>
+  <p><strong>matrixAutoUpdate</strong> tells an object to recompute where it sits, every frame. Turn it off after the first placement and that object stays put. The Mandir does this for the whole room, then turns it back on for the flames and the smoke.</p>
+  <div class="l5-toy" data-testid="l5-toy-freeze">
+    <h3><span class="l5-tag">Toy</span>Freeze and cadence</h3>
+    <div class="l5-stage" id="l5-freeze-host" data-testid="l5-freeze-host"></div>
+    <div class="l5-row" data-testid="l5-freeze-controls">
+      <button type="button" class="l5-b" id="l5-freeze" aria-pressed="false" data-testid="l5-freeze">Freeze the still boxes</button>
+      <button type="button" class="l5-b" data-cap="0" aria-pressed="true" data-testid="l5-cap-full">Every frame</button>
+      <button type="button" class="l5-b" data-cap="30" aria-pressed="false" data-testid="l5-cap-30">30 paints a second</button>
+      <button type="button" class="l5-b" data-cap="24" aria-pressed="false" data-testid="l5-cap-24">24</button>
+      <button type="button" class="l5-b" data-cap="18" aria-pressed="false" data-testid="l5-cap-18">18</button>
+    </div>
+    <p class="l5-cap">The orange box is the flame. It keeps moving. The blue boxes are the room. Freeze them and only the flame still updates its place. The paint buttons skip pictures. The simulation still steps.</p>
+    <div class="l5-read" id="l5-freeze-readout" data-testid="l5-freeze-readout">Waiting for the toy.</div>
+  </div>
+  <div class="l5-annot" data-testid="l5-annot-freeze"><b>r184 vs r152.2.</b> This toy runs r184. <code>matrixAutoUpdate</code> and <code>matrixWorldAutoUpdate</code> are the same properties the Mandir uses in r152.2. Nothing in this trick was renamed between those versions.</div>
+  <div class="l5-mandir" data-testid="l5-mandir-freeze">
+    <h3>In the Mandir</h3>
+    <p>After the room loads, <code>freezeStatic</code> turns automatic matrix updates off, then turns them back on for flames and smoke. The shadow map is marked to update once, on that same pass.</p>
+    <pre class="l5-code" data-testid="l5-code-freeze">2644  function freezeStatic() {
+2646    scene.updateMatrixWorld(true);
+2647    scene.traverse((o) => { o.matrixAutoUpdate = false; });
+2648    scene.matrixWorldAutoUpdate = false;
+2649    flames.forEach((s) => { s.matrixAutoUpdate = true; });
+2650    smokes.forEach((s) => { s.matrixAutoUpdate = true; });
+2658    renderer.shadowMap.needsUpdate = true;
+2659  }</pre>
+    <p>The still-scene paint cap is a request, not a measured phone rate. Desktop idle asks for 30 paints a second. Phone idle asks for 18. Tablet idle asks for 24. While the camera or the journey is busy, desktop is uncapped and the others ask for 30. The simulation still runs every animation frame. Only the paint can skip.</p>
+    <pre class="l5-code" data-testid="l5-code-cap">2753  const cap = tier === 'desktop'
+2754    ? (busy ? 0 : 1 / 30)
+2755    : (busy ? 1 / 30 : (tier === 'phone' ? 1 / 18 : 1 / 24));
+2757  if (cap &gt; 0 &amp;&amp; renderWait &lt; cap) return;</pre>
+    <figure class="l5-fig"><img src="../../project-studies/media/kit-layers-6-live.jpg" alt="The live layer of the shrine, flames and smoke" data-testid="l5-live-img"><figcaption>The live layer from the kit. Flames and smoke are the parts freezeStatic leaves awake.</figcaption></figure>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> A sprite instead of a model</h2>
+  <p>A <strong>sprite</strong> is a picture that always faces the camera. A flame does not need a sculpture. A <strong>flipbook</strong> is that picture swapped, frame by frame, so it looks like motion. A full-screen <strong>pass</strong> is another draw of the whole frame, used for glass, a blur, or a glow.</p>
+  <div class="l5-toy" data-testid="l5-toy-sprite">
+    <h3><span class="l5-tag">Toy</span>Sprite, flipbook and passes</h3>
+    <div class="l5-stage" id="l5-sprite-host" data-testid="l5-sprite-host"></div>
+    <div class="l5-row">
+      <button type="button" class="l5-b" id="l5-as-mesh" aria-pressed="true" data-testid="l5-as-mesh">Solid shape</button>
+      <button type="button" class="l5-b" id="l5-as-sprite" aria-pressed="false" data-testid="l5-as-sprite">Sprite flipbook</button>
+      <button type="button" class="l5-b" id="l5-flip" aria-pressed="false" data-testid="l5-flip">Play the flipbook</button>
+      <button type="button" class="l5-b" data-pass="1" aria-pressed="true" data-testid="l5-pass-1">1 pass</button>
+      <button type="button" class="l5-b" data-pass="2" aria-pressed="false" data-testid="l5-pass-2">2 passes</button>
+      <button type="button" class="l5-b" data-pass="4" aria-pressed="false" data-testid="l5-pass-4">4 passes</button>
+    </div>
+    <div class="l5-row">
+      <button type="button" class="l5-b" data-edge="1" aria-pressed="true" data-testid="l5-edge-full">Buffer: this stage</button>
+      <button type="button" class="l5-b" data-edge="0.45" aria-pressed="false" data-testid="l5-edge-phone">Smaller buffer</button>
+    </div>
+    <p class="l5-cap">The solid shape and the sprite are both one draw. The sprite uses two triangles. The extra passes are flat sheets in front of the picture, standing in for a shader chain. The smaller buffer is a stand-in for the journey target, not the shrine's own pixels.</p>
+    <div class="l5-read" id="l5-sprite-readout" data-testid="l5-sprite-readout">Waiting for the toy.</div>
+  </div>
+  <div class="l5-mandir" data-testid="l5-mandir-sprite">
+    <h3>In the Mandir</h3>
+    <p>Flames are sprites. Smoke puffs are sprites: 2 on a phone, 4 otherwise. The journey draws the room into a target whose long edge is 560 on a phone, 800 on a tablet and 1280 on a desktop, then runs passes over that picture. On a phone the heavier glass and black-hole module files are not fetched. The inline passes still run.</p>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Pay for the first look once</h2>
+  <p>A <strong>prewarm</strong> draws every material and uploads every texture before the camera moves, so the first turn does not stop to do it. The Mandir did not ship this. The capture kit measured the hitch, and a prewarm was written while a film was being planned. The film was not finished.</p>
+  <div class="l5-toy" data-testid="l5-toy-prewarm">
+    <h3><span class="l5-tag">Toy</span>First look, second look</h3>
+    <div class="l5-walls" id="l5-walls" data-testid="l5-walls"></div>
+    <div class="l5-row">
+      <button type="button" class="l5-b" id="l5-pan" data-testid="l5-pan">Turn to the next wall</button>
+      <button type="button" class="l5-b" id="l5-prewarm" data-testid="l5-prewarm">Prewarm everything first</button>
+      <button type="button" class="l5-b" id="l5-reset-walls" data-testid="l5-reset-walls">Reset</button>
+    </div>
+    <p class="l5-cap">Each wall stands for a set of textures. The first time you turn to it, the counter rises. The second time, it stays. This toy counts boxes. It does not compile shaders.</p>
+    <div class="l5-read" id="l5-prewarm-readout" data-testid="l5-prewarm-readout">Nothing has been turned to yet.</div>
+  </div>
+  <div class="l5-mandir" data-testid="l5-mandir-prewarm">
+    <h3>In the Mandir</h3>
+    <figure class="l5-fig"><img src="../../project-studies/media/kit-pan-strip-phone.jpg" alt="The phone tier as the view turns" data-testid="l5-pan-phone"><figcaption>Phone tier, scripted pan. Kit image.</figcaption></figure>
+    <p>A scripted first pan compiled 64 shaders and allocated 54 textures on the desktop tier, and 64 shaders and 82 textures on the phone tier. The second pan of the same walls did none of that. A prewarm that uploads every map and compiles the current materials moves that work to the start. The kit's estimate of that upload is about 1.5 to 1.8 GiB, and it is an estimate. The page in the lab that shows the measurement is <a href="../../project-studies/lessons/mandir-5-cost.html" data-open="mandir-5">5. Seeing the cost</a>.</p>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> Choose a tier, then cap the frame</h2>
+  <p>A <strong>tier</strong> is a bundle of settings picked once. The Mandir does not measure the graphics chip. A coarse pointer and a short side under 540 is a phone. A coarse pointer otherwise is a tablet. Anything else is a desktop.</p>
+  <div class="l5-toy" data-testid="l5-toy-tier">
+    <h3><span class="l5-tag">Toy</span>The three bundles</h3>
+    <div class="l5-row" data-testid="l5-tier-row">
+      <button type="button" class="l5-b" data-tier="phone" aria-pressed="true" data-testid="l5-tier-phone">Phone</button>
+      <button type="button" class="l5-b" data-tier="tablet" aria-pressed="false" data-testid="l5-tier-tablet">Tablet</button>
+      <button type="button" class="l5-b" data-tier="desktop" aria-pressed="false" data-testid="l5-tier-desktop">Desktop</button>
+      <button type="button" class="l5-b" id="l5-master" aria-pressed="false" data-testid="l5-master">Tricks together: off</button>
+    </div>
+    <div class="l5-tier" id="l5-tier-cards" data-testid="l5-tier-cards"></div>
+    <p class="l5-cap">These cards are the Mandir's settings, copied from scene.js. They are not a measurement of this device. The button turns the toys toward the cheap end: freeze on, 18 paints a second, the sprite, one pass, the smaller buffer, and the walls already prewarmed.</p>
+  </div>
+  <div class="l5-note" data-testid="l5-cap-note">On the captured phone, the pixel-ratio cap and the edge cap cannot be told apart. <code>Math.max(1, dpr)</code> pins both to 1. The tablet tier was not captured.</div>
+
+  <h2 id="sec6"><span class="num">6</span> Do this next time</h2>
+  <ol data-testid="l5-do">
+    <li>Freeze every object that will not move, and list the few that stay live.</li>
+    <li>Step the simulation every frame, and paint on a cap when the camera is still.</li>
+    <li>Use a sprite for a flame or a puff. Keep sculptures for things that have a shape from the side.</li>
+    <li>Cap the long edge of any full-screen pass, and do not fetch a heavier pass the phone will not show.</li>
+    <li>Prewarm textures and shaders before the first camera move, and watch the memory that upload costs.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">7</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A still room should stop recomputing the places of things that do not move.</li>
+    <li>Skipping a paint is not the same as skipping the simulation.</li>
+    <li>The first look at a wall can be the expensive one. A second look should be cheap, or the work should happen before the camera moves.</li>
+  </ul>
+  <details class="l5-solid" data-testid="l5-solid"><summary>How solid is this?</summary>
+    <p>The Mandir numbers are from scene.js and from the capture kit, including the scripted pan. The toys count their own objects, paints and draws. They are not the shrine and not a phone. The 1.5 to 1.8 GiB figure is the kit's estimate of a prewarm upload. No frame time from the kit is used here.</p>
+  </details>
+  <p class="src"><a href="https://threejs.org/docs/pages/Object3D.html" target="_blank" rel="noopener">three.js Object3D</a> (matrixAutoUpdate) · <a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">WebGLRenderer</a> · <a href="https://threejs.org/docs/pages/Sprite.html" target="_blank" rel="noopener">Sprite</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame" target="_blank" rel="noopener">MDN, requestAnimationFrame</a> · <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js migration guide</a></p>
+  <p class="src">In this hub: <a href="../../../index.html#/gameloops" data-open="gameloops">Game Loops &amp; Fixed Timestep</a>, <a href="../../project-studies/lessons/mandir-3-phone-cuts.html" data-open="mandir-3">What the phone gave up</a>, <a href="../../project-studies/lessons/mandir-6-film.html" data-open="mandir-6">From the room to a film</a>.</p>
+  <footer>Immersive 3D Efficiency Lab · lesson 5 · part of your Study Hub</footer>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-open]');
+  if (!a || window.parent === window) return;
+  e.preventDefault();
+  try { parent.postMessage({ hub: 'open', id: a.getAttribute('data-open') }, '*'); } catch (err) {}
+});
+</script>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiers = {
+  phone: ['Phone', 'Antialias off. Shadow map off. Anisotropy 1. Pixel ratio cap 1, longest edge 780. Smoke puffs 2. Idle paint request 18 a second. Heavier glass and black-hole files are not fetched.'],
+  tablet: ['Tablet', 'Antialias off. Shadow map off. Anisotropy 2. Pixel ratio cap 1.1, longest edge 1080. Smoke puffs 4. Idle paint request 24 a second. This tier was not captured.'],
+  desktop: ['Desktop', 'Antialias requested. Shadow map on, updated once. Anisotropy 4. Pixel ratio cap 1.35, longest edge 1440. Idle paint request 30 a second. Busy frames are uncapped.']
+};
+
+const freezeHost = $('l5-freeze-host');
+const fst = createStage(freezeHost, { testid: 'l5-freeze-stage', label: 'Toy', maxPixelRatio: 1.25, animate: false, background: 0x1a140f });
+const fr = { frozen: false, cap: 0, paints: 0, stamp: performance.now(), shown: 0, sim: 0, last: performance.now() };
+let boxes = [], flame, sceneA, camA;
+if (fst.available) {
+  sceneA = fst.scene; camA = fst.camera;
+  camA.position.set(0, 2.2, 6.2); camA.lookAt(0, 0.4, 0);
+  sceneA.add(new THREE.HemisphereLight(0xffe2c4, 0x2a2118, 1.1));
+  sceneA.add(new THREE.DirectionalLight(0xfff1dc, 1.4)).position.set(2, 4, 3);
+  const mat = new THREE.MeshStandardMaterial({ color: 0x3d6fb4, roughness: 0.7 });
+  const geo = new THREE.BoxGeometry(0.45, 0.7, 0.45);
+  for (let i = 0; i < 24; i++) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set((i % 6) - 2.5, 0.35, -Math.floor(i / 6) * 0.7);
+    sceneA.add(m); boxes.push(m);
+  }
+  flame = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.5, 0.28), new THREE.MeshStandardMaterial({ color: 0xe07020, emissive: 0x7a3010, roughness: 0.4 }));
+  flame.position.set(0, 0.7, 0.4); sceneA.add(flame);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshStandardMaterial({ color: 0x4a3428, roughness: 1 }));
+  floor.rotation.x = -Math.PI / 2; sceneA.add(floor);
+}
+function applyFreeze() {
+  if (!fst.available) return;
+  sceneA.updateMatrixWorld(true);
+  boxes.forEach(m => { m.matrixAutoUpdate = !fr.frozen; });
+  sceneA.matrixWorldAutoUpdate = !fr.frozen;
+  flame.matrixAutoUpdate = true;
+  $('l5-freeze').setAttribute('aria-pressed', String(fr.frozen));
+  $('l5-freeze').textContent = fr.frozen ? 'Still boxes are frozen' : 'Freeze the still boxes';
+}
+function paintFreezeRead() {
+  if (!fst.available) { $('l5-freeze-readout').textContent = 'This toy needs WebGL.'; return; }
+  const live = fr.frozen ? 1 : boxes.length + 1;
+  const s = fst.stats();
+  $('l5-freeze-readout').textContent = 'Objects updating a matrix: ' + live + ' of ' + (boxes.length + 1) + '. Paints in the last second: ' + fr.shown + (fr.cap ? ' (asking for ' + fr.cap + ').' : ' (every frame).') + ' Draw calls ' + s.calls + ', triangles ' + s.triangles.toLocaleString() + ', pixels ' + s.pixels.toLocaleString() + '. Toy counts, this device.';
+}
+function tick(now) {
+  const dt = Math.min(0.05, (now - fr.last) / 1000 || 0.016); fr.last = now;
+  if (fst.available && !reduce) {
+    fr.sim += dt;
+    flame.position.y = 0.55 + Math.sin(fr.sim * 3) * 0.18;
+    if (sceneA.matrixWorldAutoUpdate === false) flame.updateMatrixWorld(true);
+  }
+  const gap = fr.cap ? 1000 / fr.cap : 0;
+  if (now - fr.stamp >= gap) {
+    fr.stamp = now; fr.paints++;
+    if (fst.available) fst.requestRender();
+  }
+  if (now - (tick.win || now) > 1000) { fr.shown = fr.paints; fr.paints = 0; tick.win = now; paintFreezeRead(); }
+  requestAnimationFrame(tick);
+}
+$('l5-freeze').addEventListener('click', () => { fr.frozen = !fr.frozen; applyFreeze(); paintFreezeRead(); });
+document.querySelectorAll('[data-cap]').forEach(b => b.addEventListener('click', () => {
+  fr.cap = +b.dataset.cap;
+  document.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  paintFreezeRead();
+}));
+applyFreeze(); if (fst.available) fst.requestRender();
+if (!reduce) requestAnimationFrame(tick); else paintFreezeRead();
+
+const sst = createStage($('l5-sprite-host'), { testid: 'l5-sprite-stage', label: 'Toy', maxPixelRatio: 1.25, animate: false, background: 0x1a140f });
+const sp = { kind: 'mesh', passes: 1, edge: 1, play: false, frame: 0 };
+let knot, sprite, sheets = [], canvasTex;
+if (sst.available) {
+  const sc = sst.scene, cam = sst.camera;
+  cam.position.set(0, 0.4, 3.2); cam.lookAt(0, 0.2, 0);
+  sc.add(new THREE.AmbientLight(0xffe2c4, 0.7));
+  const key = new THREE.DirectionalLight(0xfff1dc, 1.2); key.position.set(1, 2, 2); sc.add(key);
+  knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.45, 0.14, 80, 12), new THREE.MeshStandardMaterial({ color: 0xc9a227, metalness: 0.4, roughness: 0.35 }));
+  knot.position.y = 0.2; sc.add(knot);
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  canvasTex = new THREE.CanvasTexture(c);
+  sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex }));
+  sprite.scale.set(1.3, 1.3, 1); sprite.position.y = 0.2; sprite.visible = false; sc.add(sprite);
+  const drawFrame = n => {
+    const g = c.getContext('2d'); g.clearRect(0, 0, 128, 128);
+    g.fillStyle = ['#e07020', '#f0c24a', '#c4573e', '#ffd9a0'][n % 4];
+    g.beginPath(); g.ellipse(64, 78, 28, 40 - (n % 4) * 4, 0, 0, 7); g.fill();
+    g.fillStyle = '#fff2d0'; g.beginPath(); g.arc(64, 48 - (n % 4) * 3, 10, 0, 7); g.fill();
+    canvasTex.needsUpdate = true;
+  };
+  drawFrame(0);
+  for (let i = 0; i < 3; i++) {
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.8), new THREE.MeshBasicMaterial({ color: 0xfff1dc, transparent: true, opacity: 0.08, depthWrite: false }));
+    q.position.set(0, 0.2, 1.2 - i * 0.15); q.visible = false; sc.add(q); sheets.push(q);
+  }
+  window.__l5draw = drawFrame;
+}
+function applySprite() {
+  if (!sst.available) { $('l5-sprite-readout').textContent = 'This toy needs WebGL.'; return; }
+  knot.visible = sp.kind === 'mesh';
+  sprite.visible = sp.kind === 'sprite';
+  sheets.forEach((q, i) => { q.visible = i < sp.passes - 1; });
+  sst.setPixelRatio(sp.edge);
+  sst.setAnimating(sp.play && sp.kind === 'sprite' && !reduce);
+  if (sp.play && sp.kind === 'sprite') {
+    sst.onFrame && !applySprite.hooked && sst.onFrame((dt, t) => {
+      const n = Math.floor(t * 8);
+      if (n !== sp.frame) { sp.frame = n; window.__l5draw(n); }
+    });
+    applySprite.hooked = true;
+  }
+  sst.requestRender();
+  const s = sst.stats();
+  $('l5-sprite-readout').textContent = (sp.kind === 'mesh' ? 'Solid shape' : 'Sprite') + ', ' + sp.passes + ' pass' + (sp.passes > 1 ? 'es' : '') + '. Draw calls ' + s.calls + ', triangles ' + s.triangles.toLocaleString() + ', pixels ' + s.pixels.toLocaleString() + '. The pass count is the sheets in this toy. Toy counts, this device.';
+  $('l5-as-mesh').setAttribute('aria-pressed', String(sp.kind === 'mesh'));
+  $('l5-as-sprite').setAttribute('aria-pressed', String(sp.kind === 'sprite'));
+  $('l5-flip').setAttribute('aria-pressed', String(sp.play));
+}
+$('l5-as-mesh').addEventListener('click', () => { sp.kind = 'mesh'; applySprite(); });
+$('l5-as-sprite').addEventListener('click', () => { sp.kind = 'sprite'; applySprite(); });
+$('l5-flip').addEventListener('click', () => { sp.play = !sp.play; sp.kind = 'sprite'; applySprite(); });
+document.querySelectorAll('[data-pass]').forEach(b => b.addEventListener('click', () => {
+  sp.passes = +b.dataset.pass;
+  document.querySelectorAll('[data-pass]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.pass === sp.passes)));
+  applySprite();
+}));
+document.querySelectorAll('[data-edge]').forEach(b => b.addEventListener('click', () => {
+  sp.edge = +b.dataset.edge;
+  document.querySelectorAll('[data-edge]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.edge === sp.edge)));
+  applySprite();
+}));
+applySprite();
+
+const walls = [{ name: 'Left wall', n: 16 }, { name: 'Altar', n: 22 }, { name: 'Right wall', n: 14 }, { name: 'Ceiling', n: 12 }];
+let wi = -1, fresh = 0;
+function drawWalls() {
+  const host = $('l5-walls'); host.innerHTML = '';
+  walls.forEach((w, i) => {
+    const d = document.createElement('div'); d.className = 'l5-wall' + (i === wi ? ' on' : '') + (w.done ? ' done' : '');
+    d.setAttribute('data-testid', 'l5-wall-' + i);
+    d.textContent = w.name + ': ' + w.n + ' textures. ' + (w.done ? 'Already uploaded.' : 'Not yet.');
+    host.appendChild(d);
+  });
+}
+function preRead() {
+  $('l5-prewarm-readout').textContent = 'New uploads on the last turn: ' + fresh + '. This is a count of boxes in the toy. The Mandir\'s scripted first pan was 64 shader compiles and 54 texture allocations on desktop, 64 and 82 on the phone. The second pan was 0.';
+}
+$('l5-pan').addEventListener('click', () => {
+  wi = (wi + 1) % walls.length;
+  fresh = walls[wi].done ? 0 : walls[wi].n;
+  walls[wi].done = true;
+  drawWalls(); preRead();
+});
+$('l5-prewarm').addEventListener('click', () => { walls.forEach(w => { w.done = true; }); fresh = 0; wi = -1; drawWalls(); $('l5-prewarm-readout').textContent = 'Everything is uploaded before the first turn. The kit estimates that kind of upload at about 1.5 to 1.8 GiB. That figure is an estimate, not a measurement from this toy.'; });
+$('l5-reset-walls').addEventListener('click', () => { walls.forEach(w => { w.done = false; }); wi = -1; fresh = 0; drawWalls(); preRead(); });
+drawWalls();
+
+function tierCards(name) {
+  const host = $('l5-tier-cards'); host.innerHTML = '';
+  Object.keys(tiers).forEach(k => {
+    const d = document.createElement('div'); d.className = k === name ? 'on' : '';
+    d.setAttribute('data-testid', 'l5-tier-card-' + k);
+    d.innerHTML = '<b>' + tiers[k][0] + '</b><br>' + tiers[k][1];
+    host.appendChild(d);
+  });
+  document.querySelectorAll('[data-tier]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tier === name)));
+}
+document.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => tierCards(b.dataset.tier)));
+tierCards('phone');
+
+function master(on) {
+  $('l5-master').setAttribute('aria-pressed', String(on));
+  $('l5-master').textContent = on ? 'Tricks together: on' : 'Tricks together: off';
+  if (!on) return;
+  fr.frozen = true; fr.cap = 18; applyFreeze();
+  document.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.cap === 18)));
+  sp.kind = 'sprite'; sp.passes = 1; sp.edge = 0.45; applySprite();
+  document.querySelectorAll('[data-pass]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.pass === 1)));
+  document.querySelectorAll('[data-edge]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.edge === 0.45)));
+  walls.forEach(w => { w.done = true; }); fresh = 0; drawWalls();
+  $('l5-prewarm-readout').textContent = 'Prewarm is on, as part of the combined tricks. The upload cost in the kit is an estimate of about 1.5 to 1.8 GiB.';
+  tierCards('phone');
+  paintFreezeRead();
+}
+$('l5-master').addEventListener('click', () => master($('l5-master').getAttribute('aria-pressed') !== 'true'));
+window.addEventListener('pagehide', () => { fst.dispose && fst.dispose(); sst.dispose && sst.dispose(); });
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 // Only for nodes marked "standard": "v1": the full lesson / module / stub rules.
 // Page internals (layout, visuals, interaction) are deliberately NOT checked.
 // Run: npm run check        Exit code 1 if any error. Warnings never fail.
-import fs from "node:fs"; import vm from "node:vm"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import vm from "node:vm"; import path from "node:path"; import os from "node:os"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Lessons and modules created or updated on/after this date must carry "standard": "v1".
@@ -95,8 +95,18 @@ function checkPage(w, n, sec, parents) {
   checkCitations(w, n, sec, parents, html, scripts, here);
   const ext = scripts.filter(s => /^(https?:)?\/\//.test(s)); if (ext.length) err(w, "L8", `third-party scripts are not allowed: ${ext.join(", ")}`);
   if (/<style[\s\S]*?background:\s*(#fff\b|#ffffff\b|white\b)/i.test(html)) warn(w, "L9", "hard-coded white background in <style>: use theme variables so the dark skin works");
-  for (const m of html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
-    try { new vm.Script(m[1]); } catch (e) { err(w, "L12", `inline script has a syntax error: ${e.message}`); }
+  for (const m of html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const attrs = m[1], body = m[2];
+    if (!body.trim()) continue;
+    if (/\btype\s*=\s*["']module["']/.test(attrs)) {
+      const file = path.join(os.tmpdir(), `hub-check-${process.pid}.mjs`);
+      fs.writeFileSync(file, body);
+      const r = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+      fs.rmSync(file, { force: true });
+      if (r.status !== 0) err(w, "L12", `inline module has a syntax error: ${(r.stderr || r.stdout || "syntax error").trim().split("\n")[0]}`);
+    } else {
+      try { new vm.Script(body); } catch (e) { err(w, "L12", `inline script has a syntax error: ${e.message}`); }
+    }
   }
   const style = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
   const clash = [...new Set([...style.matchAll(/(?:^|[\s,}>+~])\.([a-zA-Z][\w-]*)\s*[{,:.\[]/gm)].map(m => m[1]))].filter(k => HAZARD.has(k) && themeClasses.has(k));

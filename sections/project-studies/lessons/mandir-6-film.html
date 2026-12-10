@@ -157,7 +157,7 @@
       <div class="m6-lane" id="m6-lane-risk"><span class="m6-lname">Hitch risk</span></div>
       <div class="m6-head" id="m6-head"></div>
     </div>
-    <p class="m6-note">Real frames from the capture kit, crossfaded between the kit's five pan frames and picked from its journey frames by nearest time. The beat lengths are illustrative; only the 1.5 s hover comes from Key's brief. The kit's pan at yaw plus and minus 1.2 stands in for the real pan limits, which the notes do not give. The credits lines name the topics Key listed, not final wording. The music levels 0.22 and 0.5 are the live page's real gain values; the ducked level is illustrative. Not a measurement.</p>
+    <p class="m6-note">Real frames from the capture kit, crossfaded between the kit's five pan frames and picked from its journey frames by nearest time. The beat lengths are illustrative; only the 1.5 s hover comes from Key's brief. The kit's pan at yaw plus and minus 1.2 stands in for the real pan limits, which the notes do not give. The credits lines name the topics Key listed, not final wording. The music levels 0.22 and 0.5 are the live page's real gain values; the ducked level is illustrative. Not a measurement. The journey frames are stepped by fixed time slices, not played in real time.</p>
   </div>
 
   <h2 id="sec3"><span class="num">3</span> The process as Key set it up</h2>
@@ -177,7 +177,7 @@
 
   <h2 id="sec4"><span class="num">4</span> Why a hitch would ruin the take</h2>
   <p>A recording keeps whatever the page drew. If a frame stalls, the stall is in the file. Key saw moving left and right still hitch, and wanted it detected before anyone claimed the film would be smooth <span data-testid="m6-cite-detect">[[mandir-history: p. 7]]</span>.</p>
-  <p>The cause is first use: the first pan onto each wall uploads textures and compiles shaders. The prewarm does that work before the camera moves. In the kit, a first pan did 64 shader compiles and 54 texture allocations on desktop (64 and 82 on the phone); with a prewarm, zero. Lesson <a class="m6-go" data-open="mandir-5" href="../../../index.html#/mandir-5" data-testid="m6-link-m5">5. Seeing the cost</a> shows that measurement and its memory price. Try it on a toy: <a class="m6-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5" data-testid="m6-link-lab3d5">lab3d-5, Tricks the Mandir uses</a>.</p>
+  <p>The cause is first use: the first pan onto each wall uploads textures and compiles shaders. The prewarm does that work before the camera moves. In the kit, a first pan did 64 shader compiles and 54 texture allocations on desktop (64 and 82 on the phone); with a prewarm, zero. Lesson <a class="m6-go" data-open="mandir-5" href="../../../index.html#/mandir-5" data-testid="m6-link-m5">5. Seeing the cost</a> shows that measurement and its memory price. Try it on a toy: <a class="m6-go" data-open="lab3d-5" href="../../web-realtime/lessons/lab3d-5-tricks.html" data-testid="m6-link-lab3d5">lab3d-5, Tricks the Mandir uses</a>.</p>
   <p>Effect modules are different. They compile when they arrive, so a recorder waits for them before it starts <span data-testid="m6-cite-fx">[[mandir-history: p. 7]]</span>. Key started a remeasure of the prewarm and stopped it, so nobody has yet shown the film's pans are clean.</p>
 
   <h2 id="sec5"><span class="num">5</span> Music that ducks</h2>

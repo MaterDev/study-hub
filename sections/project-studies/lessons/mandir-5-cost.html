@@ -206,7 +206,7 @@
   </div>
 
   <h2 id="sec5"><span class="num">5</span> The prewarm, and its price</h2>
-  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-prewarm"><b>Technique: prewarming.</b> It buys a clean first pan, and costs memory up front. Try it: <a class="m5-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5" data-testid="m5-link-lab3d5">lab3d-5, Tricks the Mandir uses</a> has a prewarm toy.</p>
+  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-prewarm"><b>Technique: prewarming.</b> It buys a clean first pan, and costs memory up front. Try it: <a class="m5-go" data-open="lab3d-5" href="../../web-realtime/lessons/lab3d-5-tricks.html" data-testid="m5-link-lab3d5">lab3d-5, Tricks the Mandir uses</a> has a prewarm toy.</p>
   <p>A prewarm does the first-use work up front, before the camera moves. It uploads every texture, compiles every shader, then draws the scene once with culling off so every object is touched. The kit's lab version of it:</p>
   <div class="m5-code" data-testid="m5-prewarm-code">maps.forEach((t) =&gt; renderer.initTexture(t));
 renderer.compile(scene, camera);
@@ -235,7 +235,7 @@ renderer.render(scene, camera);   /* ...then restored */</div>
 
   <h2 id="sec6"><span class="num">6</span> Special renders: seeing the draw</h2>
   <p>A special render swaps every material for a diagnostic one and draws the same frame again. It shows structure, not real shading. Pick a view and read what it reveals.</p>
-  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-draw"><b>Techniques behind the fixes:</b> merging static meshes, instancing repeats and culling what is off screen cut draw calls; decimating cuts triangles. Try it: <a class="m5-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1" data-testid="m5-link-lab3d1">lab3d-1, Draw less: calls, instancing and culling</a>.</p>
+  <p class="m5-note" style="margin:0 0 8px" data-testid="m5-tech-draw"><b>Techniques behind the fixes:</b> merging static meshes, instancing repeats and culling what is off screen cut draw calls; decimating cuts triangles. Try it: <a class="m5-go" data-open="lab3d-1" href="../../web-realtime/lessons/lab3d-1-draw-less.html" data-testid="m5-link-lab3d1">lab3d-1, Draw less: calls, instancing and culling</a>.</p>
 
   <div class="m5-stage" data-testid="m5-spec-stage">
     <div class="m5-btns" role="group" aria-label="Which special render" id="m5-spec-btns"></div>
@@ -286,7 +286,7 @@ renderer.render(scene, camera);   /* ...then restored */</div>
     <li>Prewarm only after measuring the memory price on the phone, and shrink the textures so the price drops.</li>
     <li>Do not trust a score that never moves the camera.</li>
   </ul>
-  <p>Link it up in the hub: <a class="m5-go" data-open="anim-01" href="../../../index.html#/anim-01">the rendering pipeline</a> (what the quiet panels read), <a class="m5-go" data-open="anim-04" href="../../../index.html#/anim-04">animation performance and debugging</a> (the panels themselves), and <a class="m5-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1" data-testid="m5-link-fe11">The Three Vitals</a> (what a hitch costs a viewer). To try the fixes on toys: <a class="m5-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1">lab3d-1</a> for draw calls and <a class="m5-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5">lab3d-5</a> for prewarm. Coming: DevTools Mastery (anim-12), The Performance Panel (fe-2.1) and Three.js / R3F Performance (fe-8.5).</p>
+  <p>Link it up in the hub: <a class="m5-go" data-open="anim-01" href="../../../index.html#/anim-01">the rendering pipeline</a> (what the quiet panels read), <a class="m5-go" data-open="anim-04" href="../../../index.html#/anim-04">animation performance and debugging</a> (the panels themselves), and <a class="m5-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1" data-testid="m5-link-fe11">The Three Vitals</a> (what a hitch costs a viewer). To try the fixes on toys: <a class="m5-go" data-open="lab3d-1" href="../../web-realtime/lessons/lab3d-1-draw-less.html">lab3d-1</a> for draw calls and <a class="m5-go" data-open="lab3d-5" href="../../web-realtime/lessons/lab3d-5-tricks.html">lab3d-5</a> for prewarm. Coming: DevTools Mastery (anim-12), The Performance Panel (fe-2.1) and Three.js / R3F Performance (fe-8.5).</p>
 
   <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
   <ul>
@@ -296,7 +296,7 @@ renderer.render(scene, camera);   /* ...then restored */</div>
   </ul>
   <details class="m5-solid" data-testid="m5-solid">
     <summary>How solid is this?</summary>
-    <p>Counts come from the page's own code in headless Chromium with a software renderer, so a phone's driver may compile differently. The first-pan counts are from a script, not Key's own pan. Texture bytes are estimates. The prewarm is the lab's version. The MotionScore finding and the crash are Key's account. Chrome's page says little about the GPU row; Apple's iOS page does not detail Timelines or Canvas on a phone.</p>
+    <p>Counts come from the page's own code in headless Chromium with a software renderer, so a phone's driver may compile differently. The first-pan counts are from a script, not Key's own pan. A software renderer cannot show GPU behaviour or the power-preference hint. Texture bytes are estimates. The prewarm is the lab's version. The MotionScore finding and the crash are Key's account. Chrome's page says little about the GPU row; Apple's iOS page does not detail Timelines or Canvas on a phone.</p>
   </details>
   <p class="src"><b>Key's account.</b> How A Digital Mandir was made, Key Clark's notes: [[mandir-history: pp. 6-7]].</p>
   <p class="src"><b>Capture kit.</b> The kit's index, metrics file and renders in <code>sections/project-studies/media/</code>; code read from the project's <code>shiva-shakti-assets/scene.js</code> (lines 53-59 and the lab patch).</p>
@@ -465,7 +465,7 @@ renderer.render(scene, camera);   /* ...then restored */</div>
     ovp: { shows:"How many triangle layers cover each pixel with the depth test off, the worst case.", reveals:{desktop:"Mean 2.55 layers, at most 18.", phone:"Mean 2.64 layers, at most 8."}, todo:"A high worst case says where the depth test is doing a lot of saving. Compare with the depth-tested view before acting." },
     ovd: { shows:"The same, with the depth test on and the page's own draw order.", reveals:{desktop:"Mean 2.08 layers, at most 9. The hottest spot is a tall stack of overlapping transparent sprites, by my reading of the picture.", phone:"Mean 2.32 layers, at most 8."}, todo:"Overdraw is pixels shaded then covered. Cut the stacked transparent sprites (flames and smoke) first, and size big transparent quads to what is visible." }
   };
-  var MARKS = { tris:[[30.5,43,"1","The most triangles in view: the statue left of the lingam, near the 40,000 end of the scale."],[50,40,"2","The lingam: 878 triangles."]], ovd:[[24,22,"1","The hottest area: a tall column of stacked transparent sprites."]], drawcalls:[[50,40,"1","The lingam, one flat patch: one draw call."]] };
+  var MARKS = { tris:[[30.5,43,"1","By my reading of this picture, the palest statue left of the lingam carries the most triangles in view, near the 40,000 end of the scale."],[50,40,"2","The lingam: 878 triangles."]], ovd:[[24,22,"1","The hottest area: a tall column of stacked transparent sprites."]], drawcalls:[[50,40,"1","The lingam, one flat patch: one draw call."]] };
   function renderSpec(){
     var cur = SP.filter(function(s){ return s.id === S.spec; })[0];
     var btns = document.getElementById("m5-spec-btns");

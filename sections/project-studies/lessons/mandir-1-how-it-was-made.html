@@ -313,7 +313,7 @@
     var b = BEATS[sel], T = TECH[sel];
     $("m1-detail").innerHTML = "<h3>" + (sel + 1) + ". " + esc(b.n) + "</h3><p class='m1-tags'>Themes: " + b.t.join(", ") + " &middot; " + b.c + "</p>" +
       "<div class='m1-three'><div class='m1-tile m1-t-saw' data-testid='m1-detail-saw'><b>Key saw</b>" + esc(b.saw) + "</div><div class='m1-tile m1-t-said' data-testid='m1-detail-said'><b>Key said</b>" + esc(b.said) + "</div><div class='m1-tile m1-t-fix' data-testid='m1-detail-fix'><b>What changed</b>" + esc(b.fix) + "</div></div>" +
-      "<div class='m1-tile m1-t-tech' data-testid='m1-detail-tech'><b>Technique behind it, and what it buys</b>" + esc(T.x) + " " + esc(T.b) + (T.l.length ? " Try it: " + T.l.map(function(id){ return "<a class='m1-hub' href='../../../index.html#/" + id + "' data-open='" + id + "'>" + id + " (" + esc(LAB[id]) + ")</a>"; }).join(", ") + " (planned lab lessons)." : "") + "</div>";
+      "<div class='m1-tile m1-t-tech' data-testid='m1-detail-tech'><b>Technique behind it, and what it buys</b>" + esc(T.x) + " " + esc(T.b) + (T.l.length ? " Try it: " + T.l.map(function(id){ return "<a class='m1-hub' href='../../web-realtime/lessons/" + ({"lab3d-1":"lab3d-1-draw-less.html","lab3d-2":"lab3d-2-pixels.html","lab3d-3":"lab3d-3-light-shadow.html","lab3d-4":"lab3d-4-assets.html","lab3d-5":"lab3d-5-tricks.html","lab3d-6":"lab3d-6-starter.html"}[id]) + "' data-open='" + id + "'>" + id + " (" + esc(LAB[id]) + ")</a>"; }).join(", ") + "." : "") + "</div>";
   }
   function drawAll(){ drawThemes(); drawTrack(); drawDetail(); }
   $("m1-themes").addEventListener("click", function(ev){
