@@ -109,7 +109,8 @@
       <li><a href="#sec6">The brief builder</a></li>
       <li><a href="#sec7">The checklist</a></li>
       <li><a href="#sec8">How to direct an agent</a></li>
-      <li><a href="#sec9">Next room starter</a></li>
+      <li><a href="#sec9">Tools to give the agent</a></li>
+      <li><a href="#sec10">Next room starter</a></li>
       <li><a href="#sec-src">Takeaways &amp; sources</a></li>
     </ol>
   </div>
@@ -251,7 +252,17 @@
     <li data-testid="m7-q-not"><b>What will you not do?</b> The Mandir's rules had a left-out list [[mandir-history: p. 2]].</li>
   </ul>
 
-  <h2 id="sec9"><span class="num">9</span> Next room starter</h2>
+  <h2 id="sec9"><span class="num">9</span> Tools to give the agent</h2>
+  <p>An agent is faster when it can run a check and paste the result. Hand it a tool that answers a file or a count. Keep the phone measurement as your step. The agent writes down what to record. It cannot plug in the cable.</p>
+  <div class="m7-stage" data-testid="m7-tools">
+    <div class="m7-phases">
+      <div class="m7-plist" id="m7-tlist" role="tablist" aria-label="Tools" data-testid="m7-tool-list"></div>
+      <div class="m7-panel" id="m7-tpanel" aria-live="polite" data-testid="m7-tool-panel"></div>
+    </div>
+  </div>
+  <p>Two things I would not add. A second 3D design app, because the budget lives in the web page. And a browser timeline editor whose public package has not shipped a release since May 2024. The journey clock is already the pattern for beats.</p>
+
+  <h2 id="sec10"><span class="num">10</span> Next room starter</h2>
   <div class="m7-start" id="m7-start" data-testid="m7-starter">
     <h3>Next room: one page</h3>
     <p><b>Goal.</b> A polished, mobile-first 3D scene. iPhone 14 first, then a desk. Any technique that performs. Static files on Cloudflare, no server.</p>
@@ -266,7 +277,7 @@
       <li>Build the film rig as a separate page.</li>
       <li>Deploy to Cloudflare Pages when told.</li>
     </ol>
-    <p><b>Ask the agent.</b> What device, what budget, what will you cut, how will you measure, what will you not do. Then ask for the report item by item.</p>
+    <p><b>Ask the agent.</b> What device, what budget, what will you cut, how will you measure, what will you not do. Hand it glTF Transform and the on-screen counts. The phone measurement stays yours. Then ask for the report item by item.</p>
     <p><b>Where each rule comes from.</b> Order and phases: my synthesis from Key's account. Counts: the kit. Limits: Cloudflare, glTF-Transform, Khronos, web.dev and WebKit (below).</p>
   </div>
   <div class="m7-row"><button class="m7-btn" type="button" id="m7-copy2" data-testid="m7-starter-copy">Copy this page as text</button><span id="m7-copy2-msg" role="status" class="m7-note" data-testid="m7-starter-copy-msg"></span></div>
@@ -276,22 +287,25 @@
     <li>Run <code>gltf-transform inspect</code> on every download before it goes in the room.</li>
     <li>Put the phone in the loop in week one, with Safari's Web Inspector.</li>
     <li>Paste the brief from section 6 and ask for the item-by-item report.</li>
+    <li>Hand the agent a check it can run. Keep the phone measurement as your step.</li>
   </ul>
 
-  <h2 id="sec-src"><span class="num">10</span> Takeaways &amp; sources</h2>
+  <h2 id="sec-src"><span class="num">11</span> Takeaways &amp; sources</h2>
   <ul>
     <li>The Mandir ran desk first, then phone. The next room reverses that.</li>
     <li>Assets decide memory and download far more than renderer cuts do.</li>
     <li>First-use cost is paid once. Choose when.</li>
     <li>A one-line ask leaves the room's decisions open. Fill the device, the first frame, the left-out list and the budget before a model is chosen. The journey clock is about 37 seconds, and its passes overlap, so a storyboard of it is one frame per beat with the overlap written on the frame.</li>
     <li>A brief that ends in a numbered report cannot silently drop a requirement.</li>
+    <li>Give the agent a tool that answers a file or a count. The phone measurement stays yours.</li>
   </ul>
   <p class="src">The build order, the corrections, deploy-when-told and the film are Key's own account: Key Clark, How A Digital Mandir was made, [[mandir-history: pp. 2-8]]. Counts and renders: the capture kit in <code>sections/project-studies/media/</code> (kit-metrics.json), headless Chromium with a software renderer, no device timings. The project's README is [[mandir-readme: p. 1]].</p>
+  <p class="src">Tools for the agent. glTF Transform, <a href="https://gltf-transform.dev/cli">CLI</a>. Rapier, <a href="https://rapier.rs/">the physics library</a>. A published Three.js build measured the compat package at about three quarters of a megabyte compressed (Shane Brumback, <a href="https://www.shanebrumback.com/articles/threejs-rapier-physics.html">November 2026</a>). One iPhone game found WebAssembly physics tens of times slower over plain http than over https, because Safari withholds its fast compiler (Encrypted Cat Games, <a href="https://encryptedcatgames.com/devlog/destruction-cars-60-fps-on-iphone/">October 2026</a>, an iPhone 15 Pro Max). Theatre.js, <a href="https://github.com/theatre-js/theatre">public repository</a>: the project says 1.0 development moved to a private repo, and the last published core release was May 2024.</p>
   <p class="src">Cloudflare, <a href="https://developers.cloudflare.com/pages/platform/limits/">Pages limits</a> (25 MiB per asset, 20,000 files on the free plan). glTF-Transform, <a href="https://gltf-transform.dev/cli">CLI</a> (optimize, resize, instance, meshopt, draco, etc1s, uastc). Khronos, <a href="https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_texture_basisu">KHR_texture_basisu</a> (compressed KTX2 textures, smaller transfer and GPU memory). web.dev, <a href="https://web.dev/articles/performance-budgets-101">Performance budgets 101</a>. WebKit, <a href="https://webkit.org/web-inspector/enabling-web-inspector/">Enabling Web Inspector</a> (iPhone and Mac steps).</p>
   <p class="src">In this hub: <a class="m7-go" data-open="anim-01" href="../../../index.html#/anim-01">The Browser Rendering Pipeline</a>, <a class="m7-go" data-open="gameloops" href="../../../index.html#/gameloops">Game Loops &amp; Fixed Timestep</a>, <a class="m7-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1">The Three Vitals</a>, <a class="m7-go" data-open="subagents" href="../../../index.html#/subagents">Sub-Agent Patterns</a>, <a class="m7-go" data-open="ctxeng" href="../../../index.html#/ctxeng">Context Engineering</a>, <a class="m7-go" data-open="clivsmcp" href="../../../index.html#/clivsmcp">CLI vs MCP</a>, <a class="m7-go" data-open="modelstudio" href="../../../index.html#/modelstudio">Model &amp; Effort Decision Studio</a>. The lab (Immersive 3D Efficiency Lab): <a class="m7-go" data-open="lab3d-1" href="../../web-realtime/lessons/lab3d-1-draw-less.html">Draw less</a>, <a class="m7-go" data-open="lab3d-2" href="../../web-realtime/lessons/lab3d-2-pixels.html">Pixels</a>, <a class="m7-go" data-open="lab3d-3" href="../../web-realtime/lessons/lab3d-3-light-shadow.html">Light and shadow on a budget</a>, <a class="m7-go" data-open="lab3d-4" href="../../web-realtime/lessons/lab3d-4-assets.html">Make assets fit a phone</a>, <a class="m7-go" data-open="lab3d-5" href="../../web-realtime/lessons/lab3d-5-tricks.html">Tricks the Mandir uses</a>, <a class="m7-go" data-open="lab3d-6" href="../../web-realtime/lessons/lab3d-6-starter.html">A mobile-first starter</a>. Planned: Performance Budgets (fe-9.4), Three.js / R3F Performance (fe-8.5), Shape Up shaping (su-1).</p>
   <details class="m7-solid" data-testid="m7-solid">
     <summary>How solid is this?</summary>
-    <p>Key's account is one person's record, not a measurement. The kit's counts are real but come from a software renderer, so they say what is drawn and uploaded, not how fast a phone does it. Texture bytes are estimates. The blueprint sheet, the starting budget, the eight-phase order and the Next room starter are my own synthesis. The journey board's times are the clock in scene.js. The kit samples are real desktop frames from a software renderer, placed on that clock. Beats without a sample are not illustrated. There is no film recorder in the repo. The Cloudflare limits were read from its docs on 2026-12-10 and can change.</p>
+    <p>Key's account is one person's record, not a measurement. The kit's counts are real but come from a software renderer, so they say what is drawn and uploaded, not how fast a phone does it. Texture bytes are estimates. The blueprint sheet, the starting budget, the eight-phase order and the Next room starter are my own synthesis. The journey board's times are the clock in scene.js. The kit samples are real desktop frames from a software renderer, placed on that clock. Beats without a sample are not illustrated. There is no film recorder in the repo. The Cloudflare limits were read from its docs on 2026-12-10 and can change. The tool list is my recommendation. The Rapier download size and the plain-http slowdown are other people's published measurements, not numbers from this shrine.</p>
   </details>
   <footer>Project studies · A Digital Mandir · 7</footer>
 </div>
@@ -458,6 +472,47 @@
   $('m7-strip').addEventListener('click',function(e){var b=e.target.closest('button[data-f]'); if(!b)return; beat=+b.getAttribute('data-f'); drawBeat();});
   drawBp(); drawBeat();
 
+  /* ---- tools for the agent ---- */
+  var TOOLS=[
+    {name:'glTF Transform', who:'The agent runs this',
+     give:'Point it at the model file. The command is a report, then a separate shrink step.',
+     can:'Meshes, triangles, texture sizes, and whether a repeated mesh was copied instead of instanced.',
+     cannot:'How fast a phone will draw the file. A smaller download can still be heavy once it is on the GPU.',
+     report:'Paste the inspect report before the file goes in the room. Do not shrink it until I say so.'},
+    {name:'Counts on the page', who:'The agent reads this',
+     give:'A dev build that prints draw calls, triangles, and the drawing-buffer size.',
+     can:'Whether this view is inside the written budget, on the machine that is open.',
+     cannot:'A phone frame time. The Mandir kit was a software renderer, so its times were never a phone.',
+     report:'The three numbers, and which machine drew them.'},
+    {name:'Safari Web Inspector', who:'You connect the phone',
+     give:'A cable, Web Inspector switched on, and the page served over https. The agent cannot plug in the phone.',
+     can:'A first pan and a second pan on the real iPhone: compiles, uploads, and whether the second pass goes quiet.',
+     cannot:'A physics number taken over plain http. One published iPhone game found WebAssembly tens of times slower that way, because Safari withholds its fast compiler until the page is https.',
+     report:'The two pans, and a note that the address was https before any physics number was trusted.'},
+    {name:'Rapier', who:'The agent adds this only for a live motion',
+     give:'A storyboard line that says the motion is live, not a recording.',
+     can:'A few simple shapes that answer a touch, such as a bell. Load the library after the first tap. One published build was about three quarters of a megabyte compressed.',
+     cannot:'A baked swing, cloth, or a room of loose objects. Those stay recordings, or they stay out.',
+     report:'Which motion is live, how many bodies, and that the library is not fetched before the tap.'},
+    {name:'Blender', who:'Only if you hand over the app',
+     give:'Access to Blender, and one motion to watch.',
+     can:'A preview of a swing or a fall, then a baked clip the phone can play.',
+     cannot:'The phone\'s frame time. The journey either: that sequence is a clock in the scene file, and the repo has no film recorder to open.',
+     report:'The bake, and a still of the motion. A smooth orbit in Blender is not a phone result.'}
+  ];
+  var toolCur=0;
+  function drawTools(){
+    var lh='';
+    TOOLS.forEach(function(t,i){
+      lh+='<button class="m7-btn" type="button" role="tab" aria-selected="'+(i===toolCur)+'" data-testid="m7-tool-'+(i+1)+'" data-t="'+i+'"><b>'+(i+1)+'</b> '+t.name+'</button>';
+    });
+    $('m7-tlist').innerHTML=lh;
+    var t=TOOLS[toolCur];
+    $('m7-tpanel').innerHTML='<div data-testid="m7-tool-detail"><h3>'+t.name+'</h3><dl><dt>Who</dt><dd class="m7-do">'+t.who+'</dd><dt>Hand over</dt><dd>'+t.give+'</dd><dt>It answers</dt><dd class="m7-chk-l">'+t.can+'</dd><dt>It does not answer</dt><dd class="m7-fail">'+t.cannot+'</dd><dt>Ask for this report</dt><dd>'+t.report+'</dd></dl></div>';
+  }
+  $('m7-tlist').addEventListener('click',function(e){var b=e.target.closest('button[data-t]'); if(!b)return; toolCur=+b.getAttribute('data-t'); drawTools();});
+  drawTools();
+
   /* ---- brief builder ---- */
   var MUST=[
    function(v){return 'Target device: iPhone 14 in Safari first. Desk features are added only after the phone slice meets the budget.';},
@@ -500,8 +555,8 @@
    ['1. Four parts and rules',['Blueprint written: device, first frame, left-out list, and budget numbers','Storyboard written as one frame per beat, with overlaps named, the way the journey clock is pulled apart','Page, scene, camera and loop written as four short notes','Room rules and a left-out list written','One reference picture agreed']],
    ['2. Budget',['Device named: iPhone 14, Safari','Numbers written: pixels, draw calls, triangles, texture memory, first download','Budget shown on screen in the dev build']],
    ['3. Phone slice',['One corner built at final quality on the phone','Slice holds the budget with every effect on','Tier chosen from what was measured (the Mandir chose by pointer and screen size)']],
-   ['4. Assets',['Every model inspected: size, triangles, textures','Textures capped at a chosen edge, KTX2 where it fits','Repeated objects instanced or parsed once','Audio and large extras load after the first tap']],
-   ['5. Measure',['Safari Web Inspector connected to the real phone','First pan and second pan recorded','Prewarm tried, and memory at load checked']],
+   ['4. Assets',['Every model inspected: size, triangles, textures','Textures capped at a chosen edge, KTX2 where it fits','Repeated objects instanced or parsed once','Audio and large extras load after the first tap','glTF Transform inspect pasted before the model is placed']],
+   ['5. Measure',['Safari Web Inspector connected to the real phone','First pan and second pan recorded','Prewarm tried, and memory at load checked','Phone numbers taken over https when the page runs WebAssembly']],
    ['6. Desk',['Each desk feature added alone, phone slice re-measured','List kept of what each tier drops']],
    ['7. Film rig',['Film rig is its own page with its own lighting','Choreography done at low quality first','Recorder waits for effects to compile']],
    ['8. Deploy',['Output is plain static files','No file over 25 MiB; under 20,000 files','Live address opened on the phone','Share card checked in a message','Deployed only when told']]
