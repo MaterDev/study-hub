@@ -5,7 +5,7 @@
   "created": "2026-11-18",
   "updated": "2026-12-01",
   "id": "digital-media-advertising",
-  "order": 7,
+  "order": 8,
   "band": "people",
   "title": "Business & media",
   "icon": "📡",

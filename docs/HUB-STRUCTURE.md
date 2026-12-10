@@ -143,7 +143,7 @@ Bring over only lessons + learning material (not the old project's tooling, memo
 
 ## Current sections
 
-Nine sections grouped under three **bands**. A band is a navigation heading only: the sidebar shows its title and one-line summary above the first section of the band. Bands have no page of their own.
+Ten sections grouped under four **bands**. A band is a navigation heading only: the sidebar shows its title and one-line summary above the first section of the band. Bands have no page of their own.
 
 | # | Band | Section (folder id) | Contains |
 |---|---|---|---|
@@ -151,16 +151,17 @@ Nine sections grouped under three **bands**. A band is a navigation heading only
 | 2 | Build | Software craft (`software-craft`) | A Philosophy of Software Design · The Design of Everyday Things · Accelerate and the DORA research (all stubs so far) |
 | 3 | Build | Artificial Intelligence (`building-with-ai`) | Agents & tools; context engineering; choosing models · individual AI workflows + the Lovett (2026) module · AI diff material |
 | 4 | Build | Platforms (`platforms`) | Courses: Shopify for Developers · WordPress for Front-End & UI Developers |
-| 5 | Work with people | Clients & communication (`clients-communication`) | Trust and client relationships (The Trusted Advisor) · Getting to Yes · The Pyramid Principle |
-| 6 | Work with people | Leading & planning (`leading-planning`) | The Staff Engineer's Path · Psychological Safety · Shape Up |
-| 7 | Work with people | Business & media (`digital-media-advertising`) | State of Digital 2026 module (LUMA Partners), 5 lessons |
-| 8 | Think | Mind & philosophy (`mind-philosophy`) | Careenium module (Hofstadter 1982), 4 lessons |
-| 9 | Think | Systems & learning (`systems-learning`) | Wiener's Cybernetics module · Thinking in Systems · Make It Stick |
+| 5 | Review | Project studies (`project-studies`) | Studies of real projects, in pictures. First study: A Digital Mandir |
+| 6 | Work with people | Clients & communication (`clients-communication`) | Trust and client relationships (The Trusted Advisor) · Getting to Yes · The Pyramid Principle |
+| 7 | Work with people | Leading & planning (`leading-planning`) | The Staff Engineer's Path · Psychological Safety · Shape Up |
+| 8 | Work with people | Business & media (`digital-media-advertising`) | State of Digital 2026 module (LUMA Partners), 5 lessons |
+| 9 | Think | Mind & philosophy (`mind-philosophy`) | Careenium module (Hofstadter 1982), 4 lessons |
+| 10 | Think | Systems & learning (`systems-learning`) | Wiener's Cybernetics module · Thinking in Systems · Make It Stick |
 
 Section folder ids are deliberately kept when a section is retitled or merged, because a lesson's repo path is the key for its saved highlights and notes (see "Moving or renaming lessons" below). The Dec 2026 re-cut did move built lessons into the new folders, so it added remap rules for them.
 
 ### Bands
-Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`, `summary`: Build, Work with people, Think). A section joins one with `"band": "<id>"` in its manifest. The sidebar (`buildNav` in `index.html`) draws a band heading (`data-testid="nav-band-<id>"`) before the first section of each band, walking sections in `order`, so keep a band's sections consecutive in `order`. The `W1` to `W9` badge numbers run across all sections regardless of band. A section home's kicker shows the band name. A section with no `band` still renders, just without a heading.
+Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`, `summary`: Build, Review, Work with people, Think). A section joins one with `"band": "<id>"` in its manifest. The sidebar (`buildNav` in `index.html`) draws a band heading (`data-testid="nav-band-<id>"`) before the first section of each band, walking sections in `order`, so keep a band's sections consecutive in `order`. The `W1` to `W10` badge numbers run across all sections regardless of band. A section home's kicker shows the band name. A section with no `band` still renders, just without a heading.
 
 ## Notes
 

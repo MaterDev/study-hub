@@ -5,7 +5,7 @@
   "created": "2026-10-27",
   "updated": "2026-12-01",
   "id": "mind-philosophy",
-  "order": 8,
+  "order": 9,
   "band": "think",
   "title": "Mind & philosophy",
   "icon": "🧠",

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to see the cost</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<link rel="stylesheet" href="study.css">
+<script src="../../../shared/hub-cite.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>How to see the cost</h1>
+  <p class="subtitle">The layout tools you already use go quiet on this canvas. Here is where the time actually goes, and how to look.</p>
+  <div class="toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The tools you know</a></li>
+      <li><a href="#sec2">Two workers in one frame</a></li>
+      <li><a href="#sec3">A recording, not a guess</a></li>
+      <li><a href="#sec4">Counts inside the picture</a></li>
+      <li><a href="#sec-src">Takeaways and sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The tools you know</h2>
+  <p>On an ordinary page you profile layout. Paint flashing shows which boxes repainted. The layers panel shows what the compositor is moving on its own. A long task on the main thread is the thing that makes a click wait. Those tools are right for HTML.</p>
+  <div class="ps-tools">
+    <div class="ps-tool">
+      <h3>A web page</h3>
+      <div class="ps-parts" style="grid-template-columns:1fr 1fr;">
+        <div class="ps-part"><i>1</i><b>Style</b><span>Which rules apply.</span></div>
+        <div class="ps-part"><i>2</i><b>Layout</b><span>Where each box sits.</span></div>
+        <div class="ps-part"><i>3</i><b>Paint</b><span>Fill the pixels of a box.</span></div>
+        <div class="ps-part"><i>4</i><b>Composite</b><span>Stack the layers.</span></div>
+      </div>
+      <p>You can watch a single heading repaint.</p>
+    </div>
+    <div class="ps-tool">
+      <h3>This shrine</h3>
+      <div class="ps-part"><i>1</i><b>One canvas</b><span>The whole room is a single layer. Paint flashing lights up the rectangle, not Ganesha, not a lamp.</span></div>
+      <p>The statues are not boxes. Their cost is inside the draw, which those four stages do not open.</p>
+    </div>
+  </div>
+  <p class="ps-line">If the canvas is one calm layer and the room still stutters, the layout tools have told you the truth they can. The rest is inside the picture.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Two workers in one frame</h2>
+  <p>Chrome records the page's script on the main thread, and the graphics chip on a separate GPU row. The script decides what changed and hands over a list of draws. The chip fills the pixels. A short script does not mean the picture was cheap: the GPU row can stay busy after the script has gone idle.</p>
+  <div class="ps-split2">
+    <div class="ps-hand"><b>The page</b><span>Move the flames. Decide whether this tick is allowed to draw. Hand over the list: this mesh, this material, this light.</span></div>
+    <div class="ps-hand"><b>The graphics chip</b><span>Fill the pixels, including a shadow map when there is one, and the full-screen passes of the journey. Then the screen takes the picture.</span></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> A recording, not a guess</h2>
+  <p>Chrome's Frames row has four kinds. White means nothing changed. Green means the frame was rendered as expected and in time. Yellow means Chrome got some of the visual update in on time and missed the rest. Red means Chrome could not render the frame in reasonable time. The budget you already know is about 16.7 milliseconds. The strip below is a drawing of that row, in this hub's forest, ochre, and vermil, standing in for Chrome's green, yellow, and red. It is not a recording of this shrine, and it leaves the white frames out.</p>
+  <div class="ps-pace" role="group" aria-label="Which kind of moment">
+    <button type="button" data-testid="mandir-trace-look" aria-pressed="true">A quiet look</button>
+    <button type="button" data-testid="mandir-trace-journey" aria-pressed="false">The journey</button>
+  </div>
+  <div class="ps-trace" id="mandir-trace" aria-hidden="true"></div>
+  <p class="ps-key"><span><b class="ok"></b>In time</span><span><b class="late"></b>Some of it in time</span><span><b class="drop"></b>Dropped</span></p>
+  <p id="mandir-trace-line">A quiet look should be a run of short green frames, if the phone tier is keeping its promise. You only know by recording.</p>
+  <ol>
+    <li>Open the shrine. Open DevTools, then the Performance panel.</li>
+    <li>Record a few seconds while you only look. Stop. Read the Frames row.</li>
+    <li>Record again while the journey runs. The journey adds full-screen passes, so the bars should grow. If they do not, the cost is somewhere else.</li>
+    <li>On the same recording, look at the GPU row. If it stays busy after the JavaScript has gone idle, the chip is the limit, not your script.</li>
+    <li>Do this on the iPhone itself when you can. A desktop window set to a phone size only proves which tier the page chose. It does not prove the chip. A Mac can attach Safari's Web Inspector to a connected iPhone. Chrome's remote debugger is for Android, so it will not show this phone.</li>
+  </ol>
+
+  <h2 id="sec4"><span class="num">4</span> Counts inside the picture</h2>
+  <p>Frames tell you that a picture was late. They do not say whether you asked for too many separate draws, too many triangles, or too many textures. This shrine is drawn with Three.js r152. That version keeps a small report on the renderer, reset on each render unless you hold it yourself: how many draw calls, how many triangles, how many textures are live.</p>
+  <div class="ps-meter">
+    <div><span>Draw calls</span><b>One piece, one call</b><span>A call is one mesh with one material. This room was not merged into a few calls, so the count is the number of pieces.</span></div>
+    <div><span>Triangles</span><b>The same models</b><span>The phone does not swap in a simpler statue. A high count here is the desk's count too.</span></div>
+    <div><span>Textures</span><b>Every image on the GPU</b><span>Paintings, wood, cloth, and the small buffers for glow and the journey.</span></div>
+    <div><span>A shadow</span><b>The casters, drawn again</b><span>On the desk, one extra pass into a 1024 map. On the phone, that pass is absent, so the call count should drop.</span></div>
+  </div>
+  <p>Read the report just after a render, and read it twice: once while looking, once in the journey. The journey's full-screen passes are extra calls the quiet room does not have. If you render more than once per frame, hold the report and reset it yourself at the end of the frame, or the second pass wipes the first.</p>
+  <p>None of these counts is on the page today. The lesson is where they live, so the next room can show them while you build, instead of after the quality has already been cut.</p>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways and sources</h2>
+  <ul>
+    <li>Paint flashing will light the whole canvas and none of the statues. That means the cost is inside the draw.</li>
+    <li>The script and the graphics chip are separate rows. A quiet script can still miss the picture.</li>
+    <li>Record two moments, looking and the journey, and read green, yellow, and red frames, then the GPU row.</li>
+    <li>Calls, triangles, and textures are the counts inside this version of Three.js. The phone uses the same meshes, so a triangle count will not explain the sacrifice. The cuts in the previous lesson will.</li>
+  </ul>
+  <p class="src">Chrome's Frames row, and the meaning of a green, yellow, or red frame, plus the GPU section, are in <a href="https://developer.chrome.com/docs/devtools/performance/reference">Chrome DevTools, Performance features reference</a>. Recording a session and reading the FPS chart are in <a href="https://developer.chrome.com/docs/devtools/performance">Analyze runtime performance</a>. Inspecting a connected iPhone from a Mac is <a href="https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios">Safari, Inspecting iOS</a>. Chrome's <a href="https://developer.chrome.com/docs/devtools/remote-debugging">remote debugging</a> is for Android. The split between layout, paint, and composite is the one from the Web animation lessons and <a href="https://web.dev/articles/rendering-performance">web.dev, rendering performance</a>. Draw calls, triangles, and texture counts are <code class="inline">info.render.calls</code>, <code class="inline">info.render.triangles</code>, and <code class="inline">info.memory.textures</code> on <a href="https://github.com/mrdoob/three.js/blob/r152/docs/api/en/renderers/WebGLRenderer.html">Three.js r152 WebGLRenderer</a>, which is the version this shrine loads (0.152.2). The same-mesh claim and the shadow pass are read from <code class="inline">scene.js</code> in the <a href="https://github.com/MaterDev/digital-mandir">digital mandir</a> repository. The colored strip on this page is a drawing of that Frames row, not a captured trace.</p>
+  <details class="ps-solid">
+    <summary>How solid is this</summary>
+    <p>I did not record a Performance trace of this shrine, on a desk or on a phone. The steps are Chrome's, and the counts are the fields in the library version the page actually loads. A trace is the next measurement, and it belongs on the device you care about.</p>
+  </details>
+  <footer>Project studies · A Digital Mandir</footer>
+</div>
+<script>
+(function () {
+  var host = document.getElementById("mandir-trace");
+  var line = document.getElementById("mandir-trace-line");
+  var look = document.querySelector("[data-testid='mandir-trace-look']");
+  var journey = document.querySelector("[data-testid='mandir-trace-journey']");
+  function bars(kinds) {
+    host.textContent = "";
+    kinds.forEach(function (k) {
+      var i = document.createElement("i");
+      i.className = k;
+      host.appendChild(i);
+    });
+  }
+  function show(quiet) {
+    look.setAttribute("aria-pressed", quiet ? "true" : "false");
+    journey.setAttribute("aria-pressed", quiet ? "false" : "true");
+    if (quiet) {
+      bars(["ok","ok","ok","ok","late","ok","ok","ok","ok","late","ok","ok"]);
+      line.textContent = "A quiet look should be a run of short green frames, if the phone tier is keeping its promise. You only know by recording.";
+    } else {
+      bars(["ok","late","late","drop","late","ok","drop","late","late","drop","late","ok"]);
+      line.textContent = "The journey adds full-screen passes. Expect taller bars, and more yellow and red, until a recording shows otherwise.";
+    }
+  }
+  look.addEventListener("click", function () { show(true); });
+  journey.addEventListener("click", function () { show(false); });
+  show(true);
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

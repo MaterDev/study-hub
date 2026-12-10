@@ -6,7 +6,7 @@
   "created": "2026-12-01",
   "updated": "2026-12-01",
   "id": "systems-learning",
-  "order": 9,
+  "order": 10,
   "band": "think",
   "title": "Systems & learning",
   "icon": "🔄",
