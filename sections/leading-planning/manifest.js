@@ -6,7 +6,7 @@
   "created": "2026-12-01",
   "updated": "2026-12-01",
   "id": "leading-planning",
-  "order": 6,
+  "order": 7,
   "band": "people",
   "title": "Leading & planning",
   "icon": "🧭",

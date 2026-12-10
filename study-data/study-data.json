@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/2",
-  "exportedAt": "2026-12-01T22:00:06.949Z",
+  "exportedAt": "2026-12-10T17:30:45.936Z",
   "settings": {},
   "progress": {
     "aidiff-1": {"read":true,"readChanged":"2026-10-23T20:47:43.482Z","readAt":"2026-10-23T20:47:43.482Z","firstOpened":"2026-10-23T18:26:26.779Z","lastOpened":"2026-10-23T18:30:56.058Z","opens":3},
@@ -21,7 +21,7 @@
     "clivsmcp": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-10-23T18:25:38.044Z","lastOpened":"2026-10-27T15:31:55.268Z","opens":17},
     "ctxeng": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-10-27T15:08:36.715Z","lastOpened":"2026-10-27T15:20:12.717Z","opens":4},
     "cy-1": {"read":true,"readChanged":"2026-11-12T16:52:31.101Z","readAt":"2026-11-12T16:52:31.101Z","firstOpened":"2026-11-05T18:11:46.224Z","lastOpened":"2026-11-19T21:49:44.866Z","opens":22},
-    "cy-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-11-05T18:11:52.480Z","lastOpened":"2026-12-01T21:17:26.403Z","opens":21},
+    "cy-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-11-05T18:11:52.480Z","lastOpened":"2026-12-01T22:07:05.436Z","opens":22},
     "cy-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-11-05T18:13:51.453Z","lastOpened":"2026-11-19T20:44:23.126Z","opens":5},
     "determinism": {"read":true,"readChanged":"2026-10-23T20:46:30.764Z","readAt":"2026-10-23T20:46:30.764Z","firstOpened":"2026-10-23T18:26:17.762Z","lastOpened":"2026-10-23T18:27:14.788Z","opens":2},
     "devflows": {"read":true,"readChanged":"2026-10-23T20:47:41.254Z","readAt":"2026-10-23T20:47:41.254Z","firstOpened":"2026-10-23T18:26:24.824Z","lastOpened":"2026-11-05T18:09:08.581Z","opens":18},
@@ -34,6 +34,9 @@
     "gty-4": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:26.054Z","lastOpened":"2026-12-01T21:54:28.621Z","opens":6},
     "gty-5": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:28.128Z","lastOpened":"2026-12-01T21:12:43.457Z","opens":6},
     "latency": {"read":true,"readChanged":"2026-10-23T20:46:29.085Z","readAt":"2026-10-23T20:46:29.085Z","firstOpened":"2026-10-23T18:26:16.783Z","lastOpened":"2026-10-23T18:27:13.754Z","opens":2},
+    "mandir-frame": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:07:55.044Z","lastOpened":"2026-12-10T17:15:13.513Z","opens":6},
+    "mandir-profile": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:17:07.884Z","lastOpened":"2026-12-10T17:19:35.378Z","opens":2},
+    "mandir-shape": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:13:17.870Z","lastOpened":"2026-12-10T17:27:00.131Z","opens":3},
     "mis-1": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:48.061Z","lastOpened":"2026-12-01T21:12:52.568Z","opens":7},
     "mis-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:50.058Z","lastOpened":"2026-12-01T21:12:53.869Z","opens":12},
     "mis-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:52.055Z","lastOpened":"2026-12-01T21:12:55.169Z","opens":6},
