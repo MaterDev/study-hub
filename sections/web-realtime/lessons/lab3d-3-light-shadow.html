@@ -242,7 +242,7 @@
   </div>
 
   <h2 id="sec5"><span class="num">5</span> All three together</h2>
-  <p>Use the switch at the top of the toys, or here. The table is computed by drawing each toy once in each style, so it shows what the cheap choices change in counts.</p>
+  <p>Use the switch at the top of the toys, or here. The table is computed by drawing each toy once in each style. Draw calls do not fall: the fakes are extra flat pictures. What falls is the number of lights and the shadow pass.</p>
   <div class="l3-row" role="group" aria-label="Lighting style for all three toys, repeated" data-testid="l3-master-2">
     <button type="button" class="l3-btn" aria-pressed="true" data-v="desk" data-testid="l3-master2-desk">Desktop-style</button>
     <button type="button" class="l3-btn" aria-pressed="false" data-v="phone" data-testid="l3-master2-phone">Phone-style lighting</button>
@@ -520,7 +520,9 @@ if(A && B && C){
   row('Shadows', k => mA[k].calls + ' draw calls, ' + fmt(mA[k].tris) + ' triangles', 'l3-combined-a');
   row('Lights', k => mB[k].n + ' lights: ' + mB[k].calls + ' draw calls, ' + fmt(mB[k].evals) + ' light calculations', 'l3-combined-b');
   row('Flame, fill, fog', k => mC[k].lights + ' lights: ' + mC[k].calls + ' draw calls, ' + fmt(mC[k].tris) + ' triangles', 'l3-combined-c');
-  row('Sum of draw calls', k => String(mA[k].calls + mB[k].calls + mC[k].calls), 'l3-combined-sum');
+  row('Sum of draw calls', k => String(mA[k].calls + mB[k].calls + mC[k].calls) + (k === 'phone' ? ' (a little more: blobs and glow are extra quads)' : ''), 'l3-combined-sum');
+  row('Lights, all three toys', k => String(2 + mB[k].n + mC[k].lights) + (k === 'phone' ? ' (fewer, and so less work per pixel)' : ''), 'l3-combined-lights');
+  row('Shadow-map pixels per frame', k => k === 'desk' ? '1,048,576' : '0', 'l3-combined-shadowpx');
   const g1 = T('l3-master'), g2 = T('l3-master-2');
   function setAll(v){
     const S = v === 'phone' ? PHONE : DESK;
