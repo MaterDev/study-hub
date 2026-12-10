@@ -598,9 +598,14 @@
               "anchor": "sec8"
             },
             {
+              "id": "mandir-7-tools",
+              "title": "Tools to give the agent",
+              "anchor": "sec9"
+            },
+            {
               "id": "mandir-7-8",
               "title": "Next room starter",
-              "anchor": "sec9"
+              "anchor": "sec10"
             },
             {
               "id": "mandir-7-src",
@@ -625,10 +630,14 @@
             {
               "date": "2026-12-10",
               "note": "Replaced the invented storyboard with the journey clock from scene.js, and placed the kit's desktop samples on the beats they actually fall in. No film recorder is in the repo."
+            },
+            {
+              "date": "2026-12-10",
+              "note": "Added the tools worth handing an agent: glTF Transform, on-screen counts, Safari on a real phone, Rapier for a live motion, and Blender only when the app is handed over."
             }
           ],
           "rebuild": {
-            "brief": "Turn the Mandir's build into a reusable process for a mobile-first 3D room (iPhone 14 first, then desk, static on Cloudflare). Demos: order toggle, phase roadmap, asset weight toggles with a texture-edge slider, prewarm counts, brief builder with default must-be-true lines and copy fallback, localStorage checklist, directing patterns. Phases link to lessons mandir-1 to 7 and the lab lessons lab3d-1 to 6. Includes a worked blueprint, and a storyboard reverse-engineered from the journey clock in scene.js with kit samples on the beats they match. End with a one-page starter.",
+            "brief": "Turn the Mandir's build into a reusable process for a mobile-first 3D room (iPhone 14 first, then desk, static on Cloudflare). Demos: order toggle, phase roadmap, asset weight toggles with a texture-edge slider, prewarm counts, brief builder with default must-be-true lines and copy fallback, localStorage checklist, directing patterns. Phases link to lessons mandir-1 to 7 and the lab lessons lab3d-1 to 6. Includes a worked blueprint, and a storyboard reverse-engineered from the journey clock in scene.js with kit samples on the beats they match. Names the tools an agent can run (glTF Transform, on-screen counts, Rapier for a live motion, Blender only if handed over) and keeps the phone measurement as Key's step. End with a one-page starter.",
             "basis": [
               "Key Clark, How A Digital Mandir was made (reading mandir-history), pp. 1-8",
               "sections/project-studies/media/kit-index.md and kit-metrics.json (network, assetWeightTable, firstPanHitch)",
@@ -636,7 +645,10 @@
               "glTF-Transform CLI docs",
               "Khronos KHR_texture_basisu",
               "web.dev Performance budgets 101",
-              "WebKit Enabling Web Inspector"
+              "WebKit Enabling Web Inspector",
+              "Rapier (rapier.rs) and a November 2026 published size for the compat build",
+              "Encrypted Cat Games, October 2026, iPhone WebAssembly over http versus https",
+              "Theatre.js public repository, last core release May 2024"
             ]
           },
           "standard": "v1"
