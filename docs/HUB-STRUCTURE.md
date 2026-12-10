@@ -143,7 +143,7 @@ Bring over only lessons + learning material (not the old project's tooling, memo
 
 ## Current sections
 
-Ten sections grouped under four **bands**. A band is a navigation heading only: the sidebar shows its title and one-line summary above the first section of the band. Bands have no page of their own.
+Ten sections grouped under four **bands**. A band is a navigation heading only: the sidebar shows its title and one-line summary above the first section of the band. Bands have no page of their own. A band header is a collapse toggle (chevron, built/total lesson count, Enter or Space from the keyboard): bands start **collapsed**, and one opens when it holds the current page (any navigation reveals its band), when the user opened it (remembered in the sidebar state as `band:<id>`), or, on a first visit with no saved state, the first band. The collapsed rail always shows every section number.
 
 | # | Band | Section (folder id) | Contains |
 |---|---|---|---|

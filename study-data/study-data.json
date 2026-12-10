@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/2",
-  "exportedAt": "2026-12-10T17:30:45.936Z",
+  "exportedAt": "2026-12-10T17:39:09.642Z",
   "settings": {},
   "progress": {
     "aidiff-1": {"read":true,"readChanged":"2026-10-23T20:47:43.482Z","readAt":"2026-10-23T20:47:43.482Z","firstOpened":"2026-10-23T18:26:26.779Z","lastOpened":"2026-10-23T18:30:56.058Z","opens":3},
@@ -36,7 +36,7 @@
     "latency": {"read":true,"readChanged":"2026-10-23T20:46:29.085Z","readAt":"2026-10-23T20:46:29.085Z","firstOpened":"2026-10-23T18:26:16.783Z","lastOpened":"2026-10-23T18:27:13.754Z","opens":2},
     "mandir-frame": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:07:55.044Z","lastOpened":"2026-12-10T17:15:13.513Z","opens":6},
     "mandir-profile": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:17:07.884Z","lastOpened":"2026-12-10T17:19:35.378Z","opens":2},
-    "mandir-shape": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T17:13:17.870Z","lastOpened":"2026-12-10T17:27:00.131Z","opens":3},
+    "mandir-shape": {"read":false,"readChanged":"2026-12-10T17:38:24.810Z","readAt":null,"firstOpened":"2026-12-10T17:13:17.870Z","lastOpened":"2026-12-10T17:38:44.215Z","opens":8},
     "mis-1": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:48.061Z","lastOpened":"2026-12-01T21:12:52.568Z","opens":7},
     "mis-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:50.058Z","lastOpened":"2026-12-01T21:12:53.869Z","opens":12},
     "mis-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:52.055Z","lastOpened":"2026-12-01T21:12:55.169Z","opens":6},
@@ -48,7 +48,7 @@
     "pyr-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:44.068Z","lastOpened":"2026-12-01T21:12:49.959Z","opens":6},
     "pyr-4": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:46.042Z","lastOpened":"2026-12-01T21:12:51.266Z","opens":6},
     "scoring": {"read":true,"readChanged":"2026-10-23T20:46:31.591Z","readAt":"2026-10-23T20:46:31.591Z","firstOpened":"2026-10-23T18:26:18.762Z","lastOpened":"2026-10-23T18:27:15.768Z","opens":2},
-    "sep-1": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:30.055Z","lastOpened":"2026-12-01T21:59:56.734Z","opens":12},
+    "sep-1": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:30.055Z","lastOpened":"2026-12-10T17:38:52.371Z","opens":13},
     "sep-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:32.048Z","lastOpened":"2026-12-01T20:49:20.143Z","opens":5},
     "sep-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:34.055Z","lastOpened":"2026-12-01T21:12:46.045Z","opens":6},
     "sep-4": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-01T20:45:36.053Z","lastOpened":"2026-12-01T20:49:24.095Z","opens":5},
