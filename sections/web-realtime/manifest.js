@@ -4,7 +4,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-07-21",
-  "updated": "2026-12-01",
+  "updated": "2026-12-10",
   "id": "web-realtime",
   "order": 1,
   "band": "build",
@@ -4379,6 +4379,477 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "label": "MODULE",
+      "id": "immersive-lab",
+      "title": "Module: Immersive 3D Efficiency Lab",
+      "summary": "Small live toy demos of the techniques that make a 3D page cheap enough for a phone: draw less, fewer pixels, cheaper light, lighter assets, small tricks, and a mobile-first starter. Each toy sits beside the real thing in A Digital Mandir.",
+      "home": "shared/outline.html?id=immersive-lab",
+      "pip": "#3d6fb4",
+      "standard": "v1",
+      "source": "Three.js documentation and manual; MDN WebGL best practices; Khronos glTF extensions; glTF-Transform docs; Cloudflare Pages docs; A Digital Mandir (github.com/MaterDev/digital-mandir) via the capture kit",
+      "dates": {
+        "created": "2026-12-10",
+        "updated": "2026-12-10",
+        "verified": "2026-12-10"
+      },
+      "history": [
+        {
+          "date": "2026-12-10",
+          "note": "Opened the lab: six toy-led lessons on drawing less, pixels, light, assets, small tricks and a mobile-first starter"
+        }
+      ],
+      "rebuild": {
+        "brief": "Six toy-led lessons on a shared toy engine (shared/lab3d.js, vendored Three.js r184).",
+        "basis": [
+          "docs/handoff/lab-lessons-brief.md",
+          "sections/project-studies/media/kit-index.md"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "lab3d-1",
+          "title": "1. Draw less: calls, instancing and culling",
+          "pip": "#3d6fb4",
+          "blurb": "Immersive 3D Efficiency Lab. A scene is paid for one draw call at a time. Four toys show how to need fewer of them.",
+          "file": "sections/web-realtime/lessons/lab3d-1-draw-less.html",
+          "anchors": [
+            {
+              "id": "lab3d1-sec1",
+              "title": "The unit of cost: one draw call",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d1-sec2",
+              "title": "One field, three ways: separate, instanced, merged",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d1-sec3",
+              "title": "Do not draw what the camera cannot see",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d1-sec4",
+              "title": "Fewer triangles far away: level of detail",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d1-sec5",
+              "title": "All the savings together",
+              "anchor": "sec5"
+            },
+            {
+              "id": "lab3d1-sec6",
+              "title": "What instancing would change in the Mandir",
+              "anchor": "sec6"
+            },
+            {
+              "id": "lab3d1-sec7",
+              "title": "Do this next time",
+              "anchor": "sec7"
+            },
+            {
+              "id": "lab3d1-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "Built with live toy demos and the Mandir's real renders and counts"
+            }
+          ],
+          "rebuild": {
+            "brief": "Toy-led lesson built on shared/lab3d.js (vendored Three.js r184) with the Digital Mandir capture kit as the worked example. See docs/handoff/lab-lessons-brief.md.",
+            "basis": [
+              "sections/project-studies/media/kit-index.md and kit-metrics.json",
+              "Digital Mandir scene.js, read December 2026",
+              "docs/handoff/lab-lessons-brief.md"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "lab3d-2",
+          "title": "2. Pixels: resolution, antialiasing and scale",
+          "pip": "#3d6fb4",
+          "blurb": "Immersive 3D Efficiency Lab. After draw calls, the other big bill is how many pixels you ask the graphics chip to colour.",
+          "file": "sections/web-realtime/lessons/lab3d-2-pixels.html",
+          "anchors": [
+            {
+              "id": "lab3d2-sec1",
+              "title": "Pixels are a bill too",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d2-sec2",
+              "title": "Pixel ratio",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d2-sec3",
+              "title": "Antialiasing",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d2-sec4",
+              "title": "Render scale that follows the frame",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d2-sec5",
+              "title": "The arithmetic card",
+              "anchor": "sec5"
+            },
+            {
+              "id": "lab3d2-sec6",
+              "title": "Phone settings together",
+              "anchor": "sec6"
+            },
+            {
+              "id": "lab3d2-sec7",
+              "title": "Do this next time",
+              "anchor": "sec7"
+            },
+            {
+              "id": "lab3d2-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "Built with live toy demos and the Mandir's real renders and counts"
+            }
+          ],
+          "rebuild": {
+            "brief": "Toy-led lesson built on shared/lab3d.js (vendored Three.js r184) with the Digital Mandir capture kit as the worked example. See docs/handoff/lab-lessons-brief.md.",
+            "basis": [
+              "sections/project-studies/media/kit-index.md and kit-metrics.json",
+              "Digital Mandir scene.js, read December 2026",
+              "docs/handoff/lab-lessons-brief.md"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "lab3d-3",
+          "title": "3. Light and shadow on a budget",
+          "pip": "#3d6fb4",
+          "blurb": "Lights and shadows are costs. A shadow can be real, frozen, faked or painted on, and a light can often be a picture. Three small toys let you swap them and watch the counts.",
+          "file": "sections/web-realtime/lessons/lab3d-3-light-shadow.html",
+          "anchors": [
+            {
+              "id": "lab3d3-sec1",
+              "title": "What the Mandir changed for the phone",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d3-sec2",
+              "title": "Toy: five ways to make a shadow",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d3-sec3",
+              "title": "Toy: how many lights",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d3-sec4",
+              "title": "Toy: lights that are really pictures",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d3-sec5",
+              "title": "All three together",
+              "anchor": "sec5"
+            },
+            {
+              "id": "lab3d3-sec6",
+              "title": "Do this next time",
+              "anchor": "sec6"
+            },
+            {
+              "id": "lab3d3-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "Built with live toy demos and the Mandir's real renders and counts"
+            }
+          ],
+          "rebuild": {
+            "brief": "Toy-led lesson built on shared/lab3d.js (vendored Three.js r184) with the Digital Mandir capture kit as the worked example. See docs/handoff/lab-lessons-brief.md.",
+            "basis": [
+              "sections/project-studies/media/kit-index.md and kit-metrics.json",
+              "Digital Mandir scene.js, read December 2026",
+              "docs/handoff/lab-lessons-brief.md"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "lab3d-4",
+          "title": "4. Make assets fit a phone",
+          "pip": "#3d6fb4",
+          "blurb": "The weight of a 3D page lives in its files: texture memory arithmetic, resizing, geometry precision, instancing and staged loading, with the Mandir's real file numbers.",
+          "file": "sections/web-realtime/lessons/lab3d-4-assets.html",
+          "anchors": [
+            {
+              "id": "lab3d4-sec1",
+              "title": "Where the weight is",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d4-sec2",
+              "title": "Texture memory: width times height times four",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d4-sec3",
+              "title": "Textures: when more pixels stop showing",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d4-sec4",
+              "title": "Geometry: fewer bits per coordinate",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d4-sec5",
+              "title": "Repeats: share one model",
+              "anchor": "sec5"
+            },
+            {
+              "id": "lab3d4-sec6",
+              "title": "Loading: the room first, the rest later",
+              "anchor": "sec6"
+            },
+            {
+              "id": "lab3d4-sec7",
+              "title": "All savings together, and the tools",
+              "anchor": "sec7"
+            },
+            {
+              "id": "lab3d4-sec8",
+              "title": "Do this next time",
+              "anchor": "sec8"
+            },
+            {
+              "id": "lab3d4-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "New lesson: texture memory calculator, texture resize lens, geometry quantization toy, instancing counts, staged-loading simulation and a master 'prepare for the phone' table, tied to the Mandir's real model, texture and audio numbers."
+            }
+          ],
+          "rebuild": {
+            "brief": "Teach that a 3D page's weight is in its files, with six small toys (texture memory, texture resize, geometry precision, instancing for repeats, loading strategy, combined savings) beside the Mandir's real kit numbers and scene.js lines. Toys are labelled as toys; estimates and assumptions are named; no device timings.",
+            "basis": [
+              {
+                "title": "Digital Mandir capture kit, kit-metrics.json (assetWeightTable, network, audioRequestedWithoutAnyTap)"
+              },
+              {
+                "title": "scene.js lines 2, 67, 917-918, 965-967 and 1106-1117 of the Digital Mandir project"
+              },
+              {
+                "title": "Khronos KHR_draco_mesh_compression",
+                "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md"
+              },
+              {
+                "title": "Khronos EXT_meshopt_compression",
+                "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md"
+              },
+              {
+                "title": "Khronos KHR_texture_basisu",
+                "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md"
+              },
+              {
+                "title": "KTX 2.0 specification",
+                "url": "https://github.khronos.org/KTX-Specification/ktxspec.v2.html"
+              },
+              {
+                "title": "Basis Universal README",
+                "url": "https://github.com/BinomialLLC/basis_universal/blob/master/README.md"
+              },
+              {
+                "title": "glTF-Transform CLI",
+                "url": "https://gltf-transform.dev/cli"
+              },
+              {
+                "title": "three.js GLTFLoader docs",
+                "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+              },
+              {
+                "title": "three.js Migration Guide",
+                "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide"
+              },
+              {
+                "title": "Cloudflare Pages limits",
+                "url": "https://developers.cloudflare.com/pages/platform/limits/"
+              }
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "lab3d-5",
+          "title": "5. Tricks the Mandir uses, and a few it doesn't",
+          "pip": "#3d6fb4",
+          "blurb": "Immersive 3D Efficiency Lab. A still room can skip a lot of work. These toys isolate the small tricks, one at a time.",
+          "file": "sections/web-realtime/lessons/lab3d-5-tricks.html",
+          "anchors": [
+            {
+              "id": "lab3d5-sec1",
+              "title": "A room that barely moves",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d5-sec2",
+              "title": "Freeze what is still",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d5-sec3",
+              "title": "A sprite instead of a model",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d5-sec4",
+              "title": "Pay for the first look once",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d5-sec5",
+              "title": "Choose a tier, then cap the frame",
+              "anchor": "sec5"
+            },
+            {
+              "id": "lab3d5-sec6",
+              "title": "Do this next time",
+              "anchor": "sec6"
+            },
+            {
+              "id": "lab3d5-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "Built with live toy demos and the Mandir's real renders and counts"
+            }
+          ],
+          "rebuild": {
+            "brief": "Toy-led lesson built on shared/lab3d.js (vendored Three.js r184) with the Digital Mandir capture kit as the worked example. See docs/handoff/lab-lessons-brief.md.",
+            "basis": [
+              "sections/project-studies/media/kit-index.md and kit-metrics.json",
+              "Digital Mandir scene.js, read December 2026",
+              "docs/handoff/lab-lessons-brief.md"
+            ]
+          },
+          "standard": "v1"
+        },
+        {
+          "type": "lesson",
+          "id": "lab3d-6",
+          "title": "6. A mobile-first starter you can bend",
+          "pip": "#3d6fb4",
+          "blurb": "Immersive 3D Efficiency Lab. Start from the phone picture. Add a desk feature only while the counts still fit.",
+          "file": "sections/web-realtime/lessons/lab3d-6-starter.html",
+          "anchors": [
+            {
+              "id": "lab3d6-sec1",
+              "title": "Two directions",
+              "anchor": "sec1"
+            },
+            {
+              "id": "lab3d6-sec2",
+              "title": "One toy, two ladders",
+              "anchor": "sec2"
+            },
+            {
+              "id": "lab3d6-sec3",
+              "title": "What the Mandir actually did",
+              "anchor": "sec3"
+            },
+            {
+              "id": "lab3d6-sec4",
+              "title": "Do this next time",
+              "anchor": "sec4"
+            },
+            {
+              "id": "lab3d6-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-10",
+            "updated": "2026-12-10",
+            "verified": "2026-12-10"
+          },
+          "history": [
+            {
+              "date": "2026-12-10",
+              "note": "Built with live toy demos and the Mandir's real renders and counts"
+            }
+          ],
+          "rebuild": {
+            "brief": "Toy-led lesson built on shared/lab3d.js (vendored Three.js r184) with the Digital Mandir capture kit as the worked example. See docs/handoff/lab-lessons-brief.md.",
+            "basis": [
+              "sections/project-studies/media/kit-index.md and kit-metrics.json",
+              "Digital Mandir scene.js, read December 2026",
+              "docs/handoff/lab-lessons-brief.md"
+            ]
+          },
+          "standard": "v1"
         }
       ]
     }

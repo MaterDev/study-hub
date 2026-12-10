@@ -117,7 +117,7 @@
     <div class="m4-row"><button type="button" class="m4-btn" id="m4-lad-ends" data-testid="m4-lad-ends">Put both ladders at the phone picture</button></div>
     <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Only one order of rungs was rendered, the kit's stacking order, run down and then up. A different order was not rendered. Most rungs add no draw calls, so these counts cannot see their cost; only a phone can.</p>
   </div>
-  <p class="m4-try" data-testid="m4-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6.html">lab3d-6, A mobile-first starter you can bend</a></p>
+  <p class="m4-try" data-testid="m4-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6-starter.html" data-open="lab3d-6">lab3d-6, A mobile-first starter you can bend</a></p>
 
   <h2 id="sec2"><span class="num">2</span> The iPhone 14, in numbers</h2>
   <p>A <b>CSS pixel</b> is the unit a web page lays out in. The <b>device pixel ratio</b> says how many physical dots sit behind one CSS pixel on each side. The pixels you pay for in a 3D frame come from the drawing buffer, and a buffer holds width times height times the ratio squared.</p>
@@ -139,7 +139,7 @@
 const maxDpr = tier === 'phone' ? 1 : tier === 'tablet' ? 1.1 : 1.35;
 let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 renderer.setPixelRatio(Math.max(1, dpr));</div>
-  <p class="m4-try" data-testid="m4-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2.html">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
+  <p class="m4-try" data-testid="m4-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2-pixels.html" data-open="lab3d-2">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
 
   <h2 id="sec3"><span class="num">3</span> Four things that run out</h2>
   <p>A <b>budget</b> is a limit you set before you build, so a decision has something to be measured against. A phone runs out of four things: <b>pixels per frame</b>, <b>draw calls and triangles</b> (the drawing commands and the shapes they make), <b>GPU texture memory</b> and <b>download size</b>. Set the budget lines, then switch on desk features and watch the bars.</p>
@@ -191,7 +191,7 @@ renderer.setPixelRatio(Math.max(1, dpr));</div>
     <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Pixels are exact arithmetic: floor(390 x ratio) times floor(844 x ratio). Draw calls and triangles are the kit's counts. Memory is the kit's estimate (width x height x 4 x 1.33), and the texture caps are computed from the sizes it found inside the models. Nothing here is a frame time. The real budget numbers must be set by measuring on a real iPhone.</p>
   </div>
   <p>Read the bars as a lesson in where the pressure is. At phone size the drawing counts are small. The pressure is in <b>memory</b> and <b>download</b>, which the cuts of lesson 3 never touched. Key said the phone crashed [[mandir-history: p. 6]]. The kit's texture-memory estimate is a plausible cause, not a diagnosis.</p>
-  <p class="m4-try" data-testid="m4-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4.html">lab3d-4, Make assets fit a phone</a></p>
+  <p class="m4-try" data-testid="m4-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4-assets.html" data-open="lab3d-4">lab3d-4, Make assets fit a phone</a></p>
 
   <h2 id="sec4"><span class="num">4</span> A static site on Cloudflare</h2>
   <p>The next room should deploy to Cloudflare with no server. A static site is only files, so the limits are about files and the network. The numbers below are from Cloudflare's Pages limits page, read on the day this lesson was written.</p>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. A mobile-first starter you can bend</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+:root{ --accent:var(--cobalt); }
+.l6-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 22px;}
+.l6-cell{background:var(--paper); border:2px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; font-size:.92rem; color:var(--ink-soft);}
+.l6-cell b{display:block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); margin-bottom:6px;}
+@media(max-width:700px){.l6-strip,.l6-ladders{grid-template-columns:1fr;}}
+.l6-pair{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:14px; align-items:start;}
+@media(max-width:860px){.l6-pair{grid-template-columns:1fr;}}
+.l6-toy{background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); padding:14px; margin:16px 0; box-shadow:var(--shadow-sm);}
+.l6-tag{display:inline-block; font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.05em; text-transform:uppercase; background:var(--gold); color:#1d2238; border:2px solid var(--outline); border-radius:3px; padding:4px 8px; margin-right:8px;}
+.l6-stage{position:relative; width:100%; max-width:480px; height:300px; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#141826;}
+.l6-row{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;}
+.l6-b{font-family:var(--font-ui); font-weight:700; font-size:.82rem; color:var(--ink); background:var(--paper); border:2px solid var(--outline); border-radius:5px; padding:6px 10px; cursor:pointer; min-height:34px;}
+.l6-b[aria-pressed="true"]{background:var(--cobalt); color:#fff;}
+.l6-read{font-family:var(--font-mono); font-size:.9rem; background:var(--paper); border:2px solid var(--outline); border-radius:6px; padding:8px 10px; color:var(--ink); margin-top:8px;}
+.l6-bar{height:16px; background:var(--sunken); border:2px solid var(--outline); border-radius:4px; overflow:hidden; margin:6px 0 12px;}
+.l6-bar i{display:block; height:100%; background:var(--forest); width:0;}
+.l6-bar i.over{background:var(--vermil);}
+.l6-ladders{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;}
+.l6-lad{background:var(--paper); border:2px solid var(--outline); border-radius:8px; padding:10px; color:var(--ink-soft); font-size:.88rem;}
+.l6-lad h3{margin:0 0 6px; font-size:1rem; color:var(--ink);}
+.l6-step{display:flex; justify-content:space-between; gap:8px; border-top:1px solid var(--outline); padding:6px 0;}
+.l6-mandir{background:var(--paper); border:3px solid var(--outline); border-left:10px solid var(--vermil); border-radius:var(--r-md); padding:12px 14px; margin:12px 0; color:var(--ink-soft);}
+.l6-mandir h3{margin:0 0 8px; color:var(--ink); font-size:1rem;}
+.l6-fig{margin:8px 0; border:2px solid var(--outline); border-radius:5px; overflow:hidden; background:#100c09; line-height:0;}
+.l6-fig img{width:100%; display:block; height:auto;}
+.l6-fig figcaption{font-size:.8rem; line-height:1.35; padding:6px 8px; background:var(--paper); color:var(--ink-mute);}
+.l6-code{margin:8px 0; background:#14182b; color:#e6ebff; border:2px solid var(--outline); border-radius:6px; padding:10px 12px; font:12px/1.5 ui-monospace,Menlo,monospace; overflow:auto; white-space:pre;}
+.l6-annot{border:2px dashed var(--outline); border-radius:6px; padding:8px 10px; margin:8px 0; font-size:.88rem; color:var(--ink-soft);}
+.l6-cap{font-size:.88rem; color:var(--ink-mute); margin:8px 0 0;}
+details.l6-solid summary{cursor:pointer; font-weight:700; color:var(--ink);}
+@media(max-width:700px){.l6-stage{height:240px;}}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="lab3d-6-lesson">
+  <h1>6. A mobile-first starter you can bend</h1>
+  <p class="subtitle">Immersive 3D Efficiency Lab. Start from the phone picture. Add a desk feature only while the counts still fit.</p>
+  <div class="l6-strip" data-testid="l6-strip">
+    <div class="l6-cell" data-testid="l6-strip-shows"><b>The project shows</b>The Mandir's tier switch and budgets.</div>
+    <div class="l6-cell" data-testid="l6-strip-learn"><b>You learn</b>How to start from the phone tier and add desk features only while a frame fits.</div>
+    <div class="l6-cell" data-testid="l6-strip-next"><b>Next time you</b>Begin the next room from this starter.</div>
+  </div>
+  <div class="toc" data-testid="l6-toc"><strong>Contents</strong>
+    <ol>
+      <li><a href="#sec1">Two directions</a></li>
+      <li><a href="#sec2">One toy, two ladders</a></li>
+      <li><a href="#sec3">What the Mandir actually did</a></li>
+      <li><a href="#sec4">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways and sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Two directions</h2>
+  <p>The Mandir was dressed for a desk, then cut down so a phone could run it. The other direction starts from the phone picture and adds a desk feature only while a frame still fits. The phone stays the real picture. The desk is something added.</p>
+  <div class="l6-pair">
+    <figure class="l6-fig"><img src="../../project-studies/media/kit-base-phone-clean.jpg" alt="The shrine as drawn for the phone tier" data-testid="l6-view-phone"><figcaption>Phone tier. Kit render. This is the picture to start from.</figcaption></figure>
+    <figure class="l6-fig"><img src="../../project-studies/media/kit-base-desktop-clean.jpg" alt="The shrine as drawn for the desktop tier" data-testid="l6-view-desk"><figcaption>Desktop tier. Same model files. More pixels, a shadow map, more lights.</figcaption></figure>
+  </div>
+  <p class="l6-cap">The line: pick the phone bundle first. Turn one desk feature on, read the counts, and keep it only if the frame still fits.</p>
+
+  <h2 id="sec2"><span class="num">2</span> One toy, two ladders</h2>
+  <p>A <strong>budget</strong> here is a line you choose before the picture gets richer. This toy's lines, 40 draw calls and 200,000 pixels, are a starting point for the toy. They are not the Mandir's limits and not a phone measurement.</p>
+  <div class="l6-toy" data-testid="l6-toy">
+    <h3><span class="l6-tag">Toy</span>Phone first, or desk first</h3>
+    <div class="l6-stage" id="l6-host" data-testid="l6-host"></div>
+    <div class="l6-row">
+      <button type="button" class="l6-b" id="l6-phone" aria-pressed="true" data-testid="l6-phone">Start from the phone</button>
+      <button type="button" class="l6-b" id="l6-desk" aria-pressed="false" data-testid="l6-desk">Cut down from the desk</button>
+      <button type="button" class="l6-b" id="l6-shadow" aria-pressed="false" data-testid="l6-shadow">Shadow map</button>
+      <button type="button" class="l6-b" id="l6-lights" aria-pressed="false" data-testid="l6-lights">Extra lights</button>
+      <button type="button" class="l6-b" id="l6-crowd" aria-pressed="false" data-testid="l6-crowd">More objects</button>
+      <button type="button" class="l6-b" id="l6-pixels" aria-pressed="false" data-testid="l6-pixels">More pixels</button>
+      <button type="button" class="l6-b" id="l6-master" aria-pressed="false" data-testid="l6-master">All desk features: off</button>
+    </div>
+    <p>Draw calls, against a toy line of 40</p>
+    <div class="l6-bar" data-testid="l6-bar-calls"><i id="l6-bar-calls"></i></div>
+    <p>Pixels, against a toy line of 200,000</p>
+    <div class="l6-bar" data-testid="l6-bar-px"><i id="l6-bar-px"></i></div>
+    <div class="l6-read" id="l6-readout" data-testid="l6-readout">Waiting for the toy.</div>
+    <div class="l6-ladders">
+      <div class="l6-lad" data-testid="l6-ladder-phone">
+        <h3>Start from the phone</h3>
+        <p>The room begins small. Each step is a desk feature you add on purpose.</p>
+        <div id="l6-up"></div>
+      </div>
+      <div class="l6-lad" data-testid="l6-ladder-desk">
+        <h3>Cut down from the desk</h3>
+        <p>The room begins full. Each step is something you remove after the fact.</p>
+        <div id="l6-down"></div>
+      </div>
+    </div>
+    <p class="l6-cap">Extra lights that do not cast shadows may not add a draw call. They still add shader work. The call counter will not show that. Shadows do add draws, because the scene is drawn again from the light.</p>
+  </div>
+  <div class="l6-annot" data-testid="l6-annot"><b>r184 vs r152.2.</b> The toy runs r184, with lights in physical units. The Mandir is r152.2 and never sets <code>useLegacyLights</code>, which was still the default until r155, so the same intensity numbers are not the same brightness. The shadow-map switches, <code>autoUpdate</code> and <code>needsUpdate</code>, work the same way in both. Antialias is chosen when the context is created. This toy asked for it. The Mandir asks only on the desktop tier.</div>
+
+  <h2 id="sec3"><span class="num">3</span> What the Mandir actually did</h2>
+  <div class="l6-mandir" data-testid="l6-mandir">
+    <h3>In the Mandir</h3>
+    <p>The tier is chosen once. A coarse pointer and a short side under 540 is a phone. A coarse pointer otherwise is a tablet. Otherwise it is a desktop. That is not a graphics-chip test.</p>
+    <pre class="l6-code" data-testid="l6-code-tier">18  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+19  const coarsePointer = matchMedia('(pointer: coarse)').matches;
+20  const shortSide = Math.min(screen.width, screen.height, innerWidth, innerHeight);
+21  const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePointer ? 'tablet' : 'desktop';</pre>
+    <p>Kit counts at the opening view: desktop 220 draw calls, 129,404 triangles, 1,440,000 pixels, 7 lights. Phone 101 draw calls, 38,874 triangles, 329,160 pixels, 4 lights. The same 28 model files are requested on both, 72,693,736 bytes. <code>diya.glb</code> is placed 11 times and parsed again each time. There is no mesh LOD, no instancing, and no Draco or Meshopt loader.</p>
+    <p>On a phone the shadow map is off, so nothing casts, even where <code>castShadow</code> is set. The altar body and a small stone box set it, as do the lingam and Ganesha on desktop. Brighter fill light stands in for the missing shadows. Study the cuts in <a href="../../project-studies/lessons/mandir-3-phone-cuts.html" data-open="mandir-3">What the phone gave up</a> and the two ladders in <a href="../../project-studies/lessons/mandir-4-phone-first.html" data-open="mandir-4">Starting from the phone</a>.</p>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Do this next time</h2>
+  <ol data-testid="l6-do">
+    <li>Write the phone picture first, including the pixel budget and which lights exist.</li>
+    <li>Add one desk feature at a time, and keep it only while the counts still fit the line you wrote down.</li>
+    <li>Treat draw calls, triangles and pixels as separate bills. A light that does not cast may hide in the call counter.</li>
+    <li>Use the same model files on every tier. Change how they are drawn, and say so.</li>
+    <li>Deploy as static files. A page that needs a server is a different project.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The phone bundle is the design. The desk bundle is a set of additions.</li>
+    <li>A budget is a number you choose and then check. It is not a frame rate from a phone you did not measure.</li>
+    <li>The Mandir's loss on the phone is in the drawing, not in a second set of model files.</li>
+  </ul>
+  <details class="l6-solid" data-testid="l6-solid"><summary>How solid is this?</summary>
+    <p>The Mandir counts are from the capture kit and from scene.js. The toy's 40-call and 200,000-pixel lines are a starting point for this page, labelled as such. The bars use this toy's own renderer counts. Antialias cannot be toggled after the context exists, so that desk feature is described and not switched live. The tablet tier was not captured. No phone frame rate is stated.</p>
+  </details>
+  <p class="src"><a href="https://threejs.org/docs/pages/WebGLRenderer.html" target="_blank" rel="noopener">three.js WebGLRenderer</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices" target="_blank" rel="noopener">MDN, WebGL best practices</a> · <a href="https://github.com/mrdoob/three.js/wiki/Migration-Guide" target="_blank" rel="noopener">three.js migration guide</a> (legacy lights stayed the default until r155; the Mandir never sets the switch) · <a href="https://developers.cloudflare.com/pages/platform/limits/" target="_blank" rel="noopener">Cloudflare Pages limits</a></p>
+  <p class="src">In this hub: <a href="../../project-studies/lessons/mandir-4-phone-first.html" data-open="mandir-4">Starting from the phone</a>, <a href="lab3d-2-pixels.html" data-open="lab3d-2">Pixels</a>, <a href="../../../index.html#/fe-1.1" data-open="fe-1.1">The Three Vitals</a>.</p>
+  <footer>Immersive 3D Efficiency Lab · lesson 6 · part of your Study Hub</footer>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-open]');
+  if (!a || window.parent === window) return;
+  e.preventDefault();
+  try { parent.postMessage({ hub: 'open', id: a.getAttribute('data-open') }, '*'); } catch (err) {}
+});
+</script>
+<script type="module">
+import { THREE, createStage } from '../../../shared/lab3d.js';
+const $ = id => document.getElementById(id);
+const CALL_LINE = 40, PX_LINE = 200000;
+const st = createStage($('l6-host'), { testid: 'l6-stage', label: 'Toy', antialias: true, maxPixelRatio: 1, animate: false, background: 0x1a140f });
+const state = { shadow: false, lights: false, crowd: false, pixels: false, from: 'phone' };
+let meshes = [], extras = [], sun, scene, renderer;
+if (st.available) {
+  scene = st.scene; renderer = st.renderer;
+  const cam = st.camera; cam.position.set(0, 2.4, 6.4); cam.lookAt(0, 0.4, 0);
+  renderer.shadowMap.enabled = false; renderer.shadowMap.type = THREE.PCFShadowMap;
+  scene.add(new THREE.HemisphereLight(0x6a5040, 0x1a100c, 0.9));
+  scene.add(new THREE.AmbientLight(0xffd2a8, 0.35));
+  sun = new THREE.DirectionalLight(0xffe2c4, 1.1); sun.position.set(3, 6, 2); sun.castShadow = false;
+  sun.shadow.mapSize.set(512, 512); scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshStandardMaterial({ color: 0x6b3a32, roughness: 1 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const mat = new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: 0.45, metalness: 0.25 });
+  for (let i = 0; i < 16; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.7, 0.38), mat);
+    m.position.set((i % 4) - 1.5, 0.35, -Math.floor(i / 4) * 0.8);
+    m.castShadow = true; m.receiveShadow = true;
+    m.visible = i < 4;
+    scene.add(m); meshes.push(m);
+  }
+  [[-2.2, 1.6, 0.4], [2.2, 1.5, -0.6], [0, 2.2, -1.2]].forEach((p, i) => {
+    const L = new THREE.PointLight(0xffb15a, 4, 6); L.position.set(p[0], p[1], p[2]); L.visible = false; scene.add(L); extras.push(L);
+  });
+}
+function apply() {
+  if (!st.available) { $('l6-readout').textContent = 'This toy needs WebGL.'; return; }
+  meshes.forEach((m, i) => { m.visible = state.crowd ? true : i < 4; });
+  extras.forEach(L => { L.visible = state.lights; });
+  renderer.shadowMap.enabled = state.shadow;
+  sun.castShadow = state.shadow;
+  if (state.shadow) renderer.shadowMap.needsUpdate = true;
+  st.setPixelRatio(state.pixels ? 1.35 : 1);
+  const desk = state.shadow && state.lights && state.crowd && state.pixels;
+  $('l6-master').setAttribute('aria-pressed', String(desk));
+  $('l6-master').textContent = desk ? 'All desk features: on' : 'All desk features: off';
+  ['shadow', 'lights', 'crowd', 'pixels'].forEach(k => $( 'l6-' + (k === 'crowd' ? 'crowd' : k === 'pixels' ? 'pixels' : k)).setAttribute('aria-pressed', String(state[k])));
+  $('l6-phone').setAttribute('aria-pressed', String(state.from === 'phone' && !state.shadow && !state.lights && !state.crowd && !state.pixels));
+  $('l6-desk').setAttribute('aria-pressed', String(state.from === 'desk' && desk));
+  st.requestRender();
+  requestAnimationFrame(() => {
+    const s = st.stats();
+    const cPct = Math.min(100, s.calls / CALL_LINE * 100);
+    const pPct = Math.min(100, s.pixels / PX_LINE * 100);
+    const bc = $('l6-bar-calls'), bp = $('l6-bar-px');
+    bc.style.width = cPct + '%'; bc.classList.toggle('over', s.calls > CALL_LINE);
+    bp.style.width = pPct + '%'; bp.classList.toggle('over', s.pixels > PX_LINE);
+    const fit = s.calls <= CALL_LINE && s.pixels <= PX_LINE;
+    $('l6-readout').textContent = 'Draw calls ' + s.calls + ' (line ' + CALL_LINE + '). Triangles ' + s.triangles.toLocaleString() + '. Pixels ' + s.pixels.toLocaleString() + ' (line ' + PX_LINE.toLocaleString() + '). Lights in the toy: ' + (3 + (state.lights ? extras.length : 0)) + ' (hemisphere, ambient and the sun, plus the extra lamps when they are on). ' + (fit ? 'Under the toy lines.' : 'Over a toy line.') + ' Counts from this toy, not a phone.';
+    const steps = [
+      ['Shadow map', state.shadow],
+      ['Extra lights', state.lights],
+      ['More objects', state.crowd],
+      ['More pixels', state.pixels]
+    ];
+    $('l6-up').innerHTML = steps.map(([n, on]) => '<div class="l6-step"><span>' + n + '</span><b>' + (on ? 'added' : 'not yet') + '</b></div>').join('');
+    $('l6-down').innerHTML = steps.map(([n, on]) => '<div class="l6-step"><span>' + n + '</span><b>' + (on ? 'still on' : 'removed') + '</b></div>').join('');
+  });
+}
+function setFrom(name) {
+  state.from = name;
+  const on = name === 'desk';
+  state.shadow = state.lights = state.crowd = state.pixels = on;
+  apply();
+}
+$('l6-phone').addEventListener('click', () => setFrom('phone'));
+$('l6-desk').addEventListener('click', () => setFrom('desk'));
+$('l6-shadow').addEventListener('click', () => { state.shadow = !state.shadow; apply(); });
+$('l6-lights').addEventListener('click', () => { state.lights = !state.lights; apply(); });
+$('l6-crowd').addEventListener('click', () => { state.crowd = !state.crowd; apply(); });
+$('l6-pixels').addEventListener('click', () => { state.pixels = !state.pixels; apply(); });
+$('l6-master').addEventListener('click', () => {
+  const on = $('l6-master').getAttribute('aria-pressed') !== 'true';
+  state.from = on ? 'desk' : 'phone';
+  state.shadow = state.lights = state.crowd = state.pixels = on;
+  apply();
+});
+apply();
+window.addEventListener('pagehide', () => st.dispose && st.dispose());
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

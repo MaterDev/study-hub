@@ -143,7 +143,7 @@
 
   <div class="l3-mandir" data-testid="l3-mandir-shadow">
     <h4>In the Mandir</h4>
-    <p>The Mandir freezes its shadow map: <code>autoUpdate = false</code> at load, then <code>needsUpdate = true</code> once when the room is frozen. Only two models cast shadows, and only on desktop.</p>
+    <p>The Mandir freezes its shadow map: <code>autoUpdate = false</code> at load, then <code>needsUpdate = true</code> once when the room is frozen. The shadow map itself is on only for the desktop tier, so on a phone nothing casts. On desktop the lingam and Ganesha models cast. The altar body and a small stone box are also set to cast on every tier, and with the map off they cast nothing on a phone.</p>
     <div class="l3-figs">
       <figure class="l3-fig"><img src="../../project-studies/media/kit-crop-shadow-desktop-off.png" alt="Crop of the altar with shadows off" loading="lazy" data-testid="l3-mandir-shadow-off"><span class="l3-chip">Shadows off</span><figcaption>Desktop crop, 560x120.</figcaption></figure>
       <figure class="l3-fig"><img src="../../project-studies/media/kit-crop-shadow-desktop-on.png" alt="The same crop with shadows on" loading="lazy" data-testid="l3-mandir-shadow-on"><span class="l3-chip">Shadows on</span><figcaption>Same crop. Hard to tell apart.</figcaption></figure>
@@ -264,7 +264,7 @@
     <li>Make flames and lamps emissive materials and glow sprites, with a floor patch, before reaching for a point light.</li>
     <li>If you cut lights for a phone, check brightness on the phone too, and rebalance the fill so it does not go dark.</li>
   </ol>
-  <p>Related lessons: <a class="l3-go" href="#/mandir-3" data-open="mandir-3">What the phone gave up</a> and <a class="l3-go" href="#/mandir-5" data-open="mandir-5">Seeing the cost</a> study the same cuts in the Mandir. The browser side of a frame is in <a class="l3-go" href="#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a>; the GPU side is planned as <a class="l3-go" href="#/anim-13" data-open="anim-13">WebGL &amp; the GPU Pipeline</a> and <a class="l3-go" href="#/fe-8.5" data-open="fe-8.5">Three.js / R3F Performance</a>.</p>
+  <p>Related lessons: <a class="l3-go" href="../../project-studies/lessons/mandir-3-phone-cuts.html" data-open="mandir-3">What the phone gave up</a> and <a class="l3-go" href="../../project-studies/lessons/mandir-5-cost.html" data-open="mandir-5">Seeing the cost</a> study the same cuts in the Mandir. The browser side of a frame is in <a class="l3-go" href="../../../index.html#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a>; the GPU side is planned as <a class="l3-go" href="../../../index.html#/anim-13" data-open="anim-13">WebGL &amp; the GPU Pipeline</a> and <a class="l3-go" href="../../../index.html#/fe-8.5" data-open="fe-8.5">Three.js / R3F Performance</a>.</p>
 
   <h2 id="sec-src"><span class="num">7</span> Takeaways &amp; sources</h2>
   <ul>
@@ -369,6 +369,8 @@ const A = (function(){
   const modes = ['none', 'realtime', 'static', 'blob', 'baked'];
   function apply(m){
     state.mode = m;
+    const toy = document.querySelector('[data-testid="l3-toy-shadow"]');
+    if (toy) toy.dataset.mode = m;
     const cast = m === 'realtime' || m === 'static';
     sun.castShadow = cast;
     renderer.shadowMap.autoUpdate = m !== 'static';

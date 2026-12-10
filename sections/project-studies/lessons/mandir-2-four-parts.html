@@ -106,9 +106,9 @@
   </div>
   <div class="m2-grid4" data-testid="m2-parts-cards">
     <div class="m2-tile m2-c-page" data-testid="m2-card-page"><h3>1. Page</h3><p>A canvas that fills the window, with buttons, hint and credit text laid over it as ordinary HTML (index.html 144-155).</p><small>Technique: HTML overlay for controls. Buys: crisp text and real buttons that cost no triangles. To the browser the whole room is one canvas layer, as the <a class="m2-hub" href="../../../index.html#/anim-01" data-open="anim-01">rendering pipeline lesson</a> describes.</small></div>
-    <div class="m2-tile m2-c-scene" data-testid="m2-card-scene"><h3>2. Scene</h3><p>The room itself: a tree of objects (a scene graph) holding meshes, sprites and lights. Built once, then mostly left alone.</p><small>Technique: build once, group by kind, culling for free. Buys: three.js skips any object outside the view by default (frustumCulled, r152 docs). Try it: <a class="m2-hub" href="../../../index.html#/lab3d-1" data-open="lab3d-1">lab3d-1, Draw less</a> (planned).</small></div>
+    <div class="m2-tile m2-c-scene" data-testid="m2-card-scene"><h3>2. Scene</h3><p>The room itself: a tree of objects (a scene graph) holding meshes, sprites and lights. Built once, then mostly left alone.</p><small>Technique: build once, group by kind, culling for free. Buys: three.js skips any object outside the view by default (frustumCulled, r152 docs). Try it: <a class="m2-hub" href="../../web-realtime/lessons/lab3d-1-draw-less.html" data-open="lab3d-1">lab3d-1, Draw less</a>.</small></div>
     <div class="m2-tile m2-c-camera" data-testid="m2-card-camera"><h3>3. Camera</h3><p>One viewpoint: a seat 1.02 units above the floor, vertical field of view 64 degrees, tilted slightly down (scene.js 45, 682-685).</p><small>Technique: a fixed seat. Buys: only a slice of the room is ever in view, and fog (scene.js 43, from 6.5 to 11 units) hides the far end. On the phone's tall screen the slice is narrower still.</small></div>
-    <div class="m2-tile m2-c-loop" data-testid="m2-card-loop"><h3>4. Loop</h3><p>A function, frame(), that runs on every browser frame: move what is alive, then sometimes draw (scene.js 2664-2761).</p><small>Technique: freeze what is still, draw on a cadence. Buys: far less work per second for a room that barely moves. Try it: <a class="m2-hub" href="../../../index.html#/lab3d-5" data-open="lab3d-5">lab3d-5, Tricks the Mandir uses</a> (planned).</small></div>
+    <div class="m2-tile m2-c-loop" data-testid="m2-card-loop"><h3>4. Loop</h3><p>A function, frame(), that runs on every browser frame: move what is alive, then sometimes draw (scene.js 2664-2761).</p><small>Technique: freeze what is still, draw on a cadence. Buys: far less work per second for a room that barely moves. Try it: <a class="m2-hub" href="../../web-realtime/lessons/lab3d-5-tricks.html" data-open="lab3d-5">lab3d-5, Tricks the Mandir uses</a>.</small></div>
   </div>
 
   <h2 id="sec3"><span class="num">3</span> The scene in numbers</h2>
@@ -172,7 +172,7 @@
     <div class="m2-info" id="m2-alive-info" aria-live="polite" data-testid="m2-alive-info"></div>
     <div class="m2-barlbl">How often the room is drawn, still versus journey (renders per simulated second at 60 Hz, kit counts)</div>
     <div id="m2-cad" data-testid="m2-cadence"></div>
-    <p class="m2-note">These are counts from the real frame() under simulated time, not frame times and not a phone measurement.</p>
+    <p class="m2-note">These are counts from the real frame() under simulated time at 60 Hz, not frame times and not a phone measurement. The idle caps are 1/30, 1/24 and 1/18; at a 60 Hz step those land on 30, 20 and 15 draws. While busy, the desktop has no cap, so the simulation drew every one of its 60 steps.</p>
   </div>
 
   <h2 id="sec6"><span class="num">6</span> The loop, and the hub lessons behind it</h2>
@@ -293,7 +293,7 @@
     {k:"paint", n:"Painted pictures", m:119, t:918, col:"#c9a24a"},
     {k:"props", n:"Built props", m:64, t:6646, col:"#437a58"},
     {k:"models", n:"Statues and plants (models)", m:68, t:373097, col:"#b35c5c"},
-    {k:"live", n:"Lingam (glow layer)", m:1, t:878, col:"#7d68b3"}
+    {k:"live", n:"Lingam glow (counted in the kit's live layer)", m:1, t:878, col:"#7d68b3"}
   ];
   var totM = 0, totT = 0; KINDS.forEach(function(x){ totM += x.m; totT += x.t; });
   function bar(id, f){ $(id).innerHTML = KINDS.map(function(x){ return "<i class='m2-seg-" + x.k + "' style='width:" + (f(x) / (f === pm ? totM : totT) * 100) + "%' title='" + esc(x.n) + "'></i>"; }).join(""); }

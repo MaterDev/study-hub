@@ -142,8 +142,8 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
     <div class="m3-read" data-testid="m3-cut-readout" aria-live="polite"></div>
   </div>
 
-<p class="m3-try" data-testid="m3-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2.html">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
-  <p class="m3-try" data-testid="m3-try-lab3d-3"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-3.html">lab3d-3, Light and shadow on a budget</a></p>
+<p class="m3-try" data-testid="m3-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2-pixels.html" data-open="lab3d-2">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
+  <p class="m3-try" data-testid="m3-try-lab3d-3"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-3-light-shadow.html" data-open="lab3d-3">lab3d-3, Light and shadow on a budget</a></p>
   <h2 id="sec3"><span class="num">3</span> All six, stacked</h2>
   <p>Now add the cuts one at a time, in this order, until the frame is the phone tier. The last step is a render of the page itself with no lab flags, to prove the stack matches.</p>
   <div class="m3-stage" data-testid="m3-stack">
@@ -204,7 +204,7 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
   </div>
   <p>The repeated files matter. <b>diya.glb</b> is placed 11 times, <b>bell.glb</b> 6 times and <b>trishul.glb</b> 2 times. The download happens once, but each placement is parsed again and makes its own geometry and textures. That is a real cost on both tiers.</p>
 
-<p class="m3-try" data-testid="m3-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4.html">lab3d-4, Make assets fit a phone</a></p>
+<p class="m3-try" data-testid="m3-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4-assets.html" data-open="lab3d-4">lab3d-4, Make assets fit a phone</a></p>
   <h2 id="sec6"><span class="num">6</span> Used and not used</h2>
   <p>The Mandir used some well-known ways to cut cost and left others on the shelf. Each card says what the idea is, whether this room used it, and where. The line numbers are in scene.js.</p>
   <div class="m3-stage" data-testid="m3-shelf-wrap">
@@ -217,8 +217,8 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
   </div>
   <p>Look at the "not used" cards. They are all about <b>files</b>, not about the renderer. The cuts changed how much is drawn. Nothing changed how much is downloaded or held in memory. The kit estimates about 3,300 MB of textures once every model is resident. Key said the phone crashed [[mandir-history: p. 6]]; that estimate is a plausible cause, not a diagnosis.</p>
 
-<p class="m3-try" data-testid="m3-try-lab3d-1"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-1.html">lab3d-1, Draw less: calls, instancing and culling</a></p>
-  <p class="m3-try" data-testid="m3-try-lab3d-5"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-5.html">lab3d-5, Tricks the Mandir uses, and a few it doesn't</a></p>
+<p class="m3-try" data-testid="m3-try-lab3d-1"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-1-draw-less.html" data-open="lab3d-1">lab3d-1, Draw less: calls, instancing and culling</a></p>
+  <p class="m3-try" data-testid="m3-try-lab3d-5"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-5-tricks.html" data-open="lab3d-5">lab3d-5, Tricks the Mandir uses, and a few it doesn't</a></p>
   <h2 id="sec7"><span class="num">7</span> Do this next time</h2>
   <ol class="m3-next" data-testid="m3-next-list">
     <li>Render each cut alone before keeping it. Keep a cut only if you cannot see it, and say which camera you looked from.</li>
@@ -228,7 +228,7 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
     <li>Fetch audio after the first tap, and measure on a real phone: the kit's numbers are counts, not frame times.</li>
   </ol>
 
-<p class="m3-try" data-testid="m3-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6.html">lab3d-6, A mobile-first starter you can bend</a></p>
+<p class="m3-try" data-testid="m3-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6-starter.html" data-open="lab3d-6">lab3d-6, A mobile-first starter you can bend</a></p>
   <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
   <ul>
     <li>The phone cuts were a late degradation of the desk room. The renderer was cut; the files were not.</li>
@@ -236,7 +236,7 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
     <li>Cost lives in pixels, per-pixel work, and heavy files. Counts see the first and the last better than the middle.</li>
   </ul>
   <details class="m3-solid" data-testid="m3-solid"><summary>How solid is this?</summary>
-    <p>The renders are real, from the page's own code in headless Chromium with a software renderer, so they show how the room looks, not how fast it runs. Counts (draw calls, triangles, pixels, requests) are exact. Texture bytes are estimates. The shadow and lights findings are for one camera. The difference view in this page is computed in your browser from two JPEG files, so it carries a little compression noise. The history is Key's own account, not a measurement. The three.js pages cited are the current docs; the page uses r152.2, so details may differ.</p>
+    <p>The renders are real, from the page's own code in headless Chromium with a software renderer, so they show how the room looks, not how fast it runs. Counts (draw calls, triangles, pixels, requests) are exact. Texture bytes are estimates. The shadow and lights findings are for one camera. The difference view in this page is computed in your browser from two JPEG files, so it carries a little compression noise. The history is Key's own account, not a measurement. The three.js pages cited are the current docs; the page uses r152.2, so details may differ. Flames differ by about 100 to 160 pixels between runs, all in the flame band. The tablet tier is in the code and was not captured, so this page has no tablet picture.</p>
   </details>
   <p class="src">Key Clark, How A Digital Mandir was made (his account), [[mandir-history: p. 6]] and [[mandir-history: p. 7]]. Project code: <a href="https://github.com/MaterDev/digital-mandir">scene.js, lines cited on the cards</a>. Capture kit: sections/project-studies/media/kit-index.md and kit-metrics.json.</p>
   <p class="src">three.js docs: <a href="https://threejs.org/docs/pages/WebGLRenderer.html">WebGLRenderer</a>, <a href="https://threejs.org/docs/pages/Texture.html">Texture</a>, <a href="https://threejs.org/docs/pages/InstancedMesh.html">InstancedMesh</a>, <a href="https://threejs.org/docs/pages/LOD.html">LOD</a>. MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio">devicePixelRatio</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices">WebGL best practices</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay">Autoplay guide</a>. Khronos: <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md">Draco</a>, <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md">Meshopt</a>, <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md">Basis texture</a>. <a href="https://gltf-transform.dev/cli">glTF-Transform CLI</a>.</p>
@@ -453,6 +453,7 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
 
   /* ---------- the shelf ---------- */
   var LABBASE = "../../web-realtime/lessons/";
+  var LABFILE = {"lab3d-1":"lab3d-1-draw-less.html","lab3d-2":"lab3d-2-pixels.html","lab3d-3":"lab3d-3-light-shadow.html","lab3d-4":"lab3d-4-assets.html","lab3d-5":"lab3d-5-tricks.html","lab3d-6":"lab3d-6-starter.html"};
   var BUYS = {"Pixel-ratio cap": ["Cap the pixel ratio", "Fewer dots to shade each frame.", "lab3d-2"], "Edge cap": ["Cap the buffer edge", "A hard ceiling on pixels per frame.", "lab3d-2"], "Antialias off": ["MSAA off", "Less per-pixel work and memory, with jagged edges as the price.", "lab3d-2"], "Shadow map off, and static": ["Static shadow map", "A shadow pass once instead of every frame.", "lab3d-3"], "Lower anisotropy": ["Anisotropic filtering", "Fewer texture samples on slanted surfaces.", "lab3d-2"], "Light compensation": ["Fewer dynamic lights", "Less lighting work, if the look can be rebuilt without them.", "lab3d-3"], "Fewer smoke puffs": ["Fewer sprites", "Fewer draw calls: 16 here.", "lab3d-1"], "Frame-rate cap": ["Render cap", "Fewer frames drawn when little moves.", "lab3d-5"], "Freeze what does not move": ["Static matrices", "No per-frame position math for still objects.", "lab3d-5"], "Smaller render targets for the journey": ["Capped render targets", "Effect passes on a fraction of the pixels.", "lab3d-2"], "Load effect code lazily": ["Lazy modules", "Phone skips 47,630 bytes of code it would not use.", "lab3d-5"], "Geometry compression (Draco or Meshopt)": ["Compressed geometry", "Smaller downloads for the same shapes.", "lab3d-4"], "Texture compression (KTX2 or Basis)": ["GPU texture formats", "Smaller download and smaller memory.", "lab3d-4"], "Downsize embedded textures": ["Texture budgets", "Memory and download scale with the square of the edge.", "lab3d-4"], "Instancing for repeated models": ["Instancing", "One copy of the data, many placements.", "lab3d-1"], "Level of detail": ["Mesh LOD", "Fewer triangles for far objects.", "lab3d-1"], "Audio after the first tap": ["Deferred loading", "About 21.7 MB not downloaded at load.", "lab3d-5"]};
   var SHELF = [
     {u:1, t:"Pixel-ratio cap", d:"Draw fewer dots than the screen has, then let the browser stretch them.", w:"scene.js 1108, 1112: ratio capped, never below 1.", s:"WebGLRenderer.setPixelRatio", l:"https://threejs.org/docs/pages/WebGLRenderer.html"},
@@ -476,7 +477,7 @@ const tier = coarsePointer &amp;&amp; shortSide &lt; 540 ? 'phone' : coarsePoint
   var shelf = $("m3-shelf");
   SHELF.forEach(function(c, i){
     var d = document.createElement("div"); d.className = "m3-item"; d.setAttribute("data-used", String(c.u)); d.setAttribute("data-testid", "m3-card-" + i);
-    var by = BUYS[c.t]; d.innerHTML = "<span class='m3-mark' data-testid='m3-card-" + i + "-mark'>" + (c.u ? "USED" : "NOT USED") + "</span><h4>" + c.t + "</h4><p class='m3-buys'>Technique: " + by[0] + ". Buys: " + by[1] + "</p><p>" + c.d + "</p><p class='m3-where'>" + c.w + "</p><p><a href='" + c.l + "'>" + c.s + "</a> &middot; Try it: <a href='" + LABBASE + by[2] + ".html'>" + by[2] + "</a>" + (c.l2 ? " &middot; <a href='" + c.l2 + "'>" + c.s2 + "</a>" : "") + "</p>";
+    var by = BUYS[c.t]; d.innerHTML = "<span class='m3-mark' data-testid='m3-card-" + i + "-mark'>" + (c.u ? "USED" : "NOT USED") + "</span><h4>" + c.t + "</h4><p class='m3-buys'>Technique: " + by[0] + ". Buys: " + by[1] + "</p><p>" + c.d + "</p><p class='m3-where'>" + c.w + "</p><p><a href='" + c.l + "'>" + c.s + "</a> &middot; Try it: <a href='" + LABBASE + LABFILE[by[2]] + "' data-open='" + by[2] + "'>" + by[2] + "</a>" + (c.l2 ? " &middot; <a href='" + c.l2 + "'>" + c.s2 + "</a>" : "") + "</p>";
     shelf.appendChild(d);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function(b){
