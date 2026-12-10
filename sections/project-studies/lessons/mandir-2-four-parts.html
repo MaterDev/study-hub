@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The room in four parts</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m2-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .m2-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .m2-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.m2-here{grid-template-columns:minmax(0,1fr);}}
+  .m2-box{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui);}
+  .m2-box div{min-width:0;}
+  .m2-grid4{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0;}
+  @media(max-width:700px){.m2-grid4{grid-template-columns:minmax(0,1fr);}}
+  .m2-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem/1.4 var(--font-ui); min-width:0;}
+  .m2-tile h3{margin:0 0 4px; font:800 1rem var(--font-ui); color:var(--ink);}
+  .m2-tile p{margin:0 0 5px; max-width:none;}
+  .m2-tile small{display:block; font:600 .76rem/1.4 var(--font-ui); color:var(--ink-mute);}
+  .m2-tile.m2-c-page{border-left:6px solid #5db7e8;} .m2-tile.m2-c-scene{border-left:6px solid var(--ochre);} .m2-tile.m2-c-camera{border-left:6px solid var(--plum);} .m2-tile.m2-c-loop{border-left:6px solid var(--vermil);}
+  .m2-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .84rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m2-btn:hover{border-color:var(--cobalt);}
+  .m2-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m2-btn:focus-visible,.m2-rng:focus-visible,.m2-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m2-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; align-items:center;}
+  .m2-note{font:600 .8rem/1.4 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  .m2-pic{position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:2px solid var(--outline); border-radius:10px; background:#100c09;}
+  .m2-pic img,.m2-pic canvas{position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:block;}
+  .m2-pic svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  .m2-chip{position:absolute; max-width:34%; padding:3px 8px; border-radius:8px; background:var(--surface); color:var(--ink); font:700 .7rem/1.3 var(--font-ui); border:2px solid var(--outline); border-left-width:6px; box-shadow:2px 2px 0 rgba(0,0,0,.35);}
+  @media(max-width:560px){.m2-chip{font-size:.58rem; padding:2px 5px; max-width:42%;}}
+  .m2-ov{fill:none; stroke-width:.45; vector-effect:non-scaling-stroke; stroke-width:3px;}
+  .m2-ovf{vector-effect:non-scaling-stroke; stroke-width:3px; fill:none;}
+  .m2-legend{margin:8px 0 0; font:600 .84rem/1.45 var(--font-ui); color:var(--ink);}
+  .m2-legend p{margin:0 0 4px; max-width:none;}
+  .m2-rng{width:100%; accent-color:var(--cobalt);}
+  .m2-stack{display:flex; height:30px; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:var(--paper);}
+  .m2-stack i{display:block; height:100%; min-width:2px;}
+  .m2-seg-shell{background:#7d8fb8;} .m2-seg-paint{background:#c9a24a;} .m2-seg-props{background:#437a58;} .m2-seg-models{background:#b35c5c;} .m2-seg-live{background:#7d68b3;}
+  .m2-barlbl{font:700 .78rem var(--font-ui); color:var(--ink); margin:10px 0 4px;}
+  .m2-key{display:flex; flex-wrap:wrap; gap:6px 14px; margin:8px 0; font:600 .78rem var(--font-ui); color:var(--ink);}
+  .m2-key span::before{content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; background:var(--k); border:1px solid var(--outline);}
+  .m2-info{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); margin-top:10px;}
+  .m2-info p{margin:0 0 5px; max-width:none;} .m2-info p:last-child{margin-bottom:0;}
+  .m2-two{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:12px; align-items:start;}
+  @media(max-width:700px){.m2-two{grid-template-columns:minmax(0,1fr);}}
+  .m2-code{background:var(--sunken); color:var(--ink); border:2px solid var(--outline); border-radius:10px; padding:10px 12px; font:600 .78rem/1.5 var(--font-mono); overflow-x:auto; white-space:pre; margin:10px 0; max-width:none;}
+  .m2-cad{display:grid; grid-template-columns:7.5rem minmax(0,1fr) 3.2rem; gap:8px; align-items:center; margin:4px 0; font:700 .78rem var(--font-ui); color:var(--ink);}
+  .m2-cad div{height:14px; border:2px solid var(--outline); border-radius:7px; background:var(--paper); overflow:hidden;}
+  .m2-cad i{display:block; height:100%; background:var(--cobalt);}
+  details.m2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.m2-solid summary{cursor:pointer; font-weight:800;}
+  details.m2-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  a.m2-hub{color:var(--link); font-weight:800;}
+  .m2-steps{max-width:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m2-root">
+  <h1 data-testid="m2-title">The room in four parts</h1>
+  <p class="subtitle">One real render of A Digital Mandir, taken apart into page, scene, camera and loop: what stays still, what stays alive, and what each part costs.</p>
+
+  <div class="m2-here" data-testid="m2-here">
+    <div data-testid="m2-here-shows"><b>The project shows</b>Page, scene, camera and loop on one real render.</div>
+    <div data-testid="m2-here-learn"><b>You learn</b>How a 3D page is organised: scene graph, what stays still, what stays alive.</div>
+    <div data-testid="m2-here-next"><b>Next time you</b>Sketch the four parts first, before any model is chosen.</div>
+  </div>
+
+  <div class="toc" data-testid="m2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The view</a></li>
+      <li><a href="#sec2">The four parts</a></li>
+      <li><a href="#sec3">The scene in numbers</a></li>
+      <li><a href="#sec4">Build the room one layer at a time</a></li>
+      <li><a href="#sec5">What stays still, what stays alive</a></li>
+      <li><a href="#sec6">The loop, and the hub lessons behind it</a></li>
+      <li><a href="#sec7">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The view</h2>
+  <p class="lead">This is what a person sees on a desktop: a seated view of a small dim shrine. It is a real render made by the page's own code, with time held still at one moment. Look first, then read on.</p>
+  <figure class="m2-box" style="margin:16px 0" data-testid="m2-view">
+    <div class="m2-pic"><img src="../media/kit-base-desktop-clean.jpg" alt="The Digital Mandir room on a desktop: a dark wooden shrine with three paintings over a long altar, a lingam at the centre, and a red rug with white rings in the foreground" data-testid="m2-view-img"></div>
+    <figcaption class="m2-note">Real render, desktop tier, 1600 x 900 canvas, no labels. Capture kit: kit-base-desktop-clean.jpg.</figcaption>
+  </figure>
+
+  <h2 id="sec2"><span class="num">2</span> The four parts</h2>
+  <p class="lead">Every 3D page has the same four parts. Naming them tells you where any problem lives. Press a part, or a design note, to draw it on the picture.</p>
+  <div class="m2-box" data-testid="m2-labels">
+    <div class="m2-row" role="group" aria-label="Four parts" id="m2-parts"></div>
+    <div class="m2-row" role="group" aria-label="Design reading" id="m2-design"></div>
+    <div class="m2-row">
+      <button class="m2-btn" type="button" id="m2-lab-all" data-testid="m2-labels-all">Show all labels</button>
+      <button class="m2-btn" type="button" id="m2-lab-none" data-testid="m2-labels-none">Hide all labels</button>
+    </div>
+    <div class="m2-pic" data-testid="m2-labels-pic" id="m2-labpic">
+      <img src="../media/kit-base-desktop-clean.jpg" alt="The room with optional labels for page, scene, camera, loop and design">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="m2-labsvg"></svg>
+    </div>
+    <div class="m2-legend" id="m2-legend" aria-live="polite" data-testid="m2-labels-legend">No labels shown. Press one above.</div>
+  </div>
+  <div class="m2-grid4" data-testid="m2-parts-cards">
+    <div class="m2-tile m2-c-page" data-testid="m2-card-page"><h3>1. Page</h3><p>A canvas that fills the window, with buttons, hint and credit text laid over it as ordinary HTML (index.html 144-155).</p><small>Technique: HTML overlay for controls. Buys: crisp text and real buttons that cost no triangles. To the browser the whole room is one canvas layer, as the <a class="m2-hub" href="../../../index.html#/anim-01" data-open="anim-01">rendering pipeline lesson</a> describes.</small></div>
+    <div class="m2-tile m2-c-scene" data-testid="m2-card-scene"><h3>2. Scene</h3><p>The room itself: a tree of objects (a scene graph) holding meshes, sprites and lights. Built once, then mostly left alone.</p><small>Technique: build once, group by kind, culling for free. Buys: three.js skips any object outside the view by default (frustumCulled, r152 docs). Try it: <a class="m2-hub" href="../../../index.html#/lab3d-1" data-open="lab3d-1">lab3d-1, Draw less</a> (planned).</small></div>
+    <div class="m2-tile m2-c-camera" data-testid="m2-card-camera"><h3>3. Camera</h3><p>One viewpoint: a seat 1.02 units above the floor, vertical field of view 64 degrees, tilted slightly down (scene.js 45, 682-685).</p><small>Technique: a fixed seat. Buys: only a slice of the room is ever in view, and fog (scene.js 43, from 6.5 to 11 units) hides the far end. On the phone's tall screen the slice is narrower still.</small></div>
+    <div class="m2-tile m2-c-loop" data-testid="m2-card-loop"><h3>4. Loop</h3><p>A function, frame(), that runs on every browser frame: move what is alive, then sometimes draw (scene.js 2664-2761).</p><small>Technique: freeze what is still, draw on a cadence. Buys: far less work per second for a room that barely moves. Try it: <a class="m2-hub" href="../../../index.html#/lab3d-5" data-open="lab3d-5">lab3d-5, Tricks the Mandir uses</a> (planned).</small></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> The scene in numbers</h2>
+  <p class="lead">At the desktop view the scene holds 314 meshes, 55 sprites and 383,167 triangles (capture kit, real counts). A mesh is one drawable object. A sprite is a flat picture that always faces you, used here for flames and smoke. A triangle is the smallest piece of surface the graphics card draws.</p>
+  <div class="m2-box" data-testid="m2-numbers">
+    <div class="m2-barlbl">Share of the 314 meshes</div>
+    <div class="m2-stack" id="m2-bar-m" role="img" aria-label="Share of meshes by kind"></div>
+    <div class="m2-barlbl">Share of the 383,167 triangles</div>
+    <div class="m2-stack" id="m2-bar-t" role="img" aria-label="Share of triangles by kind"></div>
+    <div class="m2-key" id="m2-bar-key"></div>
+    <p class="m2-note">The models (statues and plants) are about a fifth of the meshes and about 97 percent of the triangles. That share is computed from the kit's per-kind counts (373,097 of 383,167).</p>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Build the room one layer at a time</h2>
+  <p class="lead">The capture kit rebuilt the room in seven cumulative steps from the page's own groups. Step through them. Turn on the difference view to see which pixels each layer changed.</p>
+  <div class="m2-box" data-testid="m2-stepper">
+    <div class="m2-row" role="group" aria-label="Layer steps" id="m2-steps"></div>
+    <input class="m2-rng" id="m2-step-rng" type="range" min="1" max="7" value="1" step="1" data-testid="m2-step-slider" aria-label="Layer step">
+    <div class="m2-row">
+      <label><input class="m2-chk" type="checkbox" id="m2-diff-on" data-testid="m2-diff-toggle"> Show what this layer added (pixel difference)</label>
+    </div>
+    <div class="m2-row">
+      <label class="m2-note" style="margin:0" for="m2-thr">Sensitivity: a pixel counts as changed when any colour channel moves by more than</label>
+      <input class="m2-rng" style="max-width:220px" id="m2-thr" type="range" min="4" max="80" value="24" data-testid="m2-diff-threshold">
+      <span class="m2-note" style="margin:0" id="m2-thr-out">24 of 255</span>
+    </div>
+    <div class="m2-pic" data-testid="m2-step-pic">
+      <img id="m2-step-img" src="../media/kit-layers-1-shell.jpg" alt="The room rebuilt up to the chosen layer" data-testid="m2-step-img">
+      <canvas id="m2-diff" width="640" height="360" style="display:none" data-testid="m2-diff-canvas" aria-label="Pixels that this layer changed, highlighted in gold"></canvas>
+    </div>
+    <div class="m2-info" id="m2-step-info" aria-live="polite" data-testid="m2-step-info"></div>
+    <p class="m2-note">Real renders from the capture kit. The difference is computed here in your browser from two of those images (computed, not a measurement of speed). Steps 1 to 4 use a flat lab light that is not in the real page; step 5 swaps in the page's real lights, fog and environment map.</p>
+  </div>
+
+  <p>Now each layer alone, with no other layers drawn. This is how you find which kind of object is worth looking at.</p>
+  <div class="m2-box" data-testid="m2-iso">
+    <div class="m2-row" role="group" aria-label="One layer alone" id="m2-iso-btns"></div>
+    <div class="m2-pic"><img id="m2-iso-img" src="../media/kit-layers-iso-paintings.jpg" alt="One layer alone" data-testid="m2-iso-img"></div>
+    <div class="m2-info" id="m2-iso-info" aria-live="polite" data-testid="m2-iso-info"></div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> What stays still, what stays alive</h2>
+  <p class="lead">Once everything has loaded, the page calls freezeStatic() (scene.js 2644-2659, called from the loader at line 50). It stops re-working the position of every object, except the flames and smoke, and asks for the shadow map once. Switch between the two states.</p>
+  <div class="m2-box" data-testid="m2-alive">
+    <div class="m2-row" role="group" aria-label="Still or alive">
+      <button class="m2-btn" type="button" id="m2-still" aria-pressed="true" data-testid="m2-alive-still">Frozen things only</button>
+      <button class="m2-btn" type="button" id="m2-live" aria-pressed="false" data-testid="m2-alive-live">Add what stays alive</button>
+      <label><input class="m2-chk" type="checkbox" id="m2-live-lab" checked data-testid="m2-alive-labels"> Label the live things</label>
+    </div>
+    <div class="m2-two">
+      <div class="m2-pic" data-testid="m2-alive-pic">
+        <img src="../media/kit-layers-5-lights.jpg" alt="The room with real lights and no flames, smoke or glow">
+        <img id="m2-live-img" src="../media/kit-layers-6-live.jpg" alt="The same room with flames, smoke and the lingam glow added" style="opacity:0; transition:opacity .35s">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="m2-live-svg"></svg>
+      </div>
+      <div>
+        <div class="m2-pic"><img src="../media/kit-layers-iso-live.jpg" alt="The live things alone: faint smoke at left and small flames on a dark ground" data-testid="m2-alive-iso"></div>
+        <p class="m2-note">The live things alone (kit-layers-iso-live.jpg). The lingam glow is not visible here because its model is hidden in this render.</p>
+      </div>
+    </div>
+    <div class="m2-info" id="m2-alive-info" aria-live="polite" data-testid="m2-alive-info"></div>
+    <div class="m2-barlbl">How often the room is drawn, still versus journey (renders per simulated second at 60 Hz, kit counts)</div>
+    <div id="m2-cad" data-testid="m2-cadence"></div>
+    <p class="m2-note">These are counts from the real frame() under simulated time, not frame times and not a phone measurement.</p>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> The loop, and the hub lessons behind it</h2>
+  <p class="lead">Here is the heart of frame(). It runs on every browser frame, moves what is alive, then decides whether to draw.</p>
+  <div class="m2-code" data-testid="m2-code" aria-label="Excerpt of frame() from scene.js, lines 2666, 2752 to 2760">2666  const dt = Math.min(clock.getDelta(), 0.05);
+2752  const busy = !!(journeyRun || dragging || movingCam || poseAnim);
+2753  const cap = tier === 'desktop'
+2754    ? (busy ? 0 : 1 / 30)
+2755    : (busy ? 1 / 30 : (tier === 'phone' ? 1 / 18 : 1 / 24));
+2756  renderWait += dt;
+2757  if (cap > 0 && renderWait < cap) return;
+2760  renderView();</div>
+  <p>In words: measure the time since the last frame, capped at 50 milliseconds. Add it to a wait counter. If the room is idle and the wait is shorter than the cap, skip drawing. Otherwise draw. The cap is about 30 draws a second on a desktop, 24 on a tablet and 18 on a phone, and no cap at all on a desktop while you drag, move or run the journey.</p>
+  <p>Two hub lessons give the vocabulary. <a class="m2-hub" href="../../../index.html#/anim-01" data-open="anim-01">The Browser Rendering Pipeline</a> teaches the page's own route to pixels (style, layout, paint, composite) and a 16.67 ms budget per frame at 60 Hz. It lists a canvas among the elements the browser gives their own layer, so everything inside the room is the page's own work, not the browser's. <a class="m2-hub" href="../../../index.html#/gameloops" data-open="gameloops">Game Loops &amp; Fixed Timestep</a> teaches input, update, render, and the choice between a variable and a fixed step.</p>
+  <p><b>What scene.js does differently:</b> it uses a variable step (the clamped dt above), not a fixed one, because nothing here must replay identically. And it separates updating from drawing in a simple way: update on every browser frame, draw only when the cap allows. Honest note: five code-built lingam, trishul, nandi, chaitya and vajra builders (scene.js 333, 371, 442, 488, 520) start with an immediate <code>return;</code> and never run, because real models replaced them.</p>
+
+  <h2 id="sec7"><span class="num">7</span> Do this next time</h2>
+  <ol class="m2-steps" data-testid="m2-next-list">
+    <li><b>Sketch the four parts first.</b> Four short notes: what is on the page, what is in the scene, where the camera sits, what moves.</li>
+    <li><b>Give each part a number.</b> A mesh and triangle ceiling for the scene, a pixel budget for the page, a cap for the loop.</li>
+    <li><b>Decide still versus alive before choosing models.</b> Anything that never moves can be frozen; list the few things that must stay live.</li>
+    <li><b>Build and look layer by layer.</b> Make your own stepper early, so the heavy layer shows up while it is still cheap to change.</li>
+    <li><b>Keep a one-line map to the code.</b> Page, scene, camera, loop, each with a file and line number, as this lesson does.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">8</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A 3D page is four parts: page, scene, camera, loop. Problems live in one of them.</li>
+    <li>In this room, a few high-detail models carry almost all of the triangles; flat pictures are nearly free.</li>
+    <li>Freezing what does not move, and drawing on a cadence, is how a room that barely moves stays cheap.</li>
+  </ul>
+  <p class="src"><b>Capture kit</b> (sections/project-studies/media/kit-index.md, kit-metrics.json): real renders from the page's own code in headless Chromium with a software renderer, one fixed moment, the page's own camera. Counts are real; differences and percentages shown on this page are computed from them.</p>
+  <p class="src"><b>Project code</b>: A Digital Mandir, <code>shiva-shakti-assets/scene.js</code> and <code>index.html</code> (github.com/MaterDev/digital-mandir), read December 2026, line numbers as quoted.</p>
+  <p class="src"><b>three.js r152 documentation</b>: Object3D (matrixAutoUpdate, matrixWorldAutoUpdate, frustumCulled), WebGLRenderer shadowMap (autoUpdate, needsUpdate), Fog, and the manual's "Creating a scene", checked against the r152 sources. <a href="https://threejs.org/docs/#Object3D" target="_blank" rel="noopener">threejs.org/docs</a> &middot; <a href="https://threejs.org/manual/#en/creating-a-scene" target="_blank" rel="noopener">threejs.org/manual, Creating a scene</a>.</p>
+  <details class="m2-solid" data-testid="m2-solid">
+    <summary>How solid is this?</summary>
+    <p>Counts come from the kit and are real; the 97 percent share and the difference views are computed from them. Callout positions are my own marks on the picture. The design reading (symmetry, three paintings, the rings leading to the lingam, dim light, density) is my own description of the render, not Key's words. Cadence figures are simulated, not device speed. The scene graph, culling and freezing claims were checked against the r152 documentation sources.</p>
+  </details>
+
+  <footer>The room in four parts &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("a[data-open]");
+    if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); try{ window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }catch(e){} }
+  });
+
+  /* ---------- labels on the picture (percent coordinates of the picture) ---------- */
+  var COL = {page:"#8fd3ff", scene:"#ffd34d", camera:"#c9b6ff", loop:"#ff9d8a", axis:"#ffd34d", paint:"#8fe0a8", floor:"#ff9d8a", dim:"#c9b6ff", dense:"#8fd3ff"};
+  var LABELS = [
+    {id:"page", g:"part", h:"Page", c:COL.page, t:"Page: a full-window canvas. Text and buttons are HTML on top.", x:2, y:2, shapes:[["rect",0.5,0.7,99,98.6]]},
+    {id:"scene", g:"part", h:"Scene", c:COL.scene, t:"Scene: 314 meshes, 55 sprites, 7 lights", x:16, y:77, shapes:[["rect",15,30,71,46]]},
+    {id:"camera", g:"part", h:"Camera", c:COL.camera, t:"Camera: one seat, 1.02 up, vertical FOV 64, tilted down", x:35, y:90, shapes:[["line",47,50,53,50],["line",50,47,50,53],["circle",50,50,1.6]]},
+    {id:"loop", g:"part", h:"Loop", c:COL.loop, t:"Loop: flames, smoke and glow are redrawn", x:63, y:55, shapes:[["circle",37.5,50.3,1.2],["circle",43.5,50.3,1.2],["circle",49.5,50.3,1.2],["circle",55.6,50.3,1.2],["circle",61.6,50.3,1.2],["rect",22,6,7,38],["circle",74,39,1.3]]},
+    {id:"axis", g:"design", h:"Symmetry", c:COL.axis, t:"Symmetry on the centre line", x:51, y:9, shapes:[["dash",50,0,50,100]]},
+    {id:"paint", g:"design", h:"Three paintings", c:COL.paint, t:"Three paintings over the altar", x:30, y:1, shapes:[["rect",20.5,7,18,32],["rect",41,7,19,32],["rect",62,7,19,32]]},
+    {id:"floor", g:"design", h:"Red floor and rings", c:COL.floor, t:"Red floor, white rings leading to the lingam", r:2, y:82, shapes:[["rect",32,75,36,25],["arrow",50,75,50,52]]},
+    {id:"dim", g:"design", h:"Dim light", c:COL.dim, t:"Dim light: warm, low, mostly on the altar", x:2, y:36, shapes:[]},
+    {id:"dense", g:"design", h:"Density", c:COL.dense, t:"Dense: every wall carries pictures, shelves or tables", r:2, y:36, shapes:[["rect",0,5,13,50],["rect",87,5,13,50]]}
+  ];
+  var LABEL_NOTES = {
+    page:"Page: the canvas is the whole window; the credit line, hint, journey button, chant button and zoom buttons are HTML (index.html 144-155).",
+    scene:"Scene: the graph of everything that exists in the room.",
+    camera:"Camera: position (0, 1.02, 1.18), vertical field of view 64 degrees, pitch -0.2 (scene.js 45, 682-685).",
+    loop:"Loop: flames, smoke and the lingam glow change every pass; everything else is frozen after load.",
+    axis:"Design reading: the room is laid out left and right of one centre line, with the lingam on it.",
+    paint:"Design reading: three paintings of equal size sit side by side over the altar (scene.js 265-272).",
+    floor:"Design reading: the red floor and white rings point at the lingam and keep the middle of the floor empty.",
+    dim:"Design reading: the light is low and warm, brightest on the altar and lamps.",
+    dense:"Design reading: the side walls are filled, in the way a small shrine room is."
+  };
+  var shown = {};
+  function shapeSvg(s, c){
+    var st = " stroke='" + c + "' class='m2-ov'";
+    if(s[0] === "rect") return "<rect x='" + s[1] + "' y='" + s[2] + "' width='" + s[3] + "' height='" + s[4] + "' rx='.8'" + st + "/>";
+    if(s[0] === "circle") return "<ellipse cx='" + s[1] + "' cy='" + s[2] + "' rx='" + s[3] + "' ry='" + (s[3] * 1.78) + "'" + st + "/>";
+    if(s[0] === "line") return "<line x1='" + s[1] + "' y1='" + s[2] + "' x2='" + s[3] + "' y2='" + s[4] + "'" + st + "/>";
+    if(s[0] === "dash") return "<line x1='" + s[1] + "' y1='" + s[2] + "' x2='" + s[3] + "' y2='" + s[4] + "'" + st + " stroke-dasharray='10 8'/>";
+    if(s[0] === "arrow") return "<line x1='" + s[1] + "' y1='" + s[2] + "' x2='" + s[3] + "' y2='" + s[4] + "'" + st + "/><polyline points='" + (s[3] - 1.6) + "," + (s[4] + 5) + " " + s[3] + "," + s[4] + " " + (s[3] + 1.6) + "," + (s[4] + 5) + "'" + st + "/>";
+    return "";
+  }
+  function drawLabels(){
+    ["part","design"].forEach(function(g){
+      $(g === "part" ? "m2-parts" : "m2-design").innerHTML = LABELS.filter(function(l){ return l.g === g; }).map(function(l){
+        return "<button type='button' class='m2-btn' data-l='" + l.id + "' aria-pressed='" + !!shown[l.id] + "' data-testid='m2-label-" + l.id + "'>" + esc(l.h) + "</button>";
+      }).join("");
+    });
+    var svg = "", chips = "", legend = "";
+    LABELS.forEach(function(l){
+      if(!shown[l.id]) return;
+      svg += l.shapes.map(function(s){ return shapeSvg(s, l.c); }).join("");
+      var pos = (l.r != null ? "right:" + l.r + "%;" : "left:" + l.x + "%;") + "top:" + l.y + "%;";
+      chips += "<div class='m2-chip' style='" + pos + "border-left-color:" + l.c + "' data-testid='m2-chip-" + l.id + "'>" + esc(l.t) + "</div>";
+      legend += "<p><b>" + esc(l.h) + ".</b> " + esc(LABEL_NOTES[l.id]) + "</p>";
+    });
+    $("m2-labsvg").innerHTML = svg;
+    var pic = $("m2-labpic");
+    pic.querySelectorAll(".m2-chip").forEach(function(c){ c.remove(); });
+    pic.insertAdjacentHTML("beforeend", chips);
+    $("m2-legend").innerHTML = legend || "No labels shown. Press one above.";
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("[data-l]"); if(!b) return;
+    var id = b.getAttribute("data-l"); shown[id] = !shown[id]; drawLabels();
+  });
+  $("m2-lab-all").addEventListener("click", function(){ LABELS.forEach(function(l){ shown[l.id] = true; }); drawLabels(); });
+  $("m2-lab-none").addEventListener("click", function(){ shown = {}; drawLabels(); });
+  drawLabels();
+
+  /* ---------- the scene in numbers (kit-metrics.json perCat) ---------- */
+  var KINDS = [
+    {k:"shell", n:"Room shell", m:62, t:1628, col:"#7d8fb8"},
+    {k:"paint", n:"Painted pictures", m:119, t:918, col:"#c9a24a"},
+    {k:"props", n:"Built props", m:64, t:6646, col:"#437a58"},
+    {k:"models", n:"Statues and plants (models)", m:68, t:373097, col:"#b35c5c"},
+    {k:"live", n:"Lingam (glow layer)", m:1, t:878, col:"#7d68b3"}
+  ];
+  var totM = 0, totT = 0; KINDS.forEach(function(x){ totM += x.m; totT += x.t; });
+  function bar(id, f){ $(id).innerHTML = KINDS.map(function(x){ return "<i class='m2-seg-" + x.k + "' style='width:" + (f(x) / (f === pm ? totM : totT) * 100) + "%' title='" + esc(x.n) + "'></i>"; }).join(""); }
+  function pm(x){ return x.m; } function pt(x){ return x.t; }
+  bar("m2-bar-m", pm); bar("m2-bar-t", pt);
+  $("m2-bar-key").innerHTML = KINDS.map(function(x){ return "<span style='--k:" + x.col + "'>" + esc(x.n) + ": " + x.m + " meshes (" + (x.m / totM * 100).toFixed(0) + "%), " + x.t.toLocaleString("en-US") + " triangles (" + (x.t / totT * 100).toFixed(1) + "%)</span>"; }).join("");
+  window.m2Totals = {meshes: totM, triangles: totT};
+
+  /* ---------- layer stepper with pixel difference ---------- */
+  var STEPS = [
+    {f:"kit-layers-1-shell.jpg", n:"Shell", m:62, t:1628, s:0, d:"Floor, walls, ceiling, beams, altar, shelves, low tables, rug, wall lattice."},
+    {f:"kit-layers-2-paintings.jpg", n:"Paintings", m:181, t:2546, s:0, d:"The 14 framed pictures, with frames and brass liners."},
+    {f:"kit-layers-3-props.jpg", n:"Props", m:245, t:9192, s:0, d:"Simple built objects: incense, conch, lamp fixtures, cushions, planters."},
+    {f:"kit-layers-4-models.jpg", n:"Statues and plants", m:313, t:382289, s:0, d:"The downloaded .glb statues and .gltf plants. Triangles jump from 9 thousand to 382 thousand."},
+    {f:"kit-layers-5-lights.jpg", n:"Real lights", m:313, t:382289, s:0, d:"No new objects. The page's real lights, fog and environment map replace the lab's flat light.", note:"Lighting changes the look of almost every surface, so most pixels differ here. The earlier steps used a lab-only light."},
+    {f:"kit-layers-6-live.jpg", n:"Live things", m:314, t:383167, s:55, d:"Flames and smoke (55 sprites), the lingam glow and its outline."},
+    {f:"kit-layers-7-page-overlay.jpg", n:"Page overlay", m:314, t:383167, s:55, d:"Credit text, hint and buttons laid over the canvas as HTML. No triangles added."}
+  ];
+  var step = 0, cache = {}, W = 640, H = 360;
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function computeDiff(a, b, thr){
+    var out = new Uint8ClampedArray(b.length), changed = 0, n = b.length / 4;
+    for(var i = 0; i < b.length; i += 4){
+      var d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i+1] - b[i+1]), Math.abs(a[i+2] - b[i+2]));
+      if(d > thr){ out[i] = 255; out[i+1] = 211; out[i+2] = 77; out[i+3] = 255; changed++; }
+      else { out[i] = b[i] * 0.3; out[i+1] = b[i+1] * 0.3; out[i+2] = b[i+2] * 0.3; out[i+3] = 255; }
+    }
+    return {out: out, pct: changed / n * 100};
+  }
+  window.m2ComputeDiff = computeDiff;
+  function loadImg(f, cb){
+    if(cache[f]){ if(cache[f].err) cb(cache[f].err); else cb(null, cache[f].img); return; }
+    var im = new Image();
+    im.onload = function(){ cache[f] = {img: im}; cb(null, im); };
+    im.onerror = function(){ cache[f] = {err: "image failed to load"}; cb("image failed to load"); };
+    im.src = "../media/" + f;
+  }
+  function pixels(im){
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"); x.drawImage(im, 0, 0, W, H);
+    return x.getImageData(0, 0, W, H).data;
+  }
+  function drawStepButtons(){
+    $("m2-steps").innerHTML = STEPS.map(function(s, i){ return "<button type='button' class='m2-btn' data-s='" + i + "' aria-pressed='" + (i === step) + "' data-testid='m2-step-" + (i + 1) + "'>" + (i + 1) + " " + esc(s.n) + "</button>"; }).join("");
+    $("m2-step-rng").value = String(step + 1);
+  }
+  var token = 0;
+  function showStep(){
+    var s = STEPS[step], prev = step ? STEPS[step - 1] : null, my = ++token;
+    drawStepButtons();
+    $("m2-step-img").src = "../media/" + s.f;
+    var dm = prev ? s.m - prev.m : s.m, dt = prev ? s.t - prev.t : s.t;
+    var html = "<p><b>Step " + (step + 1) + ": " + esc(s.n) + ".</b> " + esc(s.d) + "</p><p>Meshes " + fmt(s.m) + (s.s ? " + " + s.s + " sprites" : "") + " (" + (dm >= 0 ? "+" : "") + fmt(dm) + "). Triangles " + fmt(s.t) + " (" + (dt >= 0 ? "+" : "") + fmt(dt) + ").</p><p id='m2-diff-msg' data-testid='m2-diff-msg'></p>";
+    $("m2-step-info").innerHTML = html;
+    var cv = $("m2-diff"), msg = $("m2-diff-msg");
+    if(!$("m2-diff-on").checked){ cv.style.display = "none"; return; }
+    if(!prev){ cv.style.display = "none"; msg.textContent = "The first layer: everything in the picture is new."; return; }
+    msg.textContent = "Computing the difference...";
+    loadImg(prev.f, function(e1, a){
+      loadImg(s.f, function(e2, b){
+        if(my !== token) return;
+        if(e1 || e2){ cv.style.display = "none"; msg.textContent = "Could not load the images for the difference view (" + (e1 || e2) + ")."; return; }
+        try{
+          var r = computeDiff(pixels(a), pixels(b), +$("m2-thr").value);
+          var ctx = cv.getContext("2d"), id = ctx.createImageData(W, H); id.data.set(r.out); ctx.putImageData(id, 0, 0);
+          cv.style.display = "block";
+          msg.textContent = "Gold marks the " + r.pct.toFixed(1) + " percent of pixels that changed from step " + step + " to step " + (step + 1) + " (computed)." + (s.note ? " " + s.note : "");
+        }catch(err){
+          cv.style.display = "none";
+          msg.textContent = "The browser blocked reading the pictures (" + (err && err.name || "error") + "). Open this lesson through the hub's local server so the pictures are same-origin.";
+        }
+      });
+    });
+  }
+  $("m2-steps").addEventListener("click", function(ev){ var b = ev.target.closest("[data-s]"); if(!b) return; step = +b.getAttribute("data-s"); showStep(); });
+  $("m2-step-rng").addEventListener("input", function(){ step = +$("m2-step-rng").value - 1; showStep(); });
+  $("m2-diff-on").addEventListener("change", showStep);
+  $("m2-thr").addEventListener("input", function(){ $("m2-thr-out").textContent = $("m2-thr").value + " of 255"; if($("m2-diff-on").checked) showStep(); });
+  showStep();
+
+  /* ---------- isolated layers ---------- */
+  var ISO = [
+    {f:"kit-layers-iso-paintings.jpg", n:"Paintings", i:"119 meshes, 918 triangles. Flat framed panels under a flat lab light."},
+    {f:"kit-layers-iso-props.jpg", n:"Props", i:"64 meshes, 6,646 triangles. Simple built shapes."},
+    {f:"kit-layers-iso-models.jpg", n:"Statues and plants", i:"68 meshes, 373,097 triangles: about 97 percent of the scene (computed from the kit)."},
+    {f:"kit-layers-iso-live.jpg", n:"Flames and smoke", i:"55 sprites: flat pictures that face the camera. Faint here because they are lit by nothing; they are drawn bright."},
+    {f:"kit-layers-iso-lights-only-on-shell.jpg", n:"Real lights on the bare shell", i:"The room shell lit by the page's seven real lights, with no objects in it."}
+  ];
+  var iso = 0;
+  function drawIso(){
+    $("m2-iso-btns").innerHTML = ISO.map(function(x, i){ return "<button type='button' class='m2-btn' data-iso='" + i + "' aria-pressed='" + (i === iso) + "' data-testid='m2-iso-" + i + "'>" + esc(x.n) + "</button>"; }).join("");
+    $("m2-iso-img").src = "../media/" + ISO[iso].f;
+    $("m2-iso-info").innerHTML = "<p><b>" + esc(ISO[iso].n) + " alone.</b> " + esc(ISO[iso].i) + "</p>";
+  }
+  $("m2-iso-btns").addEventListener("click", function(ev){ var b = ev.target.closest("[data-iso]"); if(!b) return; iso = +b.getAttribute("data-iso"); drawIso(); });
+  drawIso();
+
+  /* ---------- still versus alive ---------- */
+  var alive = false;
+  var LIVEMARKS = [["circle",37.5,50.3,1.3],["circle",43.5,50.3,1.3],["circle",49.5,50.3,1.3],["circle",55.6,50.3,1.3],["circle",61.6,50.3,1.3],["circle",74,39,1.4],["circle",5.5,71,1.4],["circle",92,81,1.4],["rect",22,6,7,38],["rect",44,30,12,20]];
+  function drawAlive(){
+    $("m2-still").setAttribute("aria-pressed", String(!alive));
+    $("m2-live").setAttribute("aria-pressed", String(alive));
+    $("m2-live-img").style.opacity = alive ? "1" : "0";
+    var lab = $("m2-live-lab").checked && alive;
+    $("m2-live-svg").innerHTML = lab ? LIVEMARKS.map(function(s){ return shapeSvg(s, "#ff9d8a"); }).join("") : "";
+    $("m2-alive-info").innerHTML = alive
+      ? "<p><b>Added and live:</b> the flames (the five altar lamps and others), the smoke, and the lingam's glow and outline. Their shader values and positions change every pass (scene.js 2690-2733).</p>"
+      : "<p><b>Frozen:</b> every other object has matrixAutoUpdate switched off and the scene's matrixWorldAutoUpdate off, so three.js stops recomputing their positions each frame (scene.js 2647-2648). The shadow map is asked for once (2658).</p>";
+  }
+  $("m2-still").addEventListener("click", function(){ alive = false; drawAlive(); });
+  $("m2-live").addEventListener("click", function(){ alive = true; drawAlive(); });
+  $("m2-live-lab").addEventListener("change", drawAlive);
+  drawAlive();
+
+  var CAD = [["Still, desktop",30,30],["Still, tablet",20,30],["Still, phone",15,30],["Journey, phone",30,60],["Journey, desktop",60,60]];
+  $("m2-cad").innerHTML = CAD.map(function(c, i){ return "<div class='m2-cad' data-testid='m2-cad-" + i + "'><span>" + c[0] + "</span><div><i style='width:" + (c[1] / 60 * 100) + "%'></i></div><span>" + c[1] + "</span></div>"; }).join("");
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

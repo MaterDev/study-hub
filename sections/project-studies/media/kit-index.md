@@ -31,7 +31,7 @@ The room is built in groups, which the lab tags: `shell` (floor, walls, ceiling,
 | kit-layers-1-shell.jpg | Room shell only: 62 meshes, 1,628 triangles | Real |
 | kit-layers-2-paintings.jpg | + painted pictures: 181 meshes, 2,546 triangles | Real |
 | kit-layers-3-props.jpg | + primitive props: 245 meshes, 9,192 triangles | Real |
-| kit-layers-4-models.jpg | + the .glb statues and .gltf plants: 313 meshes, 382,289 triangles (models are about 99 percent of all triangles) | Real |
+| kit-layers-4-models.jpg | + the .glb statues and .gltf plants: 313 meshes, 382,289 triangles (models are about 97 percent of all triangles: 373,097 of 383,167 by the kit's per-kind counts) | Real |
 | kit-layers-5-lights.jpg | Same objects, now with the real lights, fog and environment map instead of the neutral light | Real |
 | kit-layers-6-live.jpg | + flames, smoke, lingam glow and outline (full scene, 314 meshes, 55 sprites, 383,167 triangles) | Real |
 | kit-layers-7-page-overlay.jpg | + the page overlay (credit text, hint, buttons, zoom): the same image as kit-base-desktop | Real |

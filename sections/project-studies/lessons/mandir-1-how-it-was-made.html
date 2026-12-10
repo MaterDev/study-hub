@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the room came to be</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m1-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .m1-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .m1-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.m1-here{grid-template-columns:minmax(0,1fr);}}
+  .m1-box{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink); font-family:var(--font-ui);}
+  .m1-box div{min-width:0;}
+  .m1-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0;}
+  .m1-three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0;}
+  @media(max-width:700px){.m1-two,.m1-three{grid-template-columns:minmax(0,1fr);}}
+  .m1-tile{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .9rem/1.4 var(--font-ui); min-width:0;}
+  .m1-tile b{display:block; font:800 .72rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .m1-tile.m1-t-ask{border-left:6px solid var(--ochre);} .m1-tile.m1-t-became{border-left:6px solid var(--vermil);}
+  .m1-tile.m1-t-tech{border-left:6px solid var(--ochre); background:var(--ochre-soft);} .m1-tile.m1-t-saw{border-left:6px solid var(--plum);} .m1-tile.m1-t-said{border-left:6px solid var(--cobalt);} .m1-tile.m1-t-fix{border-left:6px solid var(--forest);}
+  .m1-path{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0; font:700 .82rem var(--font-ui); color:var(--ink);}
+  .m1-path span{border:2px solid var(--outline); border-radius:999px; padding:4px 12px; background:var(--paper-2);}
+  .m1-path i{font-style:normal; color:var(--ink-mute);}
+  .m1-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .84rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m1-btn:hover{border-color:var(--cobalt);}
+  .m1-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m1-btn:focus-visible,.m1-rng:focus-visible,.m1-dot:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m1-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; align-items:center;}
+  .m1-note{font:600 .8rem/1.4 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  .m1-pic{position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:2px solid var(--outline); border-radius:10px; background:#100c09;}
+  .m1-pic img{position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:block;}
+  .m1-pic svg{position:absolute; inset:0; width:100%; height:100%;}
+  .m1-cap{position:absolute; top:8px; padding:3px 9px; border-radius:999px; background:var(--surface); color:var(--ink); font:800 .72rem var(--font-ui); border:2px solid var(--outline);}
+  .m1-rng{width:100%; accent-color:var(--cobalt);}
+  .m1-track{display:flex; gap:6px; overflow-x:auto; padding:8px 2px 10px;}
+  .m1-dot{flex:0 0 auto; min-width:64px; border:2px solid var(--outline); border-radius:12px; padding:6px 8px; background:var(--paper); color:var(--ink); font:700 .74rem/1.2 var(--font-ui); cursor:pointer; text-align:center;}
+  .m1-dot b{display:block; font:800 1rem var(--font-ui);}
+  .m1-dot[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .m1-dot.m1-off{opacity:.32;}
+  .m1-dot.m1-late{border-style:dashed; border-color:var(--vermil); border-width:3px;}
+  .m1-themes{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 2px;}
+  .m1-detail h3{margin:6px 0 8px; font:800 1.05rem var(--font-ui); color:var(--ink);}
+  .m1-tags{font:700 .75rem var(--font-ui); color:var(--ink-mute); margin:0 0 6px; max-width:none;}
+  .m1-rules{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:14px; align-items:start;}
+  @media(max-width:820px){.m1-rules{grid-template-columns:minmax(0,1fr);}}
+  .m1-hl{fill:none; stroke-width:5; opacity:0; transition:opacity .2s; vector-effect:non-scaling-stroke;}
+  .m1-hl.m1-on{opacity:1;}
+  .m1-hl.m1-L{stroke:#c9b6ff;} .m1-hl.m1-R{stroke:#ff9d8a;} .m1-hl.m1-C{stroke:#ffd34d;} .m1-hl.m1-G{stroke:#8fe0a8;}
+  .m1-axis{stroke:#ffd34d; stroke-width:3; stroke-dasharray:10 8; opacity:0; vector-effect:non-scaling-stroke;}
+  .m1-axis.m1-on{opacity:.9;}
+  .m1-rulelist{display:grid; gap:6px; margin:10px 0;}
+  .m1-rulelist .m1-btn{display:block; width:100%;}
+  .m1-rulelist .m1-btn small{display:block; font:600 .74rem/1.35 var(--font-ui); color:var(--ink-mute); margin-top:2px;}
+  .m1-plan{width:100%; height:auto; display:block; background:var(--paper); border:2px solid var(--outline); border-radius:10px;}
+  .m1-plan .m1-p-line{fill:none; stroke:var(--ink-mute); stroke-width:1.5;}
+  .m1-plan .m1-p-fill{fill:var(--paper-2); stroke:var(--ink-mute); stroke-width:1.2;}
+  .m1-plan .m1-p-txt{fill:var(--ink); font:700 9px var(--font-ui);}
+  .m1-plan .m1-p-pt{fill:var(--ink-soft);}
+  .m1-plan [data-g]{transition:opacity .2s;}
+  .m1-plan.m1-dim [data-g]{opacity:.28;} .m1-plan.m1-dim [data-g].m1-on{opacity:1; stroke:var(--vermil); stroke-width:3;}
+  .m1-plan.m1-dim [data-g].m1-on.m1-p-pt{fill:var(--vermil);}
+  .m1-axisrow{display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:8px; align-items:center; margin:6px 0; font:700 .8rem var(--font-ui); color:var(--ink);}
+  .m1-ruler{position:relative; height:26px; border:2px solid var(--outline); border-radius:8px; background:var(--paper);}
+  .m1-mark{position:absolute; top:-2px; bottom:-2px; width:6px; border-radius:3px; transition:left .35s;}
+  .m1-mark.m1-m-a{background:var(--vermil);} .m1-mark.m1-m-b{background:var(--ochre);} .m1-mark.m1-m-c{background:var(--forest);} .m1-mark.m1-m-d{background:var(--plum);} .m1-mark.m1-m-e{background:var(--cobalt);}
+  .m1-ticks{display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:8px; font:700 .68rem var(--font-ui); color:var(--ink-mute);}
+  .m1-ticks div{display:flex; justify-content:space-between;}
+  @media(max-width:560px){.m1-axisrow,.m1-ticks{grid-template-columns:minmax(0,1fr);}}
+  .m1-axisout{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font:600 .88rem/1.4 var(--font-ui); margin-top:10px;}
+  .m1-steps{max-width:none;}
+  details.m1-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.m1-solid summary{cursor:pointer; font-weight:800;}
+  details.m1-solid summary:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  a.m1-hub{color:var(--link); font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m1-root">
+  <h1 data-testid="m1-title">How the room came to be</h1>
+  <p class="subtitle">One evening of directing a build in Cursor, told in Key Clark's own words: the ask, the failed first room, the turn into a shrine with rules, and the things that were only decided late.</p>
+
+  <div class="m1-here" data-testid="m1-here">
+    <div data-testid="m1-here-shows"><b>The project shows</b>An evening of directing a build by looking.</div>
+    <div data-testid="m1-here-learn"><b>You learn</b>How a build really goes: the first room fails, the subject changes, rules appear.</div>
+    <div data-testid="m1-here-next"><b>Next time you</b>Write the room's rules and a budget before the first model.</div>
+  </div>
+
+  <div class="toc" data-testid="m1-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">What he asked for, and what it became</a></li>
+      <li><a href="#sec2">The first room failed</a></li>
+      <li><a href="#sec3">The evening, beat by beat</a></li>
+      <li><a href="#sec4">The room's rules</a></li>
+      <li><a href="#sec5">How the work went, and what came late</a></li>
+      <li><a href="#sec6">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> What he asked for, and what it became</h2>
+  <p class="lead">The brief changed shape. In Key's account, the first ask was a copy of a museum room plus an advert. The result was a different thing with its own rules ([[mandir-history: p. 2]]).</p>
+  <div class="m1-two" data-testid="m1-ask">
+    <div class="m1-tile m1-t-ask" data-testid="m1-ask-asked"><b>He asked for</b>A digital temple. Study the Tibetan Buddhist shrine at the Minneapolis Institute of Art, recreate it in 3D, and add a page that advertises it like a special exhibition. One HTML file.</div>
+    <div class="m1-tile m1-t-became" data-testid="m1-ask-became"><b>It became</b>The advert was dropped. A small, dim, dense Shiva&ndash;Shakti shrine, organised rather than piled. An independent study, not the museum's site.</div>
+  </div>
+  <div class="m1-path" data-testid="m1-path" aria-label="How the subject changed"><span>Copy a real room</span><i>&rarr;</i><span>First room fails</span><i>&rarr;</i><span>Advert dropped</span><i>&rarr;</i><span>Subject changes</span><i>&rarr;</i><span>A shrine with rules</span></div>
+
+  <h2 id="sec2"><span class="num">2</span> The first room failed</h2>
+  <p class="lead">The first room was built from code-made shapes. Key said it read as a diagram ([[mandir-history: p. 2]]).</p>
+  <div class="m1-three" data-testid="m1-failed">
+    <div class="m1-tile m1-t-saw"><b>Key saw</b>Flat light, invented pictures, simple shapes. No incense. Flames and surfaces that looked fake. A sparse room.</div>
+    <div class="m1-tile m1-t-said"><b>Key said</b>The lighting did not seem real. He wanted real models, better textures and real artwork that belonged together.</div>
+    <div class="m1-tile m1-t-fix"><b>The fix</b>Real downloaded models for anything complex. Built shapes only for simple pots, tables and cushions, and those must be textured ([[mandir-history: pp. 2-3]]).</div>
+  </div>
+  <p>The first room itself is not kept in this study. The slider below is only an illustration: on the left, today's code-built layers (walls, painted pictures, simple props) under a flat lab light; on the right, the finished room. Drag to compare.</p>
+  <div class="m1-box" data-testid="m1-compare">
+    <div class="m1-pic" data-testid="m1-compare-pic">
+      <img src="../media/kit-base-desktop-clean.jpg" alt="The finished room, desktop view" data-testid="m1-compare-finished">
+      <img id="m1-cmp-top" src="../media/kit-layers-3-props.jpg" alt="Only the code-built layers: walls, painted pictures and simple props" data-testid="m1-compare-built" style="clip-path:inset(0 50% 0 0)">
+      <span class="m1-cap" style="left:8px">Built shapes only (illustration)</span>
+      <span class="m1-cap" style="right:8px">Finished room</span>
+    </div>
+    <label class="m1-note" for="m1-cmp-rng">Slide to reveal. Left shows the code-built layers only, right shows the finished room.</label>
+    <input class="m1-rng" id="m1-cmp-rng" type="range" min="0" max="100" value="50" data-testid="m1-compare-slider">
+    <p class="m1-note">Illustrative: the left picture is a real render of the current code, lit by a flat lab light that is not in the real page. It is not the first room.</p>
+  </div>
+  <p>The fix has a price. Those models are 68 of the scene's 314 meshes but about 97 percent of its 383,167 triangles (computed from the capture kit). The next lesson opens that scene up.</p>
+
+  <h2 id="sec3"><span class="num">3</span> The evening, beat by beat</h2>
+  <p class="lead">Ten beats, in the order Key tells them. Pick a beat to see what he saw, what he said, and what changed. The filter dims beats outside a theme. The order is his; the account gives no clock times.</p>
+  <div class="m1-box" data-testid="m1-timeline">
+    <div class="m1-themes" role="group" aria-label="Filter beats by theme" id="m1-themes" data-testid="m1-timeline-filter"></div>
+    <div class="m1-note" id="m1-count" data-testid="m1-timeline-count" aria-live="polite"></div>
+    <div class="m1-track" id="m1-track" data-testid="m1-timeline-track"></div>
+    <div class="m1-row">
+      <button class="m1-btn" type="button" id="m1-prev" data-testid="m1-timeline-prev">Previous beat</button>
+      <button class="m1-btn" type="button" id="m1-next" data-testid="m1-timeline-next">Next beat</button>
+    </div>
+    <div class="m1-detail" id="m1-detail" aria-live="polite" data-testid="m1-timeline-detail"></div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> The room's rules</h2>
+  <p class="lead">When Key changed the subject, he asked for the rules of such spaces so the room would be built respectfully ([[mandir-history: p. 3]]). He set them as design constraints ([[mandir-history: p. 2]]). Press a rule to see what in the real render obeys it.</p>
+  <div class="m1-box" data-testid="m1-rules">
+    <div class="m1-row">
+      <button class="m1-btn" type="button" id="m1-rules-all" data-testid="m1-rules-all">Show all rules</button>
+      <button class="m1-btn" type="button" id="m1-rules-none" data-testid="m1-rules-none">Clear</button>
+    </div>
+    <div class="m1-rules">
+      <div>
+        <div class="m1-pic" data-testid="m1-rules-pic">
+          <img src="../media/kit-base-desktop-clean.jpg" alt="The finished room with the lingam on the altar at the centre">
+          <svg viewBox="0 0 1400 788" preserveAspectRatio="none" aria-hidden="true">
+            <line class="m1-axis" data-r="center" x1="700" y1="0" x2="700" y2="788"/>
+            <rect class="m1-hl m1-C" data-r="center" x="635" y="250" width="130" height="150" rx="10"/>
+            <rect class="m1-hl m1-L" data-r="sides" x="375" y="270" width="105" height="135" rx="8"/>
+            <rect class="m1-hl m1-L" data-r="sides" x="295" y="60" width="245" height="245" rx="8"/>
+            <rect class="m1-hl m1-R" data-r="sides" x="860" y="60" width="275" height="245" rx="8"/>
+            <rect class="m1-hl m1-R" data-r="sides" x="920" y="305" width="85" height="80" rx="8"/>
+            <rect class="m1-hl m1-C" data-r="lamps" x="508" y="388" width="34" height="22" rx="6"/>
+            <rect class="m1-hl m1-C" data-r="lamps" x="591" y="388" width="34" height="22" rx="6"/>
+            <rect class="m1-hl m1-C" data-r="lamps" x="677" y="388" width="34" height="22" rx="6"/>
+            <rect class="m1-hl m1-C" data-r="lamps" x="761" y="388" width="34" height="22" rx="6"/>
+            <rect class="m1-hl m1-C" data-r="lamps" x="846" y="388" width="34" height="22" rx="6"/>
+            <rect class="m1-hl m1-C" data-r="altar" x="215" y="350" width="990" height="66" rx="8"/>
+            <polygon class="m1-hl m1-G" data-r="floor" points="330,572 1070,572 1140,788 440,788"/>
+            <rect class="m1-hl m1-L" data-r="walls" x="0" y="30" width="180" height="320" rx="8"/>
+            <rect class="m1-hl m1-R" data-r="walls" x="1205" y="30" width="195" height="320" rx="8"/>
+            <rect class="m1-hl m1-C" data-r="models" x="640" y="255" width="120" height="145" rx="8"/>
+            <rect class="m1-hl m1-C" data-r="models" x="380" y="275" width="100" height="130" rx="8"/>
+            <rect class="m1-hl m1-G" data-r="models" x="0" y="550" width="325" height="238" rx="8"/>
+            <rect class="m1-hl m1-G" data-r="models" x="1120" y="600" width="280" height="188" rx="8"/>
+          </svg>
+        </div>
+        <p class="m1-note">Boxes are drawn over the real render. Gold, lilac, coral and green only separate groups; they carry no other meaning.</p>
+      </div>
+      <div>
+        <div class="m1-rulelist" id="m1-rulelist" role="group" aria-label="Room rules" data-testid="m1-rules-list"></div>
+        <svg class="m1-plan" id="m1-plan" viewBox="0 0 300 232" role="img" aria-label="Schematic floor plan of the room seen from above" data-testid="m1-plan">
+          <rect class="m1-p-line" x="1" y="1" width="298" height="230"/>
+          <text class="m1-p-txt" x="150" y="11" text-anchor="middle">back wall</text>
+          <rect class="m1-p-fill" x="36" y="16" width="228" height="48" data-g="altar"/>
+          <text class="m1-p-txt" x="150" y="28" text-anchor="middle">altar</text>
+          <circle class="m1-p-pt" cx="150" cy="40" r="7" data-g="center models"/>
+          <circle class="m1-p-pt" cx="86" cy="42" r="5" data-g="sides models"/>
+          <rect class="m1-p-pt" x="205" y="46" width="9" height="9" data-g="sides"/>
+          <circle class="m1-p-pt" cx="112" cy="58" r="3" data-g="lamps"/><circle class="m1-p-pt" cx="131" cy="58" r="3" data-g="lamps"/><circle class="m1-p-pt" cx="149" cy="58" r="3" data-g="lamps"/><circle class="m1-p-pt" cx="167" cy="58" r="3" data-g="lamps"/><circle class="m1-p-pt" cx="185" cy="58" r="3" data-g="lamps"/>
+          <rect class="m1-p-fill" x="62" y="80" width="176" height="130" rx="6" data-g="floor"/>
+          <circle class="m1-p-line" cx="150" cy="140" r="30"/><circle class="m1-p-line" cx="150" cy="140" r="14"/>
+          <text class="m1-p-txt" x="150" y="205" text-anchor="middle">rug, kept clear</text>
+          <rect class="m1-p-pt" x="64" y="98" width="24" height="18" data-g="models"/><rect class="m1-p-pt" x="212" y="112" width="24" height="18" data-g="models"/>
+          <g data-g="walls"><line class="m1-p-line" x1="2" y1="20" x2="2" y2="70" style="stroke-width:5"/><line class="m1-p-line" x1="298" y1="20" x2="298" y2="70" style="stroke-width:5"/></g>
+          <g data-g="sides"><line class="m1-p-line" x1="65" y1="3" x2="105" y2="3" style="stroke-width:5"/><line class="m1-p-line" x1="195" y1="3" x2="235" y2="3" style="stroke-width:5"/></g>
+          <polygon class="m1-p-pt" points="150,176 141,196 159,196" style="opacity:.8"/>
+          <text class="m1-p-txt" x="150" y="226" text-anchor="middle">you (seated)</text>
+          <text class="m1-p-txt" x="6" y="150">viewer's left</text>
+          <text class="m1-p-txt" x="294" y="150" text-anchor="end">viewer's right</text>
+        </svg>
+        <p class="m1-note">Schematic sketch from above, not to scale. Positions follow the code loosely.</p>
+      </div>
+    </div>
+    <div class="m1-axisout" id="m1-rule-out" aria-live="polite" data-testid="m1-rules-out">Press a rule to see which things in the picture follow it.</div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> How the work went, and what came late</h2>
+  <p class="lead">Key's own summary of the method fits in four lines ([[mandir-history: p. 8]]).</p>
+  <ul>
+    <li><b>Direct by looking.</b> He sent screenshots, marked regions, and named the object that was wrong.</li>
+    <li><b>Several subagents at once,</b> while he kept correcting the picture. The <a class="m1-hub" href="../../../index.html#/subagents" data-open="subagents">Sub-Agent Patterns</a> lesson says when that pays; its counter-case warns that tightly coupled work fits parallel agents badly.</li>
+    <li><b>Verify before done.</b> He asked that a fix be checked before it was called finished.</li>
+    <li><b>Deploy when told.</b> Deploys happened when he said so.</li>
+  </ul>
+  <p>Now the second point: what changed over time. The phone cuts and the film came <em>after</em> the room was done ([[mandir-history: pp. 6-7]]). Move the switch to see when three things were first decided, and when they could have been.</p>
+  <div class="m1-box" data-testid="m1-late">
+    <div class="m1-row">
+      <button class="m1-btn" type="button" id="m1-late-a" aria-pressed="true" data-testid="m1-late-happened">As it happened</button>
+      <button class="m1-btn" type="button" id="m1-late-b" aria-pressed="false" data-testid="m1-late-first">Decided first (next time)</button>
+      <button class="m1-btn" type="button" id="m1-late-master" aria-pressed="false" data-testid="m1-late-master">Mark what came late on the timeline</button>
+    </div>
+    <div id="m1-axis" data-testid="m1-late-axis"></div>
+    <div class="m1-ticks"><span></span><div><span>1 first room</span><span>5 chant</span><span>10 film</span></div></div>
+    <div class="m1-axisout" id="m1-late-out" aria-live="polite" data-testid="m1-late-out"></div>
+    <p class="m1-note">The axis counts beats in Key's order, not hours. Where each item first appears is read from his account. The "decided first" positions are my synthesis, a suggestion and not something that happened.</p>
+  </div>
+  <p>The cost shows in the kit's counts. The same 28 model files (72.7 MB) serve the phone and the desk, the statues are the same files, and the loss is in how they are drawn ([[mandir-history: p. 7]]). The page uses no Draco, Meshopt or KTX2 compression and no instancing (kit). Making assets fit a phone is the subject of lab3d-4, and the lab lessons try each technique in a toy, which is an idea and not a measurement of this shrine.</p>
+
+  <h2 id="sec6"><span class="num">6</span> Do this next time</h2>
+  <ol class="m1-steps" data-testid="m1-next-list">
+    <li><b>Write the rules first.</b> A short file of design constraints, read at the start of every session. Key's rules came after the first room failed. See <a class="m1-hub" href="../../../index.html#/ctxeng" data-open="ctxeng">Context Engineering</a> for keeping that kind of memory in the repo.</li>
+    <li><b>Set the budget first.</b> Cap triangles, texture size and download weight before choosing models. Basecamp's term for this is an appetite: time fixed first, design fitted to it. The Shape Up lesson <a class="m1-hub" href="../../../index.html#/su-1" data-open="su-1">su-1</a> is planned but not built; performance budgets (<a class="m1-hub" href="../../../index.html#/fe-9.4" data-open="fe-9.4">fe-9.4</a>) are planned too.</li>
+    <li><b>Decide the target device first.</b> Start on an iPhone 14, then scale up to a desk, so the phone is never a cut-down afterthought.</li>
+    <li><b>Ask for verification.</b> Keep Key's habit, and make it a measurement as well as a look.</li>
+    <li><b>Keep a decision log.</b> One line each time the subject, a rule or a cut changes. This history exists because Key wrote it down.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">7</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The brief changed once the first room failed. Plan for that, and write rules when it happens.</li>
+    <li>Rules turn taste into checks: each one in section 4 can be pointed at in the picture.</li>
+    <li>Phone, budget and film were decided late. Decide them early.</li>
+  </ul>
+  <p class="src"><b>Key Clark, "How A Digital Mandir was made"</b> (2026-12-10), his own account, attached as the reading <i>mandir-history</i>: the ask, the first room, the turn, the rules, the beats and the method. It is his account of the work, not independent measurement.</p>
+  <p class="src"><b>Capture kit</b> (sections/project-studies/media/kit-index.md and kit-metrics.json): real renders from the page's own code in headless Chromium with a software renderer; counts are real, the models share is computed from them.</p>
+  <p class="src"><b>Ryan Singer, Shape Up, ch. 3 "Set the Appetite"</b>, <a href="https://basecamp.com/shapeup/1.2-chapter-03" target="_blank" rel="noopener">basecamp.com/shapeup/1.2-chapter-03</a>: an appetite is a fixed time budget that shapes the design, in place of an estimate.</p>
+  <p class="src"><b>web.dev, "Performance budgets 101"</b>, <a href="https://web.dev/articles/performance-budgets-101" target="_blank" rel="noopener">web.dev/articles/performance-budgets-101</a>: a budget is a set of caps on measurable factors, best set early.</p>
+  <details class="m1-solid" data-testid="m1-solid">
+    <summary>How solid is this?</summary>
+    <p>The history is Key's account from memory and notes; it is not checked against logs. The beat order is his. The slider shows today's built layers, not the first room. The 97 percent figure is computed from the kit's counts (373,097 of 383,167 triangles). The "decided first" markers and the do-this-next-time list are my own synthesis.</p>
+  </details>
+
+  <footer>How the room came to be &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("a[data-open]");
+    if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); try{ window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }catch(e){} }
+  });
+
+  var rng = $("m1-cmp-rng"), builtImg = $("m1-cmp-top");
+  function cmp(){ builtImg.style.clipPath = "inset(0 " + (100 - rng.value) + "% 0 0)"; }
+  rng.addEventListener("input", cmp); cmp();
+
+  var THEMES = ["all","room","assets","journey","mobile","audio","film"];
+  var BEATS = [
+    {n:"First room", t:["room"], saw:"Flat light, invented pictures, simple shapes. It read as a diagram. No incense, fake-looking flames and surfaces, a sparse room.", said:"The lighting did not seem real. He wanted real models, better textures and real artwork that belonged together. The back wall needed detail, as if he were sitting down.", fix:"Real downloaded models for complex objects. Built shapes only for simple ones.", c:"[[mandir-history: p. 2]]"},
+    {n:"The turn", t:["room"], saw:"Repeated objects, a sparse space, a bull on the floor, flags and white cloth strips that looked fake.", said:"He dropped the landing page and wanted a Shiva–Shakti shrine in the style of tantra, plus the rules of those spaces so it would be built respectfully. Dense and dim like the Mia room. He asked for subagents.", fix:"The subject changed and rules were written. The bull, flags and strips came out. A large rug, small tables and niches went in.", c:"[[mandir-history: p. 3]]"},
+    {n:"Plants", t:["assets","room"], saw:"Hanging plants placed upside down, pots in the air. Ceiling vines that still looked bad.", said:"If a model cannot hang that way, choose a different ceiling plant. Then: vines that creep along the ceiling.", fix:"The ceiling plants were removed. Floor and table plants stayed.", c:"[[mandir-history: p. 3]]"},
+    {n:"Picture pass", t:["assets"], saw:"One patch unreadable, another untextured, both side walls too bare, shelf decorations untextured.", said:"He marked the picture directly and named figures for the side walls. He supplied one portrait himself.", fix:"Portraits and sacred art on the side walls, smaller murtis on shelves, the harmonium lowered, cushions added. Public-domain files, credits for CC-BY, CC-BY-SA avoided.", c:"[[mandir-history: pp. 3-4]]"},
+    {n:"The chant", t:["audio"], saw:"No picture to mark here. This was a request.", said:"An OM chant, looping, with a pause button. A click on the canvas must not start it, because that fights the journey track.", fix:"Chant added with a pause control; the canvas click left to the journey.", c:"[[mandir-history: p. 4]]"},
+    {n:"The journey", t:["journey"], saw:"The work went quiet. A separate floor object served as the button. Thick kaleidoscope lines, glass that moved the whole scene, transitions that popped.", said:"He asked if it was stuck. The button is the lingam already on the altar. He wanted a pane over the scene, and asked for subagents so the sequence would finish.", fix:"The lingam became the button, the glass a pane, the transitions eased, and the page opens fully zoomed out.", c:"[[mandir-history: pp. 4-5]]"},
+    {n:"Deploy", t:["journey"], saw:"A share card that had to look right in a text message and in WhatsApp.", said:"He wanted it on Netlify, and said to deploy when he said it was ready.", fix:"Live as a static site with a share card. A pulse around the lingam's outline made the clickable stone obvious.", c:"[[mandir-history: p. 5]]"},
+    {n:"Mobile", t:["mobile"], saw:"It worked poorly on a phone, the controls felt bad, it lagged at the extreme left and right, and turning felt slow.", said:"The target is an iPhone 14. Graceful degradation is allowed, and a tablet tier.", fix:"A phone tier: shadows, antialiasing and extra lamps off, fewer smoke puffs, capped pixel ratio and frame rate, look and zoom locked.", c:"[[mandir-history: pp. 6-7]]"},
+    {n:"Glow, sound, freeze", t:["audio","mobile"], saw:"Music skipped or stuttered and sometimes replayed on a phone. Mobile crashed. Two murtis sat on the floor.", said:"He asked for a performance review and real optimizations, drew a line under the look of the room, and asked for the audio fix to be verified with a Maestro test.", fix:"What does not move is frozen, the shadow map updates once, flames and smoke stay live. Audio plays inside the tap.", c:"[[mandir-history: pp. 6-7]]"},
+    {n:"The film", t:["film","mobile"], saw:"Moving left and right still hitched.", said:"Detect it before anyone claims the film will be smooth. He asked whether Motion's CLI was installed.", fix:"Measured: the first pan onto each wall uploads textures and compiles shaders; a second pass is smooth. A prewarm was written; its remeasure was started and stopped. The film was not finished.", c:"[[mandir-history: pp. 7-8]]"}
+  ];
+  var LAB = {"lab3d-1":"Draw less","lab3d-2":"Pixels","lab3d-3":"Light and shadow on a budget","lab3d-4":"Make assets fit a phone","lab3d-5":"Tricks the Mandir uses"};
+  var TECH = [
+    {x:"Textured, lit 3D models in place of code-made shapes.", b:"Believable surfaces and light. It costs triangles and texture memory (kit, computed: models are about 97 percent of triangles).", l:["lab3d-4","lab3d-3"]},
+    {x:"Written constraints, the room's rules, kept ahead of the models.", b:"Fewer wrong objects and fewer rebuilds. A process technique, with no 3D toy.", l:[]},
+    {x:"Replace an asset that cannot be placed, and keep floor and table plants only.", b:"A smaller, calmer set. Fewer objects also means fewer draw calls.", l:["lab3d-1"]},
+    {x:"Pictures as textured flat panels (a framed plane per picture).", b:"Detail for almost no triangles: the painting layer is 119 meshes and 918 triangles (kit).", l:["lab3d-4"]},
+    {x:"Audio started inside the user's tap, one track fading to the other.", b:"Sound that plays on a phone. Not a 3D technique.", l:[]},
+    {x:"Effects as full-frame passes on a render target, not objects in the room.", b:"Big visual change with the scene left alone. The effect target is capped (kit: 1280 px long edge on desktop, 560 on phone).", l:["lab3d-2"]},
+    {x:"A static site with a share card.", b:"No server to run. Not a 3D technique.", l:[]},
+    {x:"A tier chosen once: antialiasing, shadows and extra lamps off, fewer smoke puffs, capped pixel ratio and frame rate.", b:"Fewer pixels and passes per frame. The statues are the same files; the loss is in how they are drawn.", l:["lab3d-2","lab3d-3"]},
+    {x:"Freeze what does not move, update the shadow map once, redraw on a cadence, keep flames and smoke live.", b:"Less work per second for a room that barely moves.", l:["lab3d-5","lab3d-3"]},
+    {x:"Prewarm: compile shaders and upload textures before the camera moves.", b:"Removes the first-pan hitch, but moves the memory cost to load time (kit counts).", l:["lab3d-5"]}
+  ];
+  var sel = 0, theme = "all", late = false;
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function matches(b){ return theme === "all" || b.t.indexOf(theme) >= 0; }
+  function drawThemes(){
+    $("m1-themes").innerHTML = THEMES.map(function(t){
+      return "<button type='button' class='m1-btn' data-theme='" + t + "' aria-pressed='" + (t === theme) + "' data-testid='m1-theme-" + t + "'>" + (t === "all" ? "All beats" : t) + "</button>";
+    }).join("");
+  }
+  function drawTrack(){
+    $("m1-track").innerHTML = BEATS.map(function(b, i){
+      var cls = "m1-dot" + (matches(b) ? "" : " m1-off") + (late && i >= 7 ? " m1-late" : "");
+      return "<button type='button' class='" + cls + "' data-i='" + i + "' aria-pressed='" + (i === sel) + "' data-testid='m1-beat-" + (i + 1) + "'><b>" + (i + 1) + "</b>" + esc(b.n) + "</button>";
+    }).join("");
+    var n = BEATS.filter(matches).length;
+    $("m1-count").textContent = n + " of " + BEATS.length + " beats match" + (theme === "all" ? "" : " “" + theme + "”") + (late ? ". Dashed outline: came after the room was done." : ".");
+  }
+  function drawDetail(){
+    var b = BEATS[sel], T = TECH[sel];
+    $("m1-detail").innerHTML = "<h3>" + (sel + 1) + ". " + esc(b.n) + "</h3><p class='m1-tags'>Themes: " + b.t.join(", ") + " &middot; " + b.c + "</p>" +
+      "<div class='m1-three'><div class='m1-tile m1-t-saw' data-testid='m1-detail-saw'><b>Key saw</b>" + esc(b.saw) + "</div><div class='m1-tile m1-t-said' data-testid='m1-detail-said'><b>Key said</b>" + esc(b.said) + "</div><div class='m1-tile m1-t-fix' data-testid='m1-detail-fix'><b>What changed</b>" + esc(b.fix) + "</div></div>" +
+      "<div class='m1-tile m1-t-tech' data-testid='m1-detail-tech'><b>Technique behind it, and what it buys</b>" + esc(T.x) + " " + esc(T.b) + (T.l.length ? " Try it: " + T.l.map(function(id){ return "<a class='m1-hub' href='../../../index.html#/" + id + "' data-open='" + id + "'>" + id + " (" + esc(LAB[id]) + ")</a>"; }).join(", ") + " (planned lab lessons)." : "") + "</div>";
+  }
+  function drawAll(){ drawThemes(); drawTrack(); drawDetail(); }
+  $("m1-themes").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-theme]"); if(!b) return;
+    theme = b.getAttribute("data-theme");
+    if(!matches(BEATS[sel])){ for(var i = 0; i < BEATS.length; i++){ if(matches(BEATS[i])){ sel = i; break; } } }
+    drawAll();
+  });
+  $("m1-track").addEventListener("click", function(ev){ var b = ev.target.closest("[data-i]"); if(!b) return; sel = +b.getAttribute("data-i"); drawTrack(); drawDetail(); });
+  function step(d){ var i = sel; for(var k = 0; k < BEATS.length; k++){ i += d; if(i < 0 || i >= BEATS.length) return; if(matches(BEATS[i])){ sel = i; drawTrack(); drawDetail(); return; } } }
+  $("m1-prev").addEventListener("click", function(){ step(-1); });
+  $("m1-next").addEventListener("click", function(){ step(1); });
+  drawAll();
+
+  var RULES = [
+    {id:"center", h:"Lingam and yoni at the centre", s:"The stone sits on the central axis of the altar and the room.", o:"The lingam is on the line down the middle of the picture, and the three painted bays are laid out around it (scene.js 270-272)."},
+    {id:"sides", h:"Left and right have meanings", s:"Ganesha first on the viewer's left; Vajrayana left, Shakta right; Shakti on the viewer's right with an upright Sri Yantra.", o:"Ganesha and the Avalokiteshvara painting are on the viewer's left; the Kali-Bhairava painting and the upright Sri Yantra are on the right (scene.js 270-272, 389-394)."},
+    {id:"lamps", h:"An odd number of lamps", s:"Lamps come in odd numbers.", o:"Five bowl lamps stand in a row on the altar (scene.js 1024-1027)."},
+    {id:"altar", h:"Offerings stay on the altar", s:"Lamps, incense and small offerings sit on the altar top.", o:"The altar top carries the lamps, incense and small offerings."},
+    {id:"floor", h:"The floor is for the person", s:"A rug and cushions; nothing sacred on the bare floor.", o:"The rug and its white rings lead the eye to the lingam, and the floor in front of it stays open (comment at scene.js 1029)."},
+    {id:"walls", h:"Art must not pass through walls", s:"Pictures hang flush on the wooden walls.", o:"Framed pictures hang on the back and side walls, set 0.04 units off the surface (scene.js 268-272, 302-303)."},
+    {id:"models", h:"Complex objects are real models", s:"Downloaded models for ritual objects; simple tables, pots and cushions may be built and textured.", o:"The lingam and Ganesha are downloaded .glb models (gold boxes). The low tables are built from boxes with a wood texture (green boxes; scene.js 990-996)."}
+  ];
+  var on = {};
+  function drawRules(){
+    $("m1-rulelist").innerHTML = RULES.map(function(r, i){ return "<button type='button' class='m1-btn' data-r='" + r.id + "' aria-pressed='" + !!on[r.id] + "' data-testid='m1-rule-" + r.id + "'>" + (i + 1) + ". " + esc(r.h) + "<small>" + esc(r.s) + "</small></button>"; }).join("");
+    document.querySelectorAll(".m1-hl[data-r],.m1-axis[data-r]").forEach(function(el){ el.classList.toggle("m1-on", !!on[el.getAttribute("data-r")]); });
+    var plan = $("m1-plan"), any = false;
+    plan.querySelectorAll("[data-g]").forEach(function(el){
+      var hit = el.getAttribute("data-g").split(" ").some(function(g){ return on[g]; });
+      el.classList.toggle("m1-on", hit); if(hit) any = true;
+    });
+    plan.classList.toggle("m1-dim", any);
+    var ids = RULES.filter(function(r){ return on[r.id]; });
+    $("m1-rule-out").innerHTML = ids.length ? ids.map(function(r){ return "<p style='margin:0 0 6px'><b>" + esc(r.h) + ".</b> " + esc(r.o) + "</p>"; }).join("") : "Press a rule to see which things in the picture follow it.";
+  }
+  $("m1-rulelist").addEventListener("click", function(ev){ var b = ev.target.closest("[data-r]"); if(!b) return; var id = b.getAttribute("data-r"); on[id] = !on[id]; drawRules(); });
+  $("m1-rules-all").addEventListener("click", function(){ RULES.forEach(function(r){ on[r.id] = true; }); drawRules(); });
+  $("m1-rules-none").addEventListener("click", function(){ on = {}; drawRules(); });
+  drawRules();
+
+  var ITEMS = [
+    {k:"a", l:"The room's rules", at:2, first:1, t:"Rules were asked for at the turn, beat 2."},
+    {k:"b", l:"Target device", at:8, first:1, t:"An iPhone 14 target first appears at beat 8, Mobile."},
+    {k:"c", l:"Performance budget", at:9, first:1, t:"A performance review is asked for at beat 9, after the phone crashed. The account has no earlier budget."},
+    {k:"d", l:"Code structure", at:null, first:1, t:"No step in the account sets the code's structure. The room is one 2,763-line scene.js (kit)."},
+    {k:"e", l:"The film", at:10, first:10, t:"The film is a later pass on the same scene and was still being made."}
+  ];
+  var first = false;
+  function pos(beat){ return ((beat - 1) / 9 * 94 + 1) + "%"; }
+  function drawAxis(){
+    $("m1-axis").innerHTML = ITEMS.map(function(it){
+      var b = first ? it.first : it.at;
+      var mark = b == null ? "<span class='m1-note' style='position:absolute; left:8px; top:2px; margin:0'>never set</span>" : "<i class='m1-mark m1-m-" + it.k + "' style='left:" + pos(b) + "'></i>";
+      return "<div class='m1-axisrow'><span>" + it.l + "</span><div class='m1-ruler' data-testid='m1-axis-" + it.k + "'>" + mark + "</div></div>";
+    }).join("");
+    $("m1-late-a").setAttribute("aria-pressed", String(!first));
+    $("m1-late-b").setAttribute("aria-pressed", String(first));
+    $("m1-late-out").innerHTML = first ? "<b>Decided first.</b> The target device, a budget and the code's structure go in at beat 1 or 2, before the first model. The film stays late: it is a later pass. This is a suggestion." : "<b>As it happened.</b> " + ITEMS.map(function(i){ return esc(i.t); }).join(" ");
+  }
+  $("m1-late-a").addEventListener("click", function(){ first = false; drawAxis(); });
+  $("m1-late-b").addEventListener("click", function(){ first = true; drawAxis(); });
+  $("m1-late-master").addEventListener("click", function(){
+    late = !late; $("m1-late-master").setAttribute("aria-pressed", String(late));
+    if(late){ first = false; theme = "all"; sel = 7; drawAll(); } else { drawTrack(); }
+    drawAxis();
+  });
+  drawAxis();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

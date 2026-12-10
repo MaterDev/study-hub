@@ -5,30 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Digital Mandir</title>
 <link rel="stylesheet" href="../../../shared/theme.css">
-<link rel="stylesheet" href="study.css">
 <script src="../../../shared/hub-cite.js"></script>
+<style>
+  .mo-map{margin:16px 0; min-width:0;}
+  .mo-heads,.mo-row{display:grid; grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); gap:0; align-items:stretch;}
+  .mo-heads{margin-bottom:8px;}
+  .mo-h{border:3px solid var(--outline); border-radius:10px; padding:8px 12px; font:800 .8rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-align:center;}
+  .mo-h1{background:var(--cobalt-soft); border-color:var(--cobalt);} .mo-h2{background:var(--ochre-soft); border-color:var(--ochre);} .mo-h3{background:var(--forest-soft); border-color:var(--forest);}
+  .mo-row{margin-bottom:8px;}
+  .mo-cell{display:block; border:2px solid var(--outline); border-radius:10px; padding:9px 12px; color:var(--ink); text-decoration:none; font:600 .88rem var(--font-ui); background:var(--paper); min-width:0; overflow-wrap:anywhere;}
+  .mo-cell:hover{box-shadow:var(--shadow-sm); transform:translateY(-1px);}
+  .mo-cell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .mo-c1{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);} .mo-c2{border-left:6px solid var(--ochre); background:var(--ochre-soft);} .mo-c3{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .mo-cell b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .mo-arrow{display:flex; align-items:center; justify-content:center; font:800 1.3rem var(--font-ui); color:var(--ink-mute);}
+  .mo-arrow::before{content:"\2192";}
+  @media(max-width:760px){
+    .mo-heads{display:none;}
+    .mo-row{grid-template-columns:minmax(0,1fr); margin-bottom:18px;}
+    .mo-arrow{height:26px;} .mo-arrow::before{content:"\2193";}
+  }
+  .mo-paths{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin:14px 0;} @media(max-width:760px){.mo-paths{grid-template-columns:minmax(0,1fr);}}
+  .mo-path{border:3px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui);}
+  .mo-path h3{margin:0 0 6px; font-size:1rem;}
+  .mo-path ol,.mo-path ul{margin:0; padding-left:1.3em; max-width:none;} .mo-path li{margin-bottom:4px;}
+  .mo-path a{color:var(--link);}
+  .mo-order{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0;} @media(max-width:760px){.mo-order{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .mo-tile{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); color:var(--ink); font:600 .82rem var(--font-ui); min-width:0;}
+  .mo-tile img{display:block; width:100%; height:auto;}
+  .mo-tile .mo-pairimg{display:grid; grid-template-columns:1fr 1fr;} .mo-tile .mo-pairimg img{height:100%; object-fit:cover; aspect-ratio:3/4;}
+  .mo-tile div{padding:6px 9px;} .mo-tile b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute);}
+  .mo-line{padding:14px 12px; min-height:7em; display:flex; flex-direction:column; justify-content:center; font:700 .95rem var(--font-ui); border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .mo-note{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:9px 14px; border-radius:0 8px 8px 0; font:600 .9rem var(--font-ui); margin:12px 0; max-width:none;}
+  details.mo-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem var(--font-ui);}
+  details.mo-solid summary{cursor:pointer; font-weight:800;}
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" data-testid="mo-root">
   <h1>A Digital Mandir</h1>
-  <p class="subtitle">The first project study. A shrine, taken apart so the next 3D room can be designed on purpose.</p>
-  <p>The project calls itself a small, dim shrine to Shiva and Shakti [[p. 1]]. This study does not retell that. It asks how the room is put together, what the phone picture gave up, and how to see that cost, using what you already know about frames and the rendering pipeline.</p>
-  <h2><span class="num">1</span> How a project gets studied</h2>
-  <p>Every project on this shelf is shown in the same four pictures. The words stay short. The picture does the explaining. We will use this order again, so a later study is familiar before it is new.</p>
-  <div class="ps-method">
-    <div class="ps-step"><span class="ps-n">1</span><b>The view</b><span>The thing as a person sees it. No labels.</span></div>
-    <div class="ps-step"><span class="ps-n">2</span><b>The labels</b><span>The same view, a few marks, one idea each.</span></div>
-    <div class="ps-step"><span class="ps-n">3</span><b>The pair</b><span>The same moment on a phone and on a desk.</span></div>
-    <div class="ps-step"><span class="ps-n">4</span><b>The line</b><span>One sentence: what we do differently next time.</span></div>
+  <p class="subtitle">A small 3D shrine, studied so the next 3D experience can be built better.</p>
+
+  <div class="toc" data-testid="mo-toc">
+    <strong>In this module</strong>
+    <ol>
+      <li><a href="#sec1">What this study is for</a></li>
+      <li><a href="#sec2">The map</a></li>
+      <li><a href="#sec3">Two paths</a></li>
+      <li><a href="#sec4">The picture order</a></li>
+      <li><a href="#sec5">Readings, the kit, and how this was made</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
   </div>
-  <h2><span class="num">2</span> This study</h2>
-  <p><a href="shape.html">How the shrine is put together</a> names the four parts of the program, on a picture of the room.</p>
-  <p><a href="frame.html">What the phone is asked to draw</a> puts that room in an iPhone 14 frame and draws each cut, then the two ways a room can be built: down from the desk, or up from the phone.</p>
-  <p><a href="profile.html">How to see the cost</a> is for someone who has profiled page layout and not a canvas. The layout tools go quiet here. A frame is a recording, and the counts live inside the renderer.</p>
-  <p>The document on the edge of these pages is the project's own README, set as a short document. It is not a book. It says what the shrine is. These lessons say how it is built, and what that costs.</p>
-  <p class="src">The project's own words: Key Clark, A Digital Mandir, 2026, [[p. 1]] and [[p. 2]]. The picture of the room and the rules of the phone tier are read from the program in the <a href="https://github.com/MaterDev/digital-mandir">digital mandir</a> repository, December 2026. The frame budget and the vitals are the ones already studied in Web engineering: the animation lessons on the rendering pipeline and requestAnimationFrame, and <a href="https://web.dev/articles/vitals">web.dev, Core Web Vitals</a>.</p>
+
+  <h2 id="sec1"><span class="num">1</span> What this study is for</h2>
+  <p class="lead">The goal is to build the next 3D experience better. The Mandir is the worked example, not the subject.</p>
+  <p>The Mandir is a dim shrine to Shiva and Shakti, one static site, built in an evening with an agent [[mandir-readme: p. 1]] [[mandir-history: p. 1]]. The next room is to be mobile-first for an iPhone 14, then scaled to a desk, polished, any technique that performs, deployed on Cloudflare with no server.</p>
+  <p>Project studies is a regular place for retrospectives of one specific project, ours or someone else's: a site, app, repo or something only described. Each study is linkable, a book is optional, and when a project has a short document, that document is the reading (here, the README).</p>
+
+  <h2 id="sec2"><span class="num">2</span> The map</h2>
+  <p>One row per lesson. Read each row left to right: what the project shows, what you need to learn, what you do on the next one. Click any cell to open its lesson.</p>
+  <div class="mo-map" data-testid="mo-map">
+    <div class="mo-heads" aria-hidden="true">
+      <div class="mo-h mo-h1">What the project shows</div><div></div>
+      <div class="mo-h mo-h2">What you need to learn</div><div></div>
+      <div class="mo-h mo-h3">What you do on the next one</div>
+    </div>
+    <div id="mo-rows"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Two paths</h2>
+  <div class="mo-paths" data-testid="mo-paths">
+    <div class="mo-path" data-testid="mo-path-study">
+      <h3>Read the Mandir study</h3>
+      <p>Lessons 1 to 7, in order. Real renders and counts from the shrine, ending in a process and brief for the next room.</p>
+      <ol id="mo-study-list"></ol>
+    </div>
+    <div class="mo-path" data-testid="mo-path-lab">
+      <h3>Try the techniques</h3>
+      <p>The Immersive 3D Efficiency Lab, in Web engineering. Toy demos for each idea: a toy, not the shrine, and not a measurement.</p>
+      <ul id="mo-lab-list"></ul>
+    </div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> The picture order</h2>
+  <p>Every project study uses the same four pictures, so a later study feels familiar. Here they are, made from the Mandir's real renders.</p>
+  <div class="mo-order" data-testid="mo-order">
+    <div class="mo-tile" data-testid="mo-order-view"><img src="../media/kit-base-desktop-clean.jpg" alt="The room, no labels" loading="lazy"><div><b>1 The view</b>The thing as a person sees it. No labels.</div></div>
+    <div class="mo-tile" data-testid="mo-order-labels"><img src="../media/kit-layers-3-props.jpg" alt="The room built up to its props layer" loading="lazy"><div><b>2 The labels</b>The same view, a few marks, one idea each. Here, a build-up step.</div></div>
+    <div class="mo-tile" data-testid="mo-order-pair"><span class="mo-pairimg"><img src="../media/kit-cuts-0-baseline.jpg" alt="Phone view before the cuts" loading="lazy"><img src="../media/kit-cuts-stack-6-resolution.jpg" alt="Phone view with all cuts" loading="lazy"></span><div><b>3 The pair or the cut</b>The same moment, two states.</div></div>
+    <div class="mo-tile" data-testid="mo-order-line"><div class="mo-line"><b>4 The line</b>One sentence: what we do differently next time.</div></div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> Readings, the kit, and how this was made</h2>
+  <p>Two readings sit on the edge of these pages: the project's <b>README</b>, and <b>Key's history</b> of how it was made. The history is his own account, not an independent measurement.</p>
+  <p>The renders and counts come from a <b>capture kit</b> in <code>sections/project-studies/media/</code>. Its scripts live in <code>sections/project-studies/lab/</code>.</p>
+  <div class="mo-note" data-testid="mo-made">How this study was made, honestly. The pictures are real renders of a lab copy of the page, drawn by the page's own code in headless Chromium with a software renderer. Counts (draw calls, triangles, texture uploads, shader compiles, pixels) are real. Texture bytes are estimates. There are no device timings anywhere: nothing here is a phone's frame time.</div>
+
+  <h2 id="sec-src"><span class="num">6</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Write the room's rules and a budget before the first model.</li>
+    <li>Measure on a real phone from week one.</li>
+    <li>Add desk features only while the phone's frame fits.</li>
+    <li>Brief an agent with a list it must report back on, item by item.</li>
+  </ul>
+  <p class="src">The project, by Key Clark: <a href="https://github.com/MaterDev/digital-mandir">A Digital Mandir</a> (repository, scene.js read December 2026), its README [[mandir-readme: p. 1]], and his history of the build [[mandir-history: pp. 1-8]]. Counts and renders: the capture kit, <code>sections/project-studies/media/kit-metrics.json</code>.</p>
+  <p class="src">Outside sources used across the lessons: <a href="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages limits</a>, <a href="https://gltf-transform.dev/cli">glTF-Transform CLI</a>, <a href="https://web.dev/articles/performance-budgets-101">web.dev, Performance budgets 101</a>, <a href="https://webkit.org/web-inspector/enabling-web-inspector/">WebKit, Enabling Web Inspector</a>.</p>
+  <details class="mo-solid" data-testid="mo-solid">
+    <summary>How solid is this?</summary>
+    <p>The history is Key's account. The kit's counts are real but come from a software renderer. The lesson names and the map's wording summarise the lessons as planned; open a lesson for its own detail.</p>
+  </details>
   <footer>Project studies · A Digital Mandir</footer>
 </div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var L=[
+    ['mandir-1','1','An evening of directing a build by looking','How a build really goes: first room fails, subject changes, rules appear','Write the room\'s rules and a budget before the first model'],
+    ['mandir-2','2','Page, scene, camera, loop on the real render','How a 3D page is organised','Sketch the four parts first'],
+    ['mandir-3','3','Each phone cut alone and stacked, real renders','Where cost comes from: pixels, shadows, lights, heavy files','Pick the cuts on purpose, and the ones never used'],
+    ['mandir-4','4','A frame you add to, not cut from','Budgets: pixels, draw calls, memory, download','Set an iPhone 14 budget, add desk features only while it fits'],
+    ['mandir-5','5','Counts and the first-pan hitch','Measuring a canvas','Measure on a real phone from week one'],
+    ['mandir-6','6','The film process','How to turn a live 3D page into a video','Build the film rig separately, prewarm first'],
+    ['mandir-7','7','The whole build as one order of work','Assets, loading, deploy, directing agents','A brief template and checklist you reuse']
+  ];
+  var LAB=[
+    ['lab3d-1','Draw less: calls, instancing and culling'],['lab3d-2','Pixels: resolution, antialiasing and scale'],['lab3d-3','Light and shadow on a budget'],
+    ['lab3d-4','Make assets fit a phone'],['lab3d-5','Tricks the Mandir uses, and a few it doesn\'t'],['lab3d-6','A mobile-first starter you can bend']
+  ];
+  function a(id,cls,inner,tid){return '<a class="'+cls+'" data-open="'+id+'" href="../../../index.html#/'+id+'"'+(tid?' data-testid="'+tid+'"':'')+'>'+inner+'</a>';}
+  var h='';
+  L.forEach(function(r){
+    h+='<div class="mo-row" data-testid="mo-row-'+r[1]+'">'+
+      a(r[0],'mo-cell mo-c1','<b>Lesson '+r[1]+' · shows</b>'+r[2],'mo-cell-'+r[1]+'-shows')+'<div class="mo-arrow" aria-hidden="true"></div>'+
+      a(r[0],'mo-cell mo-c2','<b>Learn</b>'+r[3],'mo-cell-'+r[1]+'-learn')+'<div class="mo-arrow" aria-hidden="true"></div>'+
+      a(r[0],'mo-cell mo-c3','<b>Next time</b>'+r[4],'mo-cell-'+r[1]+'-next')+'</div>';
+  });
+  $('mo-rows').innerHTML=h;
+  var s='';L.forEach(function(r){s+='<li data-testid="mo-study-'+r[1]+'">'+a(r[0],'',r[1]+'. '+r[3].split(':')[0],'')+'</li>';});
+  $('mo-study-list').innerHTML=s;
+  var l='';LAB.forEach(function(r){l+='<li data-testid="mo-lab-'+r[0]+'">'+a(r[0],'',r[1],'')+'</li>';});
+  $('mo-lab-list').innerHTML=l;
+  document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('a[data-open]'); if(!x)return; if(window.parent!==window){e.preventDefault(); try{parent.postMessage({hub:'open',id:x.getAttribute('data-open')},'*');}catch(err){}}});
+})();
+</script>
 <script src="../../registry.js"></script>
 <script src="../../../shared/lesson-meta.js"></script>
 </body>

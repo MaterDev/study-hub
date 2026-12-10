@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Starting from the phone</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m4-strip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  @media(max-width:700px){.m4-strip{grid-template-columns:minmax(0,1fr);}}
+  .m4-strip div{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui); min-width:0;}
+  .m4-strip b{display:block; font:700 .72rem var(--font-ui); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .m4-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; font-family:var(--font-ui); color:var(--ink);}
+  .m4-stage div{min-width:0;}
+  .m4-stage h3{margin:0 0 8px; font-size:1.05rem;}
+  .m4-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; align-items:center;}
+  .m4-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 11px; background:var(--paper); color:var(--ink); font:700 .84rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m4-btn:hover{border-color:var(--cobalt);}
+  .m4-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m4-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .m4-btn:focus-visible,.m4-rng:focus-visible,.m4-chk:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m4-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px;}
+  @media(max-width:700px){.m4-two{grid-template-columns:minmax(0,1fr);}}
+  .m4-fig{margin:0; text-align:center;}
+  .m4-fig img{max-width:100%; max-height:400px; width:auto; height:auto; border:2px solid var(--outline); border-radius:8px; background:var(--sunken);}
+  .m4-fig figcaption{font:600 .82rem var(--font-ui); color:var(--ink-mute); margin-top:6px;}
+  .m4-read{border:2px solid var(--outline); border-radius:12px; padding:10px 12px; background:var(--paper); font:600 .86rem var(--font-ui); color:var(--ink); overflow-wrap:anywhere;}
+  .m4-read p{margin:0 0 6px; max-width:none;} .m4-read p:last-child{margin-bottom:0;}
+  .m4-flags{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0;}
+  .m4-flag{border:2px solid var(--line-strong); border-radius:8px; padding:3px 8px; font:700 .76rem var(--font-ui); background:var(--paper); color:var(--ink-mute);}
+  .m4-flag[data-on="1"]{border-color:var(--forest); background:var(--forest-soft); color:var(--ink);}
+  .m4-ladcol h3{font-size:1rem;}
+  .m4-q{font:700 .86rem var(--font-ui); color:var(--ink); margin:2px 0 8px; max-width:none;}
+  .m4-meter-box{margin:10px 0;}
+  .m4-meter-head{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font:700 .84rem var(--font-ui);}
+  .m4-meter{height:16px; border-radius:8px; background:var(--sunken); border:1px solid var(--line-strong); overflow:hidden; margin:4px 0;}
+  .m4-meter i{display:block; height:100%; background:var(--cobalt);}
+  .m4-meter[data-over="1"] i{background:var(--bad);}
+  .m4-status{font:800 .72rem var(--font-ui); letter-spacing:.06em; border:2px solid var(--line-strong); border-radius:6px; padding:1px 7px; background:var(--paper);}
+  .m4-status[data-over="0"]{border-color:var(--forest); background:var(--forest-soft);}
+  .m4-status[data-over="1"]{border-color:var(--bad); background:var(--bad-soft);}
+  .m4-set{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px 14px; margin:6px 0;}
+  @media(max-width:700px){.m4-set{grid-template-columns:minmax(0,1fr);}}
+  .m4-set label{font:700 .8rem var(--font-ui); display:block;}
+  .m4-rng{width:100%; display:block; margin:4px 0;}
+  .m4-feat{display:grid; gap:6px; margin:8px 0;}
+  .m4-feat label{font:600 .86rem var(--font-ui); display:flex; gap:8px; align-items:flex-start;}
+  .m4-box{position:relative; border:2px solid var(--cobalt); background:var(--cobalt-soft); margin:8px 0; max-width:100%;}
+  .m4-box span{position:absolute; left:4px; top:2px; font:700 .72rem var(--font-ui); color:var(--ink);}
+  .m4-tbl{border-collapse:collapse; width:100%; font:600 .82rem var(--font-ui); color:var(--ink);}
+  .m4-tbl th,.m4-tbl td{padding:5px 8px; border-bottom:1px solid var(--line); text-align:left;}
+  .m4-tbl thead th{background:var(--paper);}
+  .m4-tblwrap{overflow-x:auto; border:2px solid var(--outline); border-radius:8px; margin:8px 0;}
+  .m4-code{background:var(--sunken); color:var(--ink); border:1px solid var(--line-strong); border-radius:8px; padding:10px 12px; font:500 .78rem var(--font-mono); overflow-x:auto; white-space:pre; margin:10px 0; max-width:none;}
+  .m4-try{margin:8px 0; font:700 .9rem var(--font-ui); max-width:none;}
+  .m4-next{margin:12px 0; padding-left:1.2rem;} .m4-next li{margin:6px 0;}
+  .m4-facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:8px 0;}
+  .m4-facts div{border:1px solid var(--line-strong); border-radius:8px; padding:6px 8px; background:var(--surface); font:600 .8rem var(--font-ui);}
+  .m4-facts b{display:block; font-size:1.05rem;}
+  details.m4-solid{border:2px solid var(--line-strong); border-radius:10px; padding:8px 12px; margin:12px 0; background:var(--paper);}
+  details.m4-solid summary{cursor:pointer; font:700 .9rem var(--font-ui);}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m4-root">
+  <h1 data-testid="m4-title">4. Starting from the phone</h1>
+  <p class="subtitle">Lesson 3 cut a desk room down to a phone. This one turns it around: begin with the phone picture and add a desk feature only while a frame still fits.</p>
+
+  <div class="m4-strip" data-testid="m4-strip">
+    <div data-testid="m4-strip-shows"><b>The project shows</b>A frame you add to, not cut from.</div>
+    <div data-testid="m4-strip-learn"><b>You learn</b>Budgets: pixels, draw calls, memory, download.</div>
+    <div data-testid="m4-strip-next"><b>Next time you</b>Set an iPhone 14 budget, then add desk features only while it fits.</div>
+  </div>
+
+  <div class="toc" data-testid="m4-toc">
+    <p><b>Contents</b></p>
+    <ol>
+      <li><a href="#sec1">Two ladders</a></li>
+      <li><a href="#sec2">The iPhone 14, in numbers</a></li>
+      <li><a href="#sec3">Four things that run out</a></li>
+      <li><a href="#sec4">A static site on Cloudflare</a></li>
+      <li><a href="#sec5">Ideas you have already studied</a></li>
+      <li><a href="#sec6">Do this next time</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Two ladders</h2>
+  <p>The Mandir was dressed for the desk first. The phone cuts came late, aimed at an iPhone 14 [[mandir-history: p. 6]], and Key experienced them as a loss of quality [[mandir-history: p. 7]]. That is the <b>cut-down ladder</b>: start rich, take rungs away, and ask what you can afford to lose.</p>
+  <p>The other direction is the <b>build-up ladder</b>. Start with the phone picture, which is the real picture. Add one desk feature at a time and ask whether a frame still fits. The desk is something added, not the thing the phone is a degraded copy of.</p>
+  <div class="m4-stage" data-testid="m4-ladders">
+    <h3>The two ladders, on the same real renders</h3>
+    <div class="m4-set">
+      <div><label for="m4-lad-px">Pixel budget per frame: <span id="m4-lad-px-v"></span></label><input class="m4-rng" id="m4-lad-px" type="range" min="200000" max="700000" step="10000" value="650000" data-testid="m4-lad-px"></div>
+      <div><label for="m4-lad-dc">Draw call budget: <span id="m4-lad-dc-v"></span></label><input class="m4-rng" id="m4-lad-dc" type="range" min="90" max="130" step="1" value="105" data-testid="m4-lad-dc"></div>
+    </div>
+    <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">These two budget lines are illustrative starting points, yours to set. They are not measured limits of any phone.</p>
+    <div class="m4-two">
+      <div class="m4-ladcol" data-testid="m4-lad-down">
+        <h3>Cut down from the desk</h3>
+        <p class="m4-q">What can we afford to lose?</p>
+        <div class="m4-row"><button type="button" class="m4-btn" id="m4-down-more" data-testid="m4-down-more">Cut the next thing</button><button type="button" class="m4-btn" id="m4-down-back" data-testid="m4-down-back">Undo</button></div>
+        <figure class="m4-fig"><img id="m4-down-img" alt="Render at this rung" data-testid="m4-down-img"><figcaption id="m4-down-cap"></figcaption></figure>
+        <div class="m4-flags" id="m4-down-flags" data-testid="m4-down-flags"></div>
+        <div class="m4-read" id="m4-down-read" aria-live="polite" data-testid="m4-down-read"></div>
+      </div>
+      <div class="m4-ladcol" data-testid="m4-lad-up">
+        <h3>Build up from the phone</h3>
+        <p class="m4-q">Does one more still fit?</p>
+        <div class="m4-row"><button type="button" class="m4-btn" id="m4-up-more" data-testid="m4-up-more">Add the next feature</button><button type="button" class="m4-btn" id="m4-up-back" data-testid="m4-up-back">Remove</button></div>
+        <figure class="m4-fig"><img id="m4-up-img" alt="Render at this rung" data-testid="m4-up-img"><figcaption id="m4-up-cap"></figcaption></figure>
+        <div class="m4-flags" id="m4-up-flags" data-testid="m4-up-flags"></div>
+        <div class="m4-read" id="m4-up-read" aria-live="polite" data-testid="m4-up-read"></div>
+      </div>
+    </div>
+    <div class="m4-row"><button type="button" class="m4-btn" id="m4-lad-ends" data-testid="m4-lad-ends">Put both ladders at the phone picture</button></div>
+    <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Only one order of rungs was rendered, the kit's stacking order, run down and then up. A different order was not rendered. Most rungs add no draw calls, so these counts cannot see their cost; only a phone can.</p>
+  </div>
+  <p class="m4-try" data-testid="m4-try-lab3d-6"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-6.html">lab3d-6, A mobile-first starter you can bend</a></p>
+
+  <h2 id="sec2"><span class="num">2</span> The iPhone 14, in numbers</h2>
+  <p>A <b>CSS pixel</b> is the unit a web page lays out in. The <b>device pixel ratio</b> says how many physical dots sit behind one CSS pixel on each side. The pixels you pay for in a 3D frame come from the drawing buffer, and a buffer holds width times height times the ratio squared.</p>
+  <div class="m4-stage" data-testid="m4-facts">
+    <h3>iPhone 14 facts</h3>
+    <div class="m4-facts">
+      <div>Screen, physical<b>1170 x 2532</b>Apple's spec page: 2532-by-1170 at 460 ppi</div>
+      <div>Page size, CSS<b>390 x 844</b>The size the kit emulated and the page draws for</div>
+      <div>Ratio<b>3</b>Computed: 1170 / 390</div>
+      <div>What the page draws<b>390 x 844 at 1</b>329,160 pixels, scene.js 1108, 1112</div>
+    </div>
+    <label for="m4-ratio" style="font:700 .84rem var(--font-ui);">Pixel ratio you ask for: <span id="m4-ratio-v"></span></label>
+    <input class="m4-rng" id="m4-ratio" type="range" min="1" max="3" step="0.05" value="1" data-testid="m4-ratio">
+    <div class="m4-box" id="m4-ratio-box" data-testid="m4-ratio-box"><span id="m4-ratio-lab"></span></div>
+    <div class="m4-read" id="m4-ratio-read" aria-live="polite" data-testid="m4-ratio-read"></div>
+  </div>
+  <p>The page caps the ratio at 1 on a phone, then never goes below 1. It draws about 11 percent of the dots the screen has, then the browser stretches them. The cap exists because cost grows with the square: ratio 3 asks for nine times the pixels of ratio 1. Apple's page lists only physical pixels, so the CSS size is the kit's setting.</p>
+  <div class="m4-code" data-testid="m4-code-resize">scene.js 1108-1112
+const maxDpr = tier === 'phone' ? 1 : tier === 'tablet' ? 1.1 : 1.35;
+let dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+renderer.setPixelRatio(Math.max(1, dpr));</div>
+  <p class="m4-try" data-testid="m4-try-lab3d-2"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-2.html">lab3d-2, Pixels: resolution, antialiasing and scale</a></p>
+
+  <h2 id="sec3"><span class="num">3</span> Four things that run out</h2>
+  <p>A <b>budget</b> is a limit you set before you build, so a decision has something to be measured against. A phone runs out of four things: <b>pixels per frame</b>, <b>draw calls and triangles</b> (the drawing commands and the shapes they make), <b>GPU texture memory</b> and <b>download size</b>. Set the budget lines, then switch on desk features and watch the bars.</p>
+  <div class="m4-stage" data-testid="m4-builder">
+    <h3>Budget builder</h3>
+    <div class="m4-row" role="group" aria-label="Presets" data-testid="m4-presets">
+      <button type="button" class="m4-btn" data-preset="asbuilt" data-testid="m4-preset-asbuilt">The Mandir's phone tier, as built</button>
+      <button type="button" class="m4-btn" data-preset="desk" data-testid="m4-preset-desk">All desk features on (master)</button>
+      <button type="button" class="m4-btn" data-preset="lean" data-testid="m4-preset-lean">Phone picture, lean files</button>
+    </div>
+    <div class="m4-two">
+      <div>
+        <h3>Your budget lines (illustrative, you set them)</h3>
+        <div class="m4-set" style="grid-template-columns:minmax(0,1fr)">
+          <div><label for="m4-b-px">Pixels per frame: <span id="m4-b-px-v"></span></label><input class="m4-rng" id="m4-b-px" type="range" min="100000" max="3000000" step="10000" value="400000" data-testid="m4-b-px"></div>
+          <div><label for="m4-b-dc">Draw calls: <span id="m4-b-dc-v"></span></label><input class="m4-rng" id="m4-b-dc" type="range" min="50" max="250" step="1" value="150" data-testid="m4-b-dc"></div>
+          <div><label for="m4-b-tri">Triangles per frame: <span id="m4-b-tri-v"></span></label><input class="m4-rng" id="m4-b-tri" type="range" min="10000" max="150000" step="1000" value="60000" data-testid="m4-b-tri"></div>
+          <div><label for="m4-b-mem">Texture memory, estimate (MiB): <span id="m4-b-mem-v"></span></label><input class="m4-rng" id="m4-b-mem" type="range" min="100" max="4000" step="50" value="1000" data-testid="m4-b-mem"></div>
+          <div><label for="m4-b-dl">Download at load (MB): <span id="m4-b-dl-v"></span></label><input class="m4-rng" id="m4-b-dl" type="range" min="1" max="130" step="1" value="25" data-testid="m4-b-dl"></div>
+        </div>
+        <h3 style="margin-top:12px">Features</h3>
+        <div class="m4-feat" data-testid="m4-feat">
+          <label><input class="m4-chk" type="checkbox" id="m4-f-ratio" data-testid="m4-f-ratio"> <span>Higher pixel ratio <b id="m4-f-ratio-v"></b></span></label>
+          <input class="m4-rng" id="m4-f-ratio-r" type="range" min="1" max="3" step="0.05" value="1.35" data-testid="m4-f-ratio-r" aria-label="Ratio when the feature is on">
+          <label><input class="m4-chk" type="checkbox" id="m4-f-aa" data-testid="m4-f-aa"> <span>Antialias</span></label>
+          <label><input class="m4-chk" type="checkbox" id="m4-f-shadow" data-testid="m4-f-shadow"> <span>Shadow pass</span></label>
+          <label><input class="m4-chk" type="checkbox" id="m4-f-lights" data-testid="m4-f-lights"> <span>Extra lights (desk set, 4 to 7 lights)</span></label>
+          <label><input class="m4-chk" type="checkbox" id="m4-f-smoke" data-testid="m4-f-smoke"> <span>Four smoke puffs per stick, not two</span></label>
+          <label><input class="m4-chk" type="checkbox" id="m4-f-mods" data-testid="m4-f-mods"> <span>Glass and black-hole code modules</span></label>
+          <label><input class="m4-chk" type="checkbox" id="m4-f-audio" data-testid="m4-f-audio" checked> <span>Audio fetched at load</span></label>
+        </div>
+        <p style="font:700 .82rem var(--font-ui); margin:6px 0 2px;">Models and textures</p>
+        <div class="m4-row" role="group" aria-label="Texture size" data-testid="m4-tex">
+          <button type="button" class="m4-btn" data-tex="full" aria-pressed="true" data-testid="m4-tex-full">Every model at full quality (as built)</button>
+          <button type="button" class="m4-btn" data-tex="2048" aria-pressed="false" data-testid="m4-tex-2048">Textures capped at 2048</button>
+          <button type="button" class="m4-btn" data-tex="1024" aria-pressed="false" data-testid="m4-tex-1024">Textures capped at 1024</button>
+        </div>
+        <p style="font:700 .82rem var(--font-ui); margin:6px 0 2px;">When memory is counted</p>
+        <div class="m4-row" role="group" aria-label="Memory moment" data-testid="m4-memwhen">
+          <button type="button" class="m4-btn" data-mem="load" aria-pressed="false" data-testid="m4-mem-load">After load</button>
+          <button type="button" class="m4-btn" data-mem="pan" aria-pressed="true" data-testid="m4-mem-pan">After the first pan (or a prewarm)</button>
+        </div>
+      </div>
+      <div data-testid="m4-meters">
+        <div id="m4-meters"></div>
+        <div class="m4-read" id="m4-b-note" aria-live="polite" data-testid="m4-b-note"></div>
+      </div>
+    </div>
+    <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Pixels are exact arithmetic: floor(390 x ratio) times floor(844 x ratio). Draw calls and triangles are the kit's counts. Memory is the kit's estimate (width x height x 4 x 1.33), and the texture caps are computed from the sizes it found inside the models. Nothing here is a frame time. The real budget numbers must be set by measuring on a real iPhone.</p>
+  </div>
+  <p>Read the bars as a lesson in where the pressure is. At phone size the drawing counts are small. The pressure is in <b>memory</b> and <b>download</b>, which the cuts of lesson 3 never touched. Key said the phone crashed [[mandir-history: p. 6]]. The kit's texture-memory estimate is a plausible cause, not a diagnosis.</p>
+  <p class="m4-try" data-testid="m4-try-lab3d-4"><b>Try it:</b> <a href="../../web-realtime/lessons/lab3d-4.html">lab3d-4, Make assets fit a phone</a></p>
+
+  <h2 id="sec4"><span class="num">4</span> A static site on Cloudflare</h2>
+  <p>The next room should deploy to Cloudflare with no server. A static site is only files, so the limits are about files and the network. The numbers below are from Cloudflare's Pages limits page, read on the day this lesson was written.</p>
+  <div class="m4-stage" data-testid="m4-cf">
+    <h3>The Mandir's files against the Pages limits</h3>
+    <div class="m4-tblwrap"><table class="m4-tbl" data-testid="m4-cf-table"><thead><tr><th>Limit</th><th>Cloudflare Pages</th><th>The Mandir</th></tr></thead><tbody>
+      <tr><td>One file</td><td>25 MiB</td><td>Largest: guanyin.glb, 11.9 MiB; om.mp3, 18.3 MiB (computed)</td></tr>
+      <tr><td>Files per site</td><td>20,000 free; 100,000 paid, with a setting</td><td>85 files served at load</td></tr>
+      <tr><td>Caching</td><td>Built in, with ETags</td><td>A returning visitor can revalidate</td></tr>
+      <tr><td>Compression</td><td>Gzip and Brotli when it can</td><td>Little help for .glb, .jpg and .mp3, which are already packed (my inference)</td></tr>
+    </tbody></table></div>
+    <p style="font:600 .84rem var(--font-ui); max-width:none;">So the files fit. The risk is not the limit. It is how long a phone on a mobile network waits for 122 MB.</p>
+    <div class="m4-row" role="group" aria-label="Network speed" data-testid="m4-net">
+      <button type="button" class="m4-btn" data-net="10" aria-pressed="false" data-testid="m4-net-10">10 Mbps</button>
+      <button type="button" class="m4-btn" data-net="25" aria-pressed="true" data-testid="m4-net-25">25 Mbps</button>
+      <button type="button" class="m4-btn" data-net="50" aria-pressed="false" data-testid="m4-net-50">50 Mbps</button>
+    </div>
+    <div class="m4-feat" data-testid="m4-load-opts">
+      <label><input class="m4-chk" type="checkbox" id="m4-l-audio" data-testid="m4-l-audio"> <span>Fetch audio after the first tap</span></label>
+      <label><input class="m4-chk" type="checkbox" id="m4-l-mods" data-testid="m4-l-mods"> <span>Skip the glass and black-hole modules on a phone (the Mandir already does)</span></label>
+    </div>
+    <div class="m4-read" id="m4-dl-read" aria-live="polite" data-testid="m4-dl-read"></div>
+    <p style="font:600 .8rem var(--font-ui); color:var(--ink-mute); max-width:none;">Illustrative arithmetic: bytes times 8, divided by the speed. It ignores delay, parallel requests, caching and compression, so it is not a measured load time.</p>
+  </div>
+  <p>The Mandir shows a loading message until every file has arrived, then freezes what does not move (scene.js 49-52). It has no stages. The strategies that exist are these.</p>
+  <ul>
+    <li><b>Room first.</b> Draw the shell and lights, then bring in statues as they arrive. Needs a per-model list of what the first view shows, which this kit does not have.</li>
+    <li><b>Models in stages.</b> Near ones first, far ones later, with a progress bar. three.js has a <a href="https://threejs.org/docs/pages/LoadingManager.html">LoadingManager</a> that reports progress and completion.</li>
+    <li><b>Audio after the first tap.</b> Browsers block audible sound until a tap anyway, so the files can wait [<a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay">MDN</a>]. That is about 21.7 MB.</li>
+    <li><b>Smaller files.</b> Compression and smaller textures cut the download itself; see lesson 3 and the lab.</li>
+  </ul>
+
+  <h2 id="sec5"><span class="num">5</span> Ideas you have already studied</h2>
+  <p>A frame budget is not a new subject. It is three lessons you have met, pointed at a 3D canvas.</p>
+  <ul>
+    <li><a href="../../rendering-performance-motion/courses/fe-perf/clusters/01-core-web-vitals/1.1-the-three-vitals/lesson.html">The Three Vitals</a> (fe-1.1) gave you thresholds for load, response and stability. A canvas needs its own thresholds, set the same way: pick a number, then measure against it.</li>
+    <li><a href="../../web-realtime/lessons/latency-feel-ceiling.html">Latency &amp; the Feel Ceiling</a> counts everything in frames. A phone frame has a fixed time to be drawn, so what fits in it is the budget.</li>
+    <li>Shape Up calls this <b>appetite</b>: fix the time, let the scope vary [<a href="https://basecamp.com/shapeup/1.2-chapter-03">Shape Up, chapter 3</a>]. Here the fixed thing is a frame, and the scope is the feature list. Our own lesson, su-1, is <a href="../../../shared/outline.html?id=su-1">still planned</a>.</li>
+    <li><a href="../../../shared/outline.html?id=fe-9.4">Performance Budgets</a> (fe-9.4, planned) will cover setting limits in a build. Web.dev's <a href="https://web.dev/articles/performance-budgets-101">budget primer</a> lists what can carry a limit: sizes, request counts, timings.</li>
+  </ul>
+  <p>For seeing the cost of a frame on a real iPhone, the tool is Safari's Web Inspector from a Mac, not Chrome's remote debugging, which is for Android. That is where the real budget numbers come from.</p>
+
+  <h2 id="sec6"><span class="num">6</span> Do this next time</h2>
+  <ol class="m4-next" data-testid="m4-next-list">
+    <li>Write the iPhone 14 budget first: pixels per frame, draw calls, triangles, texture memory and download. Set each number by measuring on a real iPhone, not by guessing.</li>
+    <li>Make the phone picture the real picture, drawn at 390 x 844 and ratio 1, and make it look good there before any desk feature exists.</li>
+    <li>Add desk features one at a time, and keep a feature only while every bar stays inside its line.</li>
+    <li>Treat files as part of the frame: texture size, model count and audio are budget lines too.</li>
+    <li>Load in stages, and fetch audio after the first tap.</li>
+  </ol>
+
+  <h2 id="sec-src"><span class="num">&#10022;</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Building up from the phone makes the phone the real picture and the desk an addition.</li>
+    <li>Pixels grow with the square of the ratio. Memory and download are where this room is heaviest.</li>
+    <li>The real limits come from measuring a real iPhone. This lesson gives the shape of the budget, not its numbers.</li>
+  </ul>
+  <details class="m4-solid" data-testid="m4-solid"><summary>How solid is this?</summary>
+    <p>Pixel counts are exact arithmetic. Draw calls and triangles are counted from the page's own renderer in headless Chromium with a software renderer; no frame time is claimed. The shadow pass cost was counted on the desktop view and is used for the phone because the shadow camera does not depend on the viewer; that is my inference. Texture memory is an estimate, and the caps at 2048 and 1024 are computed from the sizes the kit found, with no download figure because compression varies. Cloudflare's numbers can change, so check the page. The budget lines are illustrative. The history is Key's own account.</p>
+  </details>
+  <p class="src">Key Clark, How A Digital Mandir was made (his account), [[mandir-history: p. 6]] and [[mandir-history: p. 7]]. Project code: <a href="https://github.com/MaterDev/digital-mandir">scene.js</a>, lines cited above. Capture kit: sections/project-studies/media/kit-index.md and kit-metrics.json.</p>
+  <p class="src"><a href="https://support.apple.com/en-us/111850">Apple, iPhone 14 tech specs</a> (display). <a href="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages limits</a> and <a href="https://developers.cloudflare.com/pages/configuration/serving-pages/">serving pages</a> (caching, Gzip and Brotli). <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio">MDN devicePixelRatio</a>. <a href="https://threejs.org/docs/pages/WebGLRenderer.html">three.js WebGLRenderer</a> (setPixelRatio). <a href="https://web.dev/articles/performance-budgets-101">web.dev, performance budgets 101</a>. <a href="https://basecamp.com/shapeup/1.2-chapter-03">Shape Up, Set Boundaries</a>.</p>
+
+  <footer>4. Starting from the phone &middot; A Digital Mandir &middot; part of your Study Hub</footer>
+</div>
+<script>
+(function(){
+  var M = "../media/";
+  function $(id){ return document.getElementById(id); }
+  function q(s){ return document.querySelector(s); }
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+  function setP(g, el){ Array.prototype.forEach.call(g.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b === el)); }); }
+  var W = 390, H = 844;
+  function px(r){ return Math.floor(W * r) * Math.floor(H * r); }
+
+  /* ---------- two ladders ---------- */
+  var IMG = ["kit-cuts-0-baseline.jpg","kit-cuts-stack-1-aa.jpg","kit-cuts-stack-2-shadows.jpg","kit-cuts-stack-3-aniso.jpg","kit-cuts-stack-4-smoke.jpg","kit-cuts-stack-5-lights.jpg","kit-cuts-stack-6-resolution.jpg"];
+  var CNT;
+  CNT = [[599114,117,38906],[599114,117,38906],[599114,117,38906],[599114,117,38906],[599114,101,38874],[599114,101,38874],[329160,101,38874]];
+  var DOWN = ["Antialias off","Shadows off","Anisotropy 1","2 smoke puffs","Phone lights","Ratio 1, edge 780"];
+  var DOWN_NOTE = ["Edges lose smoothing. No counts change.","Nearly invisible at the default camera.","No counts change.","16 fewer draw calls.","The biggest visible change: the room is darker.","Pixels per frame fall by 45 percent (599,114 to 329,160)."];
+  // up ladder: rung j (1..6) re-adds feature index (6-j) of the down list: ratio, lights, smoke, aniso, shadows, aa
+  var UPN = ["Pixel ratio 1.35 (more pixels)","Desk lights","Four smoke puffs","Anisotropy 4","Shadow pass","Antialias"];
+  var UP_NOTE = ["Pixels per frame rise from 329,160 to 599,114.","No draw calls added here. Its cost is per-pixel work this kit could not time. It was also the biggest visible gain, so test it early on a real phone.","Adds 16 draw calls.","No counts change.","One extra pass once.","No counts change."];
+  var dn = 0, up = 0;
+  var pb = $("m4-lad-px"), db = $("m4-lad-dc");
+  function dRow(el, names, on){ el.innerHTML = ""; names.forEach(function(n, i){ var s = document.createElement("span"); s.className = "m4-flag"; s.textContent = n; s.setAttribute("data-on", on(i) ? "1" : "0"); el.appendChild(s); }); }
+  function fits(i){ return CNT[i][0] <= +pb.value && CNT[i][1] <= +db.value; }
+  function ladders(){
+    $("m4-lad-px-v").textContent = fmt(+pb.value); $("m4-lad-dc-v").textContent = fmt(+db.value);
+    // down: dn cuts applied, image index dn
+    $("m4-down-img").src = M + IMG[dn]; $("m4-down-img").alt = "Cut-down ladder, " + dn + " cuts applied";
+    $("m4-down-cap").textContent = dn ? "After cutting: " + DOWN[dn - 1] : "Desk-like at phone size";
+    var c = CNT[dn];
+    dRow($("m4-down-flags"), DOWN, function(i){ return i >= dn; });
+    $("m4-down-read").innerHTML = "<p>" + fmt(c[0]) + " pixels, " + c[1] + " draw calls, " + fmt(c[2]) + " triangles. Flags show what survives.</p><p>" + (dn ? DOWN_NOTE[dn - 1] : "Nothing is cut yet. The question at each step is what you can afford to lose.") + "</p>";
+    $("m4-down-more").disabled = dn >= 6; $("m4-down-back").disabled = dn <= 0;
+    // up: rung up added; image index 6-up
+    var i = 6 - up, cu = CNT[i];
+    $("m4-up-img").src = M + IMG[i]; $("m4-up-img").alt = "Build-up ladder, " + up + " features added";
+    $("m4-up-cap").textContent = up ? "After adding: " + UPN[up - 1] : "The phone picture";
+    dRow($("m4-up-flags"), UPN, function(k){ return k < up; });
+    var nxt = "";
+    if (up < 6) { var ni = 6 - (up + 1); nxt = fits(ni) ? "Next rung (" + UPN[up] + ") fits: " + fmt(CNT[ni][0]) + " pixels, " + CNT[ni][1] + " draw calls." : "Next rung (" + UPN[up] + ") does not fit: " + fmt(CNT[ni][0]) + " pixels, " + CNT[ni][1] + " draw calls. Raise a budget, or stop here."; }
+    else nxt = "Every rung has been added: this is the desk-like frame.";
+    $("m4-up-read").innerHTML = "<p>" + fmt(cu[0]) + " pixels, " + cu[1] + " draw calls, " + fmt(cu[2]) + " triangles. Flags show what has been added.</p><p>" + (up ? UP_NOTE[up - 1] : "The phone picture is the real picture; everything else is added.") + "</p><p>" + nxt + "</p>";
+    $("m4-up-back").disabled = up <= 0;
+    $("m4-up-more").disabled = up >= 6 || !fits(6 - (up + 1));
+  }
+  $("m4-down-more").addEventListener("click", function(){ if (dn < 6) dn++; ladders(); });
+  $("m4-down-back").addEventListener("click", function(){ if (dn > 0) dn--; ladders(); });
+  $("m4-up-more").addEventListener("click", function(){ if (up < 6 && fits(6 - (up + 1))) up++; ladders(); });
+  $("m4-up-back").addEventListener("click", function(){ if (up > 0) up--; ladders(); });
+  $("m4-lad-ends").addEventListener("click", function(){ dn = 6; up = 0; ladders(); });
+  pb.addEventListener("input", function(){ while (up > 0 && !fits(6 - up)) up--; ladders(); });
+  db.addEventListener("input", function(){ while (up > 0 && !fits(6 - up)) up--; ladders(); });
+  ladders();
+
+  /* ---------- iPhone ratio ---------- */
+  var rr = $("m4-ratio");
+  function ratioDraw(){
+    var r = +rr.value, w = Math.floor(W * r), h = Math.floor(H * r), p = w * h;
+    $("m4-ratio-v").textContent = r.toFixed(2);
+    var box = $("m4-ratio-box"); box.style.width = (w * 0.15) + "px"; box.style.height = (h * 0.15) + "px";
+    $("m4-ratio-lab").textContent = w + " x " + h;
+    $("m4-ratio-read").innerHTML = "<p>Drawing buffer " + w + " x " + h + " = " + fmt(p) + " pixels, " + (p / 329160).toFixed(2) + " times the phone tier's 329,160. The screen itself has 2,962,440 dots.</p><p>Computed: width x height x ratio squared. Box drawn to scale at 15 percent.</p>";
+  }
+  rr.addEventListener("input", ratioDraw); ratioDraw();
+
+  /* ---------- budget builder ---------- */
+  var D = {"other": 86141557, "c2": 1910610330, "c1": 588523765, "scene": 3335573723};
+  var MODELS_BYTES = 72693736, OTHER_TEX_BYTES = 25072576 + 2411869, CODE_BYTES = 161653 + 30308 + 18698, AUDIO = 21674004, MODS = 47630;
+  var MEM = {load: 1494, pan: 1494 + 1815};
+  var cap = "full", memWhen = "pan";
+  var inputs = {px:$("m4-b-px"), dc:$("m4-b-dc"), tri:$("m4-b-tri"), mem:$("m4-b-mem"), dl:$("m4-b-dl")};
+  var F = {ratio:$("m4-f-ratio"), rr:$("m4-f-ratio-r"), aa:$("m4-f-aa"), shadow:$("m4-f-shadow"), lights:$("m4-f-lights"), smoke:$("m4-f-smoke"), mods:$("m4-f-mods"), audio:$("m4-f-audio")};
+  function meterHTML(id, label, used, budget, unit, dec){
+    var over = used > budget, pct = Math.min(100, 100 * used / budget);
+    return "<div class='m4-meter-box' data-testid='m4-meter-" + id + "'><div class='m4-meter-head'><span>" + label + "</span><span>" + (dec ? used.toFixed(dec) : fmt(used)) + " of " + (dec ? budget.toFixed(dec) : fmt(budget)) + unit + " <span class='m4-status' data-over='" + (over ? 1 : 0) + "'>" + (over ? "OVER" : "FITS") + "</span></span></div><div class='m4-meter' data-over='" + (over ? 1 : 0) + "' aria-hidden='true'><i style='width:" + pct + "%'></i></div></div>";
+  }
+  function compute(){
+    var r = F.ratio.checked ? +F.rr.value : 1;
+    var p = px(r);
+    var dc = 101 + (F.shadow.checked ? 3 : 0) + (F.smoke.checked ? 16 : 0);
+    var tri = 38874 + (F.shadow.checked ? 19742 : 0) + (F.smoke.checked ? 32 : 0);
+    var scale = cap === "full" ? 1 : (D.other + (cap === "2048" ? D.c2 : D.c1)) / D.scene;
+    var mem = MEM[memWhen] * scale;
+    var dl = MODELS_BYTES + OTHER_TEX_BYTES + CODE_BYTES + (F.audio.checked ? AUDIO : 0) + (F.mods.checked ? MODS : 0);
+    return {r:r, p:p, dc:dc, tri:tri, mem:mem, dl:dl / 1e6};
+  }
+  function builder(){
+    var names = ["px","dc","tri","mem","dl"];
+    $("m4-b-px-v").textContent = fmt(+inputs.px.value); $("m4-b-dc-v").textContent = inputs.dc.value; $("m4-b-tri-v").textContent = fmt(+inputs.tri.value); $("m4-b-mem-v").textContent = fmt(+inputs.mem.value); $("m4-b-dl-v").textContent = inputs.dl.value;
+    $("m4-f-ratio-v").textContent = "(" + (+F.rr.value).toFixed(2) + ")";
+    var c = compute();
+    $("m4-meters").innerHTML = meterHTML("px", "Pixels per frame", c.p, +inputs.px.value, "") + meterHTML("dc", "Draw calls", c.dc, +inputs.dc.value, "") + meterHTML("tri", "Triangles", c.tri, +inputs.tri.value, "") + meterHTML("mem", "GPU texture memory, estimate (MiB)", c.mem, +inputs.mem.value, "") + meterHTML("dl", "Download at load (MB)", c.dl, +inputs.dl.value, "", 1);
+    var n = "";
+    if (F.ratio.checked) n += "<p>Ratio " + (+F.rr.value).toFixed(2) + " draws " + floorDims(+F.rr.value) + ": exact arithmetic.</p>";
+    if (F.aa.checked) n += "<p>Antialias adds multisampling work per pixel. Not measured here, so it moves no bar.</p>";
+    if (F.shadow.checked) n += "<p>Shadow pass: +3 draw calls and +19,742 triangles in the frame it runs (counted on the desktop view), then nothing, because the map is static.</p>";
+    if (F.lights.checked) n += "<p>Extra lights (4 to 7): the kit saw no change in draw calls. The cost is per-pixel work that was not measured, so no bar moves. In lesson 3 this was the biggest visible change, so it is worth measuring on a phone.</p>";
+    if (F.smoke.checked) n += "<p>Four smoke puffs: +16 draw calls, +32 triangles (measured).</p>";
+    if (cap !== "full") n += "<p>Texture cap " + cap + ": memory is recomputed from the texture sizes found inside the models. The download is not recomputed; it would shrink, by an amount only a real resize would show.</p>";
+    if (!F.audio.checked) n += "<p>Audio is not fetched at load, saving 21.7 MB.</p>";
+    if (!n) n = "<p>This is the phone picture as the Mandir ships it: 329,160 pixels, 101 draw calls, 38,874 triangles.</p>";
+    $("m4-b-note").innerHTML = n;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tex]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.tex === cap)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mem]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.mem === memWhen)); });
+  }
+  function floorDims(r){ return Math.floor(W * r) + " x " + Math.floor(H * r) + " (" + fmt(px(r)) + " pixels)"; }
+  Object.keys(inputs).forEach(function(k){ inputs[k].addEventListener("input", builder); });
+  Object.keys(F).forEach(function(k){ F[k].addEventListener(k === "rr" ? "input" : "change", builder); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tex]"), function(b){ b.addEventListener("click", function(){ cap = b.dataset.tex; builder(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mem]"), function(b){ b.addEventListener("click", function(){ memWhen = b.dataset.mem; builder(); }); });
+  function preset(k){
+    F.ratio.checked = F.aa.checked = F.shadow.checked = F.lights.checked = F.smoke.checked = F.mods.checked = false; F.audio.checked = true; cap = "full"; memWhen = "pan";
+    if (k === "desk") { F.ratio.checked = F.aa.checked = F.shadow.checked = F.lights.checked = F.smoke.checked = F.mods.checked = true; F.rr.value = 1.35; }
+    if (k === "lean") { F.audio.checked = false; cap = "1024"; }
+    builder();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){ b.addEventListener("click", function(){ preset(b.dataset.preset); }); });
+  builder();
+
+  /* ---------- download ---------- */
+  var net = 25;
+  var la = $("m4-l-audio"), lm = $("m4-l-mods");
+  lm.checked = true;
+  function dlDraw(){
+    var base = MODELS_BYTES + OTHER_TEX_BYTES + CODE_BYTES;
+    var tot = base + (la.checked ? 0 : AUDIO) + (lm.checked ? 0 : MODS);
+    var sec = tot * 8 / (net * 1e6);
+    $("m4-dl-read").innerHTML = "<p>Served at load: " + fmt(tot) + " bytes (" + (tot / 1e6).toFixed(1) + " MB). At " + net + " Mbps that is about " + sec.toFixed(0) + " seconds of raw transfer, illustrative.</p><p>Models are " + (72693736 / tot * 100).toFixed(0) + " percent of it; audio is " + (la.checked ? "0 percent, deferred" : (AUDIO / tot * 100).toFixed(0) + " percent") + ".</p>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-net]"), function(b){ b.setAttribute("aria-pressed", String(+b.dataset.net === net)); });
+  }
+  la.addEventListener("change", dlDraw); lm.addEventListener("change", dlDraw);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-net]"), function(b){ b.addEventListener("click", function(){ net = +b.dataset.net; dlDraw(); }); });
+  dlDraw();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

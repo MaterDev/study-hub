@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. The process for the next room</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .m7-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  @media(max-width:700px){.m7-here{grid-template-columns:minmax(0,1fr);}}
+  .m7-here div{border:2px solid var(--outline); border-radius:10px; padding:9px 12px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
+  .m7-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .m7-here div:nth-child(1){border-left:6px solid var(--cobalt);} .m7-here div:nth-child(2){border-left:6px solid var(--ochre);} .m7-here div:nth-child(3){border-left:6px solid var(--forest);}
+  .m7-stage{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); min-width:0; color:var(--ink);}
+  .m7-stage div,.m7-stage label{min-width:0;}
+  .m7-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .85rem var(--font-ui); cursor:pointer; text-align:left;}
+  .m7-btn:hover{border-color:var(--cobalt);}
+  .m7-btn[aria-pressed="true"],.m7-btn[aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .m7-btn:focus-visible,.m7-in:focus-visible,.m7-chk:focus-visible,.m7-rng:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m7-row{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px; align-items:center;}
+  .m7-two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;} @media(max-width:700px){.m7-two{grid-template-columns:minmax(0,1fr);}}
+  .m7-fig{margin:0; border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper);}
+  .m7-fig img{display:block; width:100%; height:auto;}
+  .m7-fig figcaption{padding:6px 10px; font:600 .8rem var(--font-ui); color:var(--ink-soft);}
+  .m7-note{font:600 .8rem var(--font-ui); color:var(--ink-mute); margin:6px 0 0; max-width:none;}
+  .m7-chips{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0;} @media(max-width:700px){.m7-chips{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .m7-chip{border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); min-height:3.6em;}
+  .m7-chip i{font-style:normal; display:block; font:800 .66rem var(--font-ui); color:var(--ink-mute); letter-spacing:.05em;}
+  .m7-chip.m7-ph{border-color:var(--forest); background:var(--forest-soft);}
+  .m7-phases{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:14px;} @media(max-width:760px){.m7-phases{grid-template-columns:minmax(0,1fr);}}
+  .m7-plist{display:flex; flex-direction:column; gap:6px;}
+  .m7-plist .m7-btn{display:flex; gap:8px; align-items:baseline;} .m7-plist .m7-btn b{font-family:var(--font-display); color:var(--accent-text);}
+  .m7-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .92rem var(--font-ui); overflow-wrap:anywhere;}
+  .m7-panel h3{margin:0 0 8px; font-size:1.05rem;}
+  .m7-panel dl{margin:0; display:grid; gap:8px;} .m7-panel dt{font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute);} .m7-panel dd{margin:0 0 2px;}
+  .m7-panel .m7-do{border-left:5px solid var(--cobalt); padding-left:10px;} .m7-panel .m7-chk-l{border-left:5px solid var(--forest); padding-left:10px;} .m7-panel .m7-fail{border-left:5px solid var(--vermil); padding-left:10px;}
+  .m7-bar{display:flex; height:30px; border:2px solid var(--outline); border-radius:8px; overflow:hidden; background:var(--paper); margin:8px 0;}
+  .m7-bar i{display:block; height:100%; transition:width .25s; min-width:0;}
+  .m7-seg-models{background:var(--cobalt);} .m7-seg-audio{background:var(--ochre);} .m7-seg-other{background:var(--forest);}
+  .m7-key{display:flex; gap:12px; flex-wrap:wrap; font:700 .8rem var(--font-ui); color:var(--ink);} .m7-key span::before{content:""; display:inline-block; width:12px; height:12px; margin-right:5px; border:2px solid var(--outline); vertical-align:-1px;}
+  .m7-key .k1::before{background:var(--cobalt);} .m7-key .k2::before{background:var(--ochre);} .m7-key .k3::before{background:var(--forest);}
+  .m7-out{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--paper-2); color:var(--ink); font:600 .92rem var(--font-ui);}
+  .m7-big{font:800 1.4rem var(--font-ui); color:var(--ink); line-height:1.2;}
+  .m7-ctl{display:flex; flex-direction:column; gap:3px; font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute); margin:8px 0;}
+  .m7-in{width:100%; box-sizing:border-box; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui); text-transform:none; letter-spacing:0;}
+  textarea.m7-in{min-height:4.5em; resize:vertical;}
+  textarea.m7-brief{min-height:22em; font-family:var(--font-mono); font-size:.8rem; line-height:1.45;}
+  .m7-rng{width:100%; accent-color:var(--cobalt);}
+  .m7-must{display:grid; gap:6px; margin:6px 0 10px;}
+  .m7-must label{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:var(--paper);}
+  .m7-must input,.m7-ck input{margin-top:3px; accent-color:var(--cobalt); width:18px; height:18px; flex:none;}
+  .m7-nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;} @media(max-width:700px){.m7-nums{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .m7-grp{border:2px solid var(--outline); border-radius:12px; padding:8px 12px; background:var(--paper); margin:8px 0;}
+  .m7-grp h3{margin:0 0 4px; font-size:.98rem;}
+  .m7-ck{display:flex; gap:8px; align-items:flex-start; font:600 .88rem var(--font-ui); color:var(--ink); padding:3px 0;}
+  .m7-meter{height:14px; border:2px solid var(--outline); border-radius:8px; background:var(--paper); overflow:hidden; margin:6px 0;} .m7-meter i{display:block; height:100%; width:0; background:var(--forest); transition:width .25s;}
+  .m7-pat{border:2px solid var(--outline); border-radius:12px; margin:8px 0; background:var(--paper); color:var(--ink);}
+  .m7-pat > button{width:100%; display:block; text-align:left; border:0; background:transparent; color:var(--ink); font:800 .95rem var(--font-ui); padding:10px 14px; cursor:pointer; border-radius:12px;}
+  .m7-pat > button:focus-visible{outline:3px solid var(--plum); outline-offset:-3px;}
+  .m7-pat > div{padding:0 14px 12px; font:600 .9rem var(--font-ui);} .m7-pat > div p{margin:0 0 6px; max-width:none;}
+  .m7-q{margin:10px 0; padding:0; display:grid; gap:6px; list-style:none; max-width:none;} .m7-q li{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:7px 12px; border-radius:0 8px 8px 0; font:600 .9rem var(--font-ui);}
+  .m7-start{border:3px solid var(--outline); border-radius:12px; padding:14px 16px; background:var(--paper); color:var(--ink); font:600 .92rem var(--font-ui);}
+  .m7-start h3{margin:0 0 6px;} .m7-start ol,.m7-start ul{margin:4px 0 10px 1.2em; padding:0; max-width:none;} .m7-start li{margin-bottom:3px;}
+  .m7-go{color:var(--link);}
+  details.m7-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem var(--font-ui);}
+  details.m7-solid summary{cursor:pointer; font-weight:800;}
+  .m7-hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="m7-root">
+  <h1>7. The process for the next room</h1>
+  <p class="subtitle">The Mandir's build, put in the order it should have run in, with a brief and a checklist to reuse.</p>
+
+  <div class="m7-here" data-testid="m7-here">
+    <div data-testid="m7-here-shows"><b>The project shows</b>The whole build as one order of work</div>
+    <div data-testid="m7-here-learn"><b>You learn</b>Assets, loading, deploy, and how to direct agents</div>
+    <div data-testid="m7-here-next"><b>Next time you</b>Use a brief template and a checklist you reuse</div>
+  </div>
+
+  <div class="toc" data-testid="m7-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The build, in the order it happened</a></li>
+      <li><a href="#sec2">The phases for the next room</a></li>
+      <li><a href="#sec3">Assets: what the room weighs</a></li>
+      <li><a href="#sec4">Loading: pay once, on purpose</a></li>
+      <li><a href="#sec5">The brief builder</a></li>
+      <li><a href="#sec6">The checklist</a></li>
+      <li><a href="#sec7">How to direct an agent</a></li>
+      <li><a href="#sec8">Next room starter</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The build, in the order it happened</h2>
+  <p class="lead">Key's account is one evening in Cursor: a static site, no server [[mandir-history: p. 1]]. Read in order, the phone arrives late.</p>
+  <div class="m7-two" data-testid="m7-pair">
+    <figure class="m7-fig"><img src="../media/kit-base-desktop-clean.jpg" alt="The room on the desktop view, canvas only" loading="lazy" data-testid="m7-pair-desk"><figcaption>The desk room. Real render, canvas only.</figcaption></figure>
+    <figure class="m7-fig"><img src="../media/kit-cuts-true-phone.jpg" alt="The same room as the phone tier draws it" loading="lazy" data-testid="m7-pair-phone"><figcaption>The phone tier, same moment. Real render from a software renderer, not a phone speed.</figcaption></figure>
+  </div>
+  <p>The phone picture is darker and thinner. Key says he experienced the cuts as a loss of quality [[mandir-history: p. 7]]. The cuts came after the room was built for the desk.</p>
+  <div class="m7-stage" data-testid="m7-order">
+    <div class="m7-row">
+      <button class="m7-btn" type="button" id="m7-order-a" aria-pressed="true" data-testid="m7-order-asbuilt">The order it happened</button>
+      <button class="m7-btn" type="button" id="m7-order-b" aria-pressed="false" data-testid="m7-order-next">The order for the next room</button>
+    </div>
+    <div class="m7-chips" id="m7-chips" data-testid="m7-order-chips"></div>
+    <p class="m7-note" id="m7-order-note" data-testid="m7-order-note"></p>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> The phases for the next room</h2>
+  <p>This is my own synthesis from the evidence, not a method Key followed. Eight phases. Each has one check you can run and one failure from the Mandir it prevents. Pick a phase, or show all.</p>
+  <div class="m7-stage" data-testid="m7-roadmap">
+    <div class="m7-row"><button class="m7-btn" type="button" id="m7-phase-all" aria-pressed="false" data-testid="m7-phase-all">Show all phases at once</button></div>
+    <div class="m7-phases">
+      <div class="m7-plist" id="m7-plist" role="tablist" aria-label="Phases" data-testid="m7-phase-list"></div>
+      <div class="m7-panel" id="m7-ppanel" aria-live="polite" data-testid="m7-phase-panel"></div>
+    </div>
+    <div class="m7-row" style="margin-top:10px">
+      <button class="m7-btn" type="button" id="m7-prev" data-testid="m7-phase-prev">Previous</button>
+      <button class="m7-btn" type="button" id="m7-next" data-testid="m7-phase-next">Next</button>
+    </div>
+  </div>
+  <p class="m7-note">The budget numbers in the brief builder are starting points to replace. The Mandir's own phone tier happened to land at 101 draw calls and 38,874 triangles per frame (counts from the kit).</p>
+
+  <h2 id="sec3"><span class="num">3</span> Assets: what the room weighs</h2>
+  <p>An <b>asset pipeline</b> is the set of steps every model, texture and sound goes through before it ships. The Mandir had none. The kit found no Draco, Meshopt or KTX2 loader: models and textures reach the GPU uncompressed. It also found no instancing and no mesh levels of detail (LODs). These are the next room's to add. The same 28 model files, 72.7 MB, served every tier.</p>
+  <p>Four steps cover it. <b>Compress</b> geometry and textures (the glTF-Transform <code>optimize</code> command, Meshopt or Draco for meshes, KTX2 for textures). <b>Downsize</b> textures to the edge the screen can show. <b>Instance</b> repeats: the diya is placed 11 times and parsed 11 times. <b>Defer</b> audio until after the first tap.</p>
+  <div class="m7-stage" data-testid="m7-assets">
+    <div class="m7-row">
+      <button class="m7-btn" type="button" id="m7-as-all" aria-pressed="false" data-testid="m7-assets-master">Apply the whole pipeline</button>
+      <button class="m7-btn" type="button" id="m7-as-audio" aria-pressed="false" data-testid="m7-assets-audio">Audio after first tap</button>
+      <button class="m7-btn" type="button" id="m7-as-once" aria-pressed="false" data-testid="m7-assets-once">Parse each file once</button>
+    </div>
+    <div class="m7-ctl">Largest texture edge: <span id="m7-edge-v" data-testid="m7-assets-edge-value">as shipped (up to 4096)</span>
+      <input class="m7-rng" type="range" min="0" max="3" step="1" value="0" id="m7-edge" aria-label="Largest texture edge" data-testid="m7-assets-edge">
+    </div>
+    <div class="m7-two">
+      <div>
+        <b>Download at load</b>
+        <div class="m7-bar" aria-hidden="true"><i class="m7-seg-models" id="m7-b1"></i><i class="m7-seg-audio" id="m7-b2"></i><i class="m7-seg-other" id="m7-b3"></i></div>
+        <div class="m7-key"><span class="k1">Models</span><span class="k2">Audio</span><span class="k3">Other (computed)</span></div>
+        <div class="m7-out" id="m7-load-out" aria-live="polite" data-testid="m7-assets-load-out"></div>
+      </div>
+      <div>
+        <b>Texture memory if every parsed copy is resident</b>
+        <div class="m7-out" style="margin-top:8px" aria-live="polite" data-testid="m7-assets-tex-out"><div class="m7-big" id="m7-tex-big"></div><div id="m7-tex-sub"></div></div>
+      </div>
+    </div>
+    <p class="m7-note">Real counts from the kit: 122,110,474 bytes at load, 21.7 MB of audio fetched before any tap, 3.25 GB (parsed per placement) against 2.58 GB (parsed once). Texture bytes are estimates (width x height x 4 x 1.33). The Other segment and every capped figure are computed from the kit's per-texture sizes. How far a real compressed file shrinks depends on the format: measure it.</p>
+  </div>
+  <p>Cloudflare Pages takes a static folder. Each file may be up to 25 MiB, and a free site up to 20,000 files. The Mandir's largest file, the 19.2 MB chant, is 18.3 MiB, so nothing there is over the limit. The first-tap audio fix Key's notes describe is part of this: nothing plays until a tap [[mandir-history: p. 7]].</p>
+
+  <p>Try these techniques on toy scenes in the lab: <a class="m7-go" data-open="lab3d-4" href="../../../index.html#/lab3d-4">Make assets fit a phone</a>, <a class="m7-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1">Draw less: calls, instancing and culling</a>. A lab demo is a toy for the idea, not the shrine and not a measurement.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Loading: pay once, on purpose</h2>
+  <p>The first pan onto a wall compiles shaders (the small programs the GPU runs) and uploads textures. A second pan over the same walls does neither. Key's notes say the same: the hitch is first use [[mandir-history: p. 7]]. A <b>prewarm</b> draws once before the camera moves, so that work happens up front.</p>
+  <img src="../media/kit-pan-strip-phone.jpg" alt="Five phone frames panning left to right across the room" style="width:100%;height:auto;border:2px solid var(--outline);border-radius:10px;margin:8px 0" loading="lazy" data-testid="m7-pan-strip">
+  <div class="m7-stage" data-testid="m7-prewarm">
+    <div class="m7-row"><button class="m7-btn" type="button" id="m7-pw" aria-pressed="false" data-testid="m7-prewarm-toggle">Prewarm before the first pan</button></div>
+    <div class="m7-out" id="m7-pw-out" aria-live="polite" data-testid="m7-prewarm-out"></div>
+    <p class="m7-note">Phone counts from the kit's scripted pan (counts, not milliseconds). Memory is estimated. Prewarm moves the cost to load: it does not remove it. Smaller textures from the pipeline make it cheaper.</p>
+  </div>
+  <p>To see this on a real iPhone, use Safari's inspector from a Mac (Chrome's remote debugging is for Android): turn on Web Inspector in Settings, Safari, Advanced, connect a cable, and open the Develop menu in Safari on the Mac. The kit has no device timings, so you must take them.</p>
+
+  <h2 id="sec5"><span class="num">5</span> The brief builder</h2>
+  <p>A brief has three parts: what I want to learn, what I want built, and what must be true when it is done. The Mandir's lessons are built into the last part as default lines. Untick or edit any line. The brief always ends by asking for a report, item by item.</p>
+  <div class="m7-stage" data-testid="m7-brief">
+    <label class="m7-ctl">Project name<input class="m7-in" type="text" id="m7-b-name" value="The next room" data-testid="m7-brief-name"></label>
+    <label class="m7-ctl">What I want to learn<textarea class="m7-in" id="m7-b-learn" data-testid="m7-brief-learn">How to build a mobile-first 3D scene that holds its frame on an iPhone 14, then scales up to a desk.</textarea></label>
+    <label class="m7-ctl">What I want built<textarea class="m7-in" id="m7-b-built" data-testid="m7-brief-built">One vertical slice: a single corner of the room at final quality, running on the phone.</textarea></label>
+    <div class="m7-nums" data-testid="m7-brief-nums">
+      <label class="m7-ctl">Draw calls<input class="m7-in" type="number" min="1" id="m7-n-dc" value="100" data-testid="m7-brief-draws"></label>
+      <label class="m7-ctl">Triangles in view<input class="m7-in" type="number" min="1" id="m7-n-tri" value="100000" data-testid="m7-brief-tris"></label>
+      <label class="m7-ctl">Texture memory, MB est.<input class="m7-in" type="number" min="1" id="m7-n-tex" value="256" data-testid="m7-brief-tex"></label>
+      <label class="m7-ctl">Download before first tap, MB<input class="m7-in" type="number" min="1" id="m7-n-dl" value="10" data-testid="m7-brief-dl"></label>
+    </div>
+    <p class="m7-note">These four numbers are illustrative starting points of mine, not measured limits. Replace them.</p>
+    <b>What must be true when it is done</b>
+    <div class="m7-must" id="m7-must" data-testid="m7-brief-must"></div>
+    <label class="m7-ctl">The room's rules, and what to leave out (optional, one per line)<textarea class="m7-in" id="m7-b-rules" data-testid="m7-brief-rules"></textarea></label>
+    <label class="m7-ctl">Your own must-be-true lines (one per line)<textarea class="m7-in" id="m7-b-extra" data-testid="m7-brief-extra"></textarea></label>
+    <div class="m7-row">
+      <button class="m7-btn" type="button" id="m7-copy" data-testid="m7-brief-copy">Copy the brief</button>
+      <span id="m7-copy-msg" role="status" aria-live="polite" data-testid="m7-brief-copy-msg" class="m7-note"></span>
+    </div>
+    <label class="m7-ctl">The brief (if the button cannot copy, select this text and copy it yourself)<textarea class="m7-in m7-brief" id="m7-brief-out" readonly data-testid="m7-brief-output"></textarea></label>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> The checklist</h2>
+  <p>Grouped by phase. Your ticks are kept in this browser. If it cannot store them, the list still works for the visit.</p>
+  <div class="m7-stage" data-testid="m7-checklist">
+    <div class="m7-meter" aria-hidden="true"><i id="m7-ck-bar"></i></div>
+    <div class="m7-out" id="m7-ck-count" aria-live="polite" data-testid="m7-checklist-count"></div>
+    <div id="m7-ck-list" data-testid="m7-checklist-list"></div>
+    <div class="m7-row"><button class="m7-btn" type="button" id="m7-ck-reset" data-testid="m7-checklist-reset">Clear all ticks</button><span id="m7-ck-store" class="m7-note" data-testid="m7-checklist-store"></span></div>
+  </div>
+
+  <h2 id="sec7"><span class="num">7</span> How to direct an agent</h2>
+  <p>Key's account of how the work went is short [[mandir-history: p. 8]]. Five patterns come out of it. Open one to see where it shows in the story.</p>
+  <div class="m7-stage" data-testid="m7-direct" id="m7-direct"></div>
+  <p><b>Questions to ask an agent up front.</b> Put them before the first build, not after.</p>
+  <ul class="m7-q" data-testid="m7-questions">
+    <li data-testid="m7-q-device"><b>What device?</b> Name it: iPhone 14, Safari. The Mandir's target arrived mid-build [[mandir-history: p. 6]].</li>
+    <li data-testid="m7-q-budget"><b>What budget?</b> Pixels, draw calls, triangles, texture memory, first download.</li>
+    <li data-testid="m7-q-cut"><b>What will you cut, and when?</b> The Mandir cut shadows, antialiasing and lamps, late [[mandir-history: p. 7]].</li>
+    <li data-testid="m7-q-measure"><b>How will you measure?</b> On a real phone, with counts, not by feel.</li>
+    <li data-testid="m7-q-not"><b>What will you not do?</b> The Mandir's rules had a left-out list [[mandir-history: p. 2]].</li>
+  </ul>
+
+  <h2 id="sec8"><span class="num">8</span> Next room starter</h2>
+  <div class="m7-start" id="m7-start" data-testid="m7-starter">
+    <h3>Next room: one page</h3>
+    <p><b>Goal.</b> A polished, mobile-first 3D scene. iPhone 14 first, then a desk. Any technique that performs. Static files on Cloudflare, no server.</p>
+    <ol>
+      <li>Write the four parts (page, scene, camera, loop) and the room's rules.</li>
+      <li>Set the iPhone 14 budget: pixels, draw calls, triangles, texture memory, first download.</li>
+      <li>Build one vertical slice on the phone.</li>
+      <li>Run every asset through the pipeline: compress, downsize, instance, defer audio.</li>
+      <li>Measure on a real phone: first pan, second pan.</li>
+      <li>Add desk features one at a time, only while the frame fits.</li>
+      <li>Build the film rig as a separate page.</li>
+      <li>Deploy to Cloudflare Pages when told.</li>
+    </ol>
+    <p><b>Ask the agent.</b> What device, what budget, what will you cut, how will you measure, what will you not do. Then ask for the report item by item.</p>
+    <p><b>Where each rule comes from.</b> Order and phases: my synthesis from Key's account. Counts: the kit. Limits: Cloudflare, glTF-Transform, Khronos, web.dev and WebKit (below).</p>
+  </div>
+  <div class="m7-row"><button class="m7-btn" type="button" id="m7-copy2" data-testid="m7-starter-copy">Copy this page as text</button><span id="m7-copy2-msg" role="status" class="m7-note" data-testid="m7-starter-copy-msg"></span></div>
+  <h3>Do this next time</h3>
+  <ul>
+    <li>Write the rules and the budget before the first model is chosen.</li>
+    <li>Run <code>gltf-transform inspect</code> on every download before it goes in the room.</li>
+    <li>Put the phone in the loop in week one, with Safari's Web Inspector.</li>
+    <li>Paste the brief from section 5 and ask for the item-by-item report.</li>
+  </ul>
+
+  <h2 id="sec-src"><span class="num">9</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The Mandir ran desk first, then phone. The next room reverses that.</li>
+    <li>Assets decide memory and download far more than renderer cuts do.</li>
+    <li>First-use cost is paid once. Choose when.</li>
+    <li>A brief that ends in a numbered report cannot silently drop a requirement.</li>
+  </ul>
+  <p class="src">The build order, the corrections, deploy-when-told and the film are Key's own account: Key Clark, How A Digital Mandir was made, [[mandir-history: pp. 2-8]]. Counts and renders: the capture kit in <code>sections/project-studies/media/</code> (kit-metrics.json), headless Chromium with a software renderer, no device timings. The project's README is [[mandir-readme: p. 1]].</p>
+  <p class="src">Cloudflare, <a href="https://developers.cloudflare.com/pages/platform/limits/">Pages limits</a> (25 MiB per asset, 20,000 files on the free plan). glTF-Transform, <a href="https://gltf-transform.dev/cli">CLI</a> (optimize, resize, instance, meshopt, draco, etc1s, uastc). Khronos, <a href="https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_texture_basisu">KHR_texture_basisu</a> (compressed KTX2 textures, smaller transfer and GPU memory). web.dev, <a href="https://web.dev/articles/performance-budgets-101">Performance budgets 101</a>. WebKit, <a href="https://webkit.org/web-inspector/enabling-web-inspector/">Enabling Web Inspector</a> (iPhone and Mac steps).</p>
+  <p class="src">In this hub: <a class="m7-go" data-open="anim-01" href="../../../index.html#/anim-01">The Browser Rendering Pipeline</a>, <a class="m7-go" data-open="gameloops" href="../../../index.html#/gameloops">Game Loops &amp; Fixed Timestep</a>, <a class="m7-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1">The Three Vitals</a>, <a class="m7-go" data-open="subagents" href="../../../index.html#/subagents">Sub-Agent Patterns</a>, <a class="m7-go" data-open="ctxeng" href="../../../index.html#/ctxeng">Context Engineering</a>, <a class="m7-go" data-open="clivsmcp" href="../../../index.html#/clivsmcp">CLI vs MCP</a>, <a class="m7-go" data-open="modelstudio" href="../../../index.html#/modelstudio">Model &amp; Effort Decision Studio</a>. The lab (Immersive 3D Efficiency Lab): <a class="m7-go" data-open="lab3d-1" href="../../../index.html#/lab3d-1">Draw less</a>, <a class="m7-go" data-open="lab3d-2" href="../../../index.html#/lab3d-2">Pixels</a>, <a class="m7-go" data-open="lab3d-3" href="../../../index.html#/lab3d-3">Light and shadow on a budget</a>, <a class="m7-go" data-open="lab3d-4" href="../../../index.html#/lab3d-4">Make assets fit a phone</a>, <a class="m7-go" data-open="lab3d-5" href="../../../index.html#/lab3d-5">Tricks the Mandir uses</a>, <a class="m7-go" data-open="lab3d-6" href="../../../index.html#/lab3d-6">A mobile-first starter</a>. Planned: Performance Budgets (fe-9.4), Three.js / R3F Performance (fe-8.5), Shape Up shaping (su-1).</p>
+  <details class="m7-solid" data-testid="m7-solid">
+    <summary>How solid is this?</summary>
+    <p>Key's account is one person's record, not a measurement. The kit's counts are real but come from a software renderer, so they say what is drawn and uploaded, not how fast a phone does it. Texture bytes are estimates. The starting budget, the eight-phase order and the Next room starter are my own synthesis. The Cloudflare limits were read from its docs on 2026-12-10 and can change.</p>
+  </details>
+  <footer>Project studies · A Digital Mandir · 7</footer>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-open]'); if(!a)return; if(window.parent!==window){e.preventDefault(); try{parent.postMessage({hub:'open',id:a.getAttribute('data-open')},'*');}catch(x){}}});
+  function lk(id,label){return '<a class="m7-go" data-open="'+id+'" href="../../../index.html#/'+id+'">'+label+'</a>';}
+
+  /* ---- order of work ---- */
+  var asBuilt=[['First room from simple shapes',0],['Subject changed, rules written',0],['Models, plants, pictures',0],['The journey effects',0],['Deployed on Netlify',0],['Phone cuts for an iPhone 14',1],['Freeze, sound fix, crash',1],['The film',0]];
+  var nextOrd=[['Rules and the four parts',0],['iPhone 14 budget',1],['One slice on the phone',1],['Asset pipeline',0],['Measure on the phone',1],['Desk features, one by one',0],['Film rig, separate',0],['Deploy to Cloudflare',0]];
+  var orderNotes=['As Key tells it, the phone came at step 6 of 8, after the deploy [[mandir-history: pp. 2-7]].','Illustrative order, my own: phone and budget first, so every later step is checked on the phone.'];
+  function drawOrder(i){var arr=i?nextOrd:asBuilt,h='';arr.forEach(function(c,k){h+='<div class="m7-chip'+(c[1]?' m7-ph':'')+'" data-testid="m7-order-chip-'+(k+1)+'"><i>'+(k+1)+(c[1]?' · PHONE':'')+'</i>'+c[0]+'</div>';});
+    $('m7-chips').innerHTML=h; $('m7-order-note').textContent=orderNotes[i]; $('m7-order-a').setAttribute('aria-pressed',i?'false':'true'); $('m7-order-b').setAttribute('aria-pressed',i?'true':'false');}
+  $('m7-order-a').onclick=function(){drawOrder(0);}; $('m7-order-b').onclick=function(){drawOrder(1);}; drawOrder(0);
+
+  /* ---- phases ---- */
+  var P=[
+   {n:'Sketch the four parts and the rules',t:'Written rules plus a four-part sketch (page, scene, camera, loop). Buys: a reference to judge every later change against.',lab:[],d:'One page: page, scene, camera, loop. Then the room\'s rules and a left-out list.',c:'Show the page to someone. Can they point at an object and say which rule it breaks?',f:'The first room read as a diagram, and the subject changed after building began [[mandir-history: pp. 2-3]].',l:[['mandir-2','Lesson 2: how a 3D page is organised'],['mandir-1','Lesson 1: how a build goes']]},
+   {n:'Set the iPhone 14 budget',t:'A performance budget: a written limit per resource. Buys: every choice has a number to meet.',lab:[('lab3d-6', 'A mobile-first starter you can bend'), ('lab3d-2', 'Pixels: resolution, antialiasing and scale')],d:'Write numbers for pixels, draw calls, triangles, texture memory and download before the first tap.',c:'Does the dev build show these numbers on screen, with a red mark when one is over?',f:'The phone target came late, and mobile crashed [[mandir-history: p. 6]].',l:[['mandir-4','Lesson 4: budgets']]},
+   {n:'Build one vertical slice on the phone',t:"A vertical slice: one thin piece built end to end at final quality. Buys: the real cost, found early. The Mandir's cuts (shadows, antialiasing, lamps, pixel cap) were found late.",lab:[('lab3d-3', 'Light and shadow on a budget'), ('lab3d-6', 'A mobile-first starter you can bend')],d:'One corner of the room, at final quality, with its real lights and effects, on the phone.',c:'Does the slice hold the budget on the phone with every effect on?',f:'Cuts made afterwards felt like a loss of quality [[mandir-history: p. 7]].',l:[['mandir-3','Lesson 3: pick the cuts on purpose']]},
+   {n:'Run the asset pipeline',t:'Meshopt or Draco for meshes, KTX2 for textures, texture downsizing, instancing. The Mandir used none of these, and no mesh levels of detail either. Buys: smaller downloads, less GPU memory, fewer draw calls.',lab:[('lab3d-4', 'Make assets fit a phone'), ('lab3d-1', 'Draw less: calls, instancing and culling')],d:'Compress, downsize textures, instance repeats, load audio after the first tap.',c:'Run gltf-transform inspect on every model. Is any texture over your chosen edge, any repeat parsed twice, any audio fetched before a tap?',f:'About 3.25 GB of estimated texture memory and 21.7 MB of audio before any tap (kit).',l:[['mandir-7','This lesson, section 3']]},
+   {n:'Measure on a real phone',t:"Safari Web Inspector from a Mac, plus draw-call and upload counts from the renderer. Chrome's remote debugging is for Android, not the iPhone. Buys: the cost seen on the device, not guessed.",lab:[],d:'Connect Safari Web Inspector to the phone. Record a first pan and a second pan.',c:'Do compiles and uploads fall to zero on the second pan? If not, find what is still loading.',f:'The hitch lingered, and a page scorer could not see it [[mandir-history: p. 7]].',l:[['mandir-5','Lesson 5: measuring a canvas']]},
+   {n:'Scale up to the desk only while the frame fits',t:"Tiering: features switched on by tier, each added alone. Buys: the desk gets its polish without taking the phone's frame.",lab:[('lab3d-5', 'Tricks the Mandir uses, and a few it does not'), ('lab3d-1', 'Draw less: calls, instancing and culling')],d:'Add one desk feature at a time and re-measure the phone slice after each.',c:'After each feature, is the phone still inside the budget, or does the feature sit behind a tier?',f:'The room was built for the desk, then cut down [[mandir-history: p. 7]].',l:[['mandir-4','Lesson 4: add desk features while it fits'],['mandir-3','Lesson 3: the cuts']]},
+   {n:'Build the film rig separately',t:'A separate high-quality rig for capture, prewarmed. Process only as Key describes it. Buys: a smooth, heavier-lit video without taxing the interactive page.',lab:[],d:'A different page with its own lighting. Choreograph at low quality first. Prewarm before recording.',c:'Does the interactive page carry any film-only code or lighting?',f:'The film wanted heavier lighting than the interactive site keeps [[mandir-history: p. 8]].',l:[['mandir-6','Lesson 6: the film process']]},
+   {n:'Deploy to Cloudflare, when told',t:'Static hosting of plain files. Buys: no server to run, and limits you can check in advance.',lab:[],d:'Plain static files, Cloudflare Pages, a share card that reads well in a message.',c:'Is every file under 25 MiB, and does the live address load on the phone over mobile data?',f:'Key deployed when he said so, and the card had to look right in messages [[mandir-history: p. 5]].',l:[['mandir-7','This lesson, section 3']]}
+  ];
+  var cur=0,showAll=false;
+  function phaseHtml(i){var p=P[i],links=p.l.map(function(x){return lk(x[0],x[1]);}).join(' · ');
+    return '<div data-testid="m7-phase-'+(i+1)+'-body"><h3>'+(i+1)+'. '+p.n+'</h3><dl><dt>Do</dt><dd class="m7-do">'+p.d+'</dd><dt>Check you can run</dt><dd class="m7-chk-l">'+p.c+'</dd><dt>Failure it prevents</dt><dd class="m7-fail">'+p.f+'</dd><dt>Technique, and what it buys</dt><dd>'+p.t+'</dd><dt>Learn it in</dt><dd>'+links+'</dd>'+(p.lab.length?'<dt>Try it in the lab</dt><dd>'+p.lab.map(function(x){return lk(x[0],x[1]);}).join(' · ')+'</dd>':'')+'</dl></div>';}
+  function drawP(){var lh='';P.forEach(function(p,i){lh+='<button class="m7-btn" type="button" role="tab" aria-selected="'+(!showAll&&i===cur)+'" data-testid="m7-phase-btn-'+(i+1)+'" data-i="'+i+'"><b>'+(i+1)+'</b> '+p.n+'</button>';});
+    $('m7-plist').innerHTML=lh; var h='';
+    if(showAll){P.forEach(function(p,i){h+=phaseHtml(i)+(i<P.length-1?'<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">':'');});}else h=phaseHtml(cur);
+    $('m7-ppanel').innerHTML=h; $('m7-phase-all').setAttribute('aria-pressed',showAll?'true':'false');}
+  $('m7-plist').addEventListener('click',function(e){var b=e.target.closest('button[data-i]'); if(!b)return; cur=+b.getAttribute('data-i'); showAll=false; drawP();});
+  $('m7-prev').onclick=function(){cur=(cur+P.length-1)%P.length; showAll=false; drawP();};
+  $('m7-next').onclick=function(){cur=(cur+1)%P.length; showAll=false; drawP();};
+  $('m7-phase-all').onclick=function(){showAll=!showAll; drawP();};
+  drawP();
+
+  /* ---- assets ---- */
+  var LOAD={models:72693736,audio:21674004,other:27742734};
+  var TEX={all:[3249432166,1911e6,589e6,153e6],once:[2575837428,1237e6,417e6,107e6]};
+  var EDGES=['as shipped (up to 4096)','2048','1024','512'];
+  var st={audio:false,once:false,edge:0};
+  function mb(b){return (b/1e6).toFixed(1)+' MB';}
+  function gb(b){return b>=1e9?(b/1e9).toFixed(2)+' GB':Math.round(b/1e6)+' MB';}
+  function drawAssets(){
+    var tot=LOAD.models+LOAD.other+(st.audio?0:LOAD.audio),base=LOAD.models+LOAD.other+LOAD.audio;
+    $('m7-b1').style.width=(LOAD.models/base*100)+'%'; $('m7-b2').style.width=((st.audio?0:LOAD.audio)/base*100)+'%'; $('m7-b3').style.width=(LOAD.other/base*100)+'%';
+    $('m7-load-out').textContent='Before the first tap: '+mb(tot)+(st.audio?' (audio moved after the tap, '+mb(LOAD.audio)+' later)':' (audio is '+Math.round(LOAD.audio/base*100)+'% of it)')+'. Models are not reduced here: their compressed size depends on the format and was not measured.';
+    var v=(st.once?TEX.once:TEX.all)[st.edge];
+    $('m7-tex-big').textContent=gb(v)+' (est.)';
+    $('m7-tex-sub').textContent=(st.once?'Each file parsed once. ':'Every placement parsed separately. ')+'Texture edge '+EDGES[st.edge]+'. As shipped and parsed per placement: 3.25 GB.';
+    $('m7-edge-v').textContent=EDGES[st.edge];
+    $('m7-as-audio').setAttribute('aria-pressed',st.audio); $('m7-as-once').setAttribute('aria-pressed',st.once);
+    $('m7-as-all').setAttribute('aria-pressed',(st.audio&&st.once&&st.edge===2)?'true':'false');
+  }
+  $('m7-as-audio').onclick=function(){st.audio=!st.audio;drawAssets();};
+  $('m7-as-once').onclick=function(){st.once=!st.once;drawAssets();};
+  $('m7-edge').oninput=function(){st.edge=+this.value;drawAssets();};
+  $('m7-as-all').onclick=function(){var on=!(st.audio&&st.once&&st.edge===2); st.audio=on; st.once=on; st.edge=on?2:0; $('m7-edge').value=st.edge; drawAssets();};
+  drawAssets();
+
+  /* ---- prewarm ---- */
+  var pw=false;
+  function drawPw(){var h;
+    if(!pw) h='<b>Without prewarm.</b> At load: 44 shader compiles, 65 texture allocations (about 1,494 MiB est.). First pan: 64 compiles, 82 allocations (about 1,806 MiB est.), felt as the hitch. Second pan: 0 and 0.';
+    else h='<b>With prewarm.</b> The prewarm step: 84 compiles, 84 allocations (about 1,815 MiB est.), all before the camera moves. First pan: 0 and 0. Second pan: 0 and 0. The cost is now paid at load, with the memory arriving at once.';
+    $('m7-pw-out').innerHTML=h; $('m7-pw').setAttribute('aria-pressed',pw);}
+  $('m7-pw').onclick=function(){pw=!pw;drawPw();}; drawPw();
+
+  /* ---- brief builder ---- */
+  var MUST=[
+   function(v){return 'Target device: iPhone 14 in Safari first. Desk features are added only after the phone slice meets the budget.';},
+   function(v){return 'Budget on the phone: at most '+v.dc+' draw calls, '+v.tri+' triangles in view, '+v.tex+' MB of estimated texture memory, and '+v.dl+' MB downloaded before the first tap.';},
+   function(v){return 'Static files only, deployable on Cloudflare Pages with no server. No file over 25 MiB.';},
+   function(v){return 'Assets compressed: meshes with Meshopt or Draco, textures downsized to the edge the screen needs and KTX2 where it fits, repeated objects instanced.';},
+   function(v){return 'Audio and other large files load after the first tap, never before.';},
+   function(v){return 'Measured on a real iPhone with Safari Web Inspector, not only a desktop browser. Report counts for a first pan and a second pan over the same view.';},
+   function(v){return 'Every effect sits behind a tier switch. Nothing desktop-only is added before the phone slice passes.';},
+   function(v){return 'Do not call anything done without a screenshot from the phone.';},
+   function(v){return 'Do not deploy until I say so.';}
+  ];
+  var mustOn=MUST.map(function(){return true;});
+  function vals(){return {dc:$('m7-n-dc').value||'?',tri:Number($('m7-n-tri').value||0).toLocaleString('en-US'),tex:$('m7-n-tex').value||'?',dl:$('m7-n-dl').value||'?'};}
+  function drawMust(){var v=vals(),h='';MUST.forEach(function(f,i){h+='<label data-testid="m7-must-'+(i+1)+'"><input type="checkbox" class="m7-chk" data-m="'+i+'"'+(mustOn[i]?' checked':'')+'><span>'+f(v)+'</span></label>';});$('m7-must').innerHTML=h;}
+  function lines(t){return (t||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);}
+  function build(){var v=vals(),items=[];
+    MUST.forEach(function(f,i){if(mustOn[i])items.push(f(v));});
+    lines($('m7-b-extra').value).forEach(function(s){items.push(s);});
+    var rules=lines($('m7-b-rules').value);
+    var o='BRIEF: '+($('m7-b-name').value||'Untitled')+'\n\n1. WHAT I WANT TO LEARN\n'+$('m7-b-learn').value.trim()+'\n\n2. WHAT I WANT BUILT\n'+$('m7-b-built').value.trim()+'\n';
+    if(rules.length){o+='\nThe room\'s rules and what stays out:\n'+rules.map(function(s){return '- '+s;}).join('\n')+'\n';}
+    o+='\n3. WHAT MUST BE TRUE WHEN IT IS DONE\n'+items.map(function(s,i){return (i+1)+'. '+s;}).join('\n')+'\n';
+    o+='\nBEFORE YOU BUILD, TELL ME\nWhich device, which budget, what you will cut, how you will measure it, and what you will not do.\n';
+    o+='\nWHEN YOU REPORT BACK\nGo through the list in part 3 item by item, by number. For each item say met, not met or changed, with the evidence (a count, a file size, a screenshot). If you cannot meet an item, say so. Do not leave any item out.\n';
+    $('m7-brief-out').value=o;}
+  function redraw(){drawMust();build();}
+  ['m7-n-dc','m7-n-tri','m7-n-tex','m7-n-dl'].forEach(function(id){$(id).addEventListener('input',redraw);});
+  ['m7-b-name','m7-b-learn','m7-b-built','m7-b-rules','m7-b-extra'].forEach(function(id){$(id).addEventListener('input',build);});
+  $('m7-must').addEventListener('change',function(e){var c=e.target.closest('input[data-m]'); if(!c)return; mustOn[+c.getAttribute('data-m')]=c.checked; build();});
+  redraw();
+  function copyFrom(el,msg){var t=el.value,ok=false;
+    function fallback(){try{el.focus(); el.select(); ok=document.execCommand&&document.execCommand('copy');}catch(x){ok=false;} msg.textContent=ok?'Copied.':'The browser blocked copying. The text is selected: press Ctrl or Cmd and C.';}
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied.';},fallback);} else fallback(); }catch(x){fallback();}}
+  $('m7-copy').onclick=function(){copyFrom($('m7-brief-out'),$('m7-copy-msg'));};
+  $('m7-copy2').onclick=function(){var tmp=document.createElement('textarea'); tmp.value=$('m7-start').innerText||$('m7-start').textContent; tmp.setAttribute('aria-hidden','true'); tmp.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0'; document.body.appendChild(tmp); copyFrom(tmp,$('m7-copy2-msg')); setTimeout(function(){if(tmp.parentNode)tmp.parentNode.removeChild(tmp);},1500);};
+
+  /* ---- checklist ---- */
+  var CK=[
+   ['1. Four parts and rules',['Page, scene, camera and loop written as four short notes','Room rules and a left-out list written','One reference picture agreed']],
+   ['2. Budget',['Device named: iPhone 14, Safari','Numbers written: pixels, draw calls, triangles, texture memory, first download','Budget shown on screen in the dev build']],
+   ['3. Phone slice',['One corner built at final quality on the phone','Slice holds the budget with every effect on','Tier chosen from what was measured (the Mandir chose by pointer and screen size)']],
+   ['4. Assets',['Every model inspected: size, triangles, textures','Textures capped at a chosen edge, KTX2 where it fits','Repeated objects instanced or parsed once','Audio and large extras load after the first tap']],
+   ['5. Measure',['Safari Web Inspector connected to the real phone','First pan and second pan recorded','Prewarm tried, and memory at load checked']],
+   ['6. Desk',['Each desk feature added alone, phone slice re-measured','List kept of what each tier drops']],
+   ['7. Film rig',['Film rig is its own page with its own lighting','Choreography done at low quality first','Recorder waits for effects to compile']],
+   ['8. Deploy',['Output is plain static files','No file over 25 MiB; under 20,000 files','Live address opened on the phone','Share card checked in a message','Deployed only when told']]
+  ];
+  var KEY='mandir7-checklist-v1',ticks={},canStore=true;
+  try{var raw=localStorage.getItem(KEY); if(raw)ticks=JSON.parse(raw)||{};}catch(e){canStore=false;ticks={};}
+  function note(){$('m7-ck-store').textContent=canStore?'Ticks are kept in this browser.':'Not saved: this browser blocks storage. Ticks last until you leave.';}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(ticks));}catch(e){canStore=false;} note();}
+  function drawCk(){var h='',tot=0,done=0;
+    CK.forEach(function(g,gi){h+='<div class="m7-grp" data-testid="m7-ck-group-'+(gi+1)+'"><h3>'+g[0]+'</h3>';g[1].forEach(function(t,ti){var id=gi+'-'+ti;tot++;if(ticks[id])done++;h+='<label class="m7-ck" data-testid="m7-ck-item-'+id+'"><input type="checkbox" data-k="'+id+'"'+(ticks[id]?' checked':'')+'><span>'+t+'</span></label>';});h+='</div>';});
+    $('m7-ck-list').innerHTML=h; $('m7-ck-count').textContent=done+' of '+tot+' ticked'; $('m7-ck-bar').style.width=(done/tot*100)+'%';}
+  $('m7-ck-list').addEventListener('change',function(e){var c=e.target.closest('input[data-k]'); if(!c)return; if(c.checked)ticks[c.getAttribute('data-k')]=1; else delete ticks[c.getAttribute('data-k')]; save(); drawCk();});
+  $('m7-ck-reset').onclick=function(){ticks={}; save(); drawCk();};
+  note(); drawCk();
+
+  /* ---- direct ---- */
+  var D=[
+   ['Direct by looking','Send a screenshot, mark the region, name the wrong object. A picture is a clearer order than a description.','Key sent screenshots, marked regions and named the wrong object; one patch was unreadable, another untextured [[mandir-history: pp. 3 and 8]].',[['ctxeng','Context Engineering']]],
+   ['Verify before done','Ask for proof that fits the claim: a count, a screenshot, a test on the device.','Key asked that a fix be verified before it was called done, and for a Maestro test on an iPhone simulator for the audio fix [[mandir-history: pp. 6-7]].',[['clivsmcp','CLI vs MCP']]],
+   ['Deploy when told','Building and shipping are two decisions. The agent does not ship until you say.','Key deployed when he said so [[mandir-history: p. 5]].',[]],
+   ['One subagent per independent piece','Give each agent a piece that does not depend on another, with its own brief and its own report.','Key asked for subagents, and the room was often rebuilt with several at once [[mandir-history: pp. 3 and 8]]. Independent pieces here: a model hunt, an effect, a plant pass.',[['subagents','Sub-Agent Patterns'],['modelstudio','Model &amp; Effort Decision Studio']]],
+   ['Keep a decision log','Write down rules, cuts and what stays out, so the next session does not reopen them.','Key\'s notes carry the room\'s rules and a left-out list [[mandir-history: p. 2]]. A formal decision log is my suggestion, not something his account describes. Shape Up\'s shaping lesson (su-1) is planned.',[['ctxeng','Context Engineering']]]
+  ];
+  var dh='';D.forEach(function(d,i){var links=d[3].map(function(x){return lk(x[0],x[1]);}).join(' · ');
+    dh+='<div class="m7-pat" data-testid="m7-pat-'+(i+1)+'"><button type="button" aria-expanded="false" data-p="'+i+'" data-testid="m7-pat-'+(i+1)+'-toggle">'+(i+1)+'. '+d[0]+'</button><div class="m7-hidden" id="m7-pat-b-'+i+'"><p>'+d[1]+'</p><p><b>In the Mandir.</b> '+d[2]+'</p>'+(links?'<p><b>Related.</b> '+links+'</p>':'')+'</div></div>';});
+  $('m7-direct').innerHTML=dh;
+  $('m7-direct').addEventListener('click',function(e){var b=e.target.closest('button[data-p]'); if(!b)return; var body=$('m7-pat-b-'+b.getAttribute('data-p')),open=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',open?'false':'true'); body.classList.toggle('m7-hidden',open);});
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
