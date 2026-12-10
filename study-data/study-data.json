@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/2",
-  "exportedAt": "2026-12-10T18:48:34.866Z",
+  "exportedAt": "2026-12-10T19:32:36.663Z",
   "settings": {},
   "progress": {
     "aidiff-1": {"read":true,"readChanged":"2026-10-23T20:47:43.482Z","readAt":"2026-10-23T20:47:43.482Z","firstOpened":"2026-10-23T18:26:26.779Z","lastOpened":"2026-10-23T18:30:56.058Z","opens":3},
@@ -38,7 +38,7 @@
     "lab3d-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T18:44:31.693Z","lastOpened":"2026-12-10T18:47:54.254Z","opens":3},
     "lab3d-4": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T18:43:36.117Z","lastOpened":"2026-12-10T18:47:55.247Z","opens":5},
     "lab3d-5": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T18:43:57.850Z","lastOpened":"2026-12-10T18:47:56.247Z","opens":4},
-    "lab3d-6": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T18:44:34.526Z","lastOpened":"2026-12-10T18:48:30.350Z","opens":7},
+    "lab3d-6": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-10T18:44:34.526Z","lastOpened":"2026-12-10T19:29:50.087Z","opens":10},
     "latency": {"read":true,"readChanged":"2026-10-23T20:46:29.085Z","readAt":"2026-10-23T20:46:29.085Z","firstOpened":"2026-10-23T18:26:16.783Z","lastOpened":"2026-10-23T18:27:13.754Z","opens":2},
     "mandir-1": {"read":false,"readChanged":"2026-12-10T18:32:37.507Z","readAt":null,"firstOpened":"2026-12-10T18:20:03.650Z","lastOpened":"2026-12-10T18:47:58.818Z","opens":10},
     "mandir-2": {"read":false,"readChanged":"2026-12-10T18:32:36.241Z","readAt":null,"firstOpened":"2026-12-10T18:20:06.259Z","lastOpened":"2026-12-10T18:47:51.822Z","opens":10},
