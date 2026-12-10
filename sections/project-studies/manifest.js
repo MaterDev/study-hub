@@ -554,7 +554,7 @@
           "id": "mandir-7",
           "title": "7. The process for the next room",
           "pip": "#8c4a32",
-          "blurb": "The Mandir's build as one order of work, turned into phases, a brief builder and a checklist for the next mobile-first 3D room.",
+          "blurb": "The Mandir's build as one order of work, with a blueprint, a storyboard, phases, a brief builder and a checklist for the next mobile-first 3D room.",
           "file": "sections/project-studies/lessons/mandir-7-next-room.html",
           "anchors": [
             {
@@ -578,24 +578,29 @@
               "anchor": "sec4"
             },
             {
+              "id": "mandir-7-board",
+              "title": "A blueprint and a storyboard, before any model",
+              "anchor": "sec5"
+            },
+            {
               "id": "mandir-7-5",
               "title": "The brief builder",
-              "anchor": "sec5"
+              "anchor": "sec6"
             },
             {
               "id": "mandir-7-6",
               "title": "The checklist",
-              "anchor": "sec6"
+              "anchor": "sec7"
             },
             {
               "id": "mandir-7-7",
               "title": "How to direct an agent",
-              "anchor": "sec7"
+              "anchor": "sec8"
             },
             {
               "id": "mandir-7-8",
               "title": "Next room starter",
-              "anchor": "sec8"
+              "anchor": "sec9"
             },
             {
               "id": "mandir-7-src",
@@ -612,10 +617,18 @@
             {
               "date": "2026-12-10",
               "note": "Built: the order the Mandir was built in against the order for the next room, eight phases with checks and lab links, an asset-weight demo from the kit, a prewarm demo, a brief builder that asks for an item-by-item report, a checklist that remembers ticks, and patterns for directing agents."
+            },
+            {
+              "date": "2026-12-10",
+              "note": "Added a worked blueprint and a five-frame storyboard, so the decisions to make before the first model are visible."
+            },
+            {
+              "date": "2026-12-10",
+              "note": "Replaced the invented storyboard with the journey clock from scene.js, and placed the kit's desktop samples on the beats they actually fall in. No film recorder is in the repo."
             }
           ],
           "rebuild": {
-            "brief": "Turn the Mandir's build into a reusable process for a mobile-first 3D room (iPhone 14 first, then desk, static on Cloudflare). Demos: order toggle, phase roadmap, asset weight toggles with a texture-edge slider, prewarm counts, brief builder with default must-be-true lines and copy fallback, localStorage checklist, directing patterns. Phases link to lessons mandir-1 to 7 and the lab lessons lab3d-1 to 6. End with a one-page starter.",
+            "brief": "Turn the Mandir's build into a reusable process for a mobile-first 3D room (iPhone 14 first, then desk, static on Cloudflare). Demos: order toggle, phase roadmap, asset weight toggles with a texture-edge slider, prewarm counts, brief builder with default must-be-true lines and copy fallback, localStorage checklist, directing patterns. Phases link to lessons mandir-1 to 7 and the lab lessons lab3d-1 to 6. Includes a worked blueprint, and a storyboard reverse-engineered from the journey clock in scene.js with kit samples on the beats they match. End with a one-page starter.",
             "basis": [
               "Key Clark, How A Digital Mandir was made (reading mandir-history), pp. 1-8",
               "sections/project-studies/media/kit-index.md and kit-metrics.json (network, assetWeightTable, firstPanHitch)",

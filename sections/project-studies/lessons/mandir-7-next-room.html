@@ -65,18 +65,37 @@
   .m7-go{color:var(--link);}
   details.m7-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem var(--font-ui);}
   details.m7-solid summary{cursor:pointer; font-weight:800;}
+
+  .m7-prompt{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0; font:600 .92rem var(--font-ui); margin:8px 0;}
+  .m7-slots{display:grid; gap:8px; margin-top:8px;}
+  .m7-slot{display:grid; grid-template-columns:minmax(0,11rem) minmax(0,1fr); gap:8px; align-items:start; border:2px solid var(--outline); border-radius:10px; padding:8px 10px; background:var(--paper); color:var(--ink);}
+  .m7-slot.m7-need{border-left:6px solid var(--forest);}
+  .m7-slot b{font:800 .72rem var(--font-ui); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-mute);}
+  .m7-slot p{margin:2px 0 0; font:600 .88rem var(--font-ui); max-width:none;}
+  .m7-slot .m7-blank{color:var(--ink-mute);}
+  @media(max-width:700px){.m7-slot{grid-template-columns:minmax(0,1fr);}}
+  .m7-strip{display:grid; grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr)); gap:8px;}
+  .m7-frame{display:flex; flex-direction:column; gap:4px; border:2px solid var(--outline); border-radius:10px; padding:6px; background:var(--paper); color:var(--ink); cursor:pointer; text-align:left; font:700 .78rem var(--font-ui);}
+  .m7-frame[aria-selected="true"]{border-color:var(--cobalt); background:var(--cobalt-soft); box-shadow:inset 0 0 0 2px var(--cobalt);}
+  .m7-frame:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .m7-frame img,.m7-frame .m7-gap{width:100%; height:4.8rem; object-fit:cover; display:block; border-radius:6px; background:var(--sunken);}
+  .m7-frame .m7-gap{display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; border:2px dashed var(--outline); color:var(--ink-mute); font:700 .68rem var(--font-ui); box-sizing:border-box;}
+  .m7-frame i{font-style:normal; font:800 .66rem var(--font-ui); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-mute);}
+  .m7-still{margin:0 0 10px; border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--sunken);}
+  .m7-still img{display:block; width:100%; height:auto;}
+  .m7-still figcaption{padding:6px 10px; font:600 .8rem var(--font-ui); color:var(--ink-soft); background:var(--paper);}
   .m7-hidden{display:none;}
 </style>
 </head>
 <body>
 <div class="wrap" data-testid="m7-root">
   <h1>7. The process for the next room</h1>
-  <p class="subtitle">The Mandir's build, put in the order it should have run in, with a brief and a checklist to reuse.</p>
+  <p class="subtitle">The Mandir's build, put in the order it should have run in, with a blueprint, a brief and a checklist to reuse.</p>
 
   <div class="m7-here" data-testid="m7-here">
     <div data-testid="m7-here-shows"><b>The project shows</b>The whole build as one order of work</div>
     <div data-testid="m7-here-learn"><b>You learn</b>Assets, loading, deploy, and how to direct agents</div>
-    <div data-testid="m7-here-next"><b>Next time you</b>Use a brief template and a checklist you reuse</div>
+    <div data-testid="m7-here-next"><b>Next time you</b>Draft a blueprint, then reuse the brief and the checklist</div>
   </div>
 
   <div class="toc" data-testid="m7-toc">
@@ -86,10 +105,11 @@
       <li><a href="#sec2">The phases for the next room</a></li>
       <li><a href="#sec3">Assets: what the room weighs</a></li>
       <li><a href="#sec4">Loading: pay once, on purpose</a></li>
-      <li><a href="#sec5">The brief builder</a></li>
-      <li><a href="#sec6">The checklist</a></li>
-      <li><a href="#sec7">How to direct an agent</a></li>
-      <li><a href="#sec8">Next room starter</a></li>
+      <li><a href="#sec5">A blueprint and a storyboard, before any model</a></li>
+      <li><a href="#sec6">The brief builder</a></li>
+      <li><a href="#sec7">The checklist</a></li>
+      <li><a href="#sec8">How to direct an agent</a></li>
+      <li><a href="#sec9">Next room starter</a></li>
       <li><a href="#sec-src">Takeaways &amp; sources</a></li>
     </ol>
   </div>
@@ -165,7 +185,28 @@
   </div>
   <p>To see this on a real iPhone, use Safari's inspector from a Mac (Chrome's remote debugging is for Android): turn on Web Inspector in Settings, Safari, Advanced, connect a cable, and open the Develop menu in Safari on the Mac. The kit has no device timings, so you must take them.</p>
 
-  <h2 id="sec5"><span class="num">5</span> The brief builder</h2>
+  <h2 id="sec5"><span class="num">5</span> A blueprint and a storyboard, before any model</h2>
+  <p>A <b>blueprint</b> is the list of decisions you can point at before a file is opened. A <b>storyboard</b> is those decisions as still frames, in order. An agent can draft both from a short ask. You still choose every line. The sheet below is an example of how much to fill in before a new corner, using rules the Mandir already settled [[mandir-history: p. 2]]. It is not an order to build.</p>
+  <p>The Mandir's first room started from a wide ask, and the subject changed after building began [[mandir-history: pp. 2-3]]. The phone target came later [[mandir-history: p. 6]]. A blueprint is how those decisions get made before the first model, instead of during the build.</p>
+  <div class="m7-stage" data-testid="m7-blueprint">
+    <div class="m7-row">
+      <button class="m7-btn" type="button" id="m7-bp-ask" aria-pressed="false" data-testid="m7-blueprint-ask">A one-line ask</button>
+      <button class="m7-btn" type="button" id="m7-bp-sheet" aria-pressed="true" data-testid="m7-blueprint-sheet">The blueprint that comes back</button>
+    </div>
+    <p class="m7-prompt" id="m7-bp-prompt" data-testid="m7-blueprint-prompt"></p>
+    <div class="m7-slots" id="m7-bp-slots" data-testid="m7-blueprint-slots"></div>
+    <p class="m7-note" id="m7-bp-enough" data-testid="m7-blueprint-enough"></p>
+  </div>
+  <p class="m7-note">The left-out line on the filled sheet is the Mandir's own list [[mandir-history: p. 2]]. The budget stays blank on purpose. The four numbers in the next section are illustrative starting points of mine, not measured limits.</p>
+  <p>The way to see what a storyboard frame has to hold is to pull one out of a sequence that already runs. There is no film recorder in the Mandir repo, and no finished video to scrub. The sequence that does run is the journey. Its clock is in the scene file: glass, then a kaleidoscope that starts before the glass ends, then four edge effects that overlap, then a black hole whose own clock opens a sun, then the glass running backward into a saved frame. The times below are that clock, read from the source. They are not a measurement of a rendered video.</p>
+  <p>Key revised this sequence while watching it [[mandir-history: pp. 4-6]]. A picture is shown only where the capture kit kept a desktop sample. The film he asked for, a 1K choreography around this journey, was not finished, and that outer list is not in the code [[mandir-history: pp. 7-8]]. <a class="m7-go" data-open="mandir-6" href="mandir-6-film.html">Lesson 6</a> keeps that list. On a phone the scene does not fetch the heavier glass and black-hole files. The inline passes still run.</p>
+  <div class="m7-stage" data-testid="m7-board">
+    <div class="m7-strip" id="m7-strip" role="tablist" aria-label="Journey storyboard" data-testid="m7-board-strip"></div>
+    <div class="m7-panel" id="m7-beat" aria-live="polite" data-testid="m7-board-beat" style="margin-top:10px"></div>
+    <p class="m7-note">Glyphs are not their own frame. They fade in from 0.4 seconds and stay up, thinning out only across the last 1.6 seconds. The word कर्म, with the caption (karma), is on the page from the click until the glass has come home. Both are layers on the frames, not extra beats.</p>
+  </div>
+
+  <h2 id="sec6"><span class="num">6</span> The brief builder</h2>
   <p>A brief has three parts: what I want to learn, what I want built, and what must be true when it is done. The Mandir's lessons are built into the last part as default lines. Untick or edit any line. The brief always ends by asking for a report, item by item.</p>
   <div class="m7-stage" data-testid="m7-brief">
     <label class="m7-ctl">Project name<input class="m7-in" type="text" id="m7-b-name" value="The next room" data-testid="m7-brief-name"></label>
@@ -189,7 +230,7 @@
     <label class="m7-ctl">The brief (if the button cannot copy, select this text and copy it yourself)<textarea class="m7-in m7-brief" id="m7-brief-out" readonly data-testid="m7-brief-output"></textarea></label>
   </div>
 
-  <h2 id="sec6"><span class="num">6</span> The checklist</h2>
+  <h2 id="sec7"><span class="num">7</span> The checklist</h2>
   <p>Grouped by phase. Your ticks are kept in this browser. If it cannot store them, the list still works for the visit.</p>
   <div class="m7-stage" data-testid="m7-checklist">
     <div class="m7-meter" aria-hidden="true"><i id="m7-ck-bar"></i></div>
@@ -198,7 +239,7 @@
     <div class="m7-row"><button class="m7-btn" type="button" id="m7-ck-reset" data-testid="m7-checklist-reset">Clear all ticks</button><span id="m7-ck-store" class="m7-note" data-testid="m7-checklist-store"></span></div>
   </div>
 
-  <h2 id="sec7"><span class="num">7</span> How to direct an agent</h2>
+  <h2 id="sec8"><span class="num">8</span> How to direct an agent</h2>
   <p>Key's account of how the work went is short [[mandir-history: p. 8]]. Five patterns come out of it. Open one to see where it shows in the story.</p>
   <div class="m7-stage" data-testid="m7-direct" id="m7-direct"></div>
   <p><b>Questions to ask an agent up front.</b> Put them before the first build, not after.</p>
@@ -210,11 +251,12 @@
     <li data-testid="m7-q-not"><b>What will you not do?</b> The Mandir's rules had a left-out list [[mandir-history: p. 2]].</li>
   </ul>
 
-  <h2 id="sec8"><span class="num">8</span> Next room starter</h2>
+  <h2 id="sec9"><span class="num">9</span> Next room starter</h2>
   <div class="m7-start" id="m7-start" data-testid="m7-starter">
     <h3>Next room: one page</h3>
     <p><b>Goal.</b> A polished, mobile-first 3D scene. iPhone 14 first, then a desk. Any technique that performs. Static files on Cloudflare, no server.</p>
     <ol>
+      <li>Draft a blueprint and one storyboard frame per beat, with the overlaps named, the way the journey clock is pulled apart in section 5.</li>
       <li>Write the four parts (page, scene, camera, loop) and the room's rules.</li>
       <li>Set the iPhone 14 budget: pixels, draw calls, triangles, texture memory, first download.</li>
       <li>Build one vertical slice on the phone.</li>
@@ -233,14 +275,15 @@
     <li>Write the rules and the budget before the first model is chosen.</li>
     <li>Run <code>gltf-transform inspect</code> on every download before it goes in the room.</li>
     <li>Put the phone in the loop in week one, with Safari's Web Inspector.</li>
-    <li>Paste the brief from section 5 and ask for the item-by-item report.</li>
+    <li>Paste the brief from section 6 and ask for the item-by-item report.</li>
   </ul>
 
-  <h2 id="sec-src"><span class="num">9</span> Takeaways &amp; sources</h2>
+  <h2 id="sec-src"><span class="num">10</span> Takeaways &amp; sources</h2>
   <ul>
     <li>The Mandir ran desk first, then phone. The next room reverses that.</li>
     <li>Assets decide memory and download far more than renderer cuts do.</li>
     <li>First-use cost is paid once. Choose when.</li>
+    <li>A one-line ask leaves the room's decisions open. Fill the device, the first frame, the left-out list and the budget before a model is chosen. The journey clock is about 37 seconds, and its passes overlap, so a storyboard of it is one frame per beat with the overlap written on the frame.</li>
     <li>A brief that ends in a numbered report cannot silently drop a requirement.</li>
   </ul>
   <p class="src">The build order, the corrections, deploy-when-told and the film are Key's own account: Key Clark, How A Digital Mandir was made, [[mandir-history: pp. 2-8]]. Counts and renders: the capture kit in <code>sections/project-studies/media/</code> (kit-metrics.json), headless Chromium with a software renderer, no device timings. The project's README is [[mandir-readme: p. 1]].</p>
@@ -248,7 +291,7 @@
   <p class="src">In this hub: <a class="m7-go" data-open="anim-01" href="../../../index.html#/anim-01">The Browser Rendering Pipeline</a>, <a class="m7-go" data-open="gameloops" href="../../../index.html#/gameloops">Game Loops &amp; Fixed Timestep</a>, <a class="m7-go" data-open="fe-1.1" href="../../../index.html#/fe-1.1">The Three Vitals</a>, <a class="m7-go" data-open="subagents" href="../../../index.html#/subagents">Sub-Agent Patterns</a>, <a class="m7-go" data-open="ctxeng" href="../../../index.html#/ctxeng">Context Engineering</a>, <a class="m7-go" data-open="clivsmcp" href="../../../index.html#/clivsmcp">CLI vs MCP</a>, <a class="m7-go" data-open="modelstudio" href="../../../index.html#/modelstudio">Model &amp; Effort Decision Studio</a>. The lab (Immersive 3D Efficiency Lab): <a class="m7-go" data-open="lab3d-1" href="../../web-realtime/lessons/lab3d-1-draw-less.html">Draw less</a>, <a class="m7-go" data-open="lab3d-2" href="../../web-realtime/lessons/lab3d-2-pixels.html">Pixels</a>, <a class="m7-go" data-open="lab3d-3" href="../../web-realtime/lessons/lab3d-3-light-shadow.html">Light and shadow on a budget</a>, <a class="m7-go" data-open="lab3d-4" href="../../web-realtime/lessons/lab3d-4-assets.html">Make assets fit a phone</a>, <a class="m7-go" data-open="lab3d-5" href="../../web-realtime/lessons/lab3d-5-tricks.html">Tricks the Mandir uses</a>, <a class="m7-go" data-open="lab3d-6" href="../../web-realtime/lessons/lab3d-6-starter.html">A mobile-first starter</a>. Planned: Performance Budgets (fe-9.4), Three.js / R3F Performance (fe-8.5), Shape Up shaping (su-1).</p>
   <details class="m7-solid" data-testid="m7-solid">
     <summary>How solid is this?</summary>
-    <p>Key's account is one person's record, not a measurement. The kit's counts are real but come from a software renderer, so they say what is drawn and uploaded, not how fast a phone does it. Texture bytes are estimates. The starting budget, the eight-phase order and the Next room starter are my own synthesis. The Cloudflare limits were read from its docs on 2026-12-10 and can change.</p>
+    <p>Key's account is one person's record, not a measurement. The kit's counts are real but come from a software renderer, so they say what is drawn and uploaded, not how fast a phone does it. Texture bytes are estimates. The blueprint sheet, the starting budget, the eight-phase order and the Next room starter are my own synthesis. The journey board's times are the clock in scene.js. The kit samples are real desktop frames from a software renderer, placed on that clock. Beats without a sample are not illustrated. There is no film recorder in the repo. The Cloudflare limits were read from its docs on 2026-12-10 and can change.</p>
   </details>
   <footer>Project studies · A Digital Mandir · 7</footer>
 </div>
@@ -268,7 +311,7 @@
 
   /* ---- phases ---- */
   var P=[
-   {n:'Sketch the four parts and the rules',t:'Written rules plus a four-part sketch (page, scene, camera, loop). Buys: a reference to judge every later change against.',lab:[],d:'One page: page, scene, camera, loop. Then the room\'s rules and a left-out list.',c:'Show the page to someone. Can they point at an object and say which rule it breaks?',f:'The first room read as a diagram, and the subject changed after building began [[mandir-history: pp. 2-3]].',l:[['mandir-2','Lesson 2: how a 3D page is organised'],['mandir-1','Lesson 1: how a build goes']]},
+   {n:'Sketch the four parts and the rules',t:'Written rules plus a four-part sketch (page, scene, camera, loop). Buys: a reference to judge every later change against.',lab:[],d:'One page: page, scene, camera, loop. Then the room\'s rules, a left-out list, and one storyboard frame per beat, with overlaps named.',c:'Show the page to someone. Can they point at an object and say which rule it breaks?',f:'The first room read as a diagram, and the subject changed after building began [[mandir-history: pp. 2-3]].',l:[['mandir-2','Lesson 2: how a 3D page is organised'],['mandir-1','Lesson 1: how a build goes']]},
    {n:'Set the iPhone 14 budget',t:'A performance budget: a written limit per resource. Buys: every choice has a number to meet.',lab:[('lab3d-6', 'A mobile-first starter you can bend'), ('lab3d-2', 'Pixels: resolution, antialiasing and scale')],d:'Write numbers for pixels, draw calls, triangles, texture memory and download before the first tap.',c:'Does the dev build show these numbers on screen, with a red mark when one is over?',f:'The phone target came late, and mobile crashed [[mandir-history: p. 6]].',l:[['mandir-4','Lesson 4: budgets']]},
    {n:'Build one vertical slice on the phone',t:"A vertical slice: one thin piece built end to end at final quality. Buys: the real cost, found early. The Mandir's cuts (shadows, antialiasing, lamps, pixel cap) were found late.",lab:[('lab3d-3', 'Light and shadow on a budget'), ('lab3d-6', 'A mobile-first starter you can bend')],d:'One corner of the room, at final quality, with its real lights and effects, on the phone.',c:'Does the slice hold the budget on the phone with every effect on?',f:'Cuts made afterwards felt like a loss of quality [[mandir-history: p. 7]].',l:[['mandir-3','Lesson 3: pick the cuts on purpose']]},
    {n:'Run the asset pipeline',t:'Meshopt or Draco for meshes, KTX2 for textures, texture downsizing, instancing. The Mandir used none of these, and no mesh levels of detail either. Buys: smaller downloads, less GPU memory, fewer draw calls.',lab:[('lab3d-4', 'Make assets fit a phone'), ('lab3d-1', 'Draw less: calls, instancing and culling')],d:'Compress, downsize textures, instance repeats, load audio after the first tap.',c:'Run gltf-transform inspect on every model. Is any texture over your chosen edge, any repeat parsed twice, any audio fetched before a tap?',f:'About 3.25 GB of estimated texture memory and 21.7 MB of audio before any tap (kit).',l:[['mandir-7','This lesson, section 3']]},
@@ -322,6 +365,99 @@
     $('m7-pw-out').innerHTML=h; $('m7-pw').setAttribute('aria-pressed',pw);}
   $('m7-pw').onclick=function(){pw=!pw;drawPw();}; drawPw();
 
+  /* ---- blueprint and storyboard (example, not a build order) ---- */
+  var SLOTS=[
+    {t:'Device', need:true, fill:'iPhone 14, Safari. A desk comes later, as its own frame, one feature at a time.'},
+    {t:'Frame 1', need:true, fill:'Floor ring, the near edge of the altar, one lamp, lingam and yoni small. Standing height, looking slightly down. This is the only frame you build.'},
+    {t:'Left out', need:true, fill:'Landing page, prayer flags, white cloth strips, a bull on the floor, a music stand, ceiling plants, a second lingam, a journey button on the floor, and copies of the same statue. Sound does not start before a tap.'},
+    {t:'Budget', need:true, fill:'Blank, for you to write. Pixels, draw calls, triangles, texture memory, and download before the first tap.'},
+    {t:'Later beats', need:false, fill:'One frame per beat, in the shape of the journey board below: a start, what the camera does, what is on the frame, and what else is still running. Leave them as lines until the first beat holds its budget.'},
+    {t:'How you will know', need:false, fill:'On a real iPhone, counts for a first pan and a second pan. Write that line before you call the corner done. A simulator picture is a rehearsal of layout, not a speed.'}
+  ];
+  var PROMPTS=[
+    'Make a mobile shrine. Make it feel sacred.',
+    'Draft a blueprint and a storyboard with one frame per beat, in the shape of the journey clock: a start time, the camera, what is on the frame, and what else is still running. iPhone 14 in Safari first. I will paste the room\'s rules. Leave every budget number blank. Do not build anything.'
+  ];
+  var ENOUGH=[
+    'Nothing on this sheet is decided. An agent that starts from this sentence will invent the room.',
+    'The four lines marked before a model are the ones you fill first: the device, frame 1, the left-out list, and your own budget numbers. Later beats can stay as one line each. That is enough to start one corner. It is not enough to start the whole site. If frame 1 can be built without a question you would mind, the sheet is full enough for that corner.'
+  ];
+  var FR=[
+    {name:'The call', clock:'Before 0. The journey clock starts at the click.',
+     cam:'Wherever you already are. The click is what starts the clock.',
+     see:'The lingam, a hover glow, and the words Take the journey. On a phone or tablet the page also shows a button. The notes wanted the lingam itself, not an object on the floor.',
+     also:'Nothing from the journey yet. Smoke is about to be held.',
+     img:null},
+    {name:'The seat', clock:'0 to 3.55 seconds. The glide is 2.6 seconds and the settle is 0.95.',
+     cam:'It moves to a seat. It overshoots a little farther out and a little wider, then settles. A curve bends the picture during the glide and is gone when the settle ends.',
+     see:'The room, already under the glass pass. There is no kit sample of this move.',
+     also:'The kaleidoscope pass starts at 1.75 seconds, before this move finishes.',
+     img:null},
+    {name:'Glass', clock:'The glass pass is on from 0 to 3.7 seconds. It is full until 2.8, then fades.',
+     cam:'Still inside the move to the seat.',
+     see:'A pane over the room. The break is aimed at the lingam\'s red dot. The room does not fall. The 1 second sample still shows the room, with cracks and glyphs on it.',
+     also:'Glyphs are already full by 1 second. They started at 0.4.',
+     img:'kit-journey-desktop-t1_glass.jpg', alt:'The room at 1 second, with cracks and glyphs over it', cap:'Kit sample at 1 second, desktop. The room is still readable. A software renderer, not a frame from a finished video.'},
+    {name:'Kaleidoscope', clock:'The kaleidoscope pass starts at 1.75 seconds. The code\'s phase name is kaleidoscope from 1.75 to 5.7.',
+     cam:'The seat move ends at 3.55 seconds. After that, a slow dolly and a sway, easing off before the black hole.',
+     see:'The 3 second sample is the overlap: glass is fading, the picture is in shards, glyphs are on it. It is not the settled five-sided pane with hairline seams.',
+     also:'The first deity has already started, at 2.15 seconds.',
+     img:'kit-journey-desktop-t3.jpg', alt:'The journey at 3 seconds, broken into mirrored shards', cap:'Kit sample at 3 seconds, desktop. Glass and kaleidoscope are both on. A software renderer, not a frame from a finished video.'},
+    {name:'First deity', clock:'Six figures run from 2.15 seconds until 25.7, each overlapping the next by 1.85 seconds. Their pane counts are 5, 5, 8, 5, 3 and 8.',
+     cam:'The dolly and the sway.',
+     see:'The 4.5 second sample is five panes of Ganesha, and only that figure. The next figure has not started yet.',
+     also:'The kaleidoscope pass is still on. Glass has ended, at 3.7.',
+     img:'kit-journey-desktop-t4_5.jpg', alt:'Five panes of Ganesha at 4.5 seconds', cap:'Kit sample at 4.5 seconds, desktop. The first of the six figures. A software renderer, not a frame from a finished video.'},
+    {name:'Four edges', clock:'Fire 5.7 to 10.7. Lightning 9.85 to 15.7. Water 14.85 to 20.7. Wind 19.85 to 25.7. Each band is 5 seconds, and the next starts 0.85 seconds early.',
+     cam:'The same dolly and sway.',
+     see:'Fire, then lightning, then water, then wind, from the edges. No sample of these four is in the kit\'s journey set. The notes say about five seconds each, and the bands are five seconds.',
+     also:'The kaleidoscope pass stays on through the wind. The deities keep cycling.',
+     img:null},
+    {name:'Black hole', clock:'The hole pass starts at 25.7 seconds. The sun inside it opens at about 31.1.',
+     cam:'The dolly and sway run until 32.7, then a 1.5 second ease back to the wide view.',
+     see:'The 28 second sample is 2.3 seconds into the hole, before the sun. A bright disk, a dark center, and pixel blocks at the edges.',
+     also:'The kaleidoscope is fading out under the hole. It is not gone yet.',
+     img:'kit-journey-desktop-t28.jpg', alt:'The black hole sample at 28 seconds, a bright disk before the sun', cap:'Kit sample at 28 seconds, desktop. Before the sun opens. A software renderer, not a frame from a finished video.'},
+    {name:'The sun', clock:'On the hole\'s own clock the sun opens at 5.4 seconds and starts to shatter at 6.85.',
+     cam:'The ease back to the wide view has begun, at 32.7.',
+     see:'The 33 second sample is 7.3 seconds into the hole, so the sun is already coming apart: a bright disk, beams, and shards.',
+     also:'The glass has started running backward, from 31.4.',
+     img:'kit-journey-desktop-t33.jpg', alt:'The sun at 33 seconds, already breaking into shards', cap:'Kit sample at 33 seconds, desktop. The sun is already shattering. A software renderer, not a frame from a finished video.'},
+    {name:'The return', clock:'Glass runs backward from 31.4 and is home at 35.45. A saved clean frame then fades in over 1.6 seconds, done at 37.05. Smoke, held clear from the click, returns at 35.45, and the journey music is told to end.',
+     cam:'The ease to the wide view, field of view 64, lasts 1.5 seconds from 32.7.',
+     see:'The cracks close. The picture fades to a clean frame of the seated room that was saved at the start. No sample of this ending is in the kit\'s journey set.',
+     also:'Glyphs and the word fade across that last 1.6 seconds.',
+     img:null}
+  ];
+  var bpMode=1, beat=2;
+  function drawBp(){
+    $('m7-bp-prompt').textContent=PROMPTS[bpMode];
+    var h='';
+    SLOTS.forEach(function(s,i){
+      var body=bpMode?s.fill:'<span class="m7-blank">Not decided.</span>';
+      h+='<div class="m7-slot'+(s.need?' m7-need':'')+'" data-testid="m7-blueprint-slot-'+(i+1)+'"><b>'+s.t+(s.need?' · before a model':'')+'</b><p>'+body+'</p></div>';
+    });
+    $('m7-bp-slots').innerHTML=h;
+    $('m7-bp-enough').textContent=ENOUGH[bpMode];
+    $('m7-bp-ask').setAttribute('aria-pressed', bpMode?'false':'true');
+    $('m7-bp-sheet').setAttribute('aria-pressed', bpMode?'true':'false');
+  }
+  function drawBeat(){
+    var h='';
+    FR.forEach(function(f,i){
+      var pic=f.img?'<img src="../media/'+f.img+'" alt="">':'<span class="m7-gap">No kit sample</span>';
+      h+='<button class="m7-frame" type="button" role="tab" aria-selected="'+(i===beat)+'" data-testid="m7-board-frame-'+(i+1)+'" data-f="'+i+'"><i>'+(i+1)+(f.img?' · sample':' · notes')+'</i>'+pic+'<span>'+f.name+'</span></button>';
+    });
+    $('m7-strip').innerHTML=h;
+    var f=FR[beat];
+    var still=f.img?'<figure class="m7-still" data-testid="m7-board-still"><img src="../media/'+f.img+'" alt="'+f.alt+'"><figcaption>'+f.cap+'</figcaption></figure>':'<p class="m7-gap" data-testid="m7-board-missing" style="height:auto;margin:0 0 10px">No kit sample for this beat. The line is from the journey clock, and from Key\'s notes where those notes are the source.</p>';
+    $('m7-beat').innerHTML='<div data-testid="m7-board-detail"><h3>'+(beat+1)+'. '+f.name+'</h3>'+still+'<dl><dt>Clock</dt><dd class="m7-do">'+f.clock+'</dd><dt>Camera</dt><dd>'+f.cam+'</dd><dt>On the frame</dt><dd class="m7-chk-l">'+f.see+'</dd><dt>Still running</dt><dd class="m7-fail">'+f.also+'</dd></dl></div>';
+  }
+  $('m7-bp-ask').onclick=function(){bpMode=0; drawBp();};
+  $('m7-bp-sheet').onclick=function(){bpMode=1; drawBp();};
+  $('m7-strip').addEventListener('click',function(e){var b=e.target.closest('button[data-f]'); if(!b)return; beat=+b.getAttribute('data-f'); drawBeat();});
+  drawBp(); drawBeat();
+
   /* ---- brief builder ---- */
   var MUST=[
    function(v){return 'Target device: iPhone 14 in Safari first. Desk features are added only after the phone slice meets the budget.';},
@@ -361,7 +497,7 @@
 
   /* ---- checklist ---- */
   var CK=[
-   ['1. Four parts and rules',['Page, scene, camera and loop written as four short notes','Room rules and a left-out list written','One reference picture agreed']],
+   ['1. Four parts and rules',['Blueprint written: device, first frame, left-out list, and budget numbers','Storyboard written as one frame per beat, with overlaps named, the way the journey clock is pulled apart','Page, scene, camera and loop written as four short notes','Room rules and a left-out list written','One reference picture agreed']],
    ['2. Budget',['Device named: iPhone 14, Safari','Numbers written: pixels, draw calls, triangles, texture memory, first download','Budget shown on screen in the dev build']],
    ['3. Phone slice',['One corner built at final quality on the phone','Slice holds the budget with every effect on','Tier chosen from what was measured (the Mandir chose by pointer and screen size)']],
    ['4. Assets',['Every model inspected: size, triangles, textures','Textures capped at a chosen edge, KTX2 where it fits','Repeated objects instanced or parsed once','Audio and large extras load after the first tap']],
