@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/2",
-  "exportedAt": "2026-12-11T23:30:42.396Z",
+  "exportedAt": "2026-12-11T23:57:05.622Z",
   "settings": {},
   "progress": {
     "aidiff-1": {"read":true,"readChanged":"2026-10-23T20:47:43.482Z","readAt":"2026-10-23T20:47:43.482Z","firstOpened":"2026-10-23T18:26:26.779Z","lastOpened":"2026-10-23T18:30:56.058Z","opens":3},
@@ -79,7 +79,7 @@
     "usingspike": {"read":true,"readChanged":"2026-10-23T20:46:41.723Z","readAt":"2026-10-23T20:46:41.723Z","firstOpened":"2026-10-23T18:26:19.724Z","lastOpened":"2026-10-23T18:27:16.798Z","opens":2},
     "webrtc": {"read":true,"readChanged":"2026-10-23T20:46:19.481Z","readAt":"2026-10-23T20:46:19.481Z","firstOpened":"2026-10-23T18:26:12.804Z","lastOpened":"2026-10-23T18:27:09.769Z","opens":2},
     "websockets": {"read":true,"readChanged":"2026-10-23T20:46:15.241Z","readAt":"2026-10-23T20:46:15.241Z","firstOpened":"2026-10-23T18:26:10.463Z","lastOpened":"2026-11-19T20:37:26.571Z","opens":7},
-    "what-is-love-charter": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-11T21:23:56.163Z","lastOpened":"2026-12-11T23:30:08.064Z","opens":6},
+    "what-is-love-charter": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-11T21:23:56.163Z","lastOpened":"2026-12-11T23:56:34.827Z","opens":9},
     "what-is-love-scope": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-11T21:23:42.534Z","lastOpened":"2026-12-11T23:06:16.145Z","opens":7},
     "wp-1.1": {"read":true,"readChanged":"2026-10-27T17:00:50.086Z","readAt":"2026-10-27T17:00:50.086Z","firstOpened":"2026-10-27T14:32:29.152Z","lastOpened":"2026-12-11T18:11:12.571Z","opens":28},
     "wp-1.2": {"read":true,"readChanged":"2026-10-27T17:42:34.126Z","readAt":"2026-10-27T17:42:34.126Z","firstOpened":"2026-10-27T14:40:38.136Z","lastOpened":"2026-10-27T17:42:42.187Z","opens":17},

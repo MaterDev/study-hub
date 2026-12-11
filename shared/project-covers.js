@@ -1,0 +1,33 @@
+/* Drawn project covers. One graphic per id. Cheap: one SVG, no canvas, no per-card script. */
+window.hubProjectCover = function(id){
+  if(id !== "winter-question") return "";
+  return '<svg class="prj-art hub-cover" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">'
+    + '<style>'
+    + '.wil-q,.wil-big{font-family:"Press Start 2P",monospace;fill:#1A1416;}'
+    + '.wil-flame{transform-box:fill-box;transform-origin:50% 80%;animation:wil-flick 2.4s steps(2,end) infinite;}'
+    + '@keyframes wil-flick{to{transform:translateY(-4px);}}'
+    + '@media (prefers-reduced-motion:reduce){.wil-flame{animation:none;}}'
+    + '</style>'
+    + '<rect width="240" height="360" fill="#1A1416"/>'
+    + '<rect x="0" y="0" width="16" height="360" fill="#4A1A24"/>'
+    + '<rect x="48" y="142" width="72" height="52" fill="#000" opacity=".5"/>'
+    + '<rect x="44" y="138" width="72" height="52" fill="#4a6fa8" stroke="var(--outline)" stroke-width="3"/>'
+    + '<rect x="54" y="148" width="22" height="30" fill="#1A1416" opacity=".35"/>'
+    + '<rect x="82" y="148" width="22" height="30" fill="#1A1416" opacity=".28"/>'
+    + '<rect x="48" y="214" width="160" height="20" fill="#000" opacity=".5"/>'
+    + '<rect x="44" y="210" width="160" height="20" fill="#4A1A24" stroke="var(--outline)" stroke-width="3"/>'
+    + '<rect x="47" y="213" width="154" height="4" fill="#F3E6D8"/>'
+    + '<rect x="64" y="182" width="8" height="28" fill="#F3E6D8"/>'
+    + '<rect x="96" y="182" width="8" height="28" fill="#F3E6D8"/>'
+    + '<rect class="wil-flame" x="62" y="172" width="12" height="8" fill="#E8B86A"/>'
+    + '<rect class="wil-flame" x="94" y="174" width="10" height="6" fill="#E8B86A"/>'
+    + '<rect x="128" y="154" width="76" height="60" fill="#000" opacity=".5"/>'
+    + '<rect x="124" y="150" width="76" height="60" fill="#F3E6D8" stroke="var(--outline)" stroke-width="3"/>'
+    + '<rect x="130" y="156" width="8" height="8" fill="#8A3A4A"/>'
+    + '<text class="wil-q" x="142" y="176" font-size="11">?</text>'
+    + '<rect x="150" y="182" width="4" height="4" fill="#1A1416"/>'
+    + '<rect x="158" y="182" width="4" height="4" fill="#1A1416"/>'
+    + '<rect x="166" y="182" width="4" height="4" fill="#1A1416"/>'
+    + '<text class="wil-big" x="132" y="204" font-size="14">ALL</text>'
+    + '</svg>';
+};

@@ -58,7 +58,7 @@
       "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
       "history": [
         {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."},
-        {"date": "2026-12-11", "note": "The cover is now a drawn graphic, winter-question, not the PNG. The card, the letter, and the locked ending are in the charter and the storyboard. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}
+        {"date": "2026-12-11", "note": "The cover is now a drawn graphic, winter-question, not the PNG. The card, the letter, and the locked ending are in the charter and the storyboard. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}, {"date": "2026-12-11", "note": "The overview shows the cover, the kind, the status, and the summary, and opens the charter, the scope, and the mood pages. The room is still not started."}
       ],
       "rebuild": {
         "brief": "A module whose overview points at the charter and the scope, says the room is not started, and links the mandir study it follows.",

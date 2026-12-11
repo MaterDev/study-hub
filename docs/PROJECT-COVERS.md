@@ -20,7 +20,9 @@ On the project module in `sections/projects/manifest.js`:
 
 `cover` is a graphic id. `shared/projects.html` draws it. An unknown id gets a plain set of bars. Do not hard-code one project in the page. An old PNG may still sit in `sections/projects/media/`. The shelf does not use it.
 
-What Is Love uses `winter-question`: a dim field, a bordeaux band, short linen marks, a gap, one larger linen bar, a small rose mark, and a flame glint. No letters. The larger bar is the hint of the large word. The short marks and the gap are the hint of the smaller question and the pause. It is not the ending set in type.
+What Is Love uses `winter-question`: a dim field, a blue window, two candle glints, a bordeaux table, and a linen letter. On the letter, a small pixel question, a pause, and a larger word. The room is the inside of the card.
+
+Covers stay in the Study Hub style, the console plates and the pixel rhythm, and they should still be expressive of that project's theme. A cover is not a second design system.
 
 ## The menu and the shelf
 
