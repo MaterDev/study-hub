@@ -124,6 +124,18 @@ html[data-theme="sega"] .hs-read.opened{background:color-mix(in srgb,var(--pc) 3
 html[data-theme="sega"] .hs-read.is-read{box-shadow:0 0 0 2px #000, 0 0 0 3px var(--forest);}
 html[data-theme="sega"] .hs-sidebar, html[data-theme="sega"] .hub-sidebar{color:var(--ink); scrollbar-color:var(--line-strong) transparent;}
 
+html[data-theme="sega"] .hs-band{background:var(--surface); box-shadow:3px 3px 0 #000;}
+html[data-theme="sega"] .hs-band:hover{box-shadow:5px 5px 0 #000;}
+html[data-theme="sega"] .hs-band:active{box-shadow:none;}
+html[data-theme="sega"] .hs-band.open{background:var(--paper);}
+html[data-theme="sega"] .hs-band .hs-band-name::before{box-shadow:1px 1px 0 #000; border-color:var(--outline);}
+html[data-theme="sega"] .hs-band .hs-band-count{background:var(--paper); color:var(--ink); border-color:var(--line-strong);}
+html[data-theme="sega"] .hub-sidebar.collapsed .hs-band,
+html[data-theme="sega"] .hub-sidebar.collapsed .hs-band:hover,
+html[data-theme="sega"] .hub-sidebar.collapsed .hs-band.open,
+html[data-theme="sega"] .hub-sidebar.collapsed .hs-band:active{background:transparent; box-shadow:none;}
+html[data-theme="sega"] .lib-nav-menu{box-shadow:6px 6px 0 #000; border-color:var(--outline);}
+
 
 /* ── lesson components with hard-coded pastel fills → dark tints ── */
 html[data-theme="sega"] .ev.rct, html[data-theme="sega"] .st.ok, html[data-theme="sega"] .who.you, html[data-theme="sega"] .pipe span.you,
