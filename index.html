@@ -11,10 +11,14 @@
   .hub-shell{display:grid; grid-template-rows:64px 1fr; height:100vh;}
 
   /* ── Top bar = console shell ── */
-  .hub-nav{position:relative; z-index:200; overflow:visible; display:flex; align-items:center; gap:var(--sp-4); padding:0 var(--sp-6);
+  .hub-nav{position:relative; z-index:200; overflow:visible; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:var(--sp-4); padding:0 var(--sp-6);
     background:linear-gradient(180deg,#f5f3fa 0%,#e0dcec 100%); border-bottom:4px solid var(--outline); box-shadow:0 4px 0 rgba(86,98,138,.18);}
   .hub-nav > *{position:relative; z-index:2;}
-  .hub-nav > .hub-nav-actions{z-index:5;}
+  .nav-start{display:flex; align-items:center; gap:var(--sp-4); min-width:0;}
+  .nav-mid{display:flex; align-items:center; justify-content:center; gap:10px;}
+  .nav-end{display:flex; align-items:center; justify-content:flex-end; gap:10px;}
+  .hub-nav > .nav-mid{z-index:5;}
+  .hub-nav > .nav-end{z-index:6;}
   .hub-nav > .nav-walker-clip{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1 !important;}
   .nav-logo{display:flex; align-items:center; gap:10px; font-family:var(--font-pixel); font-size:.8rem; color:var(--ink); white-space:nowrap; background:none !important;}
   .nav-logo .mark{width:22px; height:25px; flex:none; background:var(--spr-coin) center/contain no-repeat; image-rendering:pixelated; animation:spin-y 1.2s steps(4) infinite;}
@@ -29,7 +33,7 @@
   .sprite-bit{width:100%; height:100%; background:var(--spr-bit) 0 0/calc(var(--sz)*2) var(--sz) no-repeat; image-rendering:pixelated; animation:walk-frames .36s steps(2) infinite;}
   @keyframes walk-frames{to{background-position:calc(var(--sz)*-2) 0;}}
   @keyframes walk-across{from{left:-40px;} to{left:calc(100% + 40px);}}
-  .nav-mobile-toggle{display:none; width:38px; height:34px; border:3px solid var(--outline); background:var(--gold); border-radius:5px; color:var(--ink); font-size:1rem; box-shadow:0 3px 0 var(--outline);}
+  .nav-mobile-toggle{display:none; width:38px; height:34px; border:3px solid var(--outline); background:var(--gold); border-radius:5px; color:#1d2238; font-size:1rem; box-shadow:0 3px 0 var(--outline);}
 
   .hub-body{display:flex; min-height:0; overflow:hidden;}
 
@@ -174,7 +178,7 @@
   }
 
   /* ── global search palette (Cmd/Ctrl+P) ── */
-  .search-btn{margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-family:var(--font-ui); font-weight:700; font-size:.8rem; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .search-btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-ui); font-weight:700; font-size:.8rem; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
   .search-btn:hover{color:var(--ink);} .search-btn:active{transform:translateY(3px); box-shadow:none;}
   .search-btn kbd{font-family:var(--font-mono); font-size:.7rem; background:var(--sunken); border:2px solid var(--line-strong); border-radius:3px; padding:0 5px; color:var(--ink-mute);}
   .palette{position:fixed; inset:0; z-index:400; background:rgba(20,26,60,.55); display:flex; align-items:flex-start; justify-content:center; padding-top:11vh;}
@@ -202,14 +206,37 @@
   .hub-nav-actions{margin-left:auto; display:flex; align-items:center; gap:10px;}
   .lib-nav-btn{display:inline-flex; align-items:center; font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.03em; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
   .lib-nav-btn:hover{color:var(--ink);} .lib-nav-btn:active{transform:translateY(3px); box-shadow:none;}
-  .lib-nav-drop{position:relative; z-index:6;}
-  .lib-nav-menu{position:absolute; right:0; top:calc(100% + 8px); min-width:min(320px,88vw); background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); box-shadow:6px 6px 0 rgba(86,98,138,.28); padding:8px; z-index:30;}
+  .lib-nav-drop{position:relative;}
+  .lib-nav-menu{position:absolute; left:0; right:auto; top:calc(100% + 8px); width:min(340px, calc(100vw - 24px)); background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); box-shadow:6px 6px 0 rgba(86,98,138,.28); padding:8px; z-index:30;}
   .lib-nav-menu[hidden]{display:none;}
+  .settings-menu{width:min(280px, calc(100vw - 24px));}
   .lib-nav-menu-h{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.05em; color:var(--ink-mute); padding:4px 8px 6px;}
+  .lib-nav-recent{display:flex; flex-direction:column; gap:8px;}
+  .lib-nav-choice{display:block; width:100%; text-align:left; color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:var(--r-md); padding:10px 12px; box-shadow:4px 4px 0 rgba(86,98,138,.28); cursor:pointer;}
+  .lib-nav-choice:hover{background:var(--surface); box-shadow:6px 6px 0 rgba(86,98,138,.28);}
+  .lib-nav-choice:active{transform:translateY(3px); box-shadow:none;}
+  .lib-nav-choice:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .lib-nav-choice-title{display:block; font-family:var(--font-pixel); font-weight:400; font-size:.5rem; letter-spacing:.03em; line-height:1.6; text-transform:uppercase; color:var(--ink);}
+  .lib-nav-choice small{display:block; font:700 .74rem var(--font-ui); color:var(--ink-mute); margin-top:4px;}
+  .lib-nav-all{display:block; width:100%; margin-top:10px; text-align:center; font-family:var(--font-pixel); font-size:.48rem; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:#1d2238; background:var(--gold); border:3px solid var(--outline); border-radius:5px; padding:12px 10px; box-shadow:0 4px 0 var(--outline); cursor:pointer;}
+  .lib-nav-all:hover{box-shadow:0 4px 0 var(--outline), inset 0 0 0 2px rgba(29,34,56,.18);}
+  .lib-nav-all:active{transform:translateY(4px); box-shadow:none;}
+  .lib-nav-all:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .settings-menu .theme-switch{margin:2px 4px 8px;}
   .lib-nav-item{display:block; width:100%; text-align:left; font:700 .86rem var(--font-ui); color:var(--ink); background:transparent; border:0; border-radius:5px; padding:8px 10px; cursor:pointer;}
   .lib-nav-item:hover{background:var(--sunken);}
-  .lib-nav-item small{display:block; font-weight:600; font-size:.76rem; color:var(--ink-mute); margin-top:2px;}
-  .lib-nav-div{height:3px; margin:6px 4px; background:var(--line-strong); border-radius:2px;}
+  .lib-nav-item:disabled{cursor:default; color:var(--ink-mute);}
+  .lib-nav-item:disabled:hover{background:transparent;}
+  .crumb-btn{font:600 1.02rem var(--font-display); color:var(--ink-mute); background:transparent; border:0; border-bottom:2px solid var(--line-strong); padding:0 0 1px; cursor:pointer; max-width:22vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .crumb-btn:hover{color:var(--ink); border-bottom-color:var(--outline);}
+  .crumb-btn:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .hub-float{position:fixed; z-index:220; right:16px; bottom:16px; display:flex; gap:8px; pointer-events:none;}
+  .hub-float button{pointer-events:auto; font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.03em; border:3px solid var(--outline); border-radius:5px; padding:8px 10px; cursor:pointer; box-shadow:3px 3px 0 rgba(86,98,138,.28);}
+  .hub-float-back{background:var(--gold); color:#1d2238;}
+  .hub-float-home{background:var(--surface); color:var(--ink);}
+  .hub-float button:active{transform:translateY(3px); box-shadow:none;}
+  .hub-float button:disabled{opacity:.4; cursor:default; transform:none; box-shadow:3px 3px 0 rgba(86,98,138,.28);}
+  .hub-float button:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
 
   /* ── home dashboard ── */
   .home-search{display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(560px,100%); margin:6px auto 14px; padding:11px 14px; background:var(--paper); border:3px solid var(--outline); border-radius:6px; box-shadow:0 3px 0 var(--outline); color:var(--ink-mute); font:600 .95rem var(--font-ui); cursor:pointer; text-align:left;}
@@ -372,27 +399,38 @@
 <div class="hub-shell">
 
   <nav class="hub-nav">
-    <a class="nav-logo" href="#" id="home-link"><span class="mark"></span>STUDY <span class="accent">HUB</span></a>
-    <span class="nav-sep">▶</span>
-    <div class="breadcrumb" id="breadcrumb"><span class="crumb-current">Select a stage</span></div>
-    <div class="hub-nav-actions">
+    <div class="nav-start">
+      <a class="nav-logo" href="#" id="home-link"><span class="mark"></span>STUDY <span class="accent">HUB</span></a>
+      <span class="nav-sep">▶</span>
+      <div class="breadcrumb" id="breadcrumb"><span class="crumb-current">Select a stage</span></div>
+    </div>
+    <div class="nav-mid" data-testid="nav-middle">
       <div class="lib-nav-drop" id="projects-nav-drop">
         <button type="button" class="lib-nav-btn" id="projects-open" data-testid="projects-open" title="Charters and scope for work being made" aria-expanded="false" aria-haspopup="menu"><span>PROJECTS</span></button>
         <div class="lib-nav-menu" id="projects-menu" hidden role="menu" data-testid="projects-menu">
           <div class="lib-nav-menu-h">RECENT</div>
-          <div id="projects-recent" data-testid="projects-recent"></div>
-          <div class="lib-nav-div"></div>
-          <button type="button" class="lib-nav-item" id="projects-dashboard" data-testid="projects-dashboard" role="menuitem">Open projects dashboard<small>Every active project, charter links and repo</small></button>
+          <div id="projects-recent" class="lib-nav-recent" data-testid="projects-recent"></div>
+          <button type="button" class="lib-nav-all" id="projects-dashboard" data-testid="projects-dashboard" role="menuitem">All projects</button>
         </div>
       </div>
       <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Every reading attached to the hub"><span>LIBRARY</span></button>
+    </div>
+    <div class="nav-end" data-testid="nav-end">
       <button type="button" class="search-btn" id="search-open" data-testid="search-open" title="Search everything"><span>Search</span><kbd id="search-kbd">Ctrl P</kbd></button>
+      <div class="lib-nav-drop" id="settings-nav-drop">
+        <button type="button" class="lib-nav-btn" id="settings-open" data-testid="settings-open" title="Theme and study data" aria-expanded="false" aria-haspopup="menu"><span>SETTINGS</span></button>
+        <div class="lib-nav-menu settings-menu" id="settings-menu" hidden role="menu" data-testid="settings-menu">
+          <div class="lib-nav-menu-h">LOOK</div>
+          <div class="theme-switch" role="group" aria-label="Theme" data-testid="theme-switch">
+            <button type="button" data-theme-choice="light" aria-pressed="true" data-testid="theme-switch-light">LIGHT</button>
+            <button type="button" data-theme-choice="sega" aria-pressed="false" data-testid="theme-switch-dark">DARK</button>
+          </div>
+          <div class="lib-nav-menu-h">DATA</div>
+          <div id="settings-data" data-testid="settings-data"></div>
+        </div>
+      </div>
+      <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" data-testid="nav-menu">☰</button>
     </div>
-    <div class="theme-switch" role="group" aria-label="Theme" data-testid="theme-switch">
-      <button type="button" data-theme-choice="light" aria-pressed="true" data-testid="theme-switch-light">LIGHT</button>
-      <button type="button" data-theme-choice="sega" aria-pressed="false" data-testid="theme-switch-dark">DARK</button>
-    </div>
-    <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">☰</button>
     <div class="nav-walker-clip" aria-hidden="true"><div class="nav-walker"><div class="sprite-bit"></div></div></div>
   </nav>
 
@@ -430,6 +468,10 @@
       <iframe id="frame" title="Lesson content" allow="clipboard-write; clipboard-read"></iframe>
     </main>
   </div>
+</div>
+<div class="hub-float" data-testid="hub-float">
+  <button type="button" class="hub-float-back" id="hub-back" data-testid="hub-back">Back</button>
+  <button type="button" class="hub-float-home" id="hub-float-home" data-testid="hub-float-home">Home</button>
 </div>
 <div class="palette" id="palette" hidden data-testid="search-palette">
   <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search the Study Hub">
@@ -553,27 +595,64 @@ function projectModules(){
   const sec = projectsSection(); if(!sec) return [];
   return (sec.children || []).filter(n => n.type === "group" && n.kind === "module");
 }
-const PROJECTS_RECENT_KEY = "studyhub-projects-recent-v1";
-function loadProjectsRecent(){ try{ return JSON.parse(localStorage.getItem(PROJECTS_RECENT_KEY) || "[]") || []; }catch(e){ return []; } }
-function saveProjectsRecent(ids){ try{ localStorage.setItem(PROJECTS_RECENT_KEY, JSON.stringify(ids.slice(0,8))); }catch(e){} }
-function touchProject(id){
-  if(!INDEX[id]) return;
-  const ids = loadProjectsRecent().filter(x => x !== id);
-  ids.unshift(id); saveProjectsRecent(ids); renderProjectsMenu();
+const PROJECTS_RECENT_CAP = 3;
+const MENU_EDGE = 12;
+function isoDay(s){ const d = String(s || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ""; }
+function projectStamp(m){
+  const d = (m && m.dates) || {};
+  const raw = [isoDay(d.created), isoDay(d.updated)].filter(Boolean);
+  if(!raw.length){
+    (function walk(nodes){
+      (nodes || []).forEach(n => {
+        const dd = n.dates || {};
+        [isoDay(dd.created), isoDay(dd.updated)].forEach(s => { if(s) raw.push(s); });
+        walk(n.children);
+      });
+    })(m && m.children);
+  }
+  return raw.length ? raw.slice().sort().pop() : "";
 }
+function touchProject(id){ if(!INDEX[id]) return; renderProjectsMenu(); }
 function renderProjectsMenu(){
   const box = document.getElementById("projects-recent"); if(!box) return;
-  const mods = projectModules(), byId = Object.fromEntries(mods.map(m => [m.id, m]));
-  const recent = loadProjectsRecent().map(id => byId[id]).filter(Boolean);
-  const fallback = mods.filter(m => !recent.includes(m));
-  const list = recent.length ? recent : fallback;
+  const ranked = projectModules().map((m, i) => ({m, i, when: projectStamp(m)}));
+  ranked.sort((a, b) => (b.when || "").localeCompare(a.when || "") || a.i - b.i);
+  const list = ranked.slice(0, PROJECTS_RECENT_CAP).map(x => x.m);
   if(!list.length){ box.innerHTML = '<button type="button" class="lib-nav-item" disabled data-testid="projects-recent-empty">No projects yet</button>'; return; }
-  box.innerHTML = list.slice(0,5).map(m => '<button type="button" class="lib-nav-item" data-project="'+esc(m.id)+'" data-testid="projects-recent-'+esc(m.id)+'" role="menuitem">'+esc(m.title)+'<small>'+esc((m.buildStatus || "active").replace(/-/g," "))+' · '+esc(m.summary.slice(0,72))+(m.summary.length>72?"…":"")+'</small></button>').join("");
+  box.innerHTML = list.map(m => {
+    const when = projectStamp(m);
+    const status = (m.buildStatus || "active").replace(/-/g, " ");
+    const sum = m.summary || "";
+    return '<button type="button" class="lib-nav-choice" data-project="'+esc(m.id)+'" data-testid="projects-recent-'+esc(m.id)+'" role="menuitem"><span class="lib-nav-choice-title">'+esc(m.title)+'</span><small>'+esc(status)+(when ? " · "+esc(hubShortDate(when)) : "")+'</small><small>'+esc(sum.slice(0, 88))+(sum.length>88?"…":"")+'</small></button>';
+  }).join("");
+}
+function placeAnchoredMenu(menu, anchor){
+  if(!menu || !anchor || menu.hidden) return;
+  const drop = menu.offsetParent; if(!drop) return;
+  const btnRect = anchor.getBoundingClientRect();
+  const dropRect = drop.getBoundingClientRect();
+  const width = menu.getBoundingClientRect().width;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  let viewLeft = btnRect.left + btnRect.width / 2 - width / 2;
+  const minLeft = MENU_EDGE, maxLeft = vw - width - MENU_EDGE;
+  viewLeft = maxLeft < minLeft ? minLeft : Math.min(Math.max(viewLeft, minLeft), maxLeft);
+  menu.style.right = "auto";
+  menu.style.left = (viewLeft - dropRect.left) + "px";
 }
 function setProjectsMenu(open){
   const menu = document.getElementById("projects-menu"), btn = document.getElementById("projects-open");
   if(!menu || !btn) return;
   menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(!open) return;
+  setSettingsMenu(false);
+  placeAnchoredMenu(menu, btn);
+}
+function setSettingsMenu(open){
+  const menu = document.getElementById("settings-menu"), btn = document.getElementById("settings-open");
+  if(!menu || !btn) return;
+  menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(open){ setProjectsMenu(false); placeAnchoredMenu(menu, btn); return; }
+  const pop = document.querySelector("[data-testid='study-data-panel']"); if(pop) pop.hidden = true;
 }
 function buildNav(){
   const bands = window.HUB_BANDS || []; let lastBand = null;
@@ -712,21 +791,46 @@ function buildWelcome(){
   document.getElementById("library-open").addEventListener("click",()=>openLibrary());
   document.getElementById("projects-dashboard").addEventListener("click",()=>openProjects());
   document.getElementById("projects-open").addEventListener("click",()=>setProjectsMenu(document.getElementById("projects-menu").hidden));
+  document.getElementById("settings-open").addEventListener("click",()=>setSettingsMenu(document.getElementById("settings-menu").hidden));
   document.getElementById("projects-recent").addEventListener("click", e => {
     const b = e.target.closest("[data-project]"); if(!b) return;
     setProjectsMenu(false); openProjectModule(b.dataset.project);
   });
+  document.getElementById("hub-back").addEventListener("click", ()=>hubBack());
+  document.getElementById("hub-float-home").addEventListener("click", ()=>goHome());
+  bc.addEventListener("click", e => {
+    const b = e.target.closest("[data-crumb]"); if(!b) return;
+    const act = b.dataset.crumb;
+    if(act==="home") goHome();
+    else if(act==="projects") openProjects();
+    else if(act==="library") openLibrary();
+    else if(act.indexOf("section:")===0){ const id=act.slice(8); if(id==="projects") openProjects(); else openSection(id); }
+    else if(act.indexOf("node:")===0) openLesson(act.slice(5), null);
+  });
   document.addEventListener("click", e => {
     const drop = document.getElementById("projects-nav-drop");
     if(drop && !drop.contains(e.target)) setProjectsMenu(false);
+    const set = document.getElementById("settings-nav-drop");
+    const pop = document.querySelector("[data-testid='study-data-panel']");
+    if(set && !set.contains(e.target) && !(pop && pop.contains(e.target))) setSettingsMenu(false);
   });
-  document.addEventListener("keydown", e => { if(e.key === "Escape") setProjectsMenu(false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ setProjectsMenu(false); setSettingsMenu(false); } });
+  window.addEventListener("resize", () => {
+    placeAnchoredMenu(document.getElementById("projects-menu"), document.getElementById("projects-open"));
+    placeAnchoredMenu(document.getElementById("settings-menu"), document.getElementById("settings-open"));
+  });
   document.getElementById("home-search-kbd").textContent=document.getElementById("search-kbd").textContent;
 }
 
 /* ---------- navigation ---------- */
 function crumbs(parts){
-  bc.innerHTML = parts.map((p,i) => '<span class="'+(i===parts.length-1?"crumb-current":"crumb-cur-group")+'">'+esc(p)+'</span>').join('<span class="crumb-sep">›</span>');
+  const all = [{t:"Study Hub", act:"home"}].concat((parts||[]).map(p => typeof p==="string" ? {t:p} : p));
+  bc.innerHTML = all.map((p,i) => {
+    const last = i===all.length-1;
+    if(last || !p.act) return '<span class="'+(last?"crumb-current":"crumb-cur-group")+'">'+esc(p.t)+'</span>';
+    const tid = "crumb-"+String(p.act).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    return '<button type="button" class="crumb-btn" data-crumb="'+esc(p.act)+'" data-testid="'+esc(tid)+'">'+esc(p.t)+'</button>';
+  }).join('<span class="crumb-sep">›</span>');
 }
 function show(src){ warp(); try{ frame.contentWindow.location.replace(new URL(src, location.href).href); }catch(e){ frame.src = src; } try{ sessionStorage.setItem("hub-frame", src); }catch(e){} frame.style.display="block"; welcome.style.display="none"; if(window.innerWidth<=640) setCollapsed(true); }
 function markActive(lessonId, anchorId, groupId, sectionId){
@@ -746,7 +850,8 @@ function syncTo(id, anchor){
   const e = INDEX[id]; if(!e) return;
   if(window.hubReader) window.hubReader.setContext(e);
   revealPath(e);
-  crumbs([e.section.title].concat(e.path.map(g=>g.title.replace(/^Module:\s*/,""))).concat([e.node.title + (anchor?' · '+anchor.title:'')]));
+  const secAct = e.section.id==="projects" ? "projects" : "section:"+e.section.id;
+  crumbs([{t:e.section.title, act:secAct}].concat(e.path.map(g=>({t:g.title.replace(/^(Module|Course):\s*/,""), act:"node:"+g.id}))).concat([e.node.title + (anchor?' · '+anchor.title:'')]));
   markActive(e.node.type==="lesson"?id:null, anchor&&anchor.id, e.node.type==="group"?id:null, e.section.id);
   setTitle(e.node.title.replace(/^Module:\s*/,""));
 }
@@ -760,10 +865,31 @@ function syncTo(id, anchor){
    #/                        the stage-select home
    Navigating updates the address (so Back, Forward, reload and copy-paste all work); loading an address opens it. */
 let ROUTE_LOCK = false;
+let NAV_PREV = [];
 function routeFor(id, part){ return "#/" + encodeURIComponent(id) + (part && part.id ? "/" + encodeURIComponent(part.id) : ""); }
+function paintHubBack(){
+  const b = document.getElementById("hub-back"); if(!b) return;
+  const onHome = !location.hash || location.hash==="#" || location.hash==="#/";
+  b.disabled = !NAV_PREV.length && onHome;
+}
 function setRoute(hash, replace){
   if(ROUTE_LOCK || location.hash === hash) return;
+  if(!replace){
+    NAV_PREV.push(location.hash || "#/");
+    if(NAV_PREV.length > 40) NAV_PREV.shift();
+  }
   try{ history[replace ? "replaceState" : "pushState"](null, "", location.pathname + location.search + hash); }catch(e){}
+  paintHubBack();
+}
+function hubBack(){
+  if(NAV_PREV.length){
+    const h = NAV_PREV.pop();
+    try{ history.pushState(null, "", location.pathname + location.search + h); }catch(e){}
+    if(!applyRoute()) goHome();
+    paintHubBack();
+    return;
+  }
+  if(location.hash && location.hash!=="#/" && location.hash!=="#") goHome();
 }
 function setTitle(t){ try{ document.title = t ? "Study Hub · " + t : "Study Hub"; }catch(e){} }
 /* open whatever the address names; returns false when it names nothing (so the caller can fall back) */
@@ -791,8 +917,12 @@ function applyRoute(){
   } finally { ROUTE_LOCK = false; }
 }
 window.addEventListener("popstate", () => {
-  if(applyRoute()) return;
+  const now = location.hash || "#/";
+  if(NAV_PREV.length && NAV_PREV[NAV_PREV.length-1] === now) NAV_PREV.pop();
+  else NAV_PREV = [];
+  if(applyRoute()){ paintHubBack(); return; }
   ROUTE_LOCK = true; try{ goHome(); } finally { ROUTE_LOCK = false; }
+  paintHubBack();
 });
 function openLesson(id, anchor){
   const e = INDEX[id]; if(!e) return;
@@ -811,7 +941,7 @@ function openFile(file, groupId){
 function openSection(id){
   const s = SECTIONS.find(x => x.id===id); if(!s) return;
   show("sections/"+id+"/index.html");
-  crumbs([s.title, "Section home"]); markActive(null,null,null,id);
+  crumbs([{t:s.title, act:s.id==="projects"?"projects":"section:"+s.id}, "Section home"]); markActive(null,null,null,id);
   setTitle(s.title); setRoute("#/" + encodeURIComponent(id));
 }
 /* ---------- library + readings ---------- */
@@ -856,6 +986,7 @@ function goHome(){
   try{ sessionStorage.removeItem("hub-frame"); }catch(e){}
   warp(); frame.style.display="none"; welcome.style.display="block";
   bc.innerHTML='<span class="crumb-current">Select a stage</span>'; markActive(null,null,null,null);
+  paintHubBack();
 }
 document.getElementById("home-link").addEventListener("click", e => { e.preventDefault(); goHome(); });
 
@@ -1008,7 +1139,7 @@ hubLoadSections("sections/", secs => {
     if(base==="shared/library.html"){ crumbs(["Library"]); markActive(null,null,null,null); setTitle("Library"); setRoute("#/library", true); }
     else if(base==="shared/projects.html"){ crumbs(["Projects"]); markActive(null,null,null,null); setTitle("Projects"); setRoute("#/projects", true); }
     else if(e){ syncTo(e.node.id, null); setRoute(routeFor(e.node.id), true); }
-    else { const m=base.match(/^sections\/([^/]+)\/index\.html$/); if(m){ const s=SECTIONS.find(x=>x.id===m[1]); if(s){ crumbs([s.title,"Section home"]); markActive(null,null,null,s.id); setTitle(s.title); setRoute("#/"+s.id, true);} } } }
+    else { const m=base.match(/^sections\/([^/]+)\/index\.html$/); if(m){ const s=SECTIONS.find(x=>x.id===m[1]); if(s){ crumbs([{t:s.title, act:"section:"+s.id}, "Section home"]); markActive(null,null,null,s.id); setTitle(s.title); setRoute("#/"+s.id, true);} } } }
 });
 </script>
 

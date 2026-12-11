@@ -10,23 +10,57 @@
   .prj-stats{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 18px;}
   .prj-stat{font-family:var(--font-ui); font-size:.84rem; color:var(--ink-soft); background:var(--paper); border:2px solid var(--line-strong); border-radius:5px; padding:5px 10px;}
   .prj-stat b{color:var(--ink);}
+  .prj-tools{display:flex; flex-direction:column; gap:10px; margin:0 0 16px;}
+  .prj-search{display:flex; align-items:center; gap:10px; background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:6px 10px; box-shadow:0 3px 0 var(--outline);}
+  .prj-search span{font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.04em; color:var(--ink-mute); flex:none;}
+  .prj-search input{flex:1; min-width:0; border:0; background:transparent; color:var(--ink); font:700 .95rem var(--font-ui); outline:none;}
+  .prj-filters{display:flex; flex-wrap:wrap; gap:8px;}
+  .prj-filter{font:800 .75rem var(--font-ui); color:var(--ink); background:var(--surface); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .prj-filter[aria-pressed="true"]{background:var(--gold); color:#1d2238;}
+  .prj-filter:active{transform:translateY(3px); box-shadow:none;}
+  .prj-filter:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
   .prj-shelf{display:flex; flex-direction:column; gap:14px;}
-  .prj-row{display:grid; grid-template-columns:1fr auto; gap:8px 16px; align-items:start; background:var(--surface); border:3px solid var(--outline); border-radius:8px; padding:14px 16px; box-shadow:4px 4px 0 rgba(86,98,138,.22);}
-  .prj-row.has-cover{grid-template-columns:minmax(200px,320px) 1fr auto; align-items:center;}
-  .prj-cover{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:5px; border:2px solid var(--outline); background:var(--sunken);}
+  .prj-row{display:grid; grid-template-columns:minmax(168px,220px) minmax(0,1fr) auto; align-items:stretch; background:var(--surface); border:3px solid var(--outline); border-radius:8px; padding:0; overflow:hidden; box-shadow:4px 4px 0 rgba(86,98,138,.22); min-height:196px;}
+  .prj-row.is-quiet{opacity:.34;}
+  .prj-cover-slot{position:relative; grid-column:1; grid-row:1; overflow:hidden; background:var(--paper); border-right:3px solid var(--outline);}
+  .prj-cover-slot.is-winter{background:#1A1416;}
+  .prj-art-plain{color:var(--plum);}
+  .prj-art{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .wil-drift{animation:wil-drift 18s ease-in-out infinite alternate;}
+  @keyframes wil-drift{from{transform:translateY(0);} to{transform:translateY(14px);}}
+  @media (prefers-reduced-motion:reduce){.wil-drift{animation:none;}}
+  .prj-main{grid-column:2; grid-row:1; min-width:0; padding:14px 16px;}
   .prj-title{font-family:var(--font-ui); font-weight:800; font-size:1.08rem; color:var(--ink); line-height:1.3;}
+  .prj-hit{background:var(--gold); color:#1d2238; border-radius:2px; padding:0 1px;}
   .prj-sum{font-size:.9rem; color:var(--ink-soft); line-height:1.45; margin:6px 0 0;}
   .prj-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
   .prj-chip{font-family:var(--font-ui); font-size:.72rem; font-weight:800; color:var(--ink); background:var(--sunken); border:2px solid var(--line-strong); border-radius:4px; padding:2px 8px;}
   .prj-chip.status{background:var(--ochre-soft); border-color:var(--ochre);}
   .prj-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
-  .prj-link{font:700 .8rem var(--font-ui); color:var(--link); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline;}
-  .prj-acts{display:flex; flex-direction:column; gap:8px; align-items:stretch;}
+  .prj-link{font:800 .78rem var(--font-ui); color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:7px 11px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-decoration:none; display:inline-block;}
+  .prj-link:hover{background:var(--surface);}
+  .prj-link:active{transform:translateY(3px); box-shadow:none;}
+  .prj-link:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .prj-acts{grid-column:3; grid-row:1; display:flex; flex-direction:column; gap:8px; justify-content:center; align-items:stretch; padding:14px 16px;}
   .prj-btn{font:800 .85rem var(--font-ui); color:#1b1b1b; background:var(--ochre); border:3px solid var(--outline); border-radius:5px; padding:7px 16px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-align:center; text-decoration:none; display:inline-block;}
   .prj-btn:active{transform:translateY(3px); box-shadow:none;}
   .prj-btn.sec{background:var(--surface); color:var(--ink);}
   .prj-note{font-size:.88rem; color:var(--ink-mute); margin:0 0 10px;}
-  @media(max-width:640px){ .prj-row, .prj-row.has-cover{grid-template-columns:1fr;} .prj-cover{height:auto; aspect-ratio:16/9;} .prj-acts{flex-direction:row; flex-wrap:wrap;} }
+  @media(max-width:960px){
+    .prj-row{grid-template-columns:140px minmax(0,1fr); grid-template-rows:auto auto; min-height:0;}
+    .prj-cover-slot{grid-row:1 / span 2; border-right:3px solid var(--outline);}
+    .prj-main{grid-column:2; grid-row:1; padding:12px 12px 6px;}
+    .prj-acts{grid-column:2; grid-row:2; flex-direction:row; flex-wrap:wrap; align-items:center; padding:0 12px 12px;}
+  }
+  @media(max-width:560px){
+    .prj-row{grid-template-columns:1fr; grid-template-rows:auto;}
+    .prj-cover-slot{grid-column:1; grid-row:auto; height:148px; border-right:0; border-bottom:3px solid var(--outline);}
+    .prj-main,.prj-acts{grid-column:1; grid-row:auto;}
+    .prj-main{padding:12px;}
+    .prj-acts{padding:0 12px 12px;}
+  }
+  html[data-theme="sega"] .prj-row{box-shadow:4px 4px 0 #000;}
+  html[data-theme="sega"] .prj-link{box-shadow:0 3px 0 #000;}
 
   .mood-back{position:fixed; inset:0; z-index:40; background:rgba(20,26,60,.55); display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px 28px;}
   .mood-back[hidden]{display:none;}
@@ -49,8 +83,12 @@
 <div class="wrap" data-testid="projects-dashboard">
   <div class="prj-kick">PROJECTS</div>
   <h1 data-testid="projects-title">Projects</h1>
-  <p class="subtitle" data-testid="projects-subtitle">Charters and scope for work being made. Each project carries an illustrated cover of its own subject. The build stays in that project's repo.</p>
+  <p class="subtitle" data-testid="projects-subtitle">Charters and scope for work being made. Each project carries a drawn cover of its own subject. The build stays in that project's repo.</p>
   <div class="prj-stats" id="prj-stats" data-testid="projects-stats"></div>
+  <div class="prj-tools" data-testid="projects-tools">
+    <label class="prj-search"><span>FIND</span><input type="search" id="prj-search" data-testid="projects-search" placeholder="Title, summary, status" autocomplete="off"></label>
+    <div class="prj-filters" id="prj-filters" data-testid="projects-filters"></div>
+  </div>
   <div class="prj-shelf" id="prj-shelf" data-testid="projects-shelf"><p>Loading…</p></div>
   <footer>Projects · rendered from the projects section manifest</footer>
 </div>
@@ -86,13 +124,6 @@
     (mod.children || []).forEach(ch => { if(ch.type === "lesson" && ch.status !== "stub") out.push({id:ch.id, label:ch.title}); });
     return out;
   }
-  function coverHtml(mod, tid){
-    const path = mod.cover;
-    if(typeof path !== "string" || !path) return "";
-    const src = ROOT + path.replace(/^\//, "");
-    return '<img class="prj-cover" src="' + esc(src) + '" alt="" data-testid="' + tid + '-cover">';
-  }
-
   let MODS = [];
   let moodMod = null, moodActive = "", moodReturn = null, moodGen = 0, moodOverflow = "";
   const moodCache = {};
@@ -132,7 +163,7 @@
     }
     return out + esc(raw.slice(last));
   }
-  function renderMd(src){
+  function renderMd(src, base){
     const lines = String(src).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
     const blocks = [];
     let i = 0;
@@ -170,8 +201,15 @@
         blocks.push("<ol>" + items.map(t => "<li>" + inline(t.trim()) + "</li>").join("") + "</ol>");
         continue;
       }
+      const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line.trim());
+      if(img){
+        let src = img[2];
+        try{ if(base) src = new URL(img[2], new URL(base, location.href)).href; }catch(e){}
+        blocks.push('<img src="' + esc(src) + '" alt="' + esc(img[1]) + '" data-testid="mood-image" style="width:100%; height:auto; border:3px solid var(--outline); margin:8px 0;">');
+        i++; continue;
+      }
       const para = [];
-      while(i < lines.length && lines[i].trim() && !isHeading(lines[i]) && !isUl(lines[i]) && !isOl(lines[i]) && !isFence(lines[i])){
+      while(i < lines.length && lines[i].trim() && !isHeading(lines[i]) && !isUl(lines[i]) && !isOl(lines[i]) && !isFence(lines[i]) && !/^!\[/.test(lines[i].trim())){
         para.push(lines[i].trim());
         i++;
       }
@@ -209,7 +247,7 @@
     scroll.setAttribute("aria-busy", "true");
     const paint = text => {
       if(gen !== moodGen) return;
-      scroll.innerHTML = renderMd(text);
+      scroll.innerHTML = renderMd(text, doc.url);
       scroll.setAttribute("aria-busy", "false");
     };
     if(moodCache[doc.url]){ paint(moodCache[doc.url]); return; }
@@ -252,23 +290,85 @@
     moodReturn = null;
     if(backTo && backTo.isConnected) backTo.focus();
   }
+  const KIND_LABEL = {"graphic-experience":"Graphic experience"};
+  let query = "", statusFilter = "all", kindFilter = "all";
+  function createdKey(m){
+    const c = m.dates && m.dates.created;
+    return /^\d{4}-\d{2}-\d{2}/.test(c || "") ? String(c).slice(0,10) : "9999-99-99";
+  }
+  function shelfKind(m){ return m.category || ""; }
+  function kindLabel(m){ const k = shelfKind(m); return k ? (KIND_LABEL[k] || k.replace(/-/g, " ")) : ""; }
+  function statusOf(m){ return m.buildStatus || "active"; }
+  function statusLabel(m){ const s = statusOf(m); return STATUS_LABEL[s] || s.replace(/-/g, " "); }
+  function markText(raw, q){
+    const text = String(raw || "");
+    const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if(!words.length) return esc(text);
+    const low = text.toLowerCase();
+    let out = "", i = 0;
+    while(i < text.length){
+      let at = -1, w = "";
+      words.forEach(word => { const j = low.indexOf(word, i); if(j >= 0 && (at < 0 || j < at)){ at = j; w = word; } });
+      if(at < 0){ out += esc(text.slice(i)); break; }
+      out += esc(text.slice(i, at)) + '<mark class="prj-hit">' + esc(text.slice(at, at + w.length)) + "</mark>";
+      i = at + w.length;
+    }
+    return out;
+  }
+  function rowOn(m){
+    if(statusFilter !== "all" && statusOf(m) !== statusFilter) return false;
+    if(kindFilter !== "all" && shelfKind(m) !== kindFilter) return false;
+    const q = query.trim().toLowerCase();
+    if(!q) return true;
+    const blob = [m.title, m.summary, kindLabel(m), statusLabel(m)].join(" ").toLowerCase();
+    return q.split(/\s+/).filter(Boolean).every(w => blob.indexOf(w) >= 0);
+  }
+  function winterArt(){
+    return '<svg class="prj-art" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + '<rect width="240" height="360" fill="#1A1416"/>'
+      + '<rect x="0" y="0" width="42" height="360" fill="#4A1A24"/>'
+      + '<g class="wil-drift">'
+      + '<rect x="68" y="132" width="46" height="4" fill="#F3E6D8"/>'
+      + '<rect x="68" y="146" width="22" height="3" fill="#8A3A4A"/>'
+      + '<rect x="68" y="196" width="132" height="16" fill="#F3E6D8"/>'
+      + '</g>'
+      + '<circle cx="176" cy="268" r="5" fill="#E8B86A"/>'
+      + '<circle cx="188" cy="280" r="2.5" fill="#E8B86A" opacity=".75"/>'
+      + '</svg>';
+  }
+  function plainArt(seed){
+    let h = 0;
+    const id = String(seed || "project");
+    for(let i = 0; i < id.length; i++) h = (h * 33 + id.charCodeAt(i)) >>> 0;
+    const bars = [0,1,2,3,4].map(i => {
+      const w = 48 + ((h >> (i * 3)) & 31) * 3;
+      return '<rect x="28" y="' + (48 + i * 36) + '" width="' + w + '" height="8" fill="currentColor" opacity="' + (0.35 + (i % 3) * 0.15) + '"/>';
+    }).join("");
+    return '<svg class="prj-art prj-art-plain" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="280" fill="var(--paper)"/>' + bars + '</svg>';
+  }
+  function coverSlot(mod, tid){
+    const id = (typeof mod.cover === "string" && !/\.(png|jpe?g|gif|webp|svg)$/i.test(mod.cover)) ? mod.cover : "";
+    const winter = id === "winter-question";
+    const art = winter ? winterArt() : plainArt(mod.id || id);
+    return '<div class="prj-cover-slot' + (winter ? " is-winter" : "") + '" data-testid="' + tid + '-cover">' + art + '</div>';
+  }
   function rowHtml(mod){
     const tid = "projects-row-" + mod.id;
-    const status = mod.buildStatus || "active";
-    const statusText = STATUS_LABEL[status] || status.replace(/-/g, " ");
     const links = lessonLinks(mod);
     const repo = repoBase(mod);
-    const cover = coverHtml(mod, tid);
+    const cover = coverSlot(mod, tid);
     const paths = (mod.repoPaths || []).map(p => {
       const testid = tid + "-repo-" + p.path.replace(/\W+/g, "-");
       const moodFile = moodFileFor(mod, p.path);
       if(moodFile) return '<button type="button" class="prj-btn sec" data-mood-file="' + esc(moodFile) + '" data-mood-module="' + esc(mod.id) + '" data-testid="' + esc(testid) + '">' + esc(p.label) + "</button>";
       return '<a class="prj-btn sec" href="' + esc(repoFileUrl(mod, p.path)) + '" target="_blank" rel="noopener" data-testid="' + esc(testid) + '">' + esc(p.label) + "</a>";
     }).join("");
-    return '<article class="prj-row' + (cover ? " has-cover" : "") + '" data-testid="' + tid + '">' + cover + '<div class="prj-main">' +
-      '<div class="prj-title" data-testid="' + tid + '-title">' + esc(mod.title) + '</div>' +
-      '<p class="prj-sum" data-testid="' + tid + '-summary">' + esc(mod.summary) + '</p>' +
-      '<div class="prj-chips"><span class="prj-chip status" data-testid="' + tid + '-status">' + esc(statusText) + '</span>' +
+    const kind = kindLabel(mod);
+    return '<article class="prj-row' + (rowOn(mod) ? "" : " is-quiet") + '" data-testid="' + tid + '">' + cover + '<div class="prj-main">' +
+      '<div class="prj-title" data-testid="' + tid + '-title">' + markText(mod.title, query) + '</div>' +
+      '<p class="prj-sum" data-testid="' + tid + '-summary">' + markText(mod.summary, query) + '</p>' +
+      '<div class="prj-chips"><span class="prj-chip status" data-testid="' + tid + '-status">' + esc(statusLabel(mod)) + '</span>' +
+      (kind ? '<span class="prj-chip" data-testid="' + tid + '-kind">' + esc(kind) + '</span>' : '') +
       (repo ? '<span class="prj-chip" data-testid="' + tid + '-repo">' + esc(repo.replace(/^https?:\/\/github\.com\//, "")) + '</span>' : '') + '</div>' +
       '<div class="prj-links" data-testid="' + tid + '-lessons">' + links.map(l => '<button type="button" class="prj-link" data-lesson="' + esc(l.id) + '" data-testid="' + tid + '-lesson-' + esc(l.id) + '">' + esc(l.label) + '</button>').join("") + '</div>' +
       (paths ? '<div class="prj-links" data-testid="' + tid + '-repo-paths">' + paths + '</div>' : '') +
@@ -277,10 +377,25 @@
       (repo ? '<a class="prj-btn sec" href="' + esc(repo) + '" target="_blank" rel="noopener" data-testid="' + tid + '-repo-open">Repo</a>' : '') +
       '</div></article>';
   }
+  function paintFilters(){
+    const statuses = [], kinds = [];
+    MODS.forEach(m => { const s = statusOf(m); if(statuses.indexOf(s) < 0) statuses.push(s); const k = shelfKind(m); if(k && kinds.indexOf(k) < 0) kinds.push(k); });
+    const btn = (group, value, label, on) => '<button type="button" class="prj-filter" data-filter-group="' + group + '" data-filter-value="' + esc(value) + '" aria-pressed="' + (on ? "true" : "false") + '" data-testid="projects-filter-' + group + '-' + esc(value) + '">' + esc(label) + '</button>';
+    const statusBtns = btn("status", "all", "All statuses", statusFilter === "all") + statuses.map(s => btn("status", s, STATUS_LABEL[s] || s.replace(/-/g, " "), statusFilter === s)).join("");
+    const kindBtns = kinds.length ? btn("kind", "all", "All kinds", kindFilter === "all") + kinds.map(k => btn("kind", k, KIND_LABEL[k] || k.replace(/-/g, " "), kindFilter === k)).join("") : "";
+    $("prj-filters").innerHTML = statusBtns + kindBtns;
+  }
+  function paintShelf(){
+    const n = MODS.filter(rowOn).length;
+    const note = (query.trim() || statusFilter !== "all" || kindFilter !== "all") ? " · " + n + " in view" : "";
+    $("prj-stats").innerHTML = '<span class="prj-stat" data-testid="projects-stat-count"><b>' + MODS.length + '</b> project' + (MODS.length === 1 ? "" : "s") + note + '</span>';
+    $("prj-shelf").innerHTML = MODS.length ? MODS.map(rowHtml).join("") : '<p class="prj-note" data-testid="projects-empty">No projects in the manifest yet.</p>';
+    paintFilters();
+  }
   function renderMods(mods){
-    MODS = mods;
-    $("prj-stats").innerHTML = '<span class="prj-stat" data-testid="projects-stat-count"><b>' + mods.length + '</b> project' + (mods.length === 1 ? "" : "s") + '</span>';
-    $("prj-shelf").innerHTML = mods.length ? mods.map(rowHtml).join("") : '<p class="prj-note" data-testid="projects-empty">No projects in the manifest yet.</p>';
+    MODS = mods.map((m, i) => Object.assign({_i:i}, m));
+    MODS.sort((a, b) => createdKey(a).localeCompare(createdKey(b)) || a._i - b._i);
+    paintShelf();
   }
   document.addEventListener("click", ev => {
     const moodBtn = ev.target.closest("[data-mood-file]");
@@ -294,6 +409,13 @@
     const b = ev.target.closest("[data-mood-switch]");
     if(!b || b.dataset.moodSwitch === moodActive) return;
     showMood(b.dataset.moodSwitch, true);
+  });
+  $("prj-search").addEventListener("input", () => { query = $("prj-search").value; paintShelf(); });
+  $("prj-filters").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-filter-group]"); if(!b) return;
+    if(b.dataset.filterGroup === "status") statusFilter = b.dataset.filterValue;
+    if(b.dataset.filterGroup === "kind") kindFilter = b.dataset.filterValue;
+    paintShelf();
   });
   $("mood-close").addEventListener("click", closeMood);
   $("mood-back").addEventListener("click", ev => { if(ev.target === $("mood-back")) closeMood(); });

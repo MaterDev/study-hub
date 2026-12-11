@@ -166,7 +166,7 @@ Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`
 
 ### Project covers
 
-Every project module has one illustrated cover, stored with the project and named on the module as `cover` (a path from the hub root). The projects dashboard reads that field. The picture is abstract and tied to that project's subject. Projects are not all graphic work, and the shelf is not a graphics studio. The rule for adding a project or changing its subject is in [`PROJECT-COVERS.md`](PROJECT-COVERS.md).
+Every project module has one drawn cover. `cover` is a graphic id, not an image path. The projects page draws it. The PROJECTS menu shows at most three modules, newest first by the later of `dates.created` and `dates.updated`. The shelf orders by `dates.created`, earliest first. Projects are not all graphic work, and the shelf is not a graphics studio. The rule is in [`PROJECT-COVERS.md`](PROJECT-COVERS.md).
 
 
 ## Notes

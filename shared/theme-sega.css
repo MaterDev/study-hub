@@ -135,6 +135,11 @@ html[data-theme="sega"] .hub-sidebar.collapsed .hs-band:hover,
 html[data-theme="sega"] .hub-sidebar.collapsed .hs-band.open,
 html[data-theme="sega"] .hub-sidebar.collapsed .hs-band:active{background:transparent; box-shadow:none;}
 html[data-theme="sega"] .lib-nav-menu{box-shadow:6px 6px 0 #000; border-color:var(--outline);}
+html[data-theme="sega"] .lib-nav-choice{box-shadow:4px 4px 0 #000;}
+html[data-theme="sega"] .lib-nav-choice:hover{box-shadow:6px 6px 0 #000;}
+html[data-theme="sega"] .lib-nav-all{color:#1d2238; background:var(--gold); box-shadow:0 4px 0 #000;}
+html[data-theme="sega"] .hub-float button{box-shadow:3px 3px 0 #000;}
+html[data-theme="sega"] .hub-float-back{color:#1d2238;}
 
 
 /* ── lesson components with hard-coded pastel fills → dark tints ── */
@@ -172,4 +177,4 @@ html[data-theme="sega"] .analogy::after{color:var(--ochre);}
 .theme-switch button[aria-pressed="true"]{background:var(--cobalt); color:#fff;}
 html[data-theme="sega"] .theme-switch{background:#000; border-color:#fff; box-shadow:0 3px 0 #000;}
 html[data-theme="sega"] .theme-switch button[aria-pressed="true"]{background:var(--vermil);}
-@media(max-width:640px){ .theme-switch{display:none;} }
+/* Theme lives in Settings, including narrow windows. */

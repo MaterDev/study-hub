@@ -58,17 +58,17 @@
   /* ---- UI ---- */
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function init(){
-    var sw = document.querySelector(".theme-switch"); if(!sw) return;
+    var host = document.getElementById("settings-data"); if(!host) return;
     var st = document.createElement("style");
     st.textContent = ".hd-btn{font-family:var(--font-pixel); font-size:.46rem; letter-spacing:.04em; color:var(--ink); background:var(--surface); border:3px solid var(--outline); border-radius:5px; padding:8px 9px; cursor:pointer; box-shadow:0 3px 0 var(--outline); flex:none;} .hd-btn:hover{background:var(--ochre,#ffe066); color:#2a3150;}" +
-      ".hd-pop{position:fixed; z-index:80; width:min(360px,92vw); background:var(--surface); color:var(--ink); border:3px solid var(--outline); border-radius:12px; padding:14px; box-shadow:5px 5px 0 rgba(86,98,138,.3); font-family:var(--font-ui); font-size:.84rem; line-height:1.45;} .hd-pop[hidden]{display:none;}" +
+      ".hd-pop{position:fixed; z-index:420; width:min(360px,92vw); background:var(--surface); color:var(--ink); border:3px solid var(--outline); border-radius:12px; padding:14px; box-shadow:5px 5px 0 rgba(86,98,138,.3); font-family:var(--font-ui); font-size:.84rem; line-height:1.45;} .hd-pop[hidden]{display:none;}" +
       ".hd-pop h3{font-family:var(--font-display); font-size:1.05rem; margin:0 0 6px;} .hd-pop p{margin:0 0 8px;} .hd-sec{border-top:2px solid var(--line); margin-top:10px; padding-top:10px;}" +
       ".hd-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;} .hd-act{font-family:var(--font-ui); font-weight:800; font-size:.78rem; padding:6px 10px; border:3px solid var(--outline); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer;} .hd-act:hover{background:var(--ochre,#ffe066); color:#2a3150;} .hd-act[disabled]{opacity:.45; cursor:not-allowed;}" +
       ".hd-warn{background:var(--warn-soft,#fdf7e1); border:2px solid var(--warn,#86620f); border-radius:8px; padding:6px 8px; font-size:.78rem;} .hd-msg{margin-top:8px; font-weight:700;} .hd-small{font-size:.76rem; opacity:.85;} .hd-lbl{display:flex; gap:8px; align-items:flex-start; margin-top:8px; cursor:pointer;}" +
-      "@media(max-width:640px){.hd-btn{display:none;}}";
+      "#settings-data .hd-btn{display:block; width:100%; text-align:center;} .hd-pop{z-index:420;}";
     document.head.appendChild(st);
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "hd-btn"; btn.textContent = "DATA"; btn.title = "Back up, export or import your progress, highlights and notes"; btn.setAttribute("data-testid","study-data-button");
-    sw.parentNode.insertBefore(btn, sw);
+    host.appendChild(btn);
     var pop = document.createElement("div"); pop.className = "hd-pop"; pop.hidden = true; pop.setAttribute("data-testid","study-data-panel"); document.body.appendChild(pop);
     var fileIn = document.createElement("input"); fileIn.type = "file"; fileIn.accept = "application/json,.json"; fileIn.hidden = true; fileIn.setAttribute("data-testid","study-data-file"); document.body.appendChild(fileIn);
     function msg(t, bad){ var m = pop.querySelector(".hd-msg"); if(m){ m.textContent = t; m.style.color = bad ? "var(--bad,#a44646)" : "var(--good,#3a7a52)"; } }
