@@ -73,4 +73,4 @@ When explaining educational content in chat, combine formatting with text-to-spe
 
 ## This computer
 Study Hub and the projects made under it live in `/Users/key/Code/StudyHub`. Do not clone or copy any other Mater Dev repository, or any other software project, onto this machine unless Key names that item and allows it. Stated by Key, 2026-12-11.
-The contractor and the learnings are the private skills repo next to this one. Read its conductor before starting an experience. What Is Love is not started until Key says so.
+The craft of immersive web experiences is the private repo `immersive-web-craft` next to this one. Study Hub does not own those skills. Read its conductor before starting an experience. What Is Love is not started until Key says so.

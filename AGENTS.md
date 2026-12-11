@@ -2,7 +2,7 @@
 
 You are working in Key's study hub. He does not inspect the code. You own it. Change a structure when it blocks the teaching. Do not spend the session on tooling that is not the lesson in front of you.
 
-The full machine rule, the contractor, and the conductor live in `/Users/key/Code/StudyHub`. Read `../skills/AGENTS.md` and `../skills/conductor/STATUS.md` before you start a project. New learnings go in that skills repo. This hub keeps charters and scope, the things Key reads.
+This file is how the hub itself is run. The craft of making immersive pages lives in a separate private repo, `immersive-web-craft`, next to this hub. Study Hub does not own those skills. Before you start an experience, read `../immersive-web-craft/AGENTS.md` and `../immersive-web-craft/conductor/STATUS.md`. New craft learnings go there. This hub keeps charters and scope, the things Key reads.
 
 ## This computer
 
