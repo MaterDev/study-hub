@@ -5,7 +5,6 @@
   "updated": "2026-12-11",
   "id": "projects",
   "order": 4.5,
-  "band": "projects",
   "title": "Projects",
   "icon": "✶",
   "summary": "Charters for experiences being made. The build lives in the project's own repo.",
@@ -39,6 +38,11 @@
       "standard": "v1",
       "title": "What Is Love",
       "summary": "What the word love means across languages, asked in a winter dining room: a blue window, two candles, and a minute someone could send.",
+      "buildStatus": "not-started",
+      "repoPaths": [
+        {"label": "Mood storyboard", "path": "mood/STORYBOARD.md"},
+        {"label": "Visual research", "path": "mood/VISUAL-RESEARCH.md"}
+      ],
       "home": "sections/projects/lessons/what-is-love-overview.html",
       "pip": "#8A3A4A",
       "throughline": "Keep the question, the tone, and the bar in view, and keep the build out of the hub until the room is allowed to start.",
