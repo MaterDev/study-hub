@@ -27,6 +27,22 @@
   .prj-btn.sec{background:var(--surface); color:var(--ink);}
   .prj-note{font-size:.88rem; color:var(--ink-mute); margin:0 0 10px;}
   @media(max-width:640px){ .prj-row, .prj-row.has-cover{grid-template-columns:1fr;} .prj-cover{height:auto; aspect-ratio:16/9;} .prj-acts{flex-direction:row; flex-wrap:wrap;} }
+
+  .mood-back{position:fixed; inset:0; z-index:40; background:rgba(20,26,60,.55); display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px 28px;}
+  .mood-back[hidden]{display:none;}
+  .mood-box{width:min(740px,100%); max-height:min(86vh,960px); display:flex; flex-direction:column; background:var(--surface); color:var(--ink-soft); border:4px solid var(--outline); border-radius:var(--r-xl); box-shadow:var(--shadow-riso);}
+  .mood-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; background:var(--paper); border-bottom:3px solid var(--outline);}
+  .mood-kicker{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.06em; color:var(--plum-deep); flex:none;}
+  .mood-switch{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 220px;}
+  .mood-switch .prj-btn[aria-selected="true"]{background:var(--ochre); color:#1b1b1b;}
+  .mood-x{flex:none;}
+  .mood-scroll{overflow:auto; overscroll-behavior:contain; padding:18px 22px 28px; min-height:0;}
+  .mood-scroll h1{font-size:clamp(1.7rem,3vw,2.2rem); margin:0 0 12px;}
+  .mood-scroll h2{margin-top:1.4rem;}
+  .mood-scroll > :first-child{margin-top:0;}
+  .mood-status{color:var(--ink-mute); margin:8px 0;}
+  .mood-box :focus-visible{outline:3px solid var(--ochre); outline-offset:2px;}
+  @media(max-width:640px){ .mood-back{padding:12px 10px 16px;} .mood-scroll{padding:14px 14px 20px;} }
 </style>
 </head>
 <body>
@@ -37,6 +53,16 @@
   <div class="prj-stats" id="prj-stats" data-testid="projects-stats"></div>
   <div class="prj-shelf" id="prj-shelf" data-testid="projects-shelf"><p>Loading…</p></div>
   <footer>Projects · rendered from the projects section manifest</footer>
+</div>
+<div class="mood-back" id="mood-back" hidden data-testid="mood-modal">
+  <div class="mood-box" id="mood-dialog" role="dialog" aria-modal="true" aria-label="Mood document" data-testid="mood-dialog">
+    <div class="mood-bar">
+      <span class="mood-kicker">MOOD</span>
+      <div class="mood-switch" id="mood-switch" role="tablist" aria-label="Mood documents" data-testid="mood-switch"></div>
+      <button type="button" class="prj-btn sec mood-x" id="mood-close" data-testid="mood-close">Close</button>
+    </div>
+    <div class="mood-scroll" id="mood-scroll" role="tabpanel" tabindex="0" data-testid="mood-body"></div>
+  </div>
 </div>
 <script src="../sections/registry.js"></script>
 <script>
@@ -66,6 +92,166 @@
     const src = ROOT + path.replace(/^\//, "");
     return '<img class="prj-cover" src="' + esc(src) + '" alt="" data-testid="' + tid + '-cover">';
   }
+
+  let MODS = [];
+  let moodMod = null, moodActive = "", moodReturn = null, moodGen = 0, moodOverflow = "";
+  const moodCache = {};
+  function moodFileFor(mod, path){
+    if(!mod || mod.id !== "what-is-love") return "";
+    const base = String(path || "").split("/").pop();
+    if(base === "STORYBOARD.md" || base === "VISUAL-RESEARCH.md") return base;
+    return "";
+  }
+  function moodSlug(file){
+    if(file === "STORYBOARD.md") return "storyboard";
+    if(file === "VISUAL-RESEARCH.md") return "visual-research";
+    return "mood";
+  }
+  function moodDocs(mod){
+    if(!mod) return [];
+    return (mod.repoPaths || []).map(p => {
+      const file = moodFileFor(mod, p.path);
+      if(!file) return null;
+      return {file:file, label:p.label, slug:moodSlug(file), url:ROOT + "sections/projects/mood/" + file};
+    }).filter(Boolean);
+  }
+
+  function inline(raw){
+    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<]+)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    let out = "", last = 0, m;
+    while((m = re.exec(raw))){
+      out += esc(raw.slice(last, m.index));
+      if(m[1] != null) out += "<code>" + esc(m[1]) + "</code>";
+      else if(m[2] != null) out += '<a href="' + esc(m[3]) + '" target="_blank" rel="noopener">' + esc(m[2]) + "</a>";
+      else if(m[4] != null){
+        const url = m[4].replace(/[.,;:!?]+$/, "");
+        out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + "</a>" + esc(m[4].slice(url.length));
+      } else if(m[5] != null) out += "<strong>" + esc(m[5]) + "</strong>";
+      else if(m[6] != null) out += "<em>" + esc(m[6]) + "</em>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(raw.slice(last));
+  }
+  function renderMd(src){
+    const lines = String(src).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    const blocks = [];
+    let i = 0;
+    const isHeading = l => /^(#{1,6})\s+\S/.test(l);
+    const isUl = l => /^\s*[-*]\s+\S/.test(l);
+    const isOl = l => /^\s*\d+\.\s+\S/.test(l);
+    const isFence = l => /^```/.test(l.trim());
+    while(i < lines.length){
+      const line = lines[i];
+      if(!line.trim()){ i++; continue; }
+      if(isFence(line)){
+        const buf = [];
+        i++;
+        while(i < lines.length && !isFence(lines[i])){ buf.push(lines[i]); i++; }
+        if(i < lines.length) i++;
+        blocks.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+      const h = /^(#{1,6})\s+(.+)$/.exec(line);
+      if(h){
+        const level = Math.min(h[1].length, 4);
+        blocks.push("<h" + level + ">" + inline(h[2].trim()) + "</h" + level + ">");
+        i++;
+        continue;
+      }
+      if(isUl(line)){
+        const items = [];
+        while(i < lines.length && isUl(lines[i])){ items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
+        blocks.push("<ul>" + items.map(t => "<li>" + inline(t.trim()) + "</li>").join("") + "</ul>");
+        continue;
+      }
+      if(isOl(line)){
+        const items = [];
+        while(i < lines.length && isOl(lines[i])){ items.push(lines[i].replace(/^\s*\d+\.\s+/, "")); i++; }
+        blocks.push("<ol>" + items.map(t => "<li>" + inline(t.trim()) + "</li>").join("") + "</ol>");
+        continue;
+      }
+      const para = [];
+      while(i < lines.length && lines[i].trim() && !isHeading(lines[i]) && !isUl(lines[i]) && !isOl(lines[i]) && !isFence(lines[i])){
+        para.push(lines[i].trim());
+        i++;
+      }
+      blocks.push("<p>" + inline(para.join(" ")) + "</p>");
+    }
+    return blocks.join("");
+  }
+
+  function paintMoodTabs(){
+    const docs = moodDocs(moodMod);
+    const sw = $("mood-switch");
+    sw.innerHTML = docs.map(d => {
+      const on = d.file === moodActive;
+      return '<button type="button" class="prj-btn' + (on ? "" : " sec") + '" role="tab" id="mood-tab-' + d.slug + '" data-mood-switch="' + esc(d.file) + '" aria-selected="' + (on ? "true" : "false") + '" aria-controls="mood-scroll" data-testid="mood-switch-' + d.slug + '">' + esc(d.label) + "</button>";
+    }).join("");
+    const active = docs.find(d => d.file === moodActive);
+    if(active){
+      $("mood-dialog").setAttribute("aria-labelledby", "mood-tab-" + active.slug);
+      $("mood-scroll").setAttribute("aria-labelledby", "mood-tab-" + active.slug);
+    }
+  }
+  function showMood(file, focusTab){
+    const docs = moodDocs(moodMod);
+    const doc = docs.find(d => d.file === file) || docs[0];
+    if(!doc) return;
+    moodActive = doc.file;
+    paintMoodTabs();
+    if(focusTab){
+      const tab = document.getElementById("mood-tab-" + doc.slug);
+      if(tab) tab.focus();
+    }
+    const scroll = $("mood-scroll");
+    const gen = ++moodGen;
+    scroll.scrollTop = 0;
+    scroll.setAttribute("aria-busy", "true");
+    const paint = text => {
+      if(gen !== moodGen) return;
+      scroll.innerHTML = renderMd(text);
+      scroll.setAttribute("aria-busy", "false");
+    };
+    if(moodCache[doc.url]){ paint(moodCache[doc.url]); return; }
+    scroll.innerHTML = '<p class="mood-status" data-testid="mood-status">Loading…</p>';
+    fetch(doc.url).then(r => { if(!r.ok) throw new Error(String(r.status)); return r.text(); }).then(text => {
+      moodCache[doc.url] = text;
+      paint(text);
+    }).catch(() => {
+      if(gen !== moodGen) return;
+      scroll.innerHTML = '<p class="mood-status" data-testid="mood-status">This document could not be loaded.</p>';
+      scroll.setAttribute("aria-busy", "false");
+    });
+  }
+  function moodFocusables(){
+    const root = $("mood-dialog");
+    return [...root.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")].filter(el => !el.disabled && el.getAttribute("aria-hidden") !== "true");
+  }
+  function openMood(moduleId, file, trigger){
+    const mod = MODS.find(m => m.id === moduleId);
+    const docs = moodDocs(mod);
+    if(!mod || !docs.some(d => d.file === file)) return;
+    moodMod = mod;
+    moodReturn = trigger || null;
+    $("mood-back").hidden = false;
+    const wrap = document.querySelector("[data-testid='projects-dashboard']");
+    if(wrap) wrap.inert = true;
+    moodOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    showMood(file, true);
+  }
+  function closeMood(){
+    const back = $("mood-back");
+    if(!back || back.hidden) return;
+    moodGen++;
+    back.hidden = true;
+    const wrap = document.querySelector("[data-testid='projects-dashboard']");
+    if(wrap) wrap.inert = false;
+    document.documentElement.style.overflow = moodOverflow;
+    const backTo = moodReturn;
+    moodReturn = null;
+    if(backTo && backTo.isConnected) backTo.focus();
+  }
   function rowHtml(mod){
     const tid = "projects-row-" + mod.id;
     const status = mod.buildStatus || "active";
@@ -73,7 +259,12 @@
     const links = lessonLinks(mod);
     const repo = repoBase(mod);
     const cover = coverHtml(mod, tid);
-    const paths = (mod.repoPaths || []).map(p => '<a class="prj-btn sec" href="' + esc(repoFileUrl(mod, p.path)) + '" target="_blank" rel="noopener" data-testid="' + tid + '-repo-' + esc(p.path.replace(/\W+/g,"-")) + '">' + esc(p.label) + '</a>').join("");
+    const paths = (mod.repoPaths || []).map(p => {
+      const testid = tid + "-repo-" + p.path.replace(/\W+/g, "-");
+      const moodFile = moodFileFor(mod, p.path);
+      if(moodFile) return '<button type="button" class="prj-btn sec" data-mood-file="' + esc(moodFile) + '" data-mood-module="' + esc(mod.id) + '" data-testid="' + esc(testid) + '">' + esc(p.label) + "</button>";
+      return '<a class="prj-btn sec" href="' + esc(repoFileUrl(mod, p.path)) + '" target="_blank" rel="noopener" data-testid="' + esc(testid) + '">' + esc(p.label) + "</a>";
+    }).join("");
     return '<article class="prj-row' + (cover ? " has-cover" : "") + '" data-testid="' + tid + '">' + cover + '<div class="prj-main">' +
       '<div class="prj-title" data-testid="' + tid + '-title">' + esc(mod.title) + '</div>' +
       '<p class="prj-sum" data-testid="' + tid + '-summary">' + esc(mod.summary) + '</p>' +
@@ -87,15 +278,51 @@
       '</div></article>';
   }
   function renderMods(mods){
+    MODS = mods;
     $("prj-stats").innerHTML = '<span class="prj-stat" data-testid="projects-stat-count"><b>' + mods.length + '</b> project' + (mods.length === 1 ? "" : "s") + '</span>';
     $("prj-shelf").innerHTML = mods.length ? mods.map(rowHtml).join("") : '<p class="prj-note" data-testid="projects-empty">No projects in the manifest yet.</p>';
   }
   document.addEventListener("click", ev => {
+    const moodBtn = ev.target.closest("[data-mood-file]");
+    if(moodBtn){ openMood(moodBtn.dataset.moodModule, moodBtn.dataset.moodFile, moodBtn); return; }
     const mod = ev.target.closest("[data-module]");
     if(mod){ openId(mod.dataset.module); return; }
     const les = ev.target.closest("[data-lesson]");
     if(les){ openLesson(les.dataset.lesson); return; }
   });
+  $("mood-switch").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-mood-switch]");
+    if(!b || b.dataset.moodSwitch === moodActive) return;
+    showMood(b.dataset.moodSwitch, true);
+  });
+  $("mood-close").addEventListener("click", closeMood);
+  $("mood-back").addEventListener("click", ev => { if(ev.target === $("mood-back")) closeMood(); });
+  document.addEventListener("keydown", ev => {
+    if($("mood-back").hidden) return;
+    if(ev.key === "Escape"){
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.stopImmediatePropagation();
+      closeMood();
+      return;
+    }
+    if((ev.key === "ArrowRight" || ev.key === "ArrowLeft") && ev.target.closest && ev.target.closest("#mood-switch")){
+      const docs = moodDocs(moodMod);
+      if(docs.length < 2) return;
+      ev.preventDefault();
+      const i = Math.max(0, docs.findIndex(d => d.file === moodActive));
+      const n = ev.key === "ArrowRight" ? (i + 1) % docs.length : (i - 1 + docs.length) % docs.length;
+      showMood(docs[n].file, true);
+      return;
+    }
+    if(ev.key !== "Tab") return;
+    const f = moodFocusables();
+    if(!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    const box = $("mood-dialog");
+    if(ev.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))){ ev.preventDefault(); last.focus(); }
+    else if(!ev.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))){ ev.preventDefault(); first.focus(); }
+  }, true);
   hubLoadSections(ROOT + "sections/", secs => {
     const sec = secs.find(s => s.id === "projects");
     const mods = sec ? (sec.children || []).filter(n => n.type === "group" && n.kind === "module") : [];
