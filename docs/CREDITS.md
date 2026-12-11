@@ -25,3 +25,13 @@ A license is copied from the page that states it. If that page does not state a 
 Immersive rooms record the same rule in `immersive-web-craft`, at `standards/credits.md`, so the next room inherits it. Study Hub remains the standard for every project. The craft copy is for the rooms.
 
 What Is Love's own line is named in its scope: the music's composer, and that the full credits can be opened. The winter room does not carry the list.
+
+## What Is Love, mood references
+
+These three photographs are study for the winter room. They are not in a scene, because the room is not started. If one is later used in the piece, the attribution stays, and a CC BY-SA picture stays under that license.
+
+- Dinner candle on a table at night. Sabalo22. CC0. https://commons.wikimedia.org/wiki/File:Dinner_candle_on_table_at_night.jpg
+- Candles on a table. Maekju. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Candles_on_table.jpg
+- Lounge at Amantaka, Luang Prabang, at blue hour. Basile Morin. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg
+
+Music, already named in the scope: Winter Poem, Nadia Cripps, Pixabay Content License. The file has not been played. No model is credited yet. No word from another language is credited yet. That gap is marked in the visual research.

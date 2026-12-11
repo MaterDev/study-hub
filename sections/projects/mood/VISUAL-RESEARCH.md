@@ -1,29 +1,47 @@
-# Mood
+# Visual research
 
-Gathered 11 December 2026, then aimed at the question rather than at a valentine product. These are references. They are not frames to copy. Other people's timings are not this room's budget.
+Gathered 11 December 2026. These pictures are study, not frames to copy and not textures to drop into a scene. The room is not started.
 
-## What already exists
+The piece is a premium digital card: one full-screen letter a person can send. The inside of this card is a winter dining room, blue window, two candles, table for two. The letter names the ways of loving, signs a Valentine close whose exact words are not locked, and ends by answering its title. The last hold is:
 
-Noomo ValenTime, live at https://valentime.noomoagency.com/, is the WebGPU love story that shipped in May 2025. A mirror opens onto a white world, gold and red as accents, fog written in Three.js TSL, glass and heart fragments baked in Blender and then given a little live motion. It ends with a heart the visitor styles and sends. The making-of is on Noomo's site, 1 May 2025. What Is Love does not retell that story and does not end in a builder.
+What is love?
+…
+Love is everything.
 
-Smaller pages, a floating heart and a galaxy that becomes a heart, show the other trap. They are cards. This is a room where a question can be sat with.
+"Everything" is the large word in the space. The question is smaller. The pause is a pause. No title slate, no wordmark, no logo, no heart customizer, and not Noomo ValenTime (https://valentime.noomoagency.com/).
 
-## Light
+## Frame 1
 
-A blue-hour interior is the photograph. The window is cool. The practicals are near 2700 K. Expose the blue first, then let the warm pools sit inside it. A low fill may open a corner and must not flatten the pools. Black can stay black. Gold belongs on the flame and on the broken glint in the glass.
+The near edge of the table. One flame. The rim of a glass. Blue window only at the edge of the eye. Linen. No headline over the picture. The card has just been opened.
 
-A published candlelit grade, used as a start: dim room `#1A1416`, bordeaux `#4A1A24`, rose wine `#8A3A4A`, flame `#E8B86A`, linen `#F3E6D8`. The window blue is the photograph, not a sixth swatch from that set.
+## Left out of the frame
 
-## Particles, as a caution
+A store, a cart, a checkout, a company logo, a heart you customize, a poster of the ending, type that covers the window, a second room, sound before a tap, anything that cuts a wall or the glass.
 
-Paul Vlassis, 2026, runs 72,000 particles as a finished WebGPU page. Feature Library's mist, measured 1 December 2026 on an RTX 4060 laptop at 1080p, uses about a quarter of a million particles and costs about 1.65 ms on the GPU. Dust in that demo shows only where the light is. We start with dust in the candlelight, a few thousand motes at most, and we add density only after a real frame time says there is room.
+## Light and palette
 
-Three.js publishes smaller godrays and volumetric light on the WebGPU path. Those are the first place to look, not a new engine.
+Cool window against warm candles. Expose the blue first. The flames sit inside it. Black can stay black.
 
-## Motion and simulation, from Key's own work
+Dim room `#1A1416`. Bordeaux `#4A1A24`. Rose wine `#8A3A4A`, used small. Flame `#E8B86A`, only as a glint, and any type on that glint is `#1d2238`. Linen `#F3E6D8`. The window blue comes from the photograph, not from a sixth swatch.
 
-The motion paper and the WebGPU field guide are summarized in the immersive-web craft repo. What the mood takes from them is restraint. One focus in a moment. The still room first. A complete picture for someone who wants less motion. Compute where the light needs it, and a simpler picture where the browser cannot do that. Stems that bend are posed and saved. The minute is directed. It is not a simulation left running because the guide has a chapter on emergence.
+## References
 
-## Open material
+![One candle on a dark dinner table](dinner-candle-night.jpg)
 
-Poly Haven remains the open library for a cloth, a glass, or a plant that will be rebuilt as pieces rather than dropped in whole. Photographs of blue hour are the light reference, used as study, not as textures lifted into the scene. Words on the table come from sources named in the brief, not from an uncited list of translations.
+Dinner candle on a table at night. Sabalo22. CC0. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dinner_candle_on_table_at_night.jpg). Study for a single warm practical in a dark room. Not a texture.
+
+![Several candles grouped on a table](candles-on-table.jpg)
+
+Candles on a table. Maekju. CC BY-SA 4.0. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Candles_on_table.jpg). Study for two flames and the pool of light on a top. Attribution stays with the picture. Not a texture.
+
+![A lounge at blue hour, cool light through the openings](blue-hour-lounge.jpg)
+
+Lounge at Amantaka, Luang Prabang, at blue hour. Basile Morin. CC BY-SA 4.0. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg). Study for cool light at the openings, not for the architecture. This is not our dining room. Attribution stays with the picture.
+
+## Words
+
+The English letter carries the story. A word from another language, if one is used for a way of loving, has to be sourced. None is verified in this pass. That is a gap, not a glossary.
+
+## Motion
+
+One full-screen piece. The minute is directed. prefers-reduced-motion still receives the letter, including the smaller question, the pause, and "Everything". The hub cover is a separate cheap drawing: a short linen mark, a gap, a larger linen bar, one flame glint. It is not the room and not a wordmark.

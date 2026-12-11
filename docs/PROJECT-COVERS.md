@@ -1,35 +1,38 @@
 # Project covers
 
-Every project module has one illustrated cover. The projects dashboard reads that picture from the module. A project about anything belongs in the hub. Graphic work is not the identity of the Projects shelf.
+Every project module has one cover, drawn by the projects page from an id on the module. It is not an image file. A project about anything belongs in the hub. Graphic work is not the identity of the Projects shelf.
 
 ## The picture
 
 - Relatively abstract, and tied to what **that** project is about.
 - Beautiful enough to sit on a card. Not a logo, not a wordmark, and not the project title set in type.
-- A project that has nothing to do with graphics still gets a cover of its own subject. Do not draw it as a studio, a 3D room, or a graphics exercise, and do not brand the Projects area as a graphics studio.
-- Graphic-experience craft lives in the separate repo `immersive-web-craft` (`MaterDev/immersive-web-craft`), next to this hub. A cover is a hub picture of the subject. It is not that repo's work, and it is not a screenshot of a build unless the subject itself is a picture Key asked to show.
+- Cheap at about ten cards. One SVG, one slow CSS transform, no canvas loop, no heavy filter, no animation driven per card in JavaScript. `prefers-reduced-motion` holds it still.
+- A project that has nothing to do with graphics still gets a plain drawn cover of its own, not a studio, a 3D room, or a graphics exercise.
+- Graphic-experience craft lives in `immersive-web-craft`. A cover is a hub drawing of the subject. It is not that repo's work, and it is not a screenshot of a build.
 
 ## Where it lives
 
-Save the file with the project, in the hub:
-
-`sections/projects/media/<module-id>-cover.png`
-
-On the project module in `sections/projects/manifest.js`, set a hub-root path:
+On the project module in `sections/projects/manifest.js`:
 
 ```js
-"cover": "sections/projects/media/<module-id>-cover.png"
+"cover": "winter-question"
 ```
 
-`shared/projects.html` (`#/projects`) reads `cover` on every project module and shows it on that module's card. Any other project card does the same. Do not hard-code one project's image in the page.
+`cover` is a graphic id. `shared/projects.html` draws it. An unknown id gets a plain set of bars. Do not hard-code one project in the page. An old PNG may still sit in `sections/projects/media/`. The shelf does not use it.
+
+What Is Love uses `winter-question`: a dim field, a bordeaux band, short linen marks, a gap, one larger linen bar, a small rose mark, and a flame glint. No letters. The larger bar is the hint of the large word. The short marks and the gap are the hint of the smaller question and the pause. It is not the ending set in type.
+
+## The menu and the shelf
+
+The PROJECTS menu shows at most three modules, newest first. Newest is the later of `dates.created` and `dates.updated`. If neither date is a day, the menu falls back to lesson dates. The shelf at `#/projects` orders by `dates.created`, earliest first. Search highlights matches and dims the rest. It does not reorder. Filters come only from `buildStatus` and `category` on the modules. `kind` stays `module`, because the hub already uses that word for the tree.
 
 ## When a project is added
 
-1. Make the cover for that project's subject, using the rules above.
-2. Save it at `sections/projects/media/<module-id>-cover.png`.
-3. Set `cover` on the new module to that path.
-4. Open `#/projects` in both skins and confirm the card shows that image.
+1. Choose a graphic id and draw it in `shared/projects.html`, under the same cheap rules.
+2. Set `cover` on the new module to that id.
+3. Set `dates.created` to the day the module is added.
+4. Open `#/projects` in both skins and confirm the card draws that cover at full height.
 
 ## When the subject changes
 
-Replace the file in place when it is the same project and the subject has shifted, so the path stays valid. Add a `history` line on the module that says the cover changed. If the filename has to change, update `cover` in the same edit and remove the old file from the manifest. A restyle of the dashboard does not need a new picture.
+Change the drawing for that id, or give the module a new id and update `cover` in the same edit. Add a `history` line. A restyle of the dashboard does not need a new drawing.
