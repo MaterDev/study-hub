@@ -14,6 +14,10 @@ New work stays in `/Users/key/Code/StudyHub`. Do not clone, copy, or install any
 
 The charter and the scope are the Projects section, module What Is Love. The room and the two films are not started until Key agrees. The conductor records that agreement. Until then, do not create the page, the scene, or the films.
 
+## Credits
+
+Every project follows `docs/CREDITS.md`. The page keeps one quiet line. The full credits are a place a person can open. A graphic room also keeps the rule in `immersive-web-craft/standards/credits.md`.
+
 ## How to view the work
 
 Look at work only at `http://localhost:4777/`, inside the hub. Open a lesson by clicking through the hub (a card or the sidebar) so it renders in the hub's iframe. Do not open a lesson's own URL, a raw page, or a `file://` tab. Check both skins: light "Sky Cartridge" and dark "Console Black".

@@ -30,7 +30,7 @@ Start Study Hub.command    double-click launcher (macOS)
 README.md                  project overview (with banner)
 assets/                    README banner (generated)
 scripts/                   check-structure.mjs (npm run check), build-search-index.mjs (npm run index) and make-banner.mjs
-docs/                      this file, LESSON-STANDARD.md, and PROJECT-COVERS.md
+docs/                      this file, LESSON-STANDARD.md, PROJECT-COVERS.md, and CREDITS.md
 shared/                    code and styling every page shares
   theme.css                "Sky Cartridge" design system (light skin)
   theme-sega.css           "Console Black" dark skin (inert unless <html data-theme="sega">)

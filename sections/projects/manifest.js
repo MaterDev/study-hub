@@ -57,7 +57,7 @@
       "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
       "history": [
         {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."},
-        {"date": "2026-12-11", "note": "Added an illustrated cover for the dashboard: a blue winter window and two candles, with no title set in type."}
+        {"date": "2026-12-11", "note": "Added an illustrated cover for the dashboard: a blue winter window and two candles, with no title set in type."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}
       ],
       "rebuild": {
         "brief": "A module whose overview points at the charter and the scope, says the room is not started, and links the mandir study it follows.",
@@ -75,7 +75,7 @@
           "title": "The charter",
           "file": "sections/projects/lessons/what-is-love-charter.html",
           "pip": "#8A3A4A",
-          "blurb": "The question, the winter room, and what we will call the hour finished.",
+          "blurb": "The question, the winter room, the music, and what we will call the hour finished.",
           "anchors": [
             {"id": "what-is-love-charter-vision", "title": "Vision", "anchor": "sec1"},
             {"id": "what-is-love-charter-room", "title": "The room around the words", "anchor": "sec2"},
@@ -83,9 +83,9 @@
             {"id": "what-is-love-charter-src", "title": "Takeaways & sources", "anchor": "sec-src"}
           ],
           "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
-          "history": [{"date": "2026-12-11", "note": "Wrote the charter: a sourced question about love, a candlelit winter room, and a bar for a page someone might send."}],
+          "history": [{"date": "2026-12-11", "note": "Wrote the charter: a sourced question about love, a candlelit winter room, and a bar for a page someone might send."}, {"date": "2026-12-11", "note": "Named Winter Poem and the quiet credit line. The room is still not started."}],
           "rebuild": {
-            "brief": "Vision, the three-note grade, the acceptance list, and the refusal of a heart customizer.",
+            "brief": "Vision, the three-note grade, the acceptance list, the music, the quiet credit, and the refusal of a heart customizer.",
             "basis": ["Key's brief, 11 December 2026", "Noomo ValenTime, May 2025", "A candlelit dinner palette used as a starting grade"]
           }
         },
@@ -96,18 +96,19 @@
           "title": "The scope",
           "file": "sections/projects/lessons/what-is-love-scope.html",
           "pip": "#4A1A24",
-          "blurb": "One minute, seven days, and two films that wait until the room is accepted.",
+          "blurb": "One minute, the music, seven days, and two films that wait until the room is accepted.",
           "anchors": [
             {"id": "what-is-love-scope-sit", "title": "One sitting", "anchor": "sec1"},
             {"id": "what-is-love-scope-minute", "title": "The minute", "anchor": "sec2"},
             {"id": "what-is-love-scope-week", "title": "The week, then the films", "anchor": "sec3"},
             {"id": "what-is-love-scope-out", "title": "Left out", "anchor": "sec4"},
+            {"id": "what-is-love-scope-sound", "title": "Sound and credits", "anchor": "sec5"},
             {"id": "what-is-love-scope-src", "title": "Takeaways & sources", "anchor": "sec-src"}
           ],
           "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
-          "history": [{"date": "2026-12-11", "note": "Wrote the scope: six beats, an 84-hour week, flowers settled on day five, and horizontal and vertical films after acceptance."}],
+          "history": [{"date": "2026-12-11", "note": "Wrote the scope: six beats, an 84-hour week, flowers settled on day five, and horizontal and vertical films after acceptance."}, {"date": "2026-12-11", "note": "Named Winter Poem, the alternate, and what the full credits list. The room is still not started."}],
           "rebuild": {
-            "brief": "The visitor's minute, the seven days with hours, the later films, and the left-out list.",
+            "brief": "The visitor's minute, the music and the credits line, the seven days with hours, the later films, and the left-out list.",
             "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, treated as 12 hours and scaled by seven"]
           }
         }
