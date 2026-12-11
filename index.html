@@ -175,6 +175,17 @@
     .hub-sidebar.collapsed{transform:translateX(-100%); width:84vw; min-width:84vw;}
     .nav-mobile-toggle{display:flex; align-items:center; justify-content:center;}
     .hs-toggle{display:none;}
+    .hub-nav{display:flex; gap:6px; padding:0 8px;}
+    .nav-start{flex:none; gap:6px;}
+    .nav-mid{flex:1 1 auto; min-width:0; justify-content:flex-end; gap:6px;}
+    .nav-end{flex:none; gap:6px;}
+    .breadcrumb, .nav-sep{display:none;}
+    .nav-logo{font-size:0; gap:0;}
+    .nav-logo .mark{width:18px; height:20px;}
+    .lib-nav-btn, .search-btn{padding:4px 6px; font-size:.68rem; letter-spacing:0;}
+    .search-btn{gap:0;}
+    .search-btn kbd{display:none;}
+    .nav-back{padding:6px 8px;}
   }
 
   /* ── global search palette (Cmd/Ctrl+P) ── */
@@ -207,7 +218,7 @@
   .lib-nav-btn{display:inline-flex; align-items:center; font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.03em; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
   .lib-nav-btn:hover{color:var(--ink);} .lib-nav-btn:active{transform:translateY(3px); box-shadow:none;}
   .lib-nav-drop{position:relative;}
-  .lib-nav-menu{position:absolute; left:0; right:auto; top:calc(100% + 8px); width:min(340px, calc(100vw - 24px)); background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); box-shadow:6px 6px 0 rgba(86,98,138,.28); padding:8px; z-index:30;}
+  .lib-nav-menu{position:absolute; left:0; right:auto; top:calc(100% + 8px); width:min(340px, calc(100vw - 24px)); background:var(--surface); border:3px solid var(--outline); border-radius:var(--r-lg); box-shadow:6px 6px 0 rgba(86,98,138,.28); padding:8px; z-index:80;}
   .lib-nav-menu[hidden]{display:none;}
   .settings-menu{width:min(280px, calc(100vw - 24px));}
   .lib-nav-menu-h{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.05em; color:var(--ink-mute); padding:4px 8px 6px;}
@@ -230,13 +241,30 @@
   .crumb-btn{font:600 1.02rem var(--font-display); color:var(--ink-mute); background:transparent; border:0; border-bottom:2px solid var(--line-strong); padding:0 0 1px; cursor:pointer; max-width:22vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .crumb-btn:hover{color:var(--ink); border-bottom-color:var(--outline);}
   .crumb-btn:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
-  .hub-float{position:fixed; z-index:220; right:16px; bottom:16px; display:flex; gap:8px; pointer-events:none;}
-  .hub-float button{pointer-events:auto; font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.03em; border:3px solid var(--outline); border-radius:5px; padding:8px 10px; cursor:pointer; box-shadow:3px 3px 0 rgba(86,98,138,.28);}
-  .hub-float-back{background:var(--gold); color:#1d2238;}
-  .hub-float-home{background:var(--surface); color:var(--ink);}
-  .hub-float button:active{transform:translateY(3px); box-shadow:none;}
-  .hub-float button:disabled{opacity:.4; cursor:default; transform:none; box-shadow:3px 3px 0 rgba(86,98,138,.28);}
-  .hub-float button:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .nav-back{flex:none; font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.04em; color:#1d2238; background:var(--gold); border:3px solid var(--outline); border-radius:5px; padding:8px 10px; cursor:pointer; box-shadow:0 3px 0 var(--outline);}
+  .nav-back:active{transform:translateY(3px); box-shadow:none;}
+  .nav-back:disabled{opacity:.38; cursor:default; transform:none;}
+  .nav-back:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  html[data-theme="sega"] .nav-back{color:#1d2238; box-shadow:0 3px 0 #000;}
+  @media(max-width:640px){
+    .lib-nav-btn, .search-btn{padding:4px 5px; font-size:.62rem; letter-spacing:0;}
+    .nav-back{padding:6px 7px;}
+  }
+  .hub-mood{position:fixed; inset:0; z-index:420; background:rgba(20,26,60,.55); display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px 28px;}
+  .hub-mood[hidden]{display:none;}
+  .hub-mood-box{width:min(740px,100%); max-height:min(86vh,960px); display:flex; flex-direction:column; background:var(--surface); color:var(--ink-soft); border:4px solid var(--outline); border-radius:var(--r-xl); box-shadow:var(--shadow-riso);}
+  .hub-mood-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; background:var(--paper); border-bottom:3px solid var(--outline);}
+  .hub-mood-kicker{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.06em; color:var(--plum-deep); flex:none;}
+  .hub-mood-switch{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 220px;}
+  .hub-mood-tab{font:800 .78rem var(--font-ui); color:var(--ink); background:var(--surface); border:3px solid var(--outline); border-radius:5px; padding:7px 12px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .hub-mood-tab[aria-selected="true"]{background:var(--ochre); color:#1d2238;}
+  .hub-mood-tab:active,.hub-mood-x:active{transform:translateY(3px); box-shadow:none;}
+  .hub-mood-x{flex:none; font:800 .78rem var(--font-ui); color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:7px 12px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .hub-mood-scroll{overflow:auto; overscroll-behavior:contain; padding:18px 22px 28px; min-height:0;}
+  .hub-mood-scroll h1{font-size:clamp(1.7rem,3vw,2.2rem); margin:0 0 12px; color:var(--ink);}
+  .hub-mood-scroll h2{margin-top:1.4rem; color:var(--ink);}
+  .hub-mood-scroll p,.hub-mood-scroll li{color:var(--ink-soft);}
+  html[data-theme="sega"] .hub-mood-tab, html[data-theme="sega"] .hub-mood-x, html[data-theme="sega"] .nav-back:disabled{box-shadow:0 3px 0 #000;}
 
   /* ── home dashboard ── */
   .home-search{display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(560px,100%); margin:6px auto 14px; padding:11px 14px; background:var(--paper); border:3px solid var(--outline); border-radius:6px; box-shadow:0 3px 0 var(--outline); color:var(--ink-mute); font:600 .95rem var(--font-ui); cursor:pointer; text-align:left;}
@@ -402,6 +430,7 @@
     <div class="nav-start">
       <a class="nav-logo" href="#" id="home-link"><span class="mark"></span>STUDY <span class="accent">HUB</span></a>
       <span class="nav-sep">▶</span>
+      <button type="button" class="nav-back" id="hub-back" data-testid="hub-back" disabled>Back</button>
       <div class="breadcrumb" id="breadcrumb"><span class="crumb-current">Select a stage</span></div>
     </div>
     <div class="nav-mid" data-testid="nav-middle">
@@ -413,7 +442,14 @@
           <button type="button" class="lib-nav-all" id="projects-dashboard" data-testid="projects-dashboard" role="menuitem">All projects</button>
         </div>
       </div>
-      <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Every reading attached to the hub"><span>LIBRARY</span></button>
+      <div class="lib-nav-drop" id="library-nav-drop">
+        <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Latest readings, and the full library" aria-expanded="false" aria-haspopup="menu"><span>LIBRARY</span></button>
+        <div class="lib-nav-menu" id="library-menu" hidden role="menu" data-testid="library-menu">
+          <div class="lib-nav-menu-h">RECENT</div>
+          <div id="library-recent" class="lib-nav-recent" data-testid="library-recent"></div>
+          <button type="button" class="lib-nav-all" id="library-all" data-testid="library-all" role="menuitem">Full library</button>
+        </div>
+      </div>
     </div>
     <div class="nav-end" data-testid="nav-end">
       <button type="button" class="search-btn" id="search-open" data-testid="search-open" title="Search everything"><span>Search</span><kbd id="search-kbd">Ctrl P</kbd></button>
@@ -469,9 +505,15 @@
     </main>
   </div>
 </div>
-<div class="hub-float" data-testid="hub-float">
-  <button type="button" class="hub-float-back" id="hub-back" data-testid="hub-back">Back</button>
-  <button type="button" class="hub-float-home" id="hub-float-home" data-testid="hub-float-home">Home</button>
+<div class="hub-mood" id="hub-mood" hidden data-testid="hub-mood">
+  <div class="hub-mood-box" id="hub-mood-dialog" role="dialog" aria-modal="true" aria-label="Mood document" data-testid="hub-mood-dialog">
+    <div class="hub-mood-bar">
+      <span class="hub-mood-kicker">MOOD</span>
+      <div class="hub-mood-switch" id="hub-mood-switch" role="tablist" data-testid="hub-mood-switch"></div>
+      <button type="button" class="hub-mood-x" id="hub-mood-close" data-testid="hub-mood-close">Close</button>
+    </div>
+    <div class="hub-mood-scroll" id="hub-mood-body" tabindex="0" data-testid="hub-mood-body"></div>
+  </div>
 </div>
 <div class="palette" id="palette" hidden data-testid="search-palette">
   <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search the Study Hub">
@@ -626,6 +668,50 @@ function renderProjectsMenu(){
     return '<button type="button" class="lib-nav-choice" data-project="'+esc(m.id)+'" data-testid="projects-recent-'+esc(m.id)+'" role="menuitem"><span class="lib-nav-choice-title">'+esc(m.title)+'</span><small>'+esc(status)+(when ? " · "+esc(hubShortDate(when)) : "")+'</small><small>'+esc(sum.slice(0, 88))+(sum.length>88?"…":"")+'</small></button>';
   }).join("");
 }
+function stampDates(d){
+  const raw = [isoDay(d && d.created), isoDay(d && d.updated)].filter(Boolean);
+  return raw.length ? raw.slice().sort().pop() : "";
+}
+function readingDates(r, owner){
+  if(stampDates(r && r.dates)) return r.dates;
+  if(stampDates(owner && owner.dates)) return owner.dates;
+  const raw = [];
+  (function walk(nodes){
+    (nodes || []).forEach(n => {
+      const dd = n.dates || {};
+      [isoDay(dd.created), isoDay(dd.updated)].forEach(x => { if(x) raw.push(x); });
+      walk(n.children);
+    });
+  })(owner && owner.children);
+  const when = raw.length ? raw.slice().sort().pop() : "";
+  return when ? {created: when, updated: when} : {};
+}
+function libraryEntries(){
+  const out = [];
+  let i = 0;
+  SECTIONS.forEach(s => {
+    const push = (r, owner) => {
+      const dates = readingDates(r, owner);
+      out.push({r, owner, dates, when: stampDates(dates), i: i++});
+    };
+    (s.readings || []).forEach(r => push(r, s));
+    hubWalk(s.children, n => { (n.readings || []).forEach(r => push(r, n)); });
+  });
+  return out;
+}
+function renderLibraryMenu(){
+  const box = document.getElementById("library-recent"); if(!box) return;
+  const ranked = libraryEntries();
+  ranked.sort((a, b) => (b.when || "").localeCompare(a.when || "") || a.i - b.i);
+  const list = ranked.slice(0, PROJECTS_RECENT_CAP);
+  if(!list.length){ box.innerHTML = '<button type="button" class="lib-nav-item" disabled data-testid="library-recent-empty">No readings yet</button>'; return; }
+  box.innerHTML = list.map(entry => {
+    const r = entry.r, when = entry.when;
+    const kind = (r.role || "reading").replace(/-/g, " ");
+    const where = (entry.owner && entry.owner.title ? entry.owner.title : "").replace(/^(Module|Course):\s*/, "");
+    return '<button type="button" class="lib-nav-choice" data-reading="'+esc(r.id)+'" data-testid="library-recent-'+esc(r.id)+'" role="menuitem"><span class="lib-nav-choice-title">'+esc(r.title)+'</span><small>'+esc(kind)+(when ? " · "+esc(hubShortDate(when)) : "")+'</small><small>'+esc(where)+'</small></button>';
+  }).join("");
+}
 function placeAnchoredMenu(menu, anchor){
   if(!menu || !anchor || menu.hidden) return;
   const drop = menu.offsetParent; if(!drop) return;
@@ -645,13 +731,24 @@ function setProjectsMenu(open){
   menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
   if(!open) return;
   setSettingsMenu(false);
+  setLibraryMenu(false);
+  placeAnchoredMenu(menu, btn);
+}
+function setLibraryMenu(open){
+  const menu = document.getElementById("library-menu"), btn = document.getElementById("library-open");
+  if(!menu || !btn) return;
+  menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(!open) return;
+  setProjectsMenu(false);
+  setSettingsMenu(false);
+  renderLibraryMenu();
   placeAnchoredMenu(menu, btn);
 }
 function setSettingsMenu(open){
   const menu = document.getElementById("settings-menu"), btn = document.getElementById("settings-open");
   if(!menu || !btn) return;
   menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
-  if(open){ setProjectsMenu(false); placeAnchoredMenu(menu, btn); return; }
+  if(open){ setProjectsMenu(false); setLibraryMenu(false); placeAnchoredMenu(menu, btn); return; }
   const pop = document.querySelector("[data-testid='study-data-panel']"); if(pop) pop.hidden = true;
 }
 function buildNav(){
@@ -788,7 +885,12 @@ function buildWelcome(){
   renderDash();
   document.getElementById("home-search").addEventListener("click",()=>window.hubSearch&&window.hubSearch.open());
   document.getElementById("home-library").addEventListener("click",()=>openLibrary());
-  document.getElementById("library-open").addEventListener("click",()=>openLibrary());
+  document.getElementById("library-open").addEventListener("click",()=>setLibraryMenu(document.getElementById("library-menu").hidden));
+  document.getElementById("library-all").addEventListener("click",()=>{ setLibraryMenu(false); openLibrary(); });
+  document.getElementById("library-recent").addEventListener("click", e => {
+    const b = e.target.closest("[data-reading]"); if(!b) return;
+    setLibraryMenu(false); openReading(b.dataset.reading);
+  });
   document.getElementById("projects-dashboard").addEventListener("click",()=>openProjects());
   document.getElementById("projects-open").addEventListener("click",()=>setProjectsMenu(document.getElementById("projects-menu").hidden));
   document.getElementById("settings-open").addEventListener("click",()=>setSettingsMenu(document.getElementById("settings-menu").hidden));
@@ -797,10 +899,16 @@ function buildWelcome(){
     setProjectsMenu(false); openProjectModule(b.dataset.project);
   });
   document.getElementById("hub-back").addEventListener("click", ()=>hubBack());
-  document.getElementById("hub-float-home").addEventListener("click", ()=>goHome());
+  document.getElementById("hub-mood-close").addEventListener("click", ()=>{ if(moodRoute()) hubBack(); else closeHubMood(); });
+  document.getElementById("hub-mood").addEventListener("click", e => { if(e.target.id==="hub-mood"){ if(moodRoute()) hubBack(); else closeHubMood(); } });
+  document.getElementById("hub-mood-switch").addEventListener("click", e => {
+    const b = e.target.closest("[data-mood-switch]"); if(!b) return;
+    openMoodRoute(b.dataset.moodModule, b.dataset.moodSwitch);
+  });
   bc.addEventListener("click", e => {
     const b = e.target.closest("[data-crumb]"); if(!b) return;
     const act = b.dataset.crumb;
+    if(backAlong(hashForCrumb(act))) return;
     if(act==="home") goHome();
     else if(act==="projects") openProjects();
     else if(act==="library") openLibrary();
@@ -810,13 +918,16 @@ function buildWelcome(){
   document.addEventListener("click", e => {
     const drop = document.getElementById("projects-nav-drop");
     if(drop && !drop.contains(e.target)) setProjectsMenu(false);
+    const lib = document.getElementById("library-nav-drop");
+    if(lib && !lib.contains(e.target)) setLibraryMenu(false);
     const set = document.getElementById("settings-nav-drop");
     const pop = document.querySelector("[data-testid='study-data-panel']");
     if(set && !set.contains(e.target) && !(pop && pop.contains(e.target))) setSettingsMenu(false);
   });
-  document.addEventListener("keydown", e => { if(e.key === "Escape"){ setProjectsMenu(false); setSettingsMenu(false); } });
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!document.getElementById("hub-mood").hidden){ if(moodRoute()) hubBack(); else closeHubMood(); return; } setProjectsMenu(false); setLibraryMenu(false); setSettingsMenu(false); } });
   window.addEventListener("resize", () => {
     placeAnchoredMenu(document.getElementById("projects-menu"), document.getElementById("projects-open"));
+    placeAnchoredMenu(document.getElementById("library-menu"), document.getElementById("library-open"));
     placeAnchoredMenu(document.getElementById("settings-menu"), document.getElementById("settings-open"));
   });
   document.getElementById("home-search-kbd").textContent=document.getElementById("search-kbd").textContent;
@@ -867,10 +978,34 @@ function syncTo(id, anchor){
 let ROUTE_LOCK = false;
 let NAV_PREV = [];
 function routeFor(id, part){ return "#/" + encodeURIComponent(id) + (part && part.id ? "/" + encodeURIComponent(part.id) : ""); }
+function hashForCrumb(act){
+  if(!act) return "";
+  if(act==="home") return "#/";
+  if(act==="projects") return "#/projects";
+  if(act==="library") return "#/library";
+  if(act.indexOf("section:")===0) return "#/" + encodeURIComponent(act.slice(8));
+  if(act.indexOf("node:")===0) return "#/" + encodeURIComponent(act.slice(5));
+  return "";
+}
+function backAlong(hash){
+  if(!hash) return false;
+  const idx = NAV_PREV.lastIndexOf(hash);
+  if(idx < 0) return false;
+  while(NAV_PREV.length - 1 > idx) NAV_PREV.pop();
+  hubBack();
+  return true;
+}
+function onProjectPage(){
+  const parts = (location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
+  if(!parts.length || parts[0]==="projects" || parts[0]==="library") return false;
+  let id = parts[0];
+  try{ id = decodeURIComponent(id); }catch(e){}
+  const e = INDEX[id];
+  return !!(e && e.section && e.section.id==="projects");
+}
 function paintHubBack(){
   const b = document.getElementById("hub-back"); if(!b) return;
-  const onHome = !location.hash || location.hash==="#" || location.hash==="#/";
-  b.disabled = !NAV_PREV.length && onHome;
+  b.disabled = !NAV_PREV.length && !onProjectPage();
 }
 function setRoute(hash, replace){
   if(ROUTE_LOCK || location.hash === hash) return;
@@ -885,14 +1020,129 @@ function hubBack(){
   if(NAV_PREV.length){
     const h = NAV_PREV.pop();
     try{ history.pushState(null, "", location.pathname + location.search + h); }catch(e){}
-    if(!applyRoute()) goHome();
+    if(!applyRoute()){
+      const now = location.hash || "#/";
+      if(!now || now==="#" || now==="#/") goHome();
+      else closeHubMood();
+    }
     paintHubBack();
     return;
   }
-  if(location.hash && location.hash!=="#/" && location.hash!=="#") goHome();
+  if(onProjectPage()){
+    closeHubMood();
+    try{ history.replaceState(null, "", location.pathname + location.search + "#/projects"); }catch(e){}
+    openProjects();
+    paintHubBack();
+    return;
+  }
+  paintHubBack();
 }
 function setTitle(t){ try{ document.title = t ? "Study Hub · " + t : "Study Hub"; }catch(e){} }
 /* open whatever the address names; returns false when it names nothing (so the caller can fall back) */
+
+function closeHubMood(){
+  const el = document.getElementById("hub-mood");
+  if(el) el.hidden = true;
+}
+function moodSlug(file){
+  if(file === "STORYBOARD.md") return "storyboard";
+  if(file === "VISUAL-RESEARCH.md") return "visual-research";
+  return "";
+}
+function moodFile(slug){
+  if(slug === "storyboard") return "STORYBOARD.md";
+  if(slug === "visual-research") return "VISUAL-RESEARCH.md";
+  return "";
+}
+function moodRoute(){
+  return /\/mood\/(storyboard|visual-research)$/.test(location.hash || "");
+}
+function moodDocsFor(moduleId){
+  const e = INDEX[moduleId];
+  if(!e) return [];
+  return (e.node.repoPaths || []).map(item => {
+    const base = String(item.path || "").split("/").pop();
+    const slug = moodSlug(base);
+    if(!slug) return null;
+    return {file: base, label: item.label, slug: slug};
+  }).filter(Boolean);
+}
+let MOOD_CACHE = {};
+function renderMood(src, base){
+  const lines = String(src).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  const blocks = [];
+  let i = 0;
+  const inline = raw => {
+    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<]+)|\*\*([^*]+)\*\*/g;
+    let out = "", last = 0, m;
+    while((m = re.exec(raw))){
+      out += esc(raw.slice(last, m.index));
+      if(m[1] != null) out += "<code>" + esc(m[1]) + "</code>";
+      else if(m[2] != null) out += '<a href="' + esc(m[3]) + '" target="_blank" rel="noopener">' + esc(m[2]) + "</a>";
+      else if(m[4] != null){
+        const url = m[4].replace(/[.,;:!?]+$/, "");
+        out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + "</a>" + esc(m[4].slice(url.length));
+      } else if(m[5] != null) out += "<strong>" + esc(m[5]) + "</strong>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(raw.slice(last));
+  };
+  while(i < lines.length){
+    const line = lines[i];
+    if(!line.trim()){ i++; continue; }
+    const h = /^(#{1,4})\s+(.+)$/.exec(line);
+    if(h){
+      const level = h[1].length;
+      blocks.push("<h" + level + ">" + inline(h[2].trim()) + "</h" + level + ">");
+      i++; continue;
+    }
+    const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line.trim());
+    if(img){
+      let srcUrl = img[2];
+      try{ if(base) srcUrl = new URL(img[2], new URL(base, location.href)).href; }catch(err){}
+      blocks.push('<img src="' + esc(srcUrl) + '" alt="' + esc(img[1]) + '" data-testid="hub-mood-image" style="width:100%;height:auto;border:3px solid var(--outline);margin:8px 0;">');
+      i++; continue;
+    }
+    const para = [];
+    while(i < lines.length && lines[i].trim() && !/^#{1,4}\s/.test(lines[i]) && !/^!\[/.test(lines[i].trim())){
+      para.push(lines[i].trim());
+      i++;
+    }
+    blocks.push("<p>" + inline(para.join(" ")) + "</p>");
+  }
+  return blocks.join("");
+}
+function paintHubMood(moduleId, file){
+  const docs = moodDocsFor(moduleId);
+  const doc = docs.find(d => d.file === file) || docs[0];
+  const box = document.getElementById("hub-mood");
+  const body = document.getElementById("hub-mood-body");
+  if(!box || !doc) return;
+  box.hidden = false;
+  document.getElementById("hub-mood-switch").innerHTML = docs.map(d => {
+    const on = d.file === doc.file;
+    const label = String(d.label || "").replace(/^Mood\s+/i, "");
+    return '<button type="button" class="hub-mood-tab" role="tab" data-mood-switch="' + esc(d.file) + '" data-mood-module="' + esc(moduleId) + '" aria-selected="' + (on ? "true" : "false") + '" data-testid="hub-mood-' + d.slug + '">' + esc(label) + "</button>";
+  }).join("");
+  const url = "sections/projects/mood/" + doc.file;
+  const paint = text => { body.innerHTML = renderMood(text, url); };
+  if(MOOD_CACHE[url]){ paint(MOOD_CACHE[url]); return; }
+  body.innerHTML = '<p data-testid="hub-mood-status">Loading…</p>';
+  fetch(url).then(r => { if(!r.ok) throw new Error(String(r.status)); return r.text(); }).then(text => {
+    MOOD_CACHE[url] = text;
+    if(!box.hidden) paint(text);
+  }).catch(() => { body.innerHTML = '<p data-testid="hub-mood-status">This document could not be loaded.</p>'; });
+}
+function openMoodRoute(moduleId, file){
+  const slug = moodSlug(file);
+  if(!slug || !INDEX[moduleId]) return;
+  setProjectsMenu(false);
+  setLibraryMenu(false);
+  setSettingsMenu(false);
+  setRoute("#/" + encodeURIComponent(moduleId) + "/mood/" + slug);
+  paintHubMood(moduleId, file);
+}
+
 function applyRoute(){
   const parts = (location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean).map(x => { try{ return decodeURIComponent(x); }catch(e){ return x; } });
   if(!parts.length) return false;
@@ -904,6 +1154,7 @@ function applyRoute(){
     if(sub==="read" && parts[2] && readingMap()[parts[2]]) return openReading(parts[2]);
     const e = INDEX[id];
     if(e){
+      if(sub==="mood" && moodFile(parts[2])){ openLesson(id, null); paintHubMood(id, moodFile(parts[2])); return true; }
       if(sub && e.node.type==="lesson"){
         const ex = sub.match(/^(.*)-ex(\d+)$/);
         if(ex && ex[1]===id && (e.node.examples||[])[+ex[2]]){ const x = e.node.examples[+ex[2]]; show(x.file); syncTo(id, {id:sub, title:x.title}); return true; }
@@ -925,6 +1176,7 @@ window.addEventListener("popstate", () => {
   paintHubBack();
 });
 function openLesson(id, anchor){
+  closeHubMood();
   const e = INDEX[id]; if(!e) return;
   if(e.section && e.section.id === "projects" && e.node.type === "group" && e.node.kind === "module") touchProject(id);
   if(e.node.type==="group"){ if(e.node.home) openFile(e.node.home, id); return; }
@@ -939,6 +1191,7 @@ function openFile(file, groupId){
   else if(groupId){ syncTo(groupId, null); setRoute(routeFor(groupId)); }
 }
 function openSection(id){
+  closeHubMood();
   const s = SECTIONS.find(x => x.id===id); if(!s) return;
   show("sections/"+id+"/index.html");
   crumbs([{t:s.title, act:s.id==="projects"?"projects":"section:"+s.id}, "Section home"]); markActive(null,null,null,id);
@@ -953,13 +1206,17 @@ function readingMap(){   /* reading id -> {r, sectionId, ownerId, section?}: bui
   return READINGS;
 }
 function openLibrary(){
+  closeHubMood();
+  setLibraryMenu(false);
   show("shared/library.html");
   crumbs(["Library"]); markActive(null,null,null,null);
   if(window.hubReader) window.hubReader.setContext(null);
   setTitle("Library"); setRoute("#/library");
 }
 function openProjects(){
+  closeHubMood();
   setProjectsMenu(false);
+  setLibraryMenu(false);
   show("shared/projects.html");
   crumbs(["Projects"]); markActive(null,null,null,null);
   if(window.hubReader) window.hubReader.setContext(null);
@@ -971,6 +1228,7 @@ function openProjectModule(id){
 }
 /* open a reading in the reader panel on its owner's page: openReading(id) or openReading(id, pdfPage) */
 function openReading(rid, page){
+  closeHubMood();
   const m = readingMap()[rid]; if(!m) return false;
   if(m.section){ openSection(m.ownerId); if(window.hubReader) window.hubReader.setContext({section:SECTIONS.find(s => s.id===m.sectionId), path:[], node:null}); }
   else openLesson(m.ownerId, null);
@@ -981,6 +1239,7 @@ function openReading(rid, page){
 window.hubLibrary = {open:openLibrary, openReading:openReading};
 window.hubProjects = {open:openProjects, openModule:openProjectModule, touch:touchProject};
 function goHome(){
+  closeHubMood();
   setTitle(""); setRoute("#/");
   if(window.hubReader) window.hubReader.setContext(null);
   try{ sessionStorage.removeItem("hub-frame"); }catch(e){}
@@ -999,6 +1258,7 @@ window.addEventListener("message", ev => {
   else if(d.hub==="library") openLibrary();
   else if(d.hub==="projects") openProjects();
   else if(d.hub==="project-open") openProjectModule(d.id);
+  else if(d.hub==="mood-open") openMoodRoute(d.module, d.file);
   else if(d.hub==="library-open") openReading(d.id, d.page);
   else if(d.hub==="cite"){ if(window.hubReader) window.hubReader.cite(d); }
   else if(d.hub==="at"){ const e = d.id ? INDEX[d.id] : BY_FILE[d.file]; if(e){ syncTo(e.node.id, null); const r = routeFor(e.node.id); if(location.hash !== r && location.hash.indexOf(r + "/") !== 0) setRoute(r); } }
@@ -1128,7 +1388,7 @@ hubLoadSections("sections/", secs => {
     if(n.file) BY_FILE[n.file] = INDEX[n.id];
     if(n.home && !BY_FILE[n.home]) BY_FILE[n.home] = INDEX[n.id];
   }));
-  buildNav(); renderProjectsMenu(); buildWelcome();
+  buildNav(); renderProjectsMenu(); renderLibraryMenu(); buildWelcome();
   hubProgress.ready(()=>{ paintRead(); renderDash(); }); hubProgress.onChange(()=>{ paintRead(); renderDash(); });
   /* the address wins: #/<section>, #/<module-or-lesson>, #/<lesson>/<part> */
   if(applyRoute()) return;

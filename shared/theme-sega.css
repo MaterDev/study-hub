@@ -138,8 +138,8 @@ html[data-theme="sega"] .lib-nav-menu{box-shadow:6px 6px 0 #000; border-color:va
 html[data-theme="sega"] .lib-nav-choice{box-shadow:4px 4px 0 #000;}
 html[data-theme="sega"] .lib-nav-choice:hover{box-shadow:6px 6px 0 #000;}
 html[data-theme="sega"] .lib-nav-all{color:#1d2238; background:var(--gold); box-shadow:0 4px 0 #000;}
-html[data-theme="sega"] .hub-float button{box-shadow:3px 3px 0 #000;}
-html[data-theme="sega"] .hub-float-back{color:#1d2238;}
+html[data-theme="sega"] .nav-back{color:#1d2238; box-shadow:0 3px 0 #000;}
+html[data-theme="sega"] .nav-back:disabled{color:#1d2238;}
 
 
 /* ── lesson components with hard-coded pastel fills → dark tints ── */
