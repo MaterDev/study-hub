@@ -3,7 +3,6 @@
    Order on screen comes from each manifest's "order" field, not this list. */
 window.HUB_REGISTRY = [
   "web-realtime",
-  "projects",
   "project-studies",
   "software-craft",
   "building-with-ai",
@@ -14,17 +13,18 @@ window.HUB_REGISTRY = [
   "mind-philosophy",
   "systems-learning"
 ];
+/* Off-sidebar sections: lessons stay in the hub index and search; discovery is via the top nav Projects menu. */
+window.HUB_EXTRA_SECTIONS = ["projects"];
 /* Bands group the sections in the sidebar. Navigation only: a section names its band with "band": "<id>" in its manifest. Order of sections comes from each manifest's "order". */
 window.HUB_BANDS = [
   { id: "build",     title: "Build",            summary: "How things get made" },
-  { id: "projects",  title: "Projects",         summary: "Work being made, chartered here" },
   { id: "review",    title: "Review",           summary: "Real projects, taken apart" },
   { id: "people", title: "Work with people", summary: "Clients, teams and communication" },
   { id: "think",  title: "Think",            summary: "How minds, systems and learning work" }
 ];
 /* Loads every manifest via <script src> (works on file://), then calls cb(sortedSections). */
 window.hubLoadSections = function(base, cb){
-  var reg = window.HUB_REGISTRY, left = reg.length;
+  var reg = window.HUB_REGISTRY.concat(window.HUB_EXTRA_SECTIONS || []), left = reg.length;
   window.HUB_SECTIONS = window.HUB_SECTIONS || [];
   reg.forEach(function(id){
     var s = document.createElement("script");

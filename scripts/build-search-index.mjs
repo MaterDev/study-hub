@@ -15,7 +15,10 @@ const sha = s => crypto.createHash("sha1").update(s).digest("hex");
 
 export function loadSections() {
   const reg = fs.readFileSync(path.join(root, "sections/registry.js"), "utf8");
-  const ids = [...reg.matchAll(/^\s*"([a-z0-9-]+)",?\s*$/gm)].map(m => m[1]);
+  const ids = [];
+  for (const block of reg.matchAll(/window\.HUB_(?:REGISTRY|EXTRA_SECTIONS)\s*=\s*\[([\s\S]*?)\]/g)) {
+    for (const m of block[1].matchAll(/"([a-z0-9-]+)"/g)) ids.push(m[1]);
+  }
   const out = [];
   for (const id of ids) {
     const mp = path.join(root, "sections", id, "manifest.js");

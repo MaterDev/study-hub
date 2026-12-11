@@ -197,9 +197,17 @@
   .pal-foot kbd{font-family:var(--font-mono); background:var(--sunken); border:2px solid var(--line-strong); border-radius:3px; padding:0 4px;}
   @media(max-width:640px){ .search-btn kbd{display:none;} }
   .pal-kind.k-text{background:var(--ink-soft); color:var(--paper);} .pal-kind.k-note{background:var(--ochre); color:#2a2000;}
-  .lib-nav-btn{margin-left:auto; display:inline-flex; align-items:center; font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.03em; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
+  .hub-nav-actions{margin-left:auto; display:flex; align-items:center; gap:10px;}
+  .lib-nav-btn{display:inline-flex; align-items:center; font-family:var(--font-ui); font-weight:800; font-size:.8rem; letter-spacing:.03em; color:var(--ink-mute); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:5px 10px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
   .lib-nav-btn:hover{color:var(--ink);} .lib-nav-btn:active{transform:translateY(3px); box-shadow:none;}
-  .lib-nav-btn + .search-btn{margin-left:10px;}
+  .lib-nav-drop{position:relative;}
+  .lib-nav-menu{position:absolute; right:0; top:calc(100% + 8px); min-width:min(320px,88vw); background:var(--surface); border:3px solid var(--outline); border-radius:8px; box-shadow:6px 6px 0 rgba(86,98,138,.28); padding:8px; z-index:80;}
+  .lib-nav-menu[hidden]{display:none;}
+  .lib-nav-menu-h{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.05em; color:var(--ink-mute); padding:4px 8px 6px;}
+  .lib-nav-item{display:block; width:100%; text-align:left; font:700 .86rem var(--font-ui); color:var(--ink); background:transparent; border:0; border-radius:5px; padding:8px 10px; cursor:pointer;}
+  .lib-nav-item:hover{background:var(--sunken);}
+  .lib-nav-item small{display:block; font-weight:600; font-size:.76rem; color:var(--ink-mute); margin-top:2px;}
+  .lib-nav-div{height:3px; margin:6px 4px; background:var(--line-strong); border-radius:2px;}
 
   /* ── home dashboard ── */
   .home-search{display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(560px,100%); margin:6px auto 14px; padding:11px 14px; background:var(--paper); border:3px solid var(--outline); border-radius:6px; box-shadow:0 3px 0 var(--outline); color:var(--ink-mute); font:600 .95rem var(--font-ui); cursor:pointer; text-align:left;}
@@ -356,8 +364,19 @@
     <a class="nav-logo" href="#" id="home-link"><span class="mark"></span>STUDY <span class="accent">HUB</span></a>
     <span class="nav-sep">▶</span>
     <div class="breadcrumb" id="breadcrumb"><span class="crumb-current">Select a stage</span></div>
-    <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Every reading attached to the hub"><span>LIBRARY</span></button>
-    <button type="button" class="search-btn" id="search-open" data-testid="search-open" title="Search everything"><span>Search</span><kbd id="search-kbd">Ctrl P</kbd></button>
+    <div class="hub-nav-actions">
+      <div class="lib-nav-drop" id="projects-nav-drop">
+        <button type="button" class="lib-nav-btn" id="projects-open" data-testid="projects-open" title="Charters and scope for work being made" aria-expanded="false" aria-haspopup="menu"><span>PROJECTS</span></button>
+        <div class="lib-nav-menu" id="projects-menu" hidden role="menu" data-testid="projects-menu">
+          <div class="lib-nav-menu-h">RECENT</div>
+          <div id="projects-recent" data-testid="projects-recent"></div>
+          <div class="lib-nav-div"></div>
+          <button type="button" class="lib-nav-item" id="projects-dashboard" data-testid="projects-dashboard" role="menuitem">Open projects dashboard<small>Every active project, charter links and repo</small></button>
+        </div>
+      </div>
+      <button type="button" class="lib-nav-btn" id="library-open" data-testid="library-open" title="Every reading attached to the hub"><span>LIBRARY</span></button>
+      <button type="button" class="search-btn" id="search-open" data-testid="search-open" title="Search everything"><span>Search</span><kbd id="search-kbd">Ctrl P</kbd></button>
+    </div>
     <div class="theme-switch" role="group" aria-label="Theme" data-testid="theme-switch">
       <button type="button" data-theme-choice="light" aria-pressed="true" data-testid="theme-switch-light">LIGHT</button>
       <button type="button" data-theme-choice="sega" aria-pressed="false" data-testid="theme-switch-dark">DARK</button>
@@ -517,9 +536,37 @@ function buildChildren(nodes, parent, depth){
   (nodes||[]).forEach(n => parent.appendChild(n.type==="group" ? buildGroup(n, depth) : buildLesson(n, depth)));
 }
 
+function sidebarSections(){ const ids = new Set(window.HUB_REGISTRY || []); return SECTIONS.filter(s => ids.has(s.id)); }
+function projectsSection(){ return SECTIONS.find(s => s.id === "projects"); }
+function projectModules(){
+  const sec = projectsSection(); if(!sec) return [];
+  return (sec.children || []).filter(n => n.type === "group" && n.kind === "module");
+}
+const PROJECTS_RECENT_KEY = "studyhub-projects-recent-v1";
+function loadProjectsRecent(){ try{ return JSON.parse(localStorage.getItem(PROJECTS_RECENT_KEY) || "[]") || []; }catch(e){ return []; } }
+function saveProjectsRecent(ids){ try{ localStorage.setItem(PROJECTS_RECENT_KEY, JSON.stringify(ids.slice(0,8))); }catch(e){} }
+function touchProject(id){
+  if(!INDEX[id]) return;
+  const ids = loadProjectsRecent().filter(x => x !== id);
+  ids.unshift(id); saveProjectsRecent(ids); renderProjectsMenu();
+}
+function renderProjectsMenu(){
+  const box = document.getElementById("projects-recent"); if(!box) return;
+  const mods = projectModules(), byId = Object.fromEntries(mods.map(m => [m.id, m]));
+  const recent = loadProjectsRecent().map(id => byId[id]).filter(Boolean);
+  const fallback = mods.filter(m => !recent.includes(m));
+  const list = recent.length ? recent : fallback;
+  if(!list.length){ box.innerHTML = '<button type="button" class="lib-nav-item" disabled data-testid="projects-recent-empty">No projects yet</button>'; return; }
+  box.innerHTML = list.slice(0,5).map(m => '<button type="button" class="lib-nav-item" data-project="'+esc(m.id)+'" data-testid="projects-recent-'+esc(m.id)+'" role="menuitem">'+esc(m.title)+'<small>'+esc((m.buildStatus || "active").replace(/-/g," "))+' · '+esc(m.summary.slice(0,72))+(m.summary.length>72?"…":"")+'</small></button>').join("");
+}
+function setProjectsMenu(open){
+  const menu = document.getElementById("projects-menu"), btn = document.getElementById("projects-open");
+  if(!menu || !btn) return;
+  menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
 function buildNav(){
   const bands = window.HUB_BANDS || []; let lastBand = null;
-  SECTIONS.forEach((s, si) => {
+  sidebarSections().forEach((s, si) => {
     if(s.band && s.band !== lastBand){
       lastBand = s.band; const b = bands.find(x => x.id === s.band);
       if(b){ const bc2 = SECTIONS.filter(x => x.band === b.id).reduce((a,x) => { const c = hubCount(x.children); return {built:a.built+c.built, stub:a.stub+c.stub}; }, {built:0, stub:0});
@@ -652,6 +699,17 @@ function buildWelcome(){
   document.getElementById("home-search").addEventListener("click",()=>window.hubSearch&&window.hubSearch.open());
   document.getElementById("home-library").addEventListener("click",()=>openLibrary());
   document.getElementById("library-open").addEventListener("click",()=>openLibrary());
+  document.getElementById("projects-dashboard").addEventListener("click",()=>openProjects());
+  document.getElementById("projects-open").addEventListener("click",()=>setProjectsMenu(document.getElementById("projects-menu").hidden));
+  document.getElementById("projects-recent").addEventListener("click", e => {
+    const b = e.target.closest("[data-project]"); if(!b) return;
+    setProjectsMenu(false); openProjectModule(b.dataset.project);
+  });
+  document.addEventListener("click", e => {
+    const drop = document.getElementById("projects-nav-drop");
+    if(drop && !drop.contains(e.target)) setProjectsMenu(false);
+  });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") setProjectsMenu(false); });
   document.getElementById("home-search-kbd").textContent=document.getElementById("search-kbd").textContent;
 }
 
@@ -686,6 +744,7 @@ function syncTo(id, anchor){
    #/<module-or-lesson-id>   a module overview or a lesson
    #/<lesson-id>/<part-id>   a part of a lesson (its manifest anchor id, or any <h2 id> in the page) or one of its examples
    #/library                 the Library shelf (every attached reading)
+   #/projects                the Projects dashboard (charters and scope)
    #/<owner-id>/read/<id>    the owner's page with that reading open in the reader panel
    #/                        the stage-select home
    Navigating updates the address (so Back, Forward, reload and copy-paste all work); loading an address opens it. */
@@ -704,6 +763,7 @@ function applyRoute(){
   ROUTE_LOCK = true;
   try{
     if(id==="library" && !INDEX[id]){ openLibrary(); return true; }
+    if(id==="projects"){ openProjects(); return true; }
     if(sub==="read" && parts[2] && readingMap()[parts[2]]) return openReading(parts[2]);
     const e = INDEX[id];
     if(e){
@@ -715,7 +775,7 @@ function applyRoute(){
       }
       openLesson(id, null); return true;
     }
-    if(SECTIONS.some(s => s.id===id)){ openSection(id); return true; }
+    if(SECTIONS.some(s => s.id===id) && id!=="projects"){ openSection(id); return true; }
     return false;
   } finally { ROUTE_LOCK = false; }
 }
@@ -725,6 +785,7 @@ window.addEventListener("popstate", () => {
 });
 function openLesson(id, anchor){
   const e = INDEX[id]; if(!e) return;
+  if(e.section && e.section.id === "projects" && e.node.type === "group" && e.node.kind === "module") touchProject(id);
   if(e.node.type==="group"){ if(e.node.home) openFile(e.node.home, id); return; }
   show(anchor ? e.node.file+"#"+anchor.anchor : e.node.file);
   syncTo(id, anchor);
@@ -756,6 +817,17 @@ function openLibrary(){
   if(window.hubReader) window.hubReader.setContext(null);
   setTitle("Library"); setRoute("#/library");
 }
+function openProjects(){
+  setProjectsMenu(false);
+  show("shared/projects.html");
+  crumbs(["Projects"]); markActive(null,null,null,null);
+  if(window.hubReader) window.hubReader.setContext(null);
+  setTitle("Projects"); setRoute("#/projects");
+}
+function openProjectModule(id){
+  touchProject(id);
+  openLesson(id, null);
+}
 /* open a reading in the reader panel on its owner's page: openReading(id) or openReading(id, pdfPage) */
 function openReading(rid, page){
   const m = readingMap()[rid]; if(!m) return false;
@@ -766,6 +838,7 @@ function openReading(rid, page){
   return true;
 }
 window.hubLibrary = {open:openLibrary, openReading:openReading};
+window.hubProjects = {open:openProjects, openModule:openProjectModule, touch:touchProject};
 function goHome(){
   setTitle(""); setRoute("#/");
   if(window.hubReader) window.hubReader.setContext(null);
@@ -782,6 +855,8 @@ window.addEventListener("message", ev => {
   else if(d.hub==="section") openSection(d.id);
   else if(d.hub==="reading"){ if(window.hubReader) window.hubReader.open(d.id); }
   else if(d.hub==="library") openLibrary();
+  else if(d.hub==="projects") openProjects();
+  else if(d.hub==="project-open") openProjectModule(d.id);
   else if(d.hub==="library-open") openReading(d.id, d.page);
   else if(d.hub==="cite"){ if(window.hubReader) window.hubReader.cite(d); }
   else if(d.hub==="at"){ const e = d.id ? INDEX[d.id] : BY_FILE[d.file]; if(e){ syncTo(e.node.id, null); const r = routeFor(e.node.id); if(location.hash !== r && location.hash.indexOf(r + "/") !== 0) setRoute(r); } }
@@ -911,7 +986,7 @@ hubLoadSections("sections/", secs => {
     if(n.file) BY_FILE[n.file] = INDEX[n.id];
     if(n.home && !BY_FILE[n.home]) BY_FILE[n.home] = INDEX[n.id];
   }));
-  buildNav(); buildWelcome();
+  buildNav(); renderProjectsMenu(); buildWelcome();
   hubProgress.ready(()=>{ paintRead(); renderDash(); }); hubProgress.onChange(()=>{ paintRead(); renderDash(); });
   /* the address wins: #/<section>, #/<module-or-lesson>, #/<lesson>/<part> */
   if(applyRoute()) return;
@@ -920,6 +995,7 @@ hubLoadSections("sections/", secs => {
   if(last){ frame.src=last; frame.style.display="block"; welcome.style.display="none";
     const base=last.split("#")[0]; const e=BY_FILE[base] || (base.startsWith("shared/outline.html?id=") && INDEX[base.slice(23)]);
     if(base==="shared/library.html"){ crumbs(["Library"]); markActive(null,null,null,null); setTitle("Library"); setRoute("#/library", true); }
+    else if(base==="shared/projects.html"){ crumbs(["Projects"]); markActive(null,null,null,null); setTitle("Projects"); setRoute("#/projects", true); }
     else if(e){ syncTo(e.node.id, null); setRoute(routeFor(e.node.id), true); }
     else { const m=base.match(/^sections\/([^/]+)\/index\.html$/); if(m){ const s=SECTIONS.find(x=>x.id===m[1]); if(s){ crumbs([s.title,"Section home"]); markActive(null,null,null,s.id); setTitle(s.title); setRoute("#/"+s.id, true);} } } }
 });
@@ -969,7 +1045,7 @@ hubLoadSections("sections/", secs => {
   function build(){
     const E=[];
     SECTIONS.forEach(sec=>{
-      E.push({kind:"section",title:sec.title,path:"Section",text:flat(sec.summary)+" "+flat(sec.scope),run:()=>openSection(sec.id)});
+      E.push({kind:"section",title:sec.title,path:"Section",text:flat(sec.summary)+" "+flat(sec.scope),run:()=> sec.id==="projects" ? openProjects() : openSection(sec.id)});
       (function walk(nodes,trail){
         nodes.forEach(n=>{
           const path=[sec.title].concat(trail).join(" › ");
@@ -986,6 +1062,7 @@ hubLoadSections("sections/", secs => {
       })(sec.children||[],[]);
     });
     E.push({kind:"section",title:"Library",path:"Every reading attached to a section, module or lesson",text:"readings books papers reports pdf shelf attached study texts",run:()=>openLibrary()});
+    E.push({kind:"section",title:"Projects",path:"Charters and scope for work being made",text:"projects charter scope what is love build repo mood",run:()=>openProjects()});
     E.forEach(e=>{ e.t=e.title.toLowerCase(); e.p=e.path.toLowerCase(); e.x=e.text.toLowerCase(); });
     return E;
   }
