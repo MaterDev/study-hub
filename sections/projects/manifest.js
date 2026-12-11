@@ -1,0 +1,110 @@
+/* Section manifest — schema: hub-section/1. Projects: charters and scope for work being made. */
+(window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
+  "schema": "hub-section/1",
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "id": "projects",
+  "order": 4.5,
+  "band": "projects",
+  "title": "Projects",
+  "icon": "✶",
+  "summary": "Charters for experiences being made. The build lives in the project's own repo.",
+  "scope": {
+    "purpose": "Hold the vision and the scope of a project Key is making, so the study stays the place he reads and the repo stays the place the work is built.",
+    "includes": [
+      "A charter: vision, acceptance, creative direction",
+      "A scope: what the visitor meets, what is left out, how large the effort is"
+    ],
+    "excludes": [
+      "The build, the mood board, and the morning lessons (those live in the project repo and the skills repo)",
+      "A review of a finished project (→ Project studies)"
+    ],
+    "admission": [
+      "Is it a project of ours that has a charter and a scope, and is not yet a retrospective?",
+      "Can Key read what it is and what done means without reading the code?"
+    ],
+    "audience": "Key, deciding whether an experience is the right one before it is built.",
+    "depth": "Short and picture-led. Claims about other pages are cited. The 84 hours is a planning size, not a measurement."
+  },
+  "related": ["project-studies", "web-realtime"],
+  "notes": [
+    "What Is Love follows A Digital Mandir. The room starts when Key says so."
+  ],
+  "children": [
+    {
+      "type": "group",
+      "kind": "module",
+      "id": "what-is-love",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "What Is Love",
+      "summary": "What the word love means across languages, asked in a winter dining room: a blue window, two candles, and a minute someone could send.",
+      "home": "sections/projects/lessons/what-is-love-overview.html",
+      "pip": "#8A3A4A",
+      "throughline": "Keep the question, the tone, and the bar in view, and keep the build out of the hub until the room is allowed to start.",
+      "source": {
+        "title": "What Is Love",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/what-is-love"
+      },
+      "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
+      "history": [
+        {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."}
+      ],
+      "rebuild": {
+        "brief": "A module whose overview points at the charter and the scope, says the room is not started, and links the mandir study it follows.",
+        "basis": [
+          "A Digital Mandir, this hub",
+          "Noomo ValenTime, https://valentime.noomoagency.com/",
+          "Key's brief, 11 December 2026: language, practice, tone, an 84-hour room, then two films"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "what-is-love-charter",
+          "standard": "v1",
+          "title": "The charter",
+          "file": "sections/projects/lessons/what-is-love-charter.html",
+          "pip": "#8A3A4A",
+          "blurb": "The question, the winter room, and what we will call the hour finished.",
+          "anchors": [
+            {"id": "what-is-love-charter-vision", "title": "Vision", "anchor": "sec1"},
+            {"id": "what-is-love-charter-room", "title": "The room around the words", "anchor": "sec2"},
+            {"id": "what-is-love-charter-bar", "title": "Accepted", "anchor": "sec3"},
+            {"id": "what-is-love-charter-src", "title": "Takeaways & sources", "anchor": "sec-src"}
+          ],
+          "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
+          "history": [{"date": "2026-12-11", "note": "Wrote the charter: a sourced question about love, a candlelit winter room, and a bar for a page someone might send."}],
+          "rebuild": {
+            "brief": "Vision, the three-note grade, the acceptance list, and the refusal of a heart customizer.",
+            "basis": ["Key's brief, 11 December 2026", "Noomo ValenTime, May 2025", "A candlelit dinner palette used as a starting grade"]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "what-is-love-scope",
+          "standard": "v1",
+          "title": "The scope",
+          "file": "sections/projects/lessons/what-is-love-scope.html",
+          "pip": "#4A1A24",
+          "blurb": "One minute, seven days, and two films that wait until the room is accepted.",
+          "anchors": [
+            {"id": "what-is-love-scope-sit", "title": "One sitting", "anchor": "sec1"},
+            {"id": "what-is-love-scope-minute", "title": "The minute", "anchor": "sec2"},
+            {"id": "what-is-love-scope-week", "title": "The week, then the films", "anchor": "sec3"},
+            {"id": "what-is-love-scope-out", "title": "Left out", "anchor": "sec4"},
+            {"id": "what-is-love-scope-src", "title": "Takeaways & sources", "anchor": "sec-src"}
+          ],
+          "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
+          "history": [{"date": "2026-12-11", "note": "Wrote the scope: six beats, an 84-hour week, flowers settled on day five, and horizontal and vertical films after acceptance."}],
+          "rebuild": {
+            "brief": "The visitor's minute, the seven days with hours, the later films, and the left-out list.",
+            "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, treated as 12 hours and scaled by seven"]
+          }
+        }
+      ]
+    }
+  ]
+});
