@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Study Hub: how to work on this with Key
 
 A personal, local study app: interactive lessons built with an agent. Structure and conventions live in
@@ -67,3 +69,8 @@ When explaining educational content in chat, combine formatting with text-to-spe
 - The `study-hub` skill lives in the Claude plugin directory and is re-synced from elsewhere, so edits there don't last.
   Its source needs changing wherever it is actually stored.
 - localStorage keys `learnhub-ui-v2` and `learnhub-coins-v1` keep their old names on purpose so saved state carries over.
+
+
+## This computer
+Study Hub and the projects made under it live in `/Users/key/Code/StudyHub`. Do not clone or copy any other Mater Dev repository, or any other software project, onto this machine unless Key names that item and allows it. Stated by Key, 2026-12-11.
+The contractor and the learnings are the private skills repo next to this one. Read its conductor before starting an experience. What Is Love is not started until Key says so.

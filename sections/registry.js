@@ -3,6 +3,7 @@
    Order on screen comes from each manifest's "order" field, not this list. */
 window.HUB_REGISTRY = [
   "web-realtime",
+  "projects",
   "project-studies",
   "software-craft",
   "building-with-ai",
@@ -15,8 +16,9 @@ window.HUB_REGISTRY = [
 ];
 /* Bands group the sections in the sidebar. Navigation only: a section names its band with "band": "<id>" in its manifest. Order of sections comes from each manifest's "order". */
 window.HUB_BANDS = [
-  { id: "build",  title: "Build",            summary: "How things get made" },
-  { id: "review", title: "Review",           summary: "Real projects, taken apart" },
+  { id: "build",     title: "Build",            summary: "How things get made" },
+  { id: "projects",  title: "Projects",         summary: "Work being made, chartered here" },
+  { id: "review",    title: "Review",           summary: "Real projects, taken apart" },
   { id: "people", title: "Work with people", summary: "Clients, teams and communication" },
   { id: "think",  title: "Think",            summary: "How minds, systems and learning work" }
 ];
