@@ -7,12 +7,13 @@
   "order": 4.5,
   "title": "Projects",
   "icon": "✶",
-  "summary": "Charters for experiences being made. The build lives in the project's own repo.",
+  "summary": "Charters and scope for work being made. The build lives in each project's own repo.",
   "scope": {
     "purpose": "Hold the vision and the scope of a project Key is making, so the study stays the place he reads and the repo stays the place the work is built.",
     "includes": [
       "A charter: vision, acceptance, creative direction",
-      "A scope: what the visitor meets, what is left out, how large the effort is"
+      "A scope: what the visitor meets, what is left out, how large the effort is",
+      "An illustrated cover of that project's own subject"
     ],
     "excludes": [
       "The build, the mood board, and the morning lessons (those live in the project repo and the skills repo)",
@@ -22,7 +23,7 @@
       "Is it a project of ours that has a charter and a scope, and is not yet a retrospective?",
       "Can Key read what it is and what done means without reading the code?"
     ],
-    "audience": "Key, deciding whether an experience is the right one before it is built.",
+    "audience": "Key, deciding whether a project is the right one before it is built.",
     "depth": "Short and picture-led. Claims about other pages are cited. The 84 hours is a planning size, not a measurement."
   },
   "related": ["project-studies", "web-realtime"],
@@ -38,6 +39,7 @@
       "standard": "v1",
       "title": "What Is Love",
       "summary": "What the word love means across languages, asked in a winter dining room: a blue window, two candles, and a minute someone could send.",
+      "cover": "sections/projects/media/what-is-love-cover.png",
       "buildStatus": "not-started",
       "repoPaths": [
         {"label": "Mood storyboard", "path": "mood/STORYBOARD.md"},
@@ -54,7 +56,8 @@
       },
       "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
       "history": [
-        {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."}
+        {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."},
+        {"date": "2026-12-11", "note": "Added an illustrated cover for the dashboard: a blue winter window and two candles, with no title set in type."}
       ],
       "rebuild": {
         "brief": "A module whose overview points at the charter and the scope, says the room is not started, and links the mandir study it follows.",

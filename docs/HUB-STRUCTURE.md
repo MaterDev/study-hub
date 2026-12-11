@@ -30,7 +30,7 @@ Start Study Hub.command    double-click launcher (macOS)
 README.md                  project overview (with banner)
 assets/                    README banner (generated)
 scripts/                   check-structure.mjs (npm run check), build-search-index.mjs (npm run index) and make-banner.mjs
-docs/                      this file and LESSON-STANDARD.md
+docs/                      this file, LESSON-STANDARD.md, and PROJECT-COVERS.md
 shared/                    code and styling every page shares
   theme.css                "Sky Cartridge" design system (light skin)
   theme-sega.css           "Console Black" dark skin (inert unless <html data-theme="sega">)
@@ -163,6 +163,11 @@ Section folder ids are deliberately kept when a section is retitled or merged, b
 
 ### Bands
 Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`, `summary`: Build, Projects, Review, Work with people, Think). A section joins one with `"band": "<id>"` in its manifest. The sidebar (`buildNav` in `index.html`) draws a band heading (`data-testid="nav-band-<id>"`) before the first section of each band, walking sections in `order`, so keep a band's sections consecutive in `order`. The `W1` to `W10` badge numbers run across all sections regardless of band. A section home's kicker shows the band name. A section with no `band` still renders, just without a heading.
+
+### Project covers
+
+Every project module has one illustrated cover, stored with the project and named on the module as `cover` (a path from the hub root). The projects dashboard reads that field. The picture is abstract and tied to that project's subject. Projects are not all graphic work, and the shelf is not a graphics studio. The rule for adding a project or changing its subject is in [`PROJECT-COVERS.md`](PROJECT-COVERS.md).
+
 
 ## Notes
 
