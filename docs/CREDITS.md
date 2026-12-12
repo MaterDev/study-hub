@@ -28,10 +28,13 @@ What Is Love's own line is named in its scope: the music's composer, and that th
 
 ## What Is Love, mood references
 
-These three photographs are study for the winter room. They are not in a scene, because the room is not started. If one is later used in the piece, the attribution stays, and a CC BY-SA picture stays under that license.
+The visual research shows four pictures. They are study, not a scene. The room is not started. If one is later used in the piece, the attribution stays.
 
-- Dinner candle on a table at night. Sabalo22. CC0. https://commons.wikimedia.org/wiki/File:Dinner_candle_on_table_at_night.jpg
-- Candles on a table. Maekju. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Candles_on_table.jpg
-- Lounge at Amantaka, Luang Prabang, at blue hour. Basile Morin. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg
+- Dark room, street light through a window. Almanta. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Dark_room_with_street_light_shining_through_window_(night_mode_off).jpg
+- Candle flame closeup. domdomegg. CC BY 4.0. https://commons.wikimedia.org/wiki/File:Candle_flame_closeup.jpg
+- Hand-painted house, stages of a model. Drummyfish. CC0 1.0. https://commons.wikimedia.org/wiki/File:Hand-painted_house_3D_model_stages.png
+- Neon at Droit House. Photograph by Katie Hunt, CC BY 2.0. The neon is Tracey Emin's. https://commons.wikimedia.org/wiki/File:Tracey_Emin_neon_at_Droit_House.jpg
+
+Gathered earlier and refused, so they are not shown: a dinner candle at night (Sabalo22, CC0), candles on a table (Maekju, CC BY-SA 4.0), and a lounge at Amantaka at blue hour (Basile Morin, CC BY-SA 4.0).
 
 Music, already named in the scope: Winter Poem, Nadia Cripps, Pixabay Content License. The file has not been played. No model is credited yet. No word from another language is credited yet. That gap is marked in the visual research.

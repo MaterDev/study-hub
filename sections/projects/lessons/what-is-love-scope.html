@@ -21,9 +21,10 @@
   .wl-beat:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
   .wl-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .95rem var(--font-ui); min-height:4.5rem;}
   .wl-yes{border-left:5px solid var(--forest); background:var(--forest-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0; margin:6px 0; font:600 .92rem var(--font-ui);}
-  .wl-week{display:grid; gap:6px; margin:10px 0;}
-  .wl-day{display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:8px; align-items:baseline; border:2px solid var(--outline); border-radius:10px; padding:7px 10px; background:var(--paper); color:var(--ink); font:600 .88rem var(--font-ui);}
-  .wl-day b{font-family:var(--font-display); color:var(--accent-text);}
+  .wl-stage{border:2px solid var(--outline); border-radius:10px; padding:10px 12px 12px; background:var(--paper); color:var(--ink); margin:8px 0;}
+  .wl-stage h3{font:800 1rem var(--font-ui); margin:0 0 6px; color:var(--ink);}
+  .wl-stage p{margin:.4rem 0 0; font:600 .9rem/1.45 var(--font-ui); color:var(--ink-soft);}
+  .wl-stage b{color:var(--ink);}
   .wl-note{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:8px 12px; border-radius:0 8px 8px 0; font:600 .92rem var(--font-ui); margin:10px 0;}
 </style>
 
@@ -31,26 +32,76 @@
 <body>
 <div class="wrap">
   <h1>The scope</h1>
-  <p class="subtitle">What a visitor meets. The week is the size of the work, not a recipe for the code.</p>
-  <div class="objectives"><b>In this lesson.</b> The minute, the music, the credits, the size of the effort, the two films that follow, and what is left out.</div>
+  <p class="subtitle">What a visitor meets. The stages are the order of the work, not a calendar.</p>
+  <div class="objectives"><b>In this lesson.</b> The minute, the music, the credits, the stages of the work, the two films that follow, and what is left out.</div>
 
   <h2 id="sec1"><span class="num">1</span> One sitting</h2>
-  <p>One page, about a minute, no account. Someone has been sent the card and opens it full screen. The letter names the ways of loving, the Valentine close is signed, and the last beat answers the title. The English letter can carry this. A word from another language is used only with a source you accept. The room is about as full as the mandir. The time set aside is seven days, about 84 hours. That treats the mandir as 12 hours, a planning size, not a log. The room is not started.</p>
+  <p>One page, about a minute, no account. Someone has been sent the card and opens it full screen. The letter names the ways of loving, the Valentine close is signed, and the last beat answers the title. The English letter can carry this. A word from another language is used only with a source you accept. The room is about as full as the mandir. No duration is assigned. The room is not started.</p>
   <h2 id="sec2"><span class="num">2</span> The minute</h2>
   <p>Six beats of one story you are in: a cute winter room of small lit units. On the card you do not pick a chapter. A tap, a click, or a small gesture takes the next step, and the room answers. The buttons below are only how you read the beats here. The times get written when the empty room exists. One piano piece plays under all six, and only after a tap. It is not a playlist.</p>
   <div class="wl-beats" data-testid="wl-beats"></div>
   <div class="wl-panel" data-testid="wl-beat-panel"></div>
-  <h2 id="sec3"><span class="num">3</span> The week, then the films</h2>
-  <div class="wl-week" data-testid="wl-week">
-    <div class="wl-day"><b>Day 1 · 8h</b><span>Read <a href="#/mandir-7" data-open="mandir-7">7. The process for the next room</a> before any model, especially the blueprint and the storyboard. Then the words, their sources or the marked gaps, the first frame, and the list of what we will not add.</span></div>
-    <div class="wl-day"><b>Day 2 · 12h</b><span>The empty room can play the six beats on a named clock, the way <a href="#/mandir-1" data-open="mandir-1">1. How the room came to be</a> and <a href="#/mandir-2" data-open="mandir-2">2. The room in four parts</a> did, not in a visual timeline editor. One sentence after you sit through it.</span></div>
-    <div class="wl-day"><b>Day 3 · 14h</b><span>The window is cold, the candles are warm. A frame cost is written down with the machine's name, after <a href="#/mandir-5" data-open="mandir-5">5. Seeing the cost</a>. Start from the phone, as in <a href="#/mandir-4" data-open="mandir-4">4. Starting from the phone</a>.</span></div>
-    <div class="wl-day"><b>Day 4 · 12h</b><span>Solids stay out of the walls, the glass, and each other. Inspect a model before any shrink.</span></div>
-    <div class="wl-day"><b>Day 5 · 14h</b><span>Flowers are separate stems, settled once, then locked. Words sit in the room without cutting through it, including the smaller question and the larger word.</span></div>
-    <div class="wl-day"><b>Day 6 · 12h</b><span>The minute plays. Winter Poem starts only after a tap, and plays once. Touch, mouse, and gesture each have a path to that tap. A link can be sent. The quiet credit names Nadia Cripps.</span></div>
-    <div class="wl-day"><b>Day 7 · 12h</b><span>A real desktop and a real phone, over https. A simulator is not the phone result. If you would not forward the card, the note says so. What the phone gave up is in <a href="#/mandir-3" data-open="mandir-3">3. What the phone gave up</a>.</span></div>
+  <h2 id="sec3"><span class="num">3</span> The stages, then the films</h2>
+  <p>The work is this list, in this order. A stage is done when its check is true. The spoken lesson for a stage is in the craft repo, <span class="src">immersive-web-craft/projects/what-is-love/TEACHING-PLAN.md</span>. This page is the reading copy. The room is not started. The films are not started.</p>
+  <div data-testid="wl-stages">
+    <article class="wl-stage" data-testid="wl-stage-words">
+      <h3>1. The words</h3>
+      <p><b>What we do.</b> Write the English letter: as a friend, as a mother, as a father, as a child, as a lover, and the ways still unnamed. Mark the Valentine close as not locked. Lock the ending as the smaller line What is love?, a pause, then Love is everything. If a way of loving is not in English, attach a source Key accepts. If there is no source, the English line stays and the gap stays marked. Do not invent a glossary.</p>
+      <p><b>Done when.</b> A later agent can point at the letter, the marked close, the locked ending, and any gap, and none of those is a guessed translation.</p>
+      <p><b>Why.</b> An unsourced list of loving words would become the content. On the mandir, the correction arrived after the room was full. The words are settled before any model.</p>
+      <p><b>Read.</b> <a href="#/what-is-love-charter" data-open="what-is-love-charter">The charter</a>.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-boards">
+      <h3>2. The boards</h3>
+      <p><b>What we do.</b> A blueprint of what is in the frame and what is left out, and a motion storyboard of six seated frames: The seat, The question, Another word, The window, The table, The rest. Boxes, cylinders, and planes. Cool window light and warm candle light are visible in the frame. One path. Favorite color is the only choice. Visual research stays a different document.</p>
+      <p><b>Done when.</b> He can step the six frames in order, see the move between them, and tell the table, the window, the candles, and the type apart. Research and the boards are not the same page. There is no seventh beat.</p>
+      <p><b>Why.</b> The mandir film was never coded. The journey a person could open was a clock in scene.js, named times, not a visual timeline editor. The frames exist before the room, and a later agent edits those named beats, not a timeline window.</p>
+      <p><b>Read.</b> <a href="#/mandir-7" data-open="mandir-7">7. The process for the next room</a>.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-room">
+      <h3>3. The empty room</h3>
+      <p><b>What we do.</b> One canvas. The same six names on a clock in the scene. Primitives only, from a seat, looking across the table toward the window. The path plays from the seat to everything. prefers-reduced-motion reaches every beat without the animated move. No imported furniture. This is not the finished card.</p>
+      <p><b>Done when.</b> Each beat is findable by name. The camera stays a person's eyes. Reduced motion still lands on every line, including the pause and everything.</p>
+      <p><b>Why.</b> The mandir clock was named times in the scene file. There was no timeline app. If the minute does not hold with boxes and light, the ending will not save it.</p>
+      <p><b>Read.</b> <a href="#/mandir-1" data-open="mandir-1">1. How the room came to be</a> and <a href="#/mandir-2" data-open="mandir-2">2. The room in four parts</a>.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-light">
+      <h3>4. The light</h3>
+      <p><b>What we do.</b> Cool light from the window falls across the room. Warm light from the two candles sits on the table and the near faces. The dark stays dark. A frame cost is written with the machine's name on the screen. The phone's limits are what we design toward. A simulator number is not that cost.</p>
+      <p><b>Done when.</b> In a still, a person can see which surfaces are cold and which are warm, without a caption that says light. The cost note names the machine that drew it.</p>
+      <p><b>Why.</b> Light was the mandir's first failure, and the extra lamps were among the first things the phone gave up. Flat, even light is that failure. Judge the temperature before lettering arrives to hide a flat render.</p>
+      <p><b>Read.</b> <a href="#/lab3d-3" data-open="lab3d-3">3. Light and shadow on a budget</a>, <a href="#/mandir-5" data-open="mandir-5">5. Seeing the cost</a>, and <a href="#/mandir-4" data-open="mandir-4">4. Starting from the phone</a>.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-fit">
+      <h3>5. The fit</h3>
+      <p><b>What we do.</b> Inspect a model before any shrink, and do not shrink until Key says so. Every solid has a box. Walls, glass, and other objects are keep-outs. An overlap is printed before a mesh is trusted. Flowers, if they are in the room, are separate stems, settled once, then locked. Nothing cuts a wall, the glass, or another object. Recorded motion is the default. Live physics is only for a motion that has to be live. Gravity is not how a pot finds its place.</p>
+      <p><b>Done when.</b> The inspection note exists from before any shrink. A stem can be posed because it is not one frozen mesh. No solid intersects the wall, the glass, or another solid. The page loads the settled still.</p>
+      <p><b>Why.</b> Downloaded plants in the mandir were one mesh. Leaves could not be posed. A coordinate was treated as a fit, and solids were placed without asking whether the box entered the wall. Gravity is the wrong force for a pot.</p>
+      <p><b>Read.</b> <a href="#/lab3d-4" data-open="lab3d-4">4. Make assets fit a phone</a>. The foliage note lives with the craft learnings, not as a second plan.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-card">
+      <h3>6. The card</h3>
+      <p><b>What we do.</b> The letter sits in the room without cutting it. The favorite color is one small unit. The ways arrive in order. The Valentine close is signed, and stays marked not locked until the words are chosen. Then the pause, then everything large, the question smaller, both places still at the table. Winter Poem, by Nadia Cripps, Pixabay Content License, starts only after a tap, plays once, and does not loop. The file was not played here. If the piece runs past one minute and seventeen seconds, the alternate is Nostalgic Memories in Winter, same composer, same license. The canvas does not start the sound. Touch, mouse, and a gesture each reach that tap and every later step. One quiet credit names Nadia Cripps and that the full credits can be opened. A link can be sent.</p>
+      <p><b>Done when.</b> A receiver can be sent the link and move through one path to the locked ending. Sound does not start by itself. Reduced motion still gets every line, the pause, and everything. The quiet credit is on the page. The full list is not laid across the room.</p>
+      <p><b>Why.</b> The mandir shipped a room and never finished the film, and sound had to be moved inside the tap. A click on the canvas must not start it. The card is the thing a person sends. A customizer, a store, or a logo does not make it finished.</p>
+      <p><b>Read.</b> <a href="#/mandir-1" data-open="mandir-1">1. How the room came to be</a>, where the chant starts inside the tap and a canvas click is left off the sound.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-phone">
+      <h3>7. The phone and the desk</h3>
+      <p><b>What we do.</b> The phone is the main surface, and the card has to be high quality there, over https, on a real phone. Desktop is a fuller version of the same card. Tablet stays fine and is not the focus. On-screen counts name the machine. A software renderer or a simulator is not the phone result. If he would not forward the card, the note says so.</p>
+      <p><b>Done when.</b> The phone pass is a real phone over https, and the note names that phone. Everything stays readable there, and the picture is still there. The desktop is the same card with more, not a different story. Tablet is not the surface the work was aimed at.</p>
+      <p><b>Why.</b> A number from an emulator was being treated as a phone result. The phone gave things up, and those cuts have to be chosen on the device, not imagined.</p>
+      <p><b>Read.</b> <a href="#/mandir-4" data-open="mandir-4">4. Starting from the phone</a> and <a href="#/mandir-3" data-open="mandir-3">3. What the phone gave up</a>.</p>
+    </article>
+    <article class="wl-stage" data-testid="wl-stage-films">
+      <h3>8. The films</h3>
+      <p><b>What we do.</b> Only after the room is accepted. Two films from the same scene, one horizontal and one vertical. Each makes sense if it is the only one a person sees. Everything stays readable in both. The camera may hold, reveal, and cut. A plain path is allowed and it is not the assignment. This stage does not begin by putting a recorder into the room early.</p>
+      <p><b>Done when.</b> The room has already been accepted. Each film stands alone. The horizontal one has room for the window. The vertical one holds the flame above and the linen below, with everything still readable.</p>
+      <p><b>Why.</b> The mandir film was never coded. There was no recorder, and the film stayed a wish. These two are their own stage. They are not folded into the room to make the room feel finished.</p>
+      <p><b>Read.</b> <a href="#/mandir-6" data-open="mandir-6">6. From the room to a film</a>, then, not before.</p>
+    </article>
   </div>
-  <p>After that room is accepted, two films are choreographed through the same scene. Read <a href="#/mandir-6" data-open="mandir-6">6. From the room to a film</a> then, not before. One horizontal, one vertical. Each one makes sense if it is the only one a person sees, and Everything stays readable in both. The camera may hold, reveal, and cut. A plain path is allowed and it is not the assignment. Those films are outside the 84 hours, and they are not started.</p>
+  <p>The films are not started. Read <a href="#/mandir-6" data-open="mandir-6">6. From the room to a film</a> when that stage is the one in front of you.</p>
   <h2 id="sec4"><span class="num">4</span> Left out</h2>
   <p>A heart you build and send, a store, a cart, a checkout, a logo, a button that runs away, a timer of a relationship, fireworks, a second room, a title slate, a chapter menu, a failure, a name field, a second question, a reskin of the room, sound before a tap, a plant that is one frozen sculpture being asked to grow, and any frame time taken from an emulator and called a phone. Chunky game blocks, shiny toy studs, and a photograph of a dining room are not the card.</p>
   <h2 id="sec5"><span class="num">5</span> Sound and credits</h2>
@@ -60,18 +111,18 @@
   <h2 id="sec-src"><span class="num">6</span> Takeaways &amp; sources</h2>
   <ul>
     <li>The visitor gets one quiet minute: a letter, a Valentine close, then the locked ending.</li>
-    <li>The week is 84 hours for the room. The films are the next agreement, not a surprise on day six.</li>
+    <li>The work is eight stages, in order. The films are the last stage, after the room is accepted.</li>
     <li>Winter Poem plays once, after a tap. The page names Nadia Cripps, and the rest of the credits open from that quiet line.</li>
   </ul>
-  <p class="src">The size comes from A Digital Mandir in this hub: one workday plus a few hours at night, scaled by seven. The refusal of a heart customizer is aimed at <a href="https://valentime.noomoagency.com/">Noomo ValenTime</a>. The build plan and the mood board are in the project repo. The teaching words for each morning are in the immersive-web craft repo. The music page is <a href="https://pixabay.com/music/modern-classical-winter-poem-180928/">Winter Poem by Nadia Cripps</a>. The alternate is <a href="https://pixabay.com/music/solo-piano-nostalgic-memories-in-winter-181084/">Nostalgic Memories in Winter</a>. Both pages say free for use under the Pixabay Content License. The binding text is section 5 of the <a href="https://pixabay.com/service/terms/">Pixabay Terms of Service</a>, read 11 December 2026. The audio was not played.</p>
+  <p class="src">No duration is assigned. The mandir is the earlier room, not a clock for this one. The refusal of a heart customizer is aimed at <a href="https://valentime.noomoagency.com/">Noomo ValenTime</a>. The build plan and the mood board are in the project repo. The teaching words for each stage are in the immersive-web craft repo. The music page is <a href="https://pixabay.com/music/modern-classical-winter-poem-180928/">Winter Poem by Nadia Cripps</a>. The alternate is <a href="https://pixabay.com/music/solo-piano-nostalgic-memories-in-winter-181084/">Nostalgic Memories in Winter</a>. Both pages say free for use under the Pixabay Content License. The binding text is section 5 of the <a href="https://pixabay.com/service/terms/">Pixabay Terms of Service</a>, read 11 December 2026. The audio was not played.</p>
 <script>
 (function(){
   var beats = [
-    ["The seat", "You have just opened the card. The near table, one candle unit, the rim of a glass. Blue only at the corner. You take the first step. The room asks your favorite color and sets one small unit. It does not reskin. That tap may start Winter Poem."],
-    ["The question", "You take the next step. The smaller line, in the room: What is love? Beside it, I love you as a friend. If another language is used, the word is sourced or the gap stays marked."],
-    ["Another word", "You take the next step. You do not pick a chapter. The room names the next way, in order: as a mother, as a father, as a child, as a lover, and the ways still unnamed. The way already said stays, smaller, still true."],
+    ["The seat", "You have just opened the card. The near table, one candle, the rim of a glass. Blue only at the corner. No title slate. The next step does not offer a choice."],
+    ["The question", "You take the next step. This is the only question: what is your favorite color? The answer becomes one small unit. The winter room is not reskinned. No name field. No second question."],
+    ["Another word", "You take the next step. You do not pick a way. The room sets What is love? and as a friend, then the other ways in order: as a mother, as a father, as a child, as a lover, and the ways still unnamed. The way already said stays, smaller. If another language is used, the word is sourced or the gap stays marked."],
     ["The window", "You take the next step. The turn. Blue hour in the window units. Warm light on the rim of the glass. A word in the glass is a reflection, not a sticker."],
-    ["The table", "You take the next step. Both places, both flames. The Valentine close is signed here, wording not locked. Flowers, if they are there, stop before the glass."],
+    ["The table", "You take the next step. Both places, both flames. The Valentine close is signed here. The wording is not locked. A stand-in line is marked as a stand-in. Flowers, if they are there, stop before the glass."],
     ["The rest", "You take the next step. There is nothing further to choose. Then, in the room:\n\nWhat is love?\n…\nLove is everything.\n\nThe question is smaller. Everything is the big word. The ellipsis is a pause. Both places stay. The same piano may be ending. It does not loop."]
   ];
   var box = document.querySelector("[data-testid=wl-beats]");
