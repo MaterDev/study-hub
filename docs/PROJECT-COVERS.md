@@ -20,7 +20,7 @@ On the project module in `sections/projects/manifest.js`:
 
 `cover` is a graphic id. `shared/projects.html` draws it. An unknown id gets a plain set of bars. Do not hard-code one project in the page. An old PNG may still sit in `sections/projects/media/`. The shelf does not use it.
 
-What Is Love uses `winter-question`: a dim field, a blue window, two candle glints, a bordeaux table, and a linen letter. On the letter, a small pixel question, a pause, and a larger word. The room is the inside of the card.
+What Is Love uses `winter-question`: a dim field, a blue window built from panes, two short candle stacks, a table of units, and a linen letter. On the letter, a small pixel question, a pause, and a larger word, plus one small color unit. It stays a console plate. It hints at a room that was built. It is not a game skin and not a toy brick.
 
 Covers stay in the Study Hub style, the console plates and the pixel rhythm, and they should still be expressive of that project's theme. A cover is not a second design system.
 
