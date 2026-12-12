@@ -252,7 +252,7 @@
   }
   .hub-mood{position:fixed; inset:0; z-index:420; background:rgba(20,26,60,.55); display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px 28px;}
   .hub-mood[hidden]{display:none;}
-  .hub-mood-box{width:min(740px,100%); max-height:min(86vh,960px); display:flex; flex-direction:column; background:var(--surface); color:var(--ink-soft); border:4px solid var(--outline); border-radius:var(--r-xl); box-shadow:var(--shadow-riso);}
+  .hub-mood-box{width:min(920px,100%); max-height:min(86vh,960px); display:flex; flex-direction:column; background:var(--surface); color:var(--ink-soft); border:4px solid var(--outline); border-radius:var(--r-xl); box-shadow:var(--shadow-riso);}
   .hub-mood-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; background:var(--paper); border-bottom:3px solid var(--outline);}
   .hub-mood-kicker{font-family:var(--font-pixel); font-size:.48rem; letter-spacing:.06em; color:var(--plum-deep); flex:none;}
   .hub-mood-switch{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 220px;}
@@ -260,10 +260,16 @@
   .hub-mood-tab[aria-selected="true"]{background:var(--ochre); color:#1d2238;}
   .hub-mood-tab:active,.hub-mood-x:active{transform:translateY(3px); box-shadow:none;}
   .hub-mood-x{flex:none; font:800 .78rem var(--font-ui); color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:7px 12px; box-shadow:0 3px 0 var(--outline); cursor:pointer;}
-  .hub-mood-scroll{overflow:auto; overscroll-behavior:contain; padding:18px 22px 28px; min-height:0;}
-  .hub-mood-scroll h1{font-size:clamp(1.7rem,3vw,2.2rem); margin:0 0 12px; color:var(--ink);}
-  .hub-mood-scroll h2{margin-top:1.4rem; color:var(--ink);}
-  .hub-mood-scroll p,.hub-mood-scroll li{color:var(--ink-soft);}
+  .hub-mood-scroll{overflow:auto; overscroll-behavior:contain; padding:22px 28px 36px; min-height:0; font:600 1.02rem/1.5 var(--font-ui);}
+  .hub-mood-scroll h1{font-family:var(--font-ui); font-size:clamp(1.45rem,2.4vw,1.85rem); font-weight:800; line-height:1.2; margin:0 0 12px; color:var(--ink); text-shadow:none; letter-spacing:0;}
+  .hub-mood-scroll h2{display:block; font-family:var(--font-ui); font-size:1.16rem; font-weight:800; line-height:1.25; margin:1.4rem 0 .45rem; padding:.9rem 0 0; color:var(--ink); background:none; border-top:2px solid var(--line-strong); letter-spacing:0; text-shadow:none;}
+  .hub-mood-scroll h3{font-family:var(--font-ui); font-size:1.02rem; font-weight:800; margin:1rem 0 .3rem; color:var(--ink); text-shadow:none;}
+  .hub-mood-scroll p{margin:0 0 .8rem; max-width:68ch; color:var(--ink-soft);}
+  .hub-mood-scroll ul,.hub-mood-scroll ol{margin:0 0 .9rem; padding-left:1.25rem; max-width:68ch;}
+  .hub-mood-scroll li{margin:0 0 .4rem; color:var(--ink-soft); line-height:1.45;}
+  .hub-mood-scroll img{display:block; width:100%; max-width:100%; height:auto; margin:.4rem 0 .9rem; background:#F3E6D8; border:3px solid var(--outline); border-radius:8px;}
+  .hub-mood-scroll a{color:var(--link);}
+  html[data-theme="sega"] .hub-mood-scroll h1{text-shadow:none;}
   html[data-theme="sega"] .hub-mood-tab, html[data-theme="sega"] .hub-mood-x, html[data-theme="sega"] .nav-back:disabled{box-shadow:0 3px 0 #000;}
 
   /* ── home dashboard ── */
@@ -1073,7 +1079,7 @@ function renderMood(src, base){
   const blocks = [];
   let i = 0;
   const inline = raw => {
-    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<]+)|\*\*([^*]+)\*\*/g;
+    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<]+)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
     let out = "", last = 0, m;
     while((m = re.exec(raw))){
       out += esc(raw.slice(last, m.index));
@@ -1083,10 +1089,14 @@ function renderMood(src, base){
         const url = m[4].replace(/[.,;:!?]+$/, "");
         out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + "</a>" + esc(m[4].slice(url.length));
       } else if(m[5] != null) out += "<strong>" + esc(m[5]) + "</strong>";
+      else if(m[6] != null) out += "<em>" + esc(m[6]) + "</em>";
       last = m.index + m[0].length;
     }
     return out + esc(raw.slice(last));
   };
+  const isHeading = l => /^(#{1,4})\s+\S/.test(l);
+  const isUl = l => /^\s*[-*]\s+\S/.test(l);
+  const isOl = l => /^\s*\d+\.\s+\S/.test(l);
   while(i < lines.length){
     const line = lines[i];
     if(!line.trim()){ i++; continue; }
@@ -1096,15 +1106,27 @@ function renderMood(src, base){
       blocks.push("<h" + level + ">" + inline(h[2].trim()) + "</h" + level + ">");
       i++; continue;
     }
+    if(isUl(line)){
+      const items = [];
+      while(i < lines.length && isUl(lines[i])){ items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
+      blocks.push("<ul>" + items.map(t => "<li>" + inline(t.trim()) + "</li>").join("") + "</ul>");
+      continue;
+    }
+    if(isOl(line)){
+      const items = [];
+      while(i < lines.length && isOl(lines[i])){ items.push(lines[i].replace(/^\s*\d+\.\s+/, "")); i++; }
+      blocks.push("<ol>" + items.map(t => "<li>" + inline(t.trim()) + "</li>").join("") + "</ol>");
+      continue;
+    }
     const img = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line.trim());
     if(img){
       let srcUrl = img[2];
       try{ if(base) srcUrl = new URL(img[2], new URL(base, location.href)).href; }catch(err){}
-      blocks.push('<img src="' + esc(srcUrl) + '" alt="' + esc(img[1]) + '" data-testid="hub-mood-image" style="width:100%;height:auto;border:3px solid var(--outline);margin:8px 0;">');
+      blocks.push('<img src="' + esc(srcUrl) + '" alt="' + esc(img[1]) + '" data-testid="hub-mood-image">');
       i++; continue;
     }
     const para = [];
-    while(i < lines.length && lines[i].trim() && !/^#{1,4}\s/.test(lines[i]) && !/^!\[/.test(lines[i].trim())){
+    while(i < lines.length && lines[i].trim() && !isHeading(lines[i]) && !isUl(lines[i]) && !isOl(lines[i]) && !/^!\[/.test(lines[i].trim())){
       para.push(lines[i].trim());
       i++;
     }
@@ -1125,7 +1147,7 @@ function paintHubMood(moduleId, file){
     return '<button type="button" class="hub-mood-tab" role="tab" data-mood-switch="' + esc(d.file) + '" data-mood-module="' + esc(moduleId) + '" aria-selected="' + (on ? "true" : "false") + '" data-testid="hub-mood-' + d.slug + '">' + esc(label) + "</button>";
   }).join("");
   const url = "sections/projects/mood/" + doc.file;
-  const paint = text => { body.innerHTML = renderMood(text, url); };
+  const paint = text => { body.scrollTop = 0; body.innerHTML = renderMood(text, url); };
   if(MOOD_CACHE[url]){ paint(MOOD_CACHE[url]); return; }
   body.innerHTML = '<p data-testid="hub-mood-status">Loading…</p>';
   fetch(url).then(r => { if(!r.ok) throw new Error(String(r.status)); return r.text(); }).then(text => {

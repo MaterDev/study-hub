@@ -38,7 +38,7 @@
       "label": "MODULE",
       "standard": "v1",
       "title": "What Is Love",
-      "summary": "One premium digital card: a letter that loves you in more than one way, signed for Valentine's Day, then answered in a winter room. The room is not started.",
+      "summary": "One premium digital card: a letter you step through in a winter room of small lit units, signed for Valentine's Day, then answered. The room is not started.",
       "category": "graphic-experience",
       "cover": "winter-question",
       "buildStatus": "not-started",
@@ -57,6 +57,7 @@
       },
       "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
       "history": [
+        {"date": "2026-12-11", "note": "The aesthetic is written: a story you are in, in a cute winter room of small lit units. The visual research and the storyboard carry it. The room is still not started."},
         {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."},
         {"date": "2026-12-11", "note": "The cover is now a drawn graphic, winter-question, not the PNG. The card, the letter, and the locked ending are in the charter and the storyboard. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}, {"date": "2026-12-11", "note": "The overview shows the cover, the kind, the status, and the summary, and opens the charter, the scope, and the mood pages. The room is still not started."}
       ],
@@ -84,7 +85,7 @@
             {"id": "what-is-love-charter-src", "title": "Takeaways & sources", "anchor": "sec-src"}
           ],
           "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
-          "history": [{"date": "2026-12-11", "note": "The charter now says the piece is one card, a letter with many addressees, and the locked ending. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem and the quiet credit line. The room is still not started."}],
+          "history": [{"date": "2026-12-11", "note": "The charter names the aesthetic in short: a story you step through, in a room of small lit units. The room is still not started."}, {"date": "2026-12-11", "note": "The charter now says the piece is one card, a letter with many addressees, and the locked ending. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem and the quiet credit line. The room is still not started."}],
           "rebuild": {
             "brief": "Vision, the three-note grade, the acceptance list, the music, the quiet credit, and the refusal of a heart customizer.",
             "basis": ["Key's brief, 11 December 2026", "Noomo ValenTime, May 2025", "A candlelit dinner palette used as a starting grade"]
@@ -107,7 +108,7 @@
             {"id": "what-is-love-scope-src", "title": "Takeaways & sources", "anchor": "sec-src"}
           ],
           "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
-          "history": [{"date": "2026-12-11", "note": "The scope now carries the letter, the locked ending on The rest, and the week as lessons to open. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem, the alternate, and what the full credits list. The room is still not started."}],
+          "history": [{"date": "2026-12-11", "note": "The scope names the one path: you take the next step, and the room answers. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now carries the letter, the locked ending on The rest, and the week as lessons to open. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem, the alternate, and what the full credits list. The room is still not started."}],
           "rebuild": {
             "brief": "The visitor's minute, the music and the credits line, the seven days with hours, the later films, and the left-out list.",
             "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, treated as 12 hours and scaled by seven"]
