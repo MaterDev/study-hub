@@ -1,48 +1,43 @@
 # Visual research
 
-The card is one story you are in: a cute winter dining room of small, high-quality units, lit with soft expensive light, that moves when you take the next step.
+Gathered inspiration for how the card should look and feel. These are other people's pictures. They are not the storyboard, not the camera path, and not a layout of our room.
 
-Cool blue holds the window, warm glints hold the candles, a favorite color is only one small unit in that room, and on the last beat the word everything is large in the space.
+The card, when it is built, is a cute winter room of small units with real light: cool from a window, warm from candles, one favorite color as a single unit. Not Minecraft, not Lego, not a photograph of a dining room, not a heart you style and send. The plates below are what we study. The room is not started. The films are not started.
 
-Gathered 11 December 2026. The plates below are the study. They are not frames to copy pixel for pixel, and they are not textures. The room is not started. The films are not started.
+## Cool light, and a room that stays dark
 
-## The law
+![Cool light from a window into a room that stays dark](ref-cool-window.jpg)
 
-- **Light.** Cool blue comes from the window. Warm light is a glint on the two flames, `#E8B86A`, and nowhere else. The dark, `#1A1416`, stays dark. The light should feel cared for, the way a good render is cared for. Flat, even game light is out.
-- **Materials.** Small units, readable as made: matte faces, a visible gap, a soft corner. Bordeaux `#4A1A24` is the table's body. Linen `#F3E6D8` is the cloth and the letter. Rose `#8A3A4A` is only the one color unit. Type that sits on the flame glint is `#1d2238` or `#2a3150`.
-- **Type.** The words belong to the room. The question is the smaller line. The ellipsis is a pause you can feel. Everything is the large word, readable on a phone, and it does not cover the picture or sit on a title slate.
-- **Pace.** One authored path. A tap, a click, and a small gesture each take the same next step. Between steps the candle and the window breathe. There is no chapter menu and no failure.
-- **Frame 1.** The near edge of the table, one flame, the rim of a glass, blue only at the edge of the eye. The card has just been opened. No headline over the picture.
-- **The only question.** Near the start: what is your favorite color? The answer is a thread, a seal, or a glint. The winter room is not reskinned. No name field. No second question. No branch.
-- **The last beat.** In the room, after the ways and after the Valentine close: What is love? Then the pause. Then Love is everything.
-- **Left out of the frame.** A photograph of a dining room. Chunky game blocks, a dirt palette, a crosshair, an inventory. Shiny studs and a toy logo. A heart you customize. A store. A chapter menu. Sound before a tap. A playlist.
+Almanta. Photograph, 29 December 2022. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [File page](https://commons.wikimedia.org/wiki/File:Dark_room_with_street_light_shining_through_window_(night_mode_off).jpg).
 
-## The room, built
+Take the cool light entering from the opening, and the falloff, so the rest of the room stays dark. You can see which surfaces caught the light. Refuse this photograph as the card. A real room is not the piece.
 
-![The winter room built from small units: a cool window, a table for two, two candles, a letter, and type in the space](construction.svg)
+## Warm light from a flame
 
-Take the joints. The window, the table, the candles, the letter, and the line of type are all made of the same kind of unit, and you can see that they were put together. Refuse a seamless photograph, a stud on every face, and a wordmark where the letter should be.
+![A candle flame, the warm source, with the light falling off](ref-candle-flame.jpg)
 
-## Light
+domdomegg. Photograph, 25 December 2015. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File page](https://commons.wikimedia.org/wiki/File:Candle_flame_closeup.jpg).
 
-![Cool blue from the window, warm glints on two candles, and one rose unit for a favorite color](light.svg)
+Take the warm source and how little of the dark it has to own. The gold lives on the flame and on what is near it. Refuse a table set for dinner. This is a flame, not a meal.
 
-Take the temperature and the restraint. Blue lives in the window units. Gold lives on the flames. The rose unit is the favorite color, and it is one unit. Refuse a room washed in that color, a flame big enough to light the ceiling, and a sixth swatch invented for the glass. The window blue comes from the light in the plate, not from a brand chip.
+## Built, so you can see it was made
 
-## What was refused
+![A small house shown as wireframe, as shaded form, and as painted surface](ref-built-stages.png)
 
-Three photographs were gathered earlier. They are still in this folder. They are not the look, so they are not shown.
+Drummyfish. 9 March 2019. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [File page](https://commons.wikimedia.org/wiki/File:Hand-painted_house_3D_model_stages.png).
 
-- Dinner candle on a table at night. Sabalo22. CC0. A real dark table. It pulls the card toward a photograph.
-- Candles on a table. Maekju. CC BY-SA 4.0. Several real flames. Same refusal. Attribution would stay with the picture if it were shown.
-- Lounge at Amantaka, Luang Prabang, at blue hour. Basile Morin. CC BY-SA 4.0. Cool light at real openings. The cool-against-warm lesson stays. The resort is not this room, and a photograph is not the card.
+Take the staged build: you can see the mass, then the light on it, then the paint. The pieces read as made. Soft light, not a flat game fill. Refuse the house itself, the game prop, and the painted texture as a material for our room. Our units stay simple boxes, cylinders, and planes. No studs, no dirt, no crosshair.
 
-Also refused, and not shown: a furnished miniature that wants to be a real apartment, a chunky voxel figure, toy bricks with studs, and [Noomo ValenTime](https://valentime.noomoagency.com/), which ends in a heart you style and send.
+## Type that sits in a place
 
-## Words, and the music under them
+![Neon words occupying a room, not a title card](ref-type-in-place.jpg)
 
-The English letter is the story. It loves you as a friend, as a mother, as a father, as a child, as a lover, and in the ways still unnamed, then signs a Valentine close whose exact words are not locked. A word from another language needs a source Key accepts. None is verified in this pass. That is a gap, not a glossary.
+Photograph by Katie Hunt, 9 May 2010. [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [File page](https://commons.wikimedia.org/wiki/File:Tracey_Emin_neon_at_Droit_House.jpg). The neon is Tracey Emin's, "I never stopped loving you," at Droit House, Margate.
 
-Winter Poem, solo piano by Nadia Cripps, one minute and seventeen seconds, under the Pixabay Content License, starts after a tap, plays once, and sits under the story. It does not loop and it does not become a playlist. The file has not been heard. If the written times run past 1:17, the alternate is Nostalgic Memories in Winter, by the same composer, under the same license. The record is `mood/MUSIC.md`.
+Take the placement: words occupy the space, and you still see the place around them. Refuse the neon as our type, and refuse this sentence as our letter. Our question stays the smaller line. Everything is the large word. Neither sits on a title slate.
 
-The six beats of this same room, and the step that carries a person from the seat to everything, are the storyboard.
+## Left out of this study
+
+Shown earlier, and refused, so they are not on this page: a dinner candle at night (Sabalo22, CC0), several candles on a table (Maekju, CC BY-SA 4.0), and a lounge at blue hour (Basile Morin, CC BY-SA 4.0). They pull the card toward a photograph. Also refused, and not shown: chunky game blocks, a dirt palette, a crosshair, shiny studs, a toy logo, a furnished miniature that wants to be a real apartment, and [Noomo ValenTime](https://valentime.noomoagency.com/), which ends in a heart you style and send.
+
+The six frames of the path, and the move from one to the next, are the storyboard. They are not this page.

@@ -78,6 +78,8 @@
   .mood-scroll ul,.mood-scroll ol{margin:0 0 .9rem; padding-left:1.25rem; max-width:68ch;}
   .mood-scroll li{margin:0 0 .4rem; color:var(--ink-soft);}
   .mood-scroll img{display:block; width:100%; max-width:100%; height:auto; margin:.4rem 0 .9rem; background:#F3E6D8; border:3px solid var(--outline); border-radius:8px;}
+  .mood-box.is-storyboard{width:min(1080px,100%); max-height:min(94vh,1100px);}
+  .mood-box.is-storyboard .mood-scroll{padding:10px 12px 16px;}
   .mood-scroll > :first-child{margin-top:0;}
   html[data-theme="sega"] .mood-scroll h1{text-shadow:none;}
   .mood-status{color:var(--ink-mute); margin:8px 0;}
@@ -133,6 +135,7 @@
   }
   let MODS = [];
   let moodMod = null, moodActive = "", moodReturn = null, moodGen = 0, moodOverflow = "";
+  let moodBoard = null;
   const moodCache = {};
   function moodFileFor(mod, path){
     if(!mod || mod.id !== "what-is-love") return "";
@@ -238,6 +241,11 @@
       $("mood-scroll").setAttribute("aria-labelledby", "mood-tab-" + active.slug);
     }
   }
+  function dropMoodBoard(){
+    if(moodBoard){ try{ moodBoard.destroy(); }catch(err){} moodBoard = null; }
+    const dialog = $("mood-dialog");
+    if(dialog) dialog.classList.remove("is-storyboard");
+  }
   function showMood(file, focusTab){
     const docs = moodDocs(moodMod);
     const doc = docs.find(d => d.file === file) || docs[0];
@@ -249,9 +257,23 @@
       if(tab) tab.focus();
     }
     const scroll = $("mood-scroll");
+    dropMoodBoard();
     const gen = ++moodGen;
     scroll.scrollTop = 0;
     scroll.setAttribute("aria-busy", "true");
+    if(doc.file === "STORYBOARD.md"){
+      $("mood-dialog").classList.add("is-storyboard");
+      scroll.innerHTML = '<div data-testid="storyboard-host"></div>';
+      scroll.setAttribute("aria-busy", "false");
+      import("/sections/projects/mood/storyboard-board.js?v=4").then(mod => {
+        if(gen !== moodGen || $("mood-back").hidden) return;
+        moodBoard = mod.mountStoryboard(scroll.querySelector("[data-testid=storyboard-host]"));
+      }).catch(() => {
+        if(gen !== moodGen) return;
+        scroll.innerHTML = '<p class="mood-status" data-testid="mood-status">The storyboard could not be drawn.</p>';
+      });
+      return;
+    }
     const paint = text => {
       if(gen !== moodGen) return;
       scroll.innerHTML = renderMd(text, doc.url);
@@ -289,6 +311,7 @@
     const back = $("mood-back");
     if(!back || back.hidden) return;
     moodGen++;
+    dropMoodBoard();
     back.hidden = true;
     const wrap = document.querySelector("[data-testid='projects-dashboard']");
     if(wrap) wrap.inert = false;

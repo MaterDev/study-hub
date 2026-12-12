@@ -24,7 +24,7 @@
       "Can Key read what it is and what done means without reading the code?"
     ],
     "audience": "Key, deciding whether a project is the right one before it is built.",
-    "depth": "Short and picture-led. Claims about other pages are cited. The 84 hours is a planning size, not a measurement."
+    "depth": "Short and picture-led. Claims about other pages are cited. The work is a list of stages, not a calendar."
   },
   "related": ["project-studies", "web-realtime"],
   "notes": [
@@ -59,14 +59,14 @@
       "history": [
         {"date": "2026-12-11", "note": "The aesthetic is written: a story you are in, in a cute winter room of small lit units. The visual research and the storyboard carry it. The room is still not started."},
         {"date": "2026-12-11", "note": "Opened the project as a charter and a scope: a cross-cultural question in a winter room, with two films after the room is accepted."},
-        {"date": "2026-12-11", "note": "The cover is now a drawn graphic, winter-question, not the PNG. The card, the letter, and the locked ending are in the charter and the storyboard. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}, {"date": "2026-12-11", "note": "The overview shows the cover, the kind, the status, and the summary, and opens the charter, the scope, and the mood pages. The room is still not started."}
+        {"date": "2026-12-11", "note": "The cover is now a drawn graphic, winter-question, not the PNG. The card, the letter, and the locked ending are in the charter and the storyboard. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now names the music and the quiet credit. The room is still not started."}, {"date": "2026-12-11", "note": "The day plan is gone. The scope is eight stages, with a check and a lesson for each. The room is still not started."}, {"date": "2026-12-11", "note": "The overview shows the cover, the kind, the status, and the summary, and opens the charter, the scope, and the mood pages. The room is still not started."}
       ],
       "rebuild": {
         "brief": "A module whose overview points at the charter and the scope, says the room is not started, and links the mandir study it follows.",
         "basis": [
           "A Digital Mandir, this hub",
           "Noomo ValenTime, https://valentime.noomoagency.com/",
-          "Key's brief, 11 December 2026: language, practice, tone, an 84-hour room, then two films"
+          "Key's brief, 11 December 2026: language, practice, tone, then two films after the room is accepted"
         ]
       },
       "children": [
@@ -77,7 +77,7 @@
           "title": "The charter",
           "file": "sections/projects/lessons/what-is-love-charter.html",
           "pip": "#8A3A4A",
-          "blurb": "The question, the winter room, the music, and what we will call the hour finished.",
+          "blurb": "The question, the winter room, the music, and what we will call finished.",
           "anchors": [
             {"id": "what-is-love-charter-vision", "title": "Vision", "anchor": "sec1"},
             {"id": "what-is-love-charter-room", "title": "The room around the words", "anchor": "sec2"},
@@ -98,20 +98,20 @@
           "title": "The scope",
           "file": "sections/projects/lessons/what-is-love-scope.html",
           "pip": "#4A1A24",
-          "blurb": "One minute, the music, seven days, and two films that wait until the room is accepted.",
+          "blurb": "One minute, the music, the stages of the work, and two films that wait until the room is accepted.",
           "anchors": [
             {"id": "what-is-love-scope-sit", "title": "One sitting", "anchor": "sec1"},
             {"id": "what-is-love-scope-minute", "title": "The minute", "anchor": "sec2"},
-            {"id": "what-is-love-scope-week", "title": "The week, then the films", "anchor": "sec3"},
+            {"id": "what-is-love-scope-week", "title": "The stages, then the films", "anchor": "sec3"},
             {"id": "what-is-love-scope-out", "title": "Left out", "anchor": "sec4"},
             {"id": "what-is-love-scope-sound", "title": "Sound and credits", "anchor": "sec5"},
             {"id": "what-is-love-scope-src", "title": "Takeaways & sources", "anchor": "sec-src"}
           ],
           "dates": {"created": "2026-12-11", "updated": "2026-12-11", "verified": "2026-12-11"},
-          "history": [{"date": "2026-12-11", "note": "The scope names the one path: you take the next step, and the room answers. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now carries the letter, the locked ending on The rest, and the week as lessons to open. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem, the alternate, and what the full credits list. The room is still not started."}],
+          "history": [{"date": "2026-12-11", "note": "The scope names the one path: you take the next step, and the room answers. The room is still not started."}, {"date": "2026-12-11", "note": "The scope now carries the letter, the locked ending on The rest, and the week as lessons to open. The room is still not started."}, {"date": "2026-12-11", "note": "Named Winter Poem, the alternate, and what the full credits list. The room is still not started."}, {"date": "2026-12-11", "note": "The week and the hour counts are gone. Eight stages replace them. The room is still not started."}],
           "rebuild": {
-            "brief": "The visitor's minute, the music and the credits line, the seven days with hours, the later films, and the left-out list.",
-            "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, treated as 12 hours and scaled by seven"]
+            "brief": "The visitor's minute, the music and the credits line, the stages of the work, the later films, and the left-out list.",
+            "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, as the earlier room, not as a duration"]
           }
         }
       ]

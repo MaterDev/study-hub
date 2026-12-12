@@ -268,6 +268,8 @@
   .hub-mood-scroll ul,.hub-mood-scroll ol{margin:0 0 .9rem; padding-left:1.25rem; max-width:68ch;}
   .hub-mood-scroll li{margin:0 0 .4rem; color:var(--ink-soft); line-height:1.45;}
   .hub-mood-scroll img{display:block; width:100%; max-width:100%; height:auto; margin:.4rem 0 .9rem; background:#F3E6D8; border:3px solid var(--outline); border-radius:8px;}
+  .hub-mood-box.is-storyboard{width:min(1080px,100%); max-height:min(94vh,1100px);}
+  .hub-mood-box.is-storyboard .hub-mood-scroll{padding:10px 12px 16px;}
   .hub-mood-scroll a{color:var(--link);}
   html[data-theme="sega"] .hub-mood-scroll h1{text-shadow:none;}
   html[data-theme="sega"] .hub-mood-tab, html[data-theme="sega"] .hub-mood-x, html[data-theme="sega"] .nav-back:disabled{box-shadow:0 3px 0 #000;}
@@ -905,8 +907,8 @@ function buildWelcome(){
     setProjectsMenu(false); openProjectModule(b.dataset.project);
   });
   document.getElementById("hub-back").addEventListener("click", ()=>hubBack());
-  document.getElementById("hub-mood-close").addEventListener("click", ()=>{ if(moodRoute()) hubBack(); else closeHubMood(); });
-  document.getElementById("hub-mood").addEventListener("click", e => { if(e.target.id==="hub-mood"){ if(moodRoute()) hubBack(); else closeHubMood(); } });
+  document.getElementById("hub-mood-close").addEventListener("click", ()=>dismissMood());
+  document.getElementById("hub-mood").addEventListener("click", e => { if(e.target.id==="hub-mood") dismissMood(); });
   document.getElementById("hub-mood-switch").addEventListener("click", e => {
     const b = e.target.closest("[data-mood-switch]"); if(!b) return;
     openMoodRoute(b.dataset.moodModule, b.dataset.moodSwitch);
@@ -930,7 +932,7 @@ function buildWelcome(){
     const pop = document.querySelector("[data-testid='study-data-panel']");
     if(set && !set.contains(e.target) && !(pop && pop.contains(e.target))) setSettingsMenu(false);
   });
-  document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!document.getElementById("hub-mood").hidden){ if(moodRoute()) hubBack(); else closeHubMood(); return; } setProjectsMenu(false); setLibraryMenu(false); setSettingsMenu(false); } });
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(!document.getElementById("hub-mood").hidden){ dismissMood(); return; } setProjectsMenu(false); setLibraryMenu(false); setSettingsMenu(false); } });
   window.addEventListener("resize", () => {
     placeAnchoredMenu(document.getElementById("projects-menu"), document.getElementById("projects-open"));
     placeAnchoredMenu(document.getElementById("library-menu"), document.getElementById("library-open"));
@@ -1046,9 +1048,22 @@ function hubBack(){
 function setTitle(t){ try{ document.title = t ? "Study Hub · " + t : "Study Hub"; }catch(e){} }
 /* open whatever the address names; returns false when it names nothing (so the caller can fall back) */
 
+let moodPaint = 0;
+let moodBoard = null;
+function dropMoodBoard(){
+  if(moodBoard){ try{ moodBoard.destroy(); }catch(err){} moodBoard = null; }
+  const dialog = document.getElementById("hub-mood-dialog");
+  if(dialog) dialog.classList.remove("is-storyboard");
+}
 function closeHubMood(){
   const el = document.getElementById("hub-mood");
   if(el) el.hidden = true;
+  dropMoodBoard();
+  moodPaint++;
+}
+function dismissMood(){
+  if(moodRoute()) hubBack();
+  else closeHubMood();
 }
 function moodSlug(file){
   if(file === "STORYBOARD.md") return "storyboard";
@@ -1139,21 +1154,44 @@ function paintHubMood(moduleId, file){
   const doc = docs.find(d => d.file === file) || docs[0];
   const box = document.getElementById("hub-mood");
   const body = document.getElementById("hub-mood-body");
-  if(!box || !doc) return;
+  const dialog = document.getElementById("hub-mood-dialog");
+  if(!box || !body || !doc) return;
   box.hidden = false;
+  dropMoodBoard();
+  const gen = ++moodPaint;
   document.getElementById("hub-mood-switch").innerHTML = docs.map(d => {
     const on = d.file === doc.file;
     const label = String(d.label || "").replace(/^Mood\s+/i, "");
     return '<button type="button" class="hub-mood-tab" role="tab" data-mood-switch="' + esc(d.file) + '" data-mood-module="' + esc(moduleId) + '" aria-selected="' + (on ? "true" : "false") + '" data-testid="hub-mood-' + d.slug + '">' + esc(label) + "</button>";
   }).join("");
+  if(doc.file === "STORYBOARD.md"){
+    if(dialog) dialog.classList.add("is-storyboard");
+    body.innerHTML = '<div data-testid="storyboard-host"></div>';
+    const host = body.querySelector("[data-testid=storyboard-host]");
+    import("/sections/projects/mood/storyboard-board.js?v=4").then(mod => {
+      if(gen !== moodPaint || box.hidden) return;
+      moodBoard = mod.mountStoryboard(host);
+    }).catch(() => {
+      if(gen !== moodPaint) return;
+      body.innerHTML = '<p data-testid="hub-mood-status">The storyboard could not be drawn.</p>';
+    });
+    return;
+  }
   const url = "sections/projects/mood/" + doc.file;
-  const paint = text => { body.scrollTop = 0; body.innerHTML = renderMood(text, url); };
+  const paint = text => {
+    if(gen !== moodPaint || box.hidden) return;
+    body.scrollTop = 0;
+    body.innerHTML = renderMood(text, url);
+  };
   if(MOOD_CACHE[url]){ paint(MOOD_CACHE[url]); return; }
   body.innerHTML = '<p data-testid="hub-mood-status">Loading…</p>';
   fetch(url).then(r => { if(!r.ok) throw new Error(String(r.status)); return r.text(); }).then(text => {
     MOOD_CACHE[url] = text;
-    if(!box.hidden) paint(text);
-  }).catch(() => { body.innerHTML = '<p data-testid="hub-mood-status">This document could not be loaded.</p>'; });
+    paint(text);
+  }).catch(() => {
+    if(gen !== moodPaint) return;
+    body.innerHTML = '<p data-testid="hub-mood-status">This document could not be loaded.</p>';
+  });
 }
 function openMoodRoute(moduleId, file){
   const slug = moodSlug(file);
@@ -1161,7 +1199,8 @@ function openMoodRoute(moduleId, file){
   setProjectsMenu(false);
   setLibraryMenu(false);
   setSettingsMenu(false);
-  setRoute("#/" + encodeURIComponent(moduleId) + "/mood/" + slug);
+  const hash = "#/" + encodeURIComponent(moduleId) + "/mood/" + slug;
+  setRoute(hash, moodRoute());
   paintHubMood(moduleId, file);
 }
 
