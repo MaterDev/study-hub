@@ -1,6 +1,6 @@
 {
   "schema": "study-hub-data/2",
-  "exportedAt": "2026-12-15T19:07:21.592Z",
+  "exportedAt": "2026-12-15T22:21:27.053Z",
   "settings": {},
   "progress": {
     "aidiff-1": {"read":true,"readChanged":"2026-10-23T20:47:43.482Z","readAt":"2026-10-23T20:47:43.482Z","firstOpened":"2026-10-23T18:26:26.779Z","lastOpened":"2026-10-23T18:30:56.058Z","opens":3},
@@ -77,6 +77,12 @@
     "transports": {"read":true,"readChanged":"2026-10-23T20:46:18.081Z","readAt":"2026-10-23T20:46:18.081Z","firstOpened":"2026-10-23T18:26:11.779Z","lastOpened":"2026-11-19T20:37:34.012Z","opens":3},
     "trusted-advisor": {"read":true,"readChanged":"2026-12-01T16:49:29.114Z","readAt":"2026-12-01T16:49:29.114Z","firstOpened":"2026-10-26T14:59:54.906Z","lastOpened":"2026-12-01T21:17:23.908Z","opens":88},
     "usingspike": {"read":true,"readChanged":"2026-10-23T20:46:41.723Z","readAt":"2026-10-23T20:46:41.723Z","firstOpened":"2026-10-23T18:26:19.724Z","lastOpened":"2026-10-23T18:27:16.798Z","opens":2},
+    "wallpaper-1": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:40:00.674Z","lastOpened":"2026-12-15T21:51:55.656Z","opens":9},
+    "wallpaper-2": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:39:01.692Z","lastOpened":"2026-12-15T21:51:56.165Z","opens":6},
+    "wallpaper-3": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:40:01.128Z","lastOpened":"2026-12-15T21:51:56.659Z","opens":6},
+    "wallpaper-4": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:39:20.100Z","lastOpened":"2026-12-15T21:51:57.180Z","opens":6},
+    "wallpaper-5": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:40:01.582Z","lastOpened":"2026-12-15T21:51:57.660Z","opens":6},
+    "wallpaper-6": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-15T21:40:02.034Z","lastOpened":"2026-12-15T21:51:58.167Z","opens":7},
     "webrtc": {"read":true,"readChanged":"2026-10-23T20:46:19.481Z","readAt":"2026-10-23T20:46:19.481Z","firstOpened":"2026-10-23T18:26:12.804Z","lastOpened":"2026-10-23T18:27:09.769Z","opens":2},
     "websockets": {"read":true,"readChanged":"2026-10-23T20:46:15.241Z","readAt":"2026-10-23T20:46:15.241Z","firstOpened":"2026-10-23T18:26:10.463Z","lastOpened":"2026-11-19T20:37:26.571Z","opens":7},
     "what-is-love-charter": {"read":false,"readChanged":null,"readAt":null,"firstOpened":"2026-12-11T21:23:56.163Z","lastOpened":"2026-12-15T17:41:57.400Z","opens":11},
