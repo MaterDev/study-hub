@@ -168,6 +168,10 @@ Bands are defined in `window.HUB_BANDS` in `sections/registry.js` (`id`, `title`
 
 Every project module has one drawn cover. `cover` is a graphic id, not an image path. The projects page draws it. The PROJECTS menu shows at most three modules, newest first by the later of `dates.created` and `dates.updated`. The shelf orders by `dates.created`, earliest first. Projects are not all graphic work, and the shelf is not a graphics studio. The rule is in [`PROJECT-COVERS.md`](PROJECT-COVERS.md).
 
+### Where experiment code lives
+
+The Projects section is the reading copy: a charter and a scope. The code for every experiment is a folder at `/Users/key/Code/StudyHub/projects/<slug>`, and that `projects` directory is one repo, https://github.com/MaterDev/study-hub-projects. The Study Hub app and immersive-web-craft stay their own repos. A new experiment is a new folder there. It is not a new GitHub repo, and it is not placed inside digital-mandir.
+
 
 ## Notes
 
