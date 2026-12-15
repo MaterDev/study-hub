@@ -21,7 +21,7 @@
 | File | What it holds |
 | --- | --- |
 | `AGENTS.md` | The shared instructions. An agent that sees only this file still knows the machine rule (`/Users/key/Code/StudyHub` only; no other Mater Dev repo without Key's permission), where a new experiment is stored, the viewing rules, where `docs/LESSON-STANDARD.md` is, and that What Is Love is not started until Key agrees. |
-| `CLAUDE.md` | First line is `@AGENTS.md`. In this hub, operating notes that are not copied into `AGENTS.md` follow that line. In an experiment folder inside study-hub-projects, and in `immersive-web-craft`, the file is only that line. |
+| `CLAUDE.md` | First line is `@AGENTS.md`. In this hub, operating notes that are not copied into `AGENTS.md` follow that line. In an experiment folder inside study-hub_projects, and in `immersive-web-craft`, the file is only that line. |
 | `GEMINI.md` | Only `@./AGENTS.md`. |
 
 Do not add a copy of `AGENTS.md` under `.cursor/rules/`, `.grok/rules/`, or `.agents/rules/`. Grok and Antigravity already read `AGENTS.md`. A second copy is a second copy.
@@ -32,8 +32,8 @@ Edit `AGENTS.md` when the change is a rule every agent has to follow: the machin
 
 Edit `CLAUDE.md` when the change is one of its operating notes. Leave `@AGENTS.md` as the first line. Do not move those notes into `AGENTS.md`.
 
-A new experiment is a folder in `/Users/key/Code/StudyHub/projects`, the one repo https://github.com/MaterDev/study-hub-projects. It does not get its own GitHub repo, and it is not stored inside digital-mandir. When that folder has instruction files, they are an `AGENTS.md`, a `CLAUDE.md` of `@AGENTS.md`, and a `GEMINI.md` of `@./AGENTS.md`. It does not receive a copy of this hub's operating notes. The craft repo is not a Study Hub skills repo. It keeps the same two shims, and its own copy of this rule in `agent/HOW-IT-IS-PICKED-UP.md`.
+A new experiment is a folder in `/Users/key/Code/StudyHub/projects`, the one repo https://github.com/MaterDev/study-hub_projects. It does not get its own GitHub repo, and it is not stored inside the digital-mandir folder. A Digital Mandir's own code is `projects/digital-mandir`. When that folder has instruction files, they are an `AGENTS.md`, a `CLAUDE.md` of `@AGENTS.md`, and a `GEMINI.md` of `@./AGENTS.md`. It does not receive a copy of this hub's operating notes. The craft repo is not a Study Hub skills repo. It keeps the same two shims, and its own copy of this rule in `agent/HOW-IT-IS-PICKED-UP.md`.
 
 ## When a tool changes its loader
 
-Re-read the docs above, then update this file, the shims in this repo, the same shims in `immersive-web-craft`, and the same shims in study-hub-projects, in the same change. Drop a shim the tool no longer reads. Add a shim only when a tool will not see `AGENTS.md` without it, and keep that shim to an import. Do not delete `CLAUDE.md` so that Claude will "just read `AGENTS.md`". A session that cannot read `AGENTS.md` still needs the import, and a `CLAUDE.md` with no import hides `AGENTS.md` from Claude. Do not add a `CLAUDE.local.md` in a project that has no import: that file counts as the blocker.
+Re-read the docs above, then update this file, the shims in this repo, the same shims in `immersive-web-craft`, and the same shims in study-hub_projects, in the same change. Drop a shim the tool no longer reads. Add a shim only when a tool will not see `AGENTS.md` without it, and keep that shim to an import. Do not delete `CLAUDE.md` so that Claude will "just read `AGENTS.md`". A session that cannot read `AGENTS.md` still needs the import, and a `CLAUDE.md` with no import hides `AGENTS.md` from Claude. Do not add a `CLAUDE.local.md` in a project that has no import: that file counts as the blocker.

@@ -2,7 +2,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-12-10",
-  "updated": "2026-12-10",
+  "updated": "2026-12-15",
   "id": "project-studies",
   "order": 5,
   "band": "review",
@@ -73,14 +73,18 @@
         "title": "A Digital Mandir",
         "author": "Key Clark",
         "year": 2026,
-        "url": "https://github.com/MaterDev/digital-mandir"
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir"
       },
       "dates": {
         "created": "2026-12-10",
-        "updated": "2026-12-10",
-        "verified": "2026-12-10"
+        "updated": "2026-12-15",
+        "verified": "2026-12-15"
       },
       "history": [
+        {
+          "date": "2026-12-15",
+          "note": "The code is the digital-mandir folder in study-hub_projects, with the other apps. The shrine is still the one at a-digital-mandir.netlify.app."
+        },
         {
           "date": "2026-12-10",
           "note": "Rebuilt the study: seven picture-led lessons from real renders and counts of the page's own code, Key's history of the build, and a process for the next room"
@@ -92,7 +96,7 @@
           "sections/project-studies/media/kit-index.md and kit-metrics.json (capture kit)",
           "sections/project-studies/readings/how-it-was-made.pdf (Key's account)",
           "sections/project-studies/readings/a-digital-mandir.pdf (README)",
-          "https://github.com/MaterDev/digital-mandir, scene.js read December 2026"
+          "https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir, scene.js read December 2026"
         ]
       },
       "children": [
@@ -652,6 +656,408 @@
             ]
           },
           "standard": "v1"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "id": "figures-wallpaper",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "Figures Wallpaper",
+      "summary": "A live macOS desktop wallpaper that would not play smoothly: six phases of fixes, why 24fps does not fit 75Hz and ProMotion screens, measuring on-glass timing, reading motion CSVs, and building the next one smooth by design.",
+      "home": "sections/project-studies/lessons/wallpaper-overview.html",
+      "pip": "#2b6e68",
+      "throughline": "Learn why a 24fps AI clip judders on a Mac's screens, how to measure what the viewer actually sees, and how to make the next live wallpaper smooth by design.",
+      "readings": [
+        {
+          "id": "wallpaper-how-it-went",
+          "kind": "pdf",
+          "role": "summary",
+          "tab": "How it went",
+          "title": "Figures Wallpaper: a live wallpaper that would not play smoothly",
+          "file": "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf",
+          "credit": "Key Clark and agent, 2026-12-15. Account of one day's work (markdown in readings/figures-wallpaper/ANALYSIS.md, set as a short reading with its four frame sheets). Measured numbers from logs, probes and CSVs are labelled as measured; not an independent third-party benchmark."
+        }
+      ],
+      "source": {
+        "title": "Figures Wallpaper",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper"
+      },
+      "dates": {
+        "created": "2026-12-15",
+        "updated": "2026-12-15",
+        "verified": "2026-12-15"
+      },
+      "history": [
+        {
+          "date": "2026-12-15",
+          "note": "Opened the Figures Wallpaper study: overview plus six picture-led lessons covering Phases A to F, refresh cadence math, on-glass timing, measured motion CSV charts, Phase E video versions, and a checklist for the next live wallpaper."
+        }
+      ],
+      "rebuild": {
+        "brief": "Project study module for Figures Wallpaper beside A Digital Mandir: overview plus six interactive lessons (wallpaper-1 to wallpaper-6), built from readings/figures-wallpaper/ANALYSIS.md (typeset as how-it-went.pdf), the four frame sheets in readings/figures-wallpaper/media/, and the two measured motion CSVs in readings/figures-wallpaper/data/.",
+        "basis": [
+          "sections/project-studies/readings/figures-wallpaper/ANALYSIS.md and how-it-went.pdf (2026-12-15 retrospective)",
+          "sections/project-studies/readings/figures-wallpaper/media/ (four real frame sheets)",
+          "sections/project-studies/readings/figures-wallpaper/data/original-motion.csv and trimmed-7.2s-motion.csv",
+          "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper (FiguresWallpaper.swift, make-smooth.sh, probe.swift)"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "wallpaper-1",
+          "standard": "v1",
+          "title": "1. How it went",
+          "pip": "#2b6e68",
+          "blurb": "Phases A to F as an interactive timeline: every approach tried, why the build circled back to AVPlayer, and the seven causes ranked in order.",
+          "tags": [
+            "project-study",
+            "process",
+            "video"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-1-how-it-went.html",
+          "anchors": [
+            {
+              "id": "w1-s1",
+              "title": "The six phases at a glance",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w1-s2",
+              "title": "Walk the timeline, stop by stop",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w1-s3",
+              "title": "The full circle back to AVPlayer",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w1-s4",
+              "title": "Why it was hard, ranked 1 to 7",
+              "anchor": "sec4"
+            },
+            {
+              "id": "w1-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built interactive 14-stop timeline across Phases A to F with category filters, the AVPlayer detour loop, and the ranked list of seven root causes."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive Phase A to F visual path with filterable stops, the full-circle back to AVPlayer, and the 7 ranked root causes from how-it-went.pdf.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 2-3)",
+              "Open-source macOS wallpaper apps checked in Phase C3 (LivePaper, wallpaperd, Phonto, Macos-Wallpaper-Engine)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "wallpaper-2",
+          "standard": "v1",
+          "title": "2. Why 24 doesn't fit",
+          "pip": "#2b6e68",
+          "blurb": "Cadence diagrams and a motion toy comparing 24fps on 75Hz (3-3-3-4), 120Hz, ProMotion variable refresh, and 1-frame-per-refresh video.",
+          "tags": [
+            "project-study",
+            "refresh-rate",
+            "cadence"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-2-cadence.html",
+          "anchors": [
+            {
+              "id": "w2-s1",
+              "title": "The division test: refresh rate divided by frame rate",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w2-s2",
+              "title": "Cadence diagram: pick a screen and frame rate",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w2-s3",
+              "title": "Toy motion check: feel steady vs 3-3-3-4 vs wobble",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w2-s4",
+              "title": "Why the laptop ProMotion screen also jittered",
+              "anchor": "sec4"
+            },
+            {
+              "id": "w2-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built interactive refresh-cadence diagrams for six screen/fps pairs plus a browser motion toy illustrating 1:1 vs 3-3-3-4 pull-down vs variable refresh wobble."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive SVG refresh-cadence diagram for 24fps on 75Hz, 120Hz, ProMotion, 48Hz and 1:1 75fps/120fps, plus an illustrative motion toy.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 1-3)",
+              "Apple WWDC21: Optimize for variable refresh rate displays",
+              "Apple Developer Forums thread 840214 (macOS 27 ProMotion cadence)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "wallpaper-3",
+          "standard": "v1",
+          "title": "3. Measuring the right thing",
+          "pip": "#2b6e68",
+          "blurb": "Why request-time logs lied, what Metal's presentedTime and 93ms headroom proved, why ScreenCaptureKit was noisy on 75Hz, and why QuickTime plus a phone ended the debate.",
+          "tags": [
+            "project-study",
+            "measurement",
+            "metal"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-3-measuring.html",
+          "anchors": [
+            {
+              "id": "w3-s1",
+              "title": "Four places to put a meter",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w3-s2",
+              "title": "93ms ahead: why the player was never late",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w3-s3",
+              "title": "When the desktop is covered, and when the recorder lies",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w3-s4",
+              "title": "Why QuickTime and Key's phone ended the debate",
+              "anchor": "sec4"
+            },
+            {
+              "id": "w3-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built 4-meter pipeline explorer, 93ms GPU headroom diagram, covered-window and capture-noise notes, and the QuickTime-vs-phone control test."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive 4-point measurement explorer comparing player request logs, Metal presentedTime (93ms headroom, 240/240 clean run), ScreenCaptureKit probe noise, and QuickTime vs phone control.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 1-3, 5-6)",
+              "Apple MTLDrawable.present(afterMinimumDuration:) and CAMetalDisplayLink forum threads"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "wallpaper-4",
+          "standard": "v1",
+          "title": "4. Reading the clip",
+          "pip": "#2b6e68",
+          "blurb": "Interactive charts from the real motion CSVs plus four frame sheets showing the jumpier trimmed render, the twitchy settled tail, and the 2x loop join.",
+          "tags": [
+            "project-study",
+            "video-analysis",
+            "data"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-4-reading-the-clip.html",
+          "anchors": [
+            {
+              "id": "w4-s1",
+              "title": "Two clips that were not the same render",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w4-s2",
+              "title": "Explore the measured motion CSVs",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w4-s3",
+              "title": "The trimmed clip's two biggest jumps",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w4-s4",
+              "title": "The twitchy tail and the 3% fade rule",
+              "anchor": "sec4"
+            },
+            {
+              "id": "w4-s5",
+              "title": "The loop join that the still hides",
+              "anchor": "sec5"
+            },
+            {
+              "id": "w4-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built interactive frame scrubber charting original-motion.csv and trimmed-7.2s-motion.csv alongside the real frame sheets for jumps, twitchy tail, and loop join."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive SVG chart plotting real frame step and distance-to-still values from both motion CSVs with quick jumps to frames 151, 189, 128 and 137, paired with the three flaw frame sheets.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/data/original-motion.csv and trimmed-7.2s-motion.csv",
+              "sections/project-studies/readings/figures-wallpaper/media/ (trimmed jumps, twitchy tail, loop join)",
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 1-4)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "wallpaper-5",
+          "standard": "v1",
+          "title": "5. Fixing the video, not the player",
+          "pip": "#2b6e68",
+          "blurb": "All seven Phase E video re-encodes compared \u2014 minterpolate, motion blur, RIFE v4.6, and per-screen 120fps + 75fps files \u2014 plus Apple's display-side limits.",
+          "tags": [
+            "project-study",
+            "interpolation",
+            "rife"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-5-fixing-the-video.html",
+          "anchors": [
+            {
+              "id": "w5-s1",
+              "title": "The seven Phase E versions, side by side",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w5-s2",
+              "title": "How make-smooth.sh builds per-screen files",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w5-s3",
+              "title": "Why Apple's display settings couldn't bail us out (Phase F)",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w5-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built interactive explorer for all seven Phase E video versions with screen-cadence fit, Key's verdicts, the make-smooth.sh pipeline, and Phase F macOS display limits."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive Phase E comparison of all 7 video transforms (ffmpeg minterpolate, synthetic motion blur, RIFE v4.6 variants, per-screen 120/75) plus Phase F Apple display options.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 3, 5-6)",
+              "rife-ncnn-vulkan releases and AI frame interpolation references"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "wallpaper-6",
+          "standard": "v1",
+          "title": "6. The next live wallpaper",
+          "pip": "#2b6e68",
+          "blurb": "A reusable checklist for building smooth live wallpapers, paired with a live-rendered layered scene toy that runs at each display's native refresh rate.",
+          "tags": [
+            "project-study",
+            "checklist",
+            "live-rendering"
+          ],
+          "file": "sections/project-studies/lessons/wallpaper-6-next-wallpaper.html",
+          "anchors": [
+            {
+              "id": "w6-s1",
+              "title": "Two paths: better video vs live-rendered layers",
+              "anchor": "sec1"
+            },
+            {
+              "id": "w6-s2",
+              "title": "Toy preview: why live layers never judder",
+              "anchor": "sec2"
+            },
+            {
+              "id": "w6-s3",
+              "title": "Checklist for the next live wallpaper",
+              "anchor": "sec3"
+            },
+            {
+              "id": "w6-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-15",
+            "verified": "2026-12-15"
+          },
+          "history": [
+            {
+              "date": "2026-12-15",
+              "note": "Built the Section 9 reusable checklist with localStorage persistence, Video vs Live-rendered comparison, and an interactive layered-scene toy."
+            }
+          ],
+          "rebuild": {
+            "brief": "Section 9 turned into an 8-item persistent checklist, Video vs Live-rendered layers comparison, and an interactive layered hill/cloud/grass toy preview.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 1, 3, 5-6)",
+              "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper"
+            ]
+          }
         }
       ]
     }

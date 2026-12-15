@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing the video, not the player</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .w5-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .w5-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .w5-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.w5-here{grid-template-columns:minmax(0,1fr);}}
+  .w5-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .w5-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-bottom:14px;}
+  .w5-ver{border:2px solid var(--outline); border-radius:10px; padding:9px 10px; background:var(--paper); color:var(--ink); text-align:left; font:700 .8rem/1.3 var(--font-ui); cursor:pointer;}
+  .w5-ver b{display:block; font:800 .68rem var(--font-mono); color:var(--ink-mute); margin-bottom:2px;}
+  .w5-ver i{display:inline-block; margin-top:4px; font-style:normal; font:800 .64rem var(--font-ui); letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:999px; border:1px solid var(--outline); background:var(--surface);}
+  .w5-ver.w5-good{border-left:5px solid var(--forest);}
+  .w5-ver.w5-mid{border-left:5px solid var(--ochre);}
+  .w5-ver.w5-bad{border-left:5px solid var(--vermil);}
+  .w5-ver.w5-open{border-left:5px solid var(--plum);}
+  .w5-ver[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .w5-ver:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .w5-detail{border:2px solid var(--outline); border-radius:12px; padding:14px 16px; background:var(--paper);}
+  .w5-detail h3{margin:0 0 8px; font:800 1.05rem var(--font-ui);}
+  .w5-dcols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+  @media(max-width:740px){.w5-dcols{grid-template-columns:minmax(0,1fr);}}
+  .w5-dc{border:2px solid var(--line-strong); border-radius:10px; padding:9px 11px; background:var(--surface); font:600 .85rem/1.4 var(--font-ui); min-width:0;}
+  .w5-dc b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .w5-dc.w5-how{border-left:5px solid var(--cobalt);}
+  .w5-dc.w5-fit{border-left:5px solid var(--ochre);}
+  .w5-dc.w5-verd{border-left:5px solid var(--forest);}
+  .w5-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.w5-two{grid-template-columns:minmax(0,1fr);}}
+  .w5-panel{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui);}
+  .w5-panel > b:first-child{display:block; font:800 .72rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .w5-panel.w5-a{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .w5-panel.w5-b{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+  .w5-pipe{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0; font:700 .82rem var(--font-ui); color:var(--ink);}
+  .w5-pipe span{border:2px solid var(--outline); border-radius:999px; padding:4px 12px; background:var(--paper-2);}
+  .w5-pipe i{font-style:normal; color:var(--ink-mute);}
+  details.w5-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.w5-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="w5-root">
+  <h1>5. Fixing the video, not the player</h1>
+  <p class="subtitle">Once QuickTime proved the Mac's screens were the bottleneck, Phase E tried seven ways to reshape the video file — ending with one RIFE-interpolated file per screen refresh rate.</p>
+
+  <div class="w5-here" data-testid="w5-here">
+    <div><b>The project shows</b>Seven Phase E re-encodes (minterpolate, motion blur, RIFE v4.6 variants, per-screen files) plus Phase F display limits.</div>
+    <div><b>You learn</b>Why classic optical flow fails on tiny figures, what RIFE solves and introduces, and why per-screen files beat one compromise rate.</div>
+    <div><b>Next time you</b>Generate at a higher native rate first; when stuck with 24fps, run <code>make-smooth.sh</code> per screen rate.</div>
+  </div>
+
+  <div class="toc" data-testid="w5-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The seven Phase E versions, side by side</a></li>
+      <li><a href="#sec2">How make-smooth.sh builds per-screen files</a></li>
+      <li><a href="#sec3">Why Apple's display settings couldn't bail us out (Phase F)</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The seven Phase E versions, side by side</h2>
+  <p class="lead">Because AVPlayer + AVPlayerLayer already matches QuickTime, every improvement in Phase E came from changing the video frames themselves ([[pp. 2-3]]). Click each version below to see how it was built, how its rate fits 120Hz and 75Hz, and Key's reported verdict.</p>
+  <div class="w5-box" data-testid="w5-explorer">
+    <div class="w5-grid" id="w5-grid" role="group" aria-label="Phase E video versions" data-testid="w5-grid"></div>
+    <div class="w5-detail" id="w5-detail" data-testid="w5-detail"></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> How make-smooth.sh builds per-screen files</h2>
+  <p>A single 60fps or 120fps file still cannot divide 75Hz evenly — 120fps on a 75Hz monitor drops frames unevenly, and 60fps on 75Hz forces a 1-1-1-2 beat. The final Phase E pipeline sidesteps that by building one file for each refresh rate on Key's desk and letting <code>FiguresWallpaper.swift</code> pick the matching file per display ([[pp. 3, 5]]).</p>
+  <div class="w5-pipe" data-testid="w5-pipe" aria-label="Per-screen smoothing pipeline">
+    <span>Original 24fps clip</span><i>&rarr;</i>
+    <span>RIFE v4.6 on M4 Max GPU (~1m42s)</span><i>&rarr;</i>
+    <span>loop@120.mp4 (laptop 120Hz)</span><i>+</i>
+    <span>loop@75.mp4 (externals 75Hz)</span><i>&rarr;</i>
+    <span>AVPlayerLayer picks per screen</span>
+  </div>
+  <p>Real frames still beat interpolated ones: RIFE v4.6 creates four synthetic in-between frames for every real frame, which fixed the judder enough to be judged "best" by Key, yet left a subtle "moves side to side slightly" wobble ([[p. 3]]). That wobble comes from the AI clip's own gentle camera sway and tiny overlapping figures giving the optical-flow model ambiguous edges.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Why Apple's display settings couldn't bail us out (Phase F)</h2>
+  <p>Could macOS have solved this with a settings toggle instead of re-encoding? Only partly, and it violated Requirement 6 ([[pp. 1, 3]]).</p>
+  <div class="w5-two" data-testid="w5-phasef">
+    <div class="w5-panel w5-a">
+      <b>Built-in laptop screen</b>
+      Displays settings offer a fixed <b>48Hz</b> mode (exactly 2 &times; 24), which would give untouched 24fps perfect cadence and bypass ProMotion's uneven variable mode. Key declined: no changes to the laptop's display settings ([[p. 3]]).
+    </div>
+    <div class="w5-panel w5-b">
+      <b>External monitors &amp; macOS wallpaper</b>
+      The two ASUS PA278CV screens offer only 30, 60 and 75Hz at 2560&times;1440 — no multiple of 24. Their Adaptive-Sync (48–75Hz) was never tested. macOS itself has <b>no smoothness settings for wallpapers</b> at all ([[pp. 1, 3]]).
+    </div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Classic interpolation (<code>minterpolate</code>) struggled on many small walking figures; GPU AI interpolation (RIFE v4.6) ran locally in 1:42 and produced the smoothest result Key saw.</li>
+    <li>Synthetic motion blur (up to 120fps, blended back to 24fps) softens stepping without changing frame rate — it finished second best.</li>
+    <li>One global frame rate cannot divide both 120Hz and 75Hz cleanly; generating one file per screen refresh rate gives every panel a 1-to-1 beat without touching macOS settings.</li>
+    <li>Interpolated frames cannot remove camera sway that already exists in the source clip.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>Figures Wallpaper: how it went</i>, Phase E table &amp; Phase F ([[p. 3]]), §9 ([[p. 6]]).</p>
+  <p class="src"><b>Interpolation &amp; RIFE references.</b> <a href="https://github.com/nihui/rife-ncnn-vulkan/releases" target="_blank" rel="noopener">rife-ncnn-vulkan releases</a> &middot; <a href="https://apatero.com/blog/rife-vs-film-video-frame-interpolation-comparison-2025" target="_blank" rel="noopener">RIFE vs FILM comparison</a> &middot; <a href="https://unifab.ai/resource/frame-interpolation-for-ai-video.htm" target="_blank" rel="noopener">Frame interpolation for AI video</a> ([[p. 5]]).</p>
+  <details class="w5-solid" data-testid="w5-solid">
+    <summary>How solid is this?</summary>
+    <p>The RIFE run time (1:42 on Apple M4 Max GPU) and display modes (48Hz laptop option; 30/60/75Hz on the externals) are measured. The rankings ("best", "second best", "worse", "jittered") are Key's reported visual judgements. The final per-screen 120fps + 75fps build had not yet been judged when the retrospective was written ([[pp. 1, 3]]).</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper &middot; Lesson 5</footer>
+</div>
+<script>
+(function(){
+  var VERS = [
+    {id:"v1", name:"60fps ffmpeg minterpolate", tone:"bad", tag:"Jittered",
+     how:"Classic CPU motion interpolation (ffmpeg minterpolate) built from the trimmed clip ([[p. 3]]).",
+     fit:"120Hz: 2-to-1 (fits). 75Hz: 75/60 = 1.25 (still uneven pull-down). Also inherited the trimmed clip's loop hitch.",
+     verdict:"Reported: \"jittered\", with a visible hitch at the loop point."},
+    {id:"v2", name:"24fps synthetic motion blur", tone:"mid", tag:"2nd best",
+     how:"Interpolated up to 120fps, then blended 5 neighbouring sub-frames back into each 24fps frame to mimic a film camera shutter ([[p. 3]]).",
+     fit:"Still 24fps (so 75Hz cadence mismatch remains), but soft edges hide the sharp sample-and-hold stepping between frames.",
+     verdict:"Reported: second best of the Phase E tests."},
+    {id:"v3", name:"120fps RIFE v4.6", tone:"good", tag:"Best seen",
+     how:"AI frame interpolation (rife-ncnn-vulkan v4.6), generating 4 new frames between every original pair. Ran locally on the M4 Max GPU in 1m 42s ([[p. 3]]).",
+     fit:"120Hz laptop: exact 1-to-1 (8.33ms per frame), keeping ProMotion locked at full rate. 75Hz externals: still mismatched.",
+     verdict:"Reported: \"best\", though Key noticed it \"moves side to side slightly\" (source sway + interpolation)."},
+    {id:"v4", name:"60fps RIFE", tone:"bad", tag:"Worse",
+     how:"Dropped every other frame from the 120fps RIFE render ([[p. 3]]).",
+     fit:"120Hz: 2 refreshes/frame. 75Hz: 1.25 refreshes/frame (uneven).",
+     verdict:"Reported: \"worse\" than the 120fps RIFE version."},
+    {id:"v5", name:"120fps RIFE + blur", tone:"mid", tag:"No verdict",
+     how:"Blended each 120fps RIFE frame lightly with its neighbours to soften residual wobble ([[p. 3]]).",
+     fit:"120Hz: 1-to-1. 75Hz: still mismatched.",
+     verdict:"Reported: shown, no clear verdict recorded."},
+    {id:"v6", name:"120fps RIFE HQ (-x -z)", tone:"open", tag:"Not shown",
+     how:"RIFE averaging / high-quality flags (-x -z) built to reduce side-to-side wobble ([[p. 3]]).",
+     fit:"120Hz: 1-to-1. 75Hz: mismatched.",
+     verdict:"Built on disk in video/tests/, never shown to Key."},
+    {id:"v7", name:"Per-screen: 120fps + 75fps", tone:"open", tag:"Installed last",
+     how:"make-smooth.sh builds loop@120.mp4 for the 120Hz built-in panel and loop@75.mp4 for the 75Hz externals, and the player loads the matching file per display ([[pp. 3, 5]]).",
+     fit:"Exact 1-to-1 frame per refresh on EVERY screen simultaneously, with zero macOS display-setting changes.",
+     verdict:"Installed last; not yet judged by Key when the retrospective closed."}
+  ];
+  var sel = 2;
+  var grid = document.getElementById("w5-grid"), detail = document.getElementById("w5-detail");
+  function render(){
+    grid.innerHTML = VERS.map(function(v, i){
+      return '<button type="button" class="w5-ver w5-' + v.tone + '" data-vi="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="w5-' + v.id + '">' +
+        '<b>Version ' + (i+1) + '</b>' + v.name + '<br><i>' + v.tag + '</i></button>';
+    }).join("");
+    var cur = VERS[sel];
+    detail.innerHTML = '<h3>' + cur.name + '</h3><div class="w5-dcols">' +
+      '<div class="w5-dc w5-how"><b>How it was made</b>' + cur.how + '</div>' +
+      '<div class="w5-dc w5-fit"><b>Screen cadence fit</b>' + cur.fit + '</div>' +
+      '<div class="w5-dc w5-verd"><b>Key\'s verdict</b>' + cur.verdict + '</div></div>';
+    if(window.hubCiteApply) window.hubCiteApply(detail);
+  }
+  grid.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-vi]"); if(!b) return;
+    sel = Number(b.getAttribute("data-vi")); render();
+  });
+  render();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

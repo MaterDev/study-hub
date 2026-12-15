@@ -12,7 +12,7 @@ New work stays in `/Users/key/Code/StudyHub`. Do not clone, copy, or install any
 
 ## Where a new experiment is stored
 
-A new Study Hub experiment gets a hub entry. Its code is a folder at `/Users/key/Code/StudyHub/projects/<slug>`. That `projects` directory is one git repo for every experiment: https://github.com/MaterDev/study-hub-projects (`git@github-materdev:MaterDev/study-hub-projects.git`). The Study Hub app keeps its own repo. `immersive-web-craft` keeps its own repo. The hub is the reading copy. The experiment folder is the code. A new experiment is a new folder in that repo. It is not a new GitHub repo, and it is not stored inside digital-mandir. Stated by Key, 2026-12-15.
+A new Study Hub experiment gets a hub entry. Its code is a folder at `/Users/key/Code/StudyHub/projects/<slug>`. That `projects` directory is one git repo for every app and experiment: https://github.com/MaterDev/study-hub_projects (`git@github-materdev:MaterDev/study-hub_projects.git`). The Study Hub app keeps its own repo. `immersive-web-craft` keeps its own repo. The hub is the reading copy. The experiment folder is the code. A new experiment is a new folder in that repo. It is not a new GitHub repo, and it is not stored inside the digital-mandir folder. A Digital Mandir's own code is `projects/digital-mandir`. Stated by Key, 2026-12-15.
 
 ## What Is Love
 

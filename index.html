@@ -122,6 +122,8 @@
   @keyframes wave{0%,20%,100%{transform:translateY(0);} 8%{transform:translateY(-7px);}}
   .press-start{font-family:var(--font-pixel); font-size:.62rem; color:var(--vermil); margin:16px 0 14px; animation:blink 1s steps(2,start) infinite;}
   .title-card .lead{max-width:580px; margin:0 auto 14px; font-size:1.04rem;}
+  .title-card .home-code{max-width:580px; margin:0 auto 14px; font:600 .92rem var(--font-ui); color:var(--ink);}
+  .title-card .home-code a,.title-card .home-code button{color:var(--link); font:inherit; font-weight:800; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline;}
   .stat{display:inline-flex; align-items:center; gap:7px; font-family:var(--font-pixel); font-size:.5rem; color:var(--ink); background:var(--paper); border:3px solid var(--outline); padding:7px 10px; border-radius:4px; box-shadow:3px 3px 0 rgba(86,98,138,.2);}
   .stat i.s-star{background-image:var(--spr-star);} .stat i.s-coin{background-image:var(--spr-coin);}
   .stat i{width:12px; height:13px; display:inline-block; background:center/contain no-repeat; image-rendering:pixelated;}
@@ -499,6 +501,7 @@
             <div class="title-card">
               <div class="title-row"><span class="big-coin" aria-hidden="true"></span><h1 class="title" id="title">STUDY HUB</h1></div>
               <p class="lead">A growing shelf of interactive lessons, built with an agent and kept for revisiting.</p>
+              <p class="home-code">Project code is in <a href="https://github.com/MaterDev/study-hub_projects" target="_blank" rel="noopener">MaterDev/study-hub_projects</a>. <button type="button" id="home-mandir" data-testid="home-mandir">A Digital Mandir</button> is the digital-mandir folder there, with the other apps.</p>
               <button type="button" class="home-search" id="home-search" data-testid="home-search"><span>Search lessons, modules, parts and plans</span><kbd id="home-search-kbd">Ctrl P</kbd></button>
               <button type="button" class="home-search home-library" id="home-library" data-testid="home-library"><span>Library: every book, paper and study text attached to the hub</span><kbd>OPEN</kbd></button>
             </div>
@@ -892,6 +895,7 @@ function renderDash(){
 function buildWelcome(){
   renderDash();
   document.getElementById("home-search").addEventListener("click",()=>window.hubSearch&&window.hubSearch.open());
+  document.getElementById("home-mandir").addEventListener("click",()=>openLesson("digital-mandir"));
   document.getElementById("home-library").addEventListener("click",()=>openLibrary());
   document.getElementById("library-open").addEventListener("click",()=>setLibraryMenu(document.getElementById("library-menu").hidden));
   document.getElementById("library-all").addEventListener("click",()=>{ setLibraryMenu(false); openLibrary(); });

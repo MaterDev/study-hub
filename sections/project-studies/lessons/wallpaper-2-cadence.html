@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 24 doesn't fit</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .w2-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .w2-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .w2-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.w2-here{grid-template-columns:minmax(0,1fr);}}
+  .w2-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .w2-row{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; align-items:center;}
+  .w2-btn{border:2px solid var(--line-strong); border-radius:10px; padding:7px 12px; background:var(--paper); color:var(--ink); font:700 .83rem var(--font-ui); cursor:pointer;}
+  .w2-btn:hover{border-color:var(--cobalt);}
+  .w2-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .w2-btn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .w2-svgwrap{width:100%; overflow-x:auto; border:2px solid var(--outline); border-radius:10px; background:var(--paper); padding:10px;}
+  .w2-svgwrap svg{display:block; width:100%; min-width:620px; height:auto;}
+  .w2-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px;}
+  @media(max-width:740px){.w2-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .w2-stat{border:2px solid var(--outline); border-radius:10px; padding:9px 11px; background:var(--paper); min-width:0;}
+  .w2-stat b{display:block; font:800 .66rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute);}
+  .w2-stat span{font:800 1.02rem var(--font-mono); color:var(--ink);}
+  .w2-explain{margin-top:10px; border-left:5px solid var(--cobalt); background:var(--cobalt-soft); padding:10px 13px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); color:var(--ink);}
+  .w2-lanes{display:grid; gap:10px; margin-top:10px;}
+  .w2-lane{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper);}
+  .w2-lanehead{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font:700 .82rem var(--font-ui); color:var(--ink); margin-bottom:6px;}
+  .w2-lanehead small{font:600 .76rem var(--font-mono); color:var(--ink-mute);}
+  .w2-track{position:relative; height:36px; border:2px solid var(--line-strong); border-radius:8px; background:var(--surface); overflow:hidden;}
+  .w2-dot{position:absolute; top:5px; width:24px; height:24px; border-radius:6px; border:2px solid var(--outline); display:flex; align-items:center; justify-content:center; font:800 .68rem var(--font-mono); color:var(--ink);}
+  .w2-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.w2-grid2{grid-template-columns:minmax(0,1fr);}}
+  .w2-card{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .w2-card > b:first-child{display:block; font:800 .72rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .w2-card.w2-bad{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+  .w2-card.w2-good{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .w2-note{font:600 .8rem/1.45 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  details.w2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.w2-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="w2-root">
+  <h1>2. Why 24 doesn't fit</h1>
+  <p class="subtitle">A screen can only show a new picture when it refreshes. When the video's frame rate does not divide the screen's refresh rate, judder is built into the arithmetic.</p>
+
+  <div class="w2-here" data-testid="w2-here">
+    <div><b>The project shows</b>24fps video played on two 75Hz external monitors and one 120Hz ProMotion laptop screen.</div>
+    <div><b>You learn</b>Why 24 into 75 creates a 3-3-3-4 hitch, why ProMotion tripped on macOS 27, and what 1-frame-per-refresh fixes.</div>
+    <div><b>Next time you</b>Deliver one unique frame per display refresh, or render live at the screen's native rate.</div>
+  </div>
+
+  <div class="toc" data-testid="w2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The division test: refresh rate divided by frame rate</a></li>
+      <li><a href="#sec2">Cadence diagram: pick a screen and frame rate</a></li>
+      <li><a href="#sec3">Toy motion check: feel steady vs 3-3-3-4 vs wobble</a></li>
+      <li><a href="#sec4">Why the laptop ProMotion screen also jittered</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The division test: refresh rate divided by frame rate</h2>
+  <p class="lead">A monitor refreshes on a fixed clock: 75 times a second means one slot every 13.33ms; 120 times a second means one slot every 8.33ms. A 24fps video asks for a new frame every 41.67ms ([[pp. 1, 3]]).</p>
+  <p>Divide the screen's refresh rate by the video's frame rate to see how many refreshes each frame has to stay on glass. When the answer is a whole number, every frame sits for the exact same time. When it has a remainder, some frames stay longer than others — that uneven beat is <b>cadence judder</b>.</p>
+  <div class="w2-grid2" data-testid="w2-math-pair">
+    <div class="w2-card w2-bad">
+      <b>24fps on the 75Hz ASUS externals (75 &divide; 24 = 3.125)</b>
+      Not a whole number. Eight video frames must fit into 25 screen refreshes, forcing a repeating <code>3-3-3-3-3-3-3-4</code> hold pattern (seven frames at 40.0ms, every eighth frame stretched to 53.3ms): <b>three visible hitches every second</b> ([[p. 3]]).
+    </div>
+    <div class="w2-card w2-good">
+      <b>1-to-1 per-screen video (120fps on 120Hz, 75fps on 75Hz)</b>
+      Exact division by 1. Every refresh displays a new frame with identical spacing: 8.33ms on the built-in panel and 13.33ms on the external panels, with no display-setting changes required ([[p. 3]]).
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Cadence diagram: pick a screen and frame rate</h2>
+  <p>Select each combination tried or considered during the Figures Wallpaper build. Each box along the top is one display refresh; the coloured bars underneath show how long each video frame stays on screen across one second.</p>
+  <div class="w2-box" data-testid="w2-cadence-box">
+    <div class="w2-row" id="w2-modes" role="group" aria-label="Cadence presets" data-testid="w2-modes">
+      <button type="button" class="w2-btn" data-mode="75_24" aria-pressed="true" data-testid="w2-m-75-24">24fps on 75Hz (3-3-&hellip;-4)</button>
+      <button type="button" class="w2-btn" data-mode="120_24" aria-pressed="false" data-testid="w2-m-120-24">24fps on 120Hz fixed (5-5-5)</button>
+      <button type="button" class="w2-btn" data-mode="promo_24" aria-pressed="false" data-testid="w2-m-promo-24">24fps on ProMotion (macOS 27)</button>
+      <button type="button" class="w2-btn" data-mode="48_24" aria-pressed="false" data-testid="w2-m-48-24">24fps on 48Hz fixed (2-2-2)</button>
+      <button type="button" class="w2-btn" data-mode="75_75" aria-pressed="false" data-testid="w2-m-75-75">75fps on 75Hz (1-to-1)</button>
+      <button type="button" class="w2-btn" data-mode="120_120" aria-pressed="false" data-testid="w2-m-120-120">120fps on 120Hz (1-to-1)</button>
+    </div>
+    <div class="w2-svgwrap" id="w2-svgwrap" data-testid="w2-svg"></div>
+    <div class="w2-stats" id="w2-stats" data-testid="w2-stats"></div>
+    <div class="w2-explain" id="w2-explain" data-testid="w2-explain"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Toy motion check: feel steady vs 3-3-3-4 vs wobble</h2>
+  <p>Three identical blocks move across the same track at the same average speed. Pause or adjust speed to watch how a single extra refresh hold every 8th frame (or an uneven variable-refresh pause) catches your eye immediately on sharp edges.</p>
+  <div class="w2-box" data-testid="w2-toy">
+    <div class="w2-row">
+      <button type="button" class="w2-btn" id="w2-play" aria-pressed="true" data-testid="w2-play">Pause motion</button>
+      <button type="button" class="w2-btn" id="w2-slow" aria-pressed="false" data-testid="w2-slow">Slow motion (0.35&times;)</button>
+      <span class="w2-note" style="margin:0">Toy cadence illustration running in your browser's own refresh loop, not a hardware capture.</span>
+    </div>
+    <div class="w2-lanes" data-testid="w2-lanes">
+      <div class="w2-lane">
+        <div class="w2-lanehead"><span>1. One frame per refresh (smooth target)</span><small>Every step equal</small></div>
+        <div class="w2-track"><div class="w2-dot" id="w2-d1" style="background:var(--forest-soft);border-color:var(--forest)">1:1</div></div>
+      </div>
+      <div class="w2-lane">
+        <div class="w2-lanehead"><span>2. 24fps on 75Hz (3-3-3-3-3-3-3-4 pull-down)</span><small>7 frames at 40ms, 1 frame stretched to 53.3ms</small></div>
+        <div class="w2-track"><div class="w2-dot" id="w2-d2" style="background:var(--vermil-soft);border-color:var(--vermil)">75</div></div>
+      </div>
+      <div class="w2-lane">
+        <div class="w2-lanehead"><span>3. Variable-refresh cadence wobble (illustrative)</span><small>Irregular hold durations when panel rate drifts</small></div>
+        <div class="w2-track"><div class="w2-dot" id="w2-d3" style="background:var(--ochre-soft);border-color:var(--ochre)">VRR</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Why the laptop ProMotion screen also jittered</h2>
+  <p class="lead">On paper, 120 divides evenly by 24 (exactly 5 refreshes per frame). Yet the untouched 24fps original still jittered in full-screen QuickTime on the laptop while playing smoothly on Key's phone ([[p. 2]]).</p>
+  <p>Two things combined on the built-in Liquid Retina XDR panel. First, ProMotion is a <b>variable refresh rate</b> display: when an app only asks for 24–25 updates per second, macOS can drop the panel out of fixed 120Hz into a lower variable rate, and a reported macOS 27 issue causes unstable refresh cadence in that mode ([[pp. 2-3]]). Second, even at clean 24fps, dozens of tiny, sharp figures walking with subtle camera sway have almost zero motion blur, so the eye tracks each 41.67ms step across the screen as discrete jumps ([[p. 3]]).</p>
+  <p>Apple's Displays settings on the laptop do offer a fixed <b>48Hz</b> mode (exactly 2 &times; 24), which bypasses ProMotion's variable mode, and the ASUS externals support Adaptive-Sync (48–75Hz) — but Key set a hard rule not to alter his laptop's display settings, and macOS offers no smoothness settings for wallpapers ([[p. 3]]).</p>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Check <code>display_Hz &divide; video_fps</code> first. If it is not a whole number, judder is guaranteed before a single line of player code runs.</li>
+    <li>24fps on 75Hz gives a 3-3-3-3-3-3-3-4 cadence: three uneven pauses every second.</li>
+    <li>On ProMotion (macOS 27), feeding 24fps lets the panel drop into variable refresh, where cadence can wobble; feeding full-rate frames avoids the drop.</li>
+    <li>When you cannot change the display's refresh rate, match the video's frame rate to each screen (120fps and 75fps), or render live.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>Figures Wallpaper: how it went</i>, §2 The machine ([[p. 1]]), Phase B4 &amp; C4 ([[p. 2]]), Phase E, Phase F &amp; §5 item 1 ([[p. 3]]).</p>
+  <p class="src"><b>Outside sources.</b> Apple <a href="https://developer.apple.com/videos/play/wwdc2021/10147/" target="_blank" rel="noopener">WWDC21: Optimize for variable refresh rate displays</a> &middot; Apple Developer Forums: <a href="https://developer.apple.com/forums/thread/840214" target="_blank" rel="noopener">macOS 27 ProMotion cadence unstable</a> &middot; <a href="https://hackernoon.com/frame-rate-mismatch-is-why-your-ai-video-judders-runway-24fps-vs-kling-60fps" target="_blank" rel="noopener">Why AI video judders (frame-rate mismatch)</a> ([[p. 5]]).</p>
+  <details class="w2-solid" data-testid="w2-solid">
+    <summary>How solid is this?</summary>
+    <p>The display refresh rates (120Hz ProMotion built-in; 30/60/75Hz on the two ASUS PA278CV screens running at 75Hz) and 24fps clip rate are measured from Key's Mac. The 3-3-3-3-3-3-3-4 cadence is exact arithmetic (75/24 = 3.125). The macOS 27 variable-refresh cadence wobble is a reported forum issue consistent with what Key saw in QuickTime ([[pp. 1-3]]). The browser motion toy is an illustration of cadence timing, not a hardware capture.</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper &middot; Lesson 2</footer>
+</div>
+<script>
+(function(){
+  var MODES = {
+    "75_24": {
+      label:"24fps on 75Hz external (ASUS PA278CV)", hz:"75 Hz", fps:"24 fps", ratio:"3.125 refreshes/frame",
+      pattern:"3-3-3-3-3-3-3-4",
+      bars:[3,3,3,3,3,3,3,4,3,3,3,3,3,3,3,4], slotMs:1000/75,
+      note:"Every 8th video frame sits on glass for 4 refreshes (53.3ms) instead of 3 (40.0ms). That happens 3 times per second — built-in judder even on a flawless player ([[p. 3]])."
+    },
+    "120_24": {
+      label:"24fps on fixed 120Hz", hz:"120 Hz", fps:"24 fps", ratio:"5.000 refreshes/frame",
+      pattern:"5-5-5-5-5-5",
+      bars:[5,5,5,5,5,5,5,5,5,5,5,5], slotMs:1000/120,
+      note:"Exact whole-number division: every frame holds for 41.67ms. No pull-down hitch, though 24fps motion on many small sharp figures can still show sample-and-hold stepping ([[p. 3]])."
+    },
+    "promo_24": {
+      label:"24fps on ProMotion (macOS 27 variable mode)", hz:"Variable (VRR)", fps:"24 fps", ratio:"Drifting slot time",
+      pattern:"uneven (illustrative)",
+      bars:[5,4,6,5,3,6,5,4,5,6,4,5], slotMs:1000/120, vrr:true,
+      note:"Asking for 24-25 updates/sec lets ProMotion drop out of 120Hz into variable refresh. A reported macOS 27 bug paces that variable mode unevenly; changing to full-rate updates kept the panel locked ([[pp. 2-3]]). Bar lengths above are illustrative."
+    },
+    "48_24": {
+      label:"24fps on fixed 48Hz (macOS Displays option)", hz:"48 Hz", fps:"24 fps", ratio:"2.000 refreshes/frame",
+      pattern:"2-2-2-2-2-2",
+      bars:[2,2,2,2,2,2,2,2,2,2,2,2], slotMs:1000/48,
+      note:"Exact 2x multiple and bypasses ProMotion variable mode. Declined by Key because requirement 6 ruled out changing laptop display settings ([[pp. 1, 3]])."
+    },
+    "75_75": {
+      label:"75fps RIFE on 75Hz external", hz:"75 Hz", fps:"75 fps", ratio:"1.000 refresh/frame",
+      pattern:"1-1-1-1-1-1",
+      bars:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], slotMs:1000/75,
+      note:"Installed last via make-smooth.sh (loop@75.mp4). One fresh interpolated frame per monitor refresh: 13.33ms every step, zero pull-down hitches. Not yet judged by Key ([[p. 3]])."
+    },
+    "120_120": {
+      label:"120fps RIFE on 120Hz built-in", hz:"120 Hz", fps:"120 fps", ratio:"1.000 refresh/frame",
+      pattern:"1-1-1-1-1-1",
+      bars:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], slotMs:1000/120,
+      note:"Installed last via make-smooth.sh (loop@120.mp4). One frame every 8.33ms keeps ProMotion at full 120Hz. Earlier standalone 120fps RIFE was judged \"best\" by Key, with slight side-to-side sway ([[p. 3]])."
+    }
+  };
+
+  function drawCadence(key){
+    var m = MODES[key];
+    var totalSlots = m.bars.reduce(function(a,b){return a+b;}, 0);
+    var W = 680, H = 132, padL = 16, padR = 16, usable = W - padL - padR;
+    var slotW = usable / totalSlots;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.label + ' cadence diagram">';
+    svg += '<text x="' + padL + '" y="18" fill="var(--ink-mute)" font-size="11" font-weight="800" font-family="var(--font-ui)">SCREEN REFRESH SLOTS (' + m.hz + ')</text>';
+    for(var s = 0; s < totalSlots; s++){
+      var sx = padL + s * slotW;
+      svg += '<rect x="' + (sx + 1).toFixed(1) + '" y="26" width="' + Math.max(2, slotW - 2).toFixed(1) + '" height="18" rx="2" fill="var(--sunken)" stroke="var(--line-strong)" stroke-width="1"/>';
+    }
+    svg += '<text x="' + padL + '" y="66" fill="var(--ink-mute)" font-size="11" font-weight="800" font-family="var(--font-ui)">VIDEO FRAME HOLDS (' + m.fps + ' — number = refreshes held)</text>';
+    var cur = 0;
+    var minB = Math.min.apply(null, m.bars), maxB = Math.max.apply(null, m.bars);
+    m.bars.forEach(function(b, idx){
+      var bx = padL + cur * slotW;
+      var bw = b * slotW;
+      var odd = maxB !== minB && (b === maxB || (m.vrr && b !== 5));
+      var fill = odd ? "var(--vermil-soft)" : (minB === 1 ? "var(--forest-soft)" : "var(--cobalt-soft)");
+      var stroke = odd ? "var(--vermil)" : (minB === 1 ? "var(--forest)" : "var(--cobalt)");
+      svg += '<rect x="' + (bx + 1.5).toFixed(1) + '" y="74" width="' + Math.max(4, bw - 3).toFixed(1) + '" height="34" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+      if(bw > 18){
+        svg += '<text x="' + (bx + bw/2).toFixed(1) + '" y="95" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800" font-family="var(--font-mono)">' + b + '</text>';
+      }
+      cur += b;
+    });
+    svg += '<text x="' + padL + '" y="124" fill="var(--ink-mute)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">Window shown: ' + (totalSlots * m.slotMs).toFixed(0) + 'ms (' + m.bars.length + ' video frames across ' + totalSlots + ' refreshes)</text>';
+    svg += '</svg>';
+    document.getElementById("w2-svgwrap").innerHTML = svg;
+    document.getElementById("w2-stats").innerHTML =
+      '<div class="w2-stat"><b>Screen</b><span>' + m.hz + '</span></div>' +
+      '<div class="w2-stat"><b>Video</b><span>' + m.fps + '</span></div>' +
+      '<div class="w2-stat"><b>Ratio</b><span>' + m.ratio + '</span></div>' +
+      '<div class="w2-stat"><b>Hold pattern</b><span>' + m.pattern + '</span></div>';
+    var ex = document.getElementById("w2-explain");
+    ex.innerHTML = m.note;
+    if(window.hubCiteApply) window.hubCiteApply(ex);
+  }
+  document.getElementById("w2-modes").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-mode]"); if(!b) return;
+    document.querySelectorAll("[data-mode]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    drawCadence(b.getAttribute("data-mode"));
+  });
+  drawCadence("75_24");
+
+  /* Toy motion check */
+  var playing = true, slow = false, t = 0, last = performance.now();
+  var d1 = document.getElementById("w2-d1"), d2 = document.getElementById("w2-d2"), d3 = document.getElementById("w2-d3");
+  var bPlay = document.getElementById("w2-play"), bSlow = document.getElementById("w2-slow");
+  bPlay.addEventListener("click", function(){
+    playing = !playing;
+    bPlay.setAttribute("aria-pressed", String(playing));
+    bPlay.textContent = playing ? "Pause motion" : "Resume motion";
+  });
+  bSlow.addEventListener("click", function(){
+    slow = !slow;
+    bSlow.setAttribute("aria-pressed", String(slow));
+  });
+  function sample75_24(sec){
+    var cycle = 8 / 24;
+    var c = Math.floor(sec / cycle);
+    var rem = sec - c * cycle;
+    var slot = Math.floor(rem * 75);
+    var f = slot < 21 ? Math.floor(slot / 3) : 7;
+    return (c * 8 + f) / 24;
+  }
+  var vrrHolds = [5,4,6,5,3,6,5,4,5,6,4,5];
+  var vrrCum = [0];
+  vrrHolds.forEach(function(h){ vrrCum.push(vrrCum[vrrCum.length-1] + h); });
+  function sampleVrr(sec){
+    var total = vrrCum[vrrCum.length - 1];
+    var cycle = total / 120;
+    var c = Math.floor(sec / cycle);
+    var rem = (sec - c * cycle) * 120;
+    var idx = 0;
+    while(idx < vrrHolds.length - 1 && rem >= vrrCum[idx + 1]) idx++;
+    return (c * vrrHolds.length + idx) / 24;
+  }
+  function tick(now){
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if(playing) t += dt * (slow ? 0.35 : 1);
+    var dur = 3.2;
+    var p1 = (t % dur) / dur;
+    var p2 = (sample75_24(t) % dur) / dur;
+    var p3 = (sampleVrr(t) % dur) / dur;
+    d1.style.left = "calc(" + (p1 * 100).toFixed(2) + "% - " + (p1 * 24).toFixed(1) + "px)";
+    d2.style.left = "calc(" + (p2 * 100).toFixed(2) + "% - " + (p2 * 24).toFixed(1) + "px)";
+    d3.style.left = "calc(" + (p3 * 100).toFixed(2) + "% - " + (p3 * 24).toFixed(1) + "px)";
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
