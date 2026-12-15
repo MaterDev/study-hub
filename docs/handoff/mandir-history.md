@@ -1,7 +1,8 @@
 # HOW A DIGITAL MANDIR WAS MADE (Key's own history notes, supplied 2026-12-10)
 
-Repo: https://github.com/MaterDev/digital-mandir
-Local: /Users/key/Code/digital-mandir
+Repo when these notes were written: https://github.com/MaterDev/digital-mandir
+Local then: /Users/key/Code/digital-mandir
+Code now: the digital-mandir folder in https://github.com/MaterDev/study-hub_projects (`/Users/key/Code/StudyHub/projects/digital-mandir`)
 Live: https://a-digital-mandir.netlify.app
 An evening of work in Cursor. One static site. No server.
 

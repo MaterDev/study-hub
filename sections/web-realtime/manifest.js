@@ -4392,7 +4392,7 @@
       "home": "shared/outline.html?id=immersive-lab",
       "pip": "#3d6fb4",
       "standard": "v1",
-      "source": "Three.js documentation and manual; MDN WebGL best practices; Khronos glTF extensions; glTF-Transform docs; Cloudflare Pages docs; A Digital Mandir (github.com/MaterDev/digital-mandir) via the capture kit",
+      "source": "Three.js documentation and manual; MDN WebGL best practices; Khronos glTF extensions; glTF-Transform docs; Cloudflare Pages docs; A Digital Mandir (the digital-mandir folder in github.com/MaterDev/study-hub_projects) via the capture kit",
       "dates": {
         "created": "2026-12-10",
         "updated": "2026-12-10",

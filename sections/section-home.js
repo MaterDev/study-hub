@@ -30,7 +30,7 @@
       var mod = g.kind==="module";
       h += '<div class="tree-group'+(mod?' module':'')+'"><div class="tg-head"><h3>'+esc(g.title)+'</h3>'+(function(){ var k=hubCount(g.children), tot=k.built+k.stub; return (mod?'<span class="tg-tag">'+esc(g.label||"MODULE")+'</span>':'<span class="tg-tag">GROUP</span>')+'<span class="tg-count">'+(k.stub? k.built+' / '+tot+' built':tot+' lessons')+'</span>'; })()+'</div>'+
         '<p class="tg-sum">'+esc(g.summary)+'</p>'+(g.dates?'<p class="tg-dates"><span><b>Created</b> '+hubFmtDate(g.dates.created)+'</span><span><b>Updated</b> '+hubFmtDate(g.dates.updated)+'</span>'+(g.home?'<a data-open="'+esc(g.id)+'" href="'+ROOT+esc(g.home)+'">Open overview ▸</a>':'')+'</p>':'')+
-        (g.source?'<p class="tg-src">Source: '+esc(g.source.cite)+' <a href="https://doi.org/'+esc(g.source.doi)+'" target="_blank">doi:'+esc(g.source.doi)+'</a></p>':'')+
+        (function(){ var s=g.source; if(!s) return ""; if(s.doi) return '<p class="tg-src">Source: '+esc(s.cite)+' <a href="https://doi.org/'+esc(s.doi)+'" target="_blank" rel="noopener">doi:'+esc(s.doi)+'</a></p>'; if(s.url) return '<p class="tg-src">Source: <a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a></p>'; return s.cite?'<p class="tg-src">Source: '+esc(s.cite)+'</p>':""; })()+
         renderChildren(g.children)+'</div>';
     });
     return h;

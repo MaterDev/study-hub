@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the right thing</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .w3-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .w3-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .w3-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.w3-here{grid-template-columns:minmax(0,1fr);}}
+  .w3-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .w3-pipe{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 14px;}
+  @media(max-width:760px){.w3-pipe{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .w3-stage{border:2px solid var(--outline); border-radius:10px; padding:10px 11px; background:var(--paper); color:var(--ink); text-align:left; font:700 .82rem/1.3 var(--font-ui); cursor:pointer;}
+  .w3-stage b{display:block; font:800 .68rem var(--font-mono); color:var(--ink-mute); text-transform:uppercase; margin-bottom:3px;}
+  .w3-stage[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .w3-stage:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .w3-panel{border:2px solid var(--outline); border-radius:12px; padding:14px; background:var(--paper); color:var(--ink);}
+  .w3-panel h3{margin:0 0 8px; font:800 1.04rem var(--font-ui);}
+  .w3-pgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+  @media(max-width:740px){.w3-pgrid{grid-template-columns:minmax(0,1fr);}}
+  .w3-pcell{border:2px solid var(--line-strong); border-radius:10px; padding:9px 11px; background:var(--surface); font:600 .85rem/1.4 var(--font-ui); min-width:0;}
+  .w3-pcell b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .w3-pcell.w3-seen{border-left:5px solid var(--forest);}
+  .w3-pcell.w3-blind{border-left:5px solid var(--vermil);}
+  .w3-pcell.w3-data{border-left:5px solid var(--ochre);}
+  .w3-svgwrap{width:100%; overflow-x:auto; border:2px solid var(--outline); border-radius:10px; background:var(--paper); padding:10px; margin:12px 0;}
+  .w3-svgwrap svg{display:block; width:100%; min-width:580px; height:auto;}
+  .w3-metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0;}
+  @media(max-width:740px){.w3-metrics{grid-template-columns:minmax(0,1fr);}}
+  .w3-mcard{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .86rem/1.4 var(--font-ui);}
+  .w3-mcard b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .w3-mcard strong{display:block; font:800 1.25rem var(--font-mono); color:var(--cobalt); margin-bottom:4px;}
+  .w3-mcard.w3-warn strong{color:var(--vermil);}
+  .w3-mcard.w3-good strong{color:var(--forest);}
+  .w3-quote{border-left:5px solid var(--plum); background:var(--plum-soft); padding:10px 14px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); color:var(--ink); margin:12px 0;}
+  details.w3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.w3-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="w3-root">
+  <h1>3. Measuring the right thing</h1>
+  <p class="subtitle">The middle of the day hinged on one lesson: a log that says your code ran on time does not prove a single frame reached the glass smoothly.</p>
+
+  <div class="w3-here" data-testid="w3-here">
+    <div><b>The project shows</b>An "exact" player log, 93ms GPU headroom, a noisy screen capture, and a decisive phone comparison.</div>
+    <div><b>You learn</b>What each meter along the display pipeline actually measures, and what stays invisible to it.</div>
+    <div><b>Next time you</b>Read on-glass presentation time, compare against a known-good player, and test on a second device early.</div>
+  </div>
+
+  <div class="toc" data-testid="w3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Four places to put a meter</a></li>
+      <li><a href="#sec2">93ms ahead: why the player was never late</a></li>
+      <li><a href="#sec3">When the desktop is covered, and when the recorder lies</a></li>
+      <li><a href="#sec4">Why QuickTime and Key's phone ended the debate</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Four places to put a meter</h2>
+  <p class="lead">Every meter sits at a different point between your code and the viewer's eyes. Click each meter below to see what Figures Wallpaper measured there and what that meter was blind to ([[p. 2]]).</p>
+  <div class="w3-box" data-testid="w3-meter-explorer">
+    <div class="w3-pipe" id="w3-pipe" role="group" aria-label="Pipeline measurement points" data-testid="w3-pipe">
+      <button type="button" class="w3-stage" data-meter="req" aria-pressed="true" data-testid="w3-m-req"><b>Meter 1 · Phase B2</b>Player request log</button>
+      <button type="button" class="w3-stage" data-meter="glass" aria-pressed="false" data-testid="w3-m-glass"><b>Meter 2 · Phase B4</b>Metal presentedTime</button>
+      <button type="button" class="w3-stage" data-meter="probe" aria-pressed="false" data-testid="w3-m-probe"><b>Meter 3 · Phase B4</b>ScreenCaptureKit probe</button>
+      <button type="button" class="w3-stage" data-meter="eyes" aria-pressed="false" data-testid="w3-m-eyes"><b>Meter 4 · Phase C</b>QuickTime + phone + eyes</button>
+    </div>
+    <div class="w3-panel" id="w3-panel" data-testid="w3-panel"></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> 93ms ahead: why the player was never late</h2>
+  <p>In Phase B4, rewriting the renderer on Metal with one <code>CAMetalDisplayLink</code> thread per screen finally exposed real on-screen timestamps via <code>presentedTime</code>. The numbers ruled out slow drawing completely ([[p. 2]]).</p>
+  <div class="w3-svgwrap" data-testid="w3-headroom-svg">
+    <svg viewBox="0 0 680 140" role="img" aria-label="Timeline showing GPU finished 93ms before target presentation slot">
+      <text x="16" y="20" fill="var(--ink-mute)" font-size="11" font-weight="800" font-family="var(--font-ui)">ONE FRAME'S TIMELINE IN THE METAL PLAYER (MEASURED)</text>
+      <line x1="24" y1="74" x2="656" y2="74" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="24" y="46" width="120" height="44" rx="8" fill="var(--cobalt-soft)" stroke="var(--cobalt)" stroke-width="2.5"/>
+      <text x="84" y="65" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800" font-family="var(--font-ui)">GPU work done</text>
+      <text x="84" y="81" text-anchor="middle" fill="var(--ink-mute)" font-size="10" font-family="var(--font-mono)">t = 0 ms</text>
+
+      <rect x="156" y="54" width="352" height="28" rx="6" fill="var(--forest-soft)" stroke="var(--forest)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="332" y="72" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800" font-family="var(--font-mono)">~93 ms waiting before slot (never late)</text>
+
+      <rect x="520" y="46" width="136" height="44" rx="8" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2.5"/>
+      <text x="588" y="65" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800" font-family="var(--font-ui)">presentedTime</text>
+      <text x="588" y="81" text-anchor="middle" fill="var(--ink-mute)" font-size="10" font-family="var(--font-mono)">on-glass slot</text>
+
+      <text x="24" y="118" fill="var(--ink-soft)" font-size="11.5" font-weight="600" font-family="var(--font-ui)">Final clean uncovered run: 240/240 exact on both 75Hz screens, 238/240 on built-in — yet Key still saw judder.</text>
+    </svg>
+  </div>
+  <div class="w3-metrics" data-testid="w3-metrics">
+    <div class="w3-mcard w3-good">
+      <b>Measured · GPU headroom</b>
+      <strong>~93 ms early</strong>
+      Each frame finished well before its target refresh slot. The player was never falling behind ([[p. 2]]).
+    </div>
+    <div class="w3-mcard w3-good">
+      <b>Measured · Clean uncovered run</b>
+      <strong>240/240 &middot; 238/240</strong>
+      Exact refresh counts on both 75Hz monitors and 238 of 240 on the built-in screen ([[p. 2]]).
+    </div>
+    <div class="w3-mcard w3-warn">
+      <b>Measured · Under load (early B4)</b>
+      <strong>Early / late pairs</strong>
+      Occasional paired slips hit several screens at once, even during a static hold — hypothesis: <code>WindowServer</code> (~50% CPU) slipping ([[pp. 1-2]]).
+    </div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> When the desktop is covered, and when the recorder lies</h2>
+  <p>Two measurement traps showed up along the way ([[pp. 2-3]]):</p>
+  <ul>
+    <li><b>Covered windows stop drawing.</b> On macOS, when regular app windows cover the desktop wallpaper, the compositor does not draw the hidden wallpaper at all. In a raw log, that looks like dropped frames even when nothing went wrong ([[p. 3]]).</li>
+    <li><b>An outside recorder can add its own noise.</b> The ScreenCaptureKit recorder (<code>tools/probe.swift</code>) agreed on the built-in screen, but on the 75Hz external monitors it was too noisy to trust ([[p. 2]]). A measurement tool has to be calibrated against a known baseline before you trust its alarms.</li>
+    <li><b>Going idle during the 30-second still.</b> Pausing submissions during the hold caused frames to drop right when playback resumed; re-presenting the still on the regular beat kept the pipeline warm ([[p. 2]]).</li>
+  </ul>
+
+  <h2 id="sec4"><span class="num">4</span> Why QuickTime and Key's phone ended the debate</h2>
+  <p class="lead">One five-second control experiment beat hours of custom telemetry ([[p. 2]]).</p>
+  <div class="w3-quote" data-testid="w3-control">
+    <b>The decisive A/B check (Phase C1 &amp; C4):</b> Playing the untouched original clip full-screen in Apple's own QuickTime Player on the laptop still looked jittery to Key, while the exact same file played smoothly on his phone ([[p. 2]]). That single pair proved two things at once: the original file was not broken, and no custom Mac player could make 24fps look right on those screens as configured.
+  </div>
+  <p>One human-factors lesson belonged right beside the telemetry: showing too many test files, QuickTime windows, and placeholder terminal commands at once made it harder for Key to tell what he was judging. Keeping <b>one thing on screen at a time</b> and running steps directly gave much cleaner verdicts ([[p. 3]]).</p>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Request time proves your loop ran; only <code>presentedTime</code> proves frames hit the glass on schedule.</li>
+    <li>Always verify an outside capture tool before trusting it on secondary displays.</li>
+    <li>Run a control test early: play the exact file in a standard player (QuickTime) and on a second device before building a custom engine.</li>
+    <li>Keep only one candidate on screen during visual judgment.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>Figures Wallpaper: how it went</i>, Phase B2–B4 &amp; Phase C1–C4 ([[p. 2]]), §5 items 4, 6 &amp; 7 ([[p. 3]]), §9 ([[p. 6]]).</p>
+  <p class="src"><b>Apple &amp; Metal timing references.</b> <a href="https://developer.apple.com/documentation/metal/mtldrawable/present(afterminimumduration:)" target="_blank" rel="noopener">MTLDrawable.present(afterMinimumDuration:)</a> &middot; <a href="https://developer.apple.com/forums/thread/763426" target="_blank" rel="noopener">120Hz with CAMetalDisplayLink</a> &middot; <a href="https://developer.apple.com/forums/thread/112468" target="_blank" rel="noopener">Multiple displays cause stutters</a> &middot; <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1887639" target="_blank" rel="noopener">Mozilla external-display stutter</a> ([[p. 5]]).</p>
+  <details class="w3-solid" data-testid="w3-solid">
+    <summary>How solid is this?</summary>
+    <p>The 28–55ms B2 wander, ~93ms headroom, 240/240 and 238/240 Metal counts, and <code>WindowServer</code> ~50% CPU load are measured from Key's Mac. Attribution of the paired slips to compositor load is a hypothesis. The QuickTime vs phone judgement is Key's reported observation ([[pp. 1-2]]).</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper &middot; Lesson 3</footer>
+</div>
+<script>
+(function(){
+  var METERS = {
+    req: {
+      title:"Meter 1: Player request log (Phase B2)",
+      seen:"Caught time-based wobble (28–55ms spacing with three screens awake on a shared thread) and confirmed refresh counting fired on schedule ([[p. 2]]).",
+      blind:"Completely blind to the compositor, display scan-out, ProMotion variable refresh, and the clip's own motion jumps. Declared \"every frame exact\" while Key still saw judder.",
+      data:"Measured: 28–55ms wander before refresh counting; \"exact\" after counting refreshes."
+    },
+    glass: {
+      title:"Meter 2: Metal presentedTime (Phase B4)",
+      seen:"Read actual on-glass presentation timestamps per screen on separate threads. Proved the GPU finished ~93ms early, caught post-hold drops, and exposed paired early/late slips under load ([[p. 2]]).",
+      blind:"Still blind to flaws inside the video file itself (uneven AI motion) and to how 24fps cadence feels to human eyes on 75Hz and ProMotion displays.",
+      data:"Measured: ~93ms early; final clean run 240/240 exact on both 75Hz screens, 238/240 on built-in."
+    },
+    probe: {
+      title:"Meter 3: ScreenCaptureKit outside recorder (tools/probe.swift)",
+      seen:"Independent check from outside the player process; agreed with Metal's clean timing on the built-in screen ([[p. 2]]).",
+      blind:"Too noisy on the 75Hz external monitors to trust — capture timestamps introduced artefacts that weren't in the player.",
+      data:"Measured: agreed on built-in display; untrustworthy noise on 75Hz externals."
+    },
+    eyes: {
+      title:"Meter 4: QuickTime + phone + Key's eyes (Phase C)",
+      seen:"Separated file quality from Mac display cadence in one step: untouched original looked smooth on Key's phone and jittered in full-screen QuickTime on the Mac ([[p. 2]]).",
+      blind:"Subjective and sensitive to clutter — showing too many files and windows at once muddied verdicts until comparisons were kept to one thing at a time ([[p. 3]]).",
+      data:"Reported: QuickTime judders on both clips on the Mac; original clip smooth on phone."
+    }
+  };
+  var panel = document.getElementById("w3-panel");
+  function show(k){
+    var m = METERS[k];
+    panel.innerHTML = '<h3>' + m.title + '</h3><div class="w3-pgrid">' +
+      '<div class="w3-pcell w3-seen"><b>What it caught</b>' + m.seen + '</div>' +
+      '<div class="w3-pcell w3-blind"><b>What it could not see</b>' + m.blind + '</div>' +
+      '<div class="w3-pcell w3-data"><b>Evidence from the build</b>' + m.data + '</div></div>';
+    if(window.hubCiteApply) window.hubCiteApply(panel);
+  }
+  document.getElementById("w3-pipe").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-meter]"); if(!b) return;
+    document.querySelectorAll("[data-meter]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    show(b.getAttribute("data-meter"));
+  });
+  show("req");
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

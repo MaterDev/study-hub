@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it went</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .w1-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .w1-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .w1-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.w1-here{grid-template-columns:minmax(0,1fr);}}
+  .w1-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .w1-filters{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px;}
+  .w1-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .83rem var(--font-ui); cursor:pointer;}
+  .w1-btn:hover{border-color:var(--cobalt);}
+  .w1-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .w1-btn:focus-visible,.w1-stop:focus-visible,.w1-rankbtn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .w1-track{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:10px 0 14px;}
+  .w1-stop{border:2px solid var(--outline); border-radius:10px; padding:8px 9px; background:var(--paper); color:var(--ink); text-align:left; font:700 .78rem/1.25 var(--font-ui); cursor:pointer; transition:opacity .15s, transform .15s;}
+  .w1-stop:hover{transform:translateY(-1px);}
+  .w1-stop b{display:block; font:800 .7rem var(--font-mono); color:var(--ink-mute); margin-bottom:2px;}
+  .w1-stop i{display:inline-block; margin-top:4px; font-style:normal; font:800 .64rem var(--font-ui); letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:999px; border:1px solid var(--outline); background:var(--surface);}
+  .w1-stop.w1-v-bad{border-left:5px solid var(--vermil);}
+  .w1-stop.w1-v-turn{border-left:5px solid var(--ochre);}
+  .w1-stop.w1-v-good{border-left:5px solid var(--forest);}
+  .w1-stop.w1-v-open{border-left:5px solid var(--plum);}
+  .w1-stop[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .w1-stop.w1-dim{opacity:.28;}
+  .w1-detail{border:2px solid var(--outline); border-radius:12px; padding:14px 16px; background:var(--paper); color:var(--ink);}
+  .w1-detail h3{margin:0 0 8px; font:800 1.08rem var(--font-ui); color:var(--ink);}
+  .w1-dgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px;}
+  @media(max-width:740px){.w1-dgrid{grid-template-columns:minmax(0,1fr);}}
+  .w1-dcell{border:2px solid var(--line-strong); border-radius:10px; padding:9px 11px; background:var(--surface); font:600 .86rem/1.4 var(--font-ui); min-width:0;}
+  .w1-dcell b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .w1-dcell.w1-t-tried{border-left:5px solid var(--cobalt);}
+  .w1-dcell.w1-t-verdict{border-left:5px solid var(--vermil);}
+  .w1-dcell.w1-t-lesson{border-left:5px solid var(--forest);}
+  .w1-navrow{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;}
+  .w1-phases{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:12px 0;}
+  @media(max-width:860px){.w1-phases{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .w1-ph{border:2px solid var(--outline); border-radius:10px; padding:9px 10px; background:var(--paper); color:var(--ink); font:600 .8rem/1.35 var(--font-ui); min-width:0;}
+  .w1-ph b{display:block; font:800 .72rem var(--font-mono); color:var(--cobalt); margin-bottom:3px;}
+  .w1-ranklist{display:grid; gap:8px; margin:12px 0;}
+  .w1-rankbtn{display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; align-items:start; width:100%; border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); text-align:left; font:600 .88rem/1.4 var(--font-ui); cursor:pointer;}
+  .w1-rankbtn[aria-pressed="true"]{background:var(--ochre-soft); border-color:var(--ochre);}
+  .w1-rankn{display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; border:2px solid var(--outline); background:var(--surface); font:800 .85rem var(--font-mono); color:var(--ink);}
+  .w1-rankbtn strong{display:block; font:800 .92rem var(--font-ui); color:var(--ink); margin-bottom:2px;}
+  .w1-rankbody{display:none; margin-top:6px; padding-top:6px; border-top:1px dashed var(--line-strong); color:var(--ink-soft);}
+  .w1-rankbtn[aria-pressed="true"] .w1-rankbody{display:block;}
+  .w1-loop{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:10px 0; font:700 .82rem var(--font-ui); color:var(--ink);}
+  .w1-loop span{border:2px solid var(--outline); border-radius:999px; padding:4px 12px; background:var(--paper-2);}
+  .w1-loop i{font-style:normal; color:var(--ink-mute);}
+  .w1-note{font:600 .82rem/1.45 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  details.w1-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.w1-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="w1-root">
+  <h1>1. How it went</h1>
+  <p class="subtitle">One day of work, six phases (A to F), and how the team circled all the way back to AVPlayer after discovering the problem was the screens, not the player.</p>
+
+  <div class="w1-here" data-testid="w1-here">
+    <div><b>The project shows</b>Six phases of trying to make a 24fps AI clip play smoothly on three Mac screens.</div>
+    <div><b>You learn</b>How a debugging day loops when you blame the player before checking the clip and the display.</div>
+    <div><b>Next time you</b>Test the untouched clip in QuickTime and on a second device before building a custom renderer.</div>
+  </div>
+
+  <div class="toc" data-testid="w1-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The six phases at a glance</a></li>
+      <li><a href="#sec2">Walk the timeline, stop by stop</a></li>
+      <li><a href="#sec3">The full circle back to AVPlayer</a></li>
+      <li><a href="#sec4">Why it was hard, ranked 1 to 7</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The six phases at a glance</h2>
+  <p class="lead">The day started by asking macOS to play the wallpaper, moved into building a custom Metal renderer, and ended by changing the video files to match each screen's refresh rate ([[pp. 2-3]]).</p>
+  <div class="w1-phases" data-testid="w1-phases">
+    <div class="w1-ph"><b>Phase A</b>Let macOS do it: HEIC, screen saver, Phosphene.</div>
+    <div class="w1-ph"><b>Phase B</b>Our own player: AVPlayer, display link, Metal.</div>
+    <div class="w1-ph"><b>Phase C</b>Not the player: QuickTime and the phone test.</div>
+    <div class="w1-ph"><b>Phase D</b>The still fade: stop before the twitchy tail.</div>
+    <div class="w1-ph"><b>Phase E</b>Change the video: blur, ffmpeg, RIFE per screen.</div>
+    <div class="w1-ph"><b>Phase F</b>Apple settings: 48Hz declined, no wallpaper knob.</div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Walk the timeline, stop by stop</h2>
+  <p>Click any stop to inspect what was tried, what was measured or reported, and what that stop proved. Use the filter buttons to highlight only the player attempts, the video changes, the macOS options, or the turns that changed direction.</p>
+  <div class="w1-box" data-testid="w1-explorer">
+    <div class="w1-filters" role="group" aria-label="Filter timeline stops" data-testid="w1-filters">
+      <button type="button" class="w1-btn" data-filter="all" aria-pressed="true" data-testid="w1-f-all">All 14 stops</button>
+      <button type="button" class="w1-btn" data-filter="macos" aria-pressed="false" data-testid="w1-f-macos">macOS &amp; settings</button>
+      <button type="button" class="w1-btn" data-filter="player" aria-pressed="false" data-testid="w1-f-player">Our player</button>
+      <button type="button" class="w1-btn" data-filter="turn" aria-pressed="false" data-testid="w1-f-turn">Turning points</button>
+      <button type="button" class="w1-btn" data-filter="video" aria-pressed="false" data-testid="w1-f-video">Video &amp; still</button>
+    </div>
+    <div class="w1-track" id="w1-track" data-testid="w1-track"></div>
+    <div class="w1-detail" id="w1-detail" data-testid="w1-detail"></div>
+    <div class="w1-navrow">
+      <button type="button" class="w1-btn" id="w1-prev" data-testid="w1-prev">&larr; Previous stop</button>
+      <span class="w1-note" id="w1-pos" style="margin:0"></span>
+      <button type="button" class="w1-btn" id="w1-next" data-testid="w1-next">Next stop &rarr;</button>
+    </div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> The full circle back to AVPlayer</h2>
+  <p class="lead">AVPlayer was the very first custom player tried (B1), was thrown out because it was tested on the wrong clip, and came back hours later as the final architecture (C3) ([[pp. 2-3]]).</p>
+  <div class="w1-loop" data-testid="w1-loop" aria-label="How the player architecture circled back">
+    <span>B1: AVPlayer + bad clip</span><i>&rarr;</i>
+    <span>Ruled out</span><i>&rarr;</i>
+    <span>B2: Display link</span><i>&rarr;</i>
+    <span>B4: Metal + 3 threads</span><i>&rarr;</i>
+    <span>240/240 exact, still judders</span><i>&rarr;</i>
+    <span>C1/C4: QuickTime judders too</span><i>&rarr;</i>
+    <span>C3: Back to AVPlayerLayer</span>
+  </div>
+  <p>Two mistakes created that detour. First, B1 was only ever run with the trimmed 7.25-second clip, which turned out to be a different, jumpier render from the original ([[pp. 1-2]]). Second, when B2's log claimed every frame was "exact", it only measured when the player <em>requested</em> a frame, not when pixels reached the glass ([[p. 2]]). Lessons 3 and 4 unpack both traps.</p>
+
+  <h2 id="sec4"><span class="num">4</span> Why it was hard, ranked 1 to 7</h2>
+  <p>At the end of the day, the seven causes lined up in a clear order. The display math sat at the top; player engineering sat near the middle; workflow friction sat at the bottom. Click any cause to read the details from the retrospective ([[p. 3]]).</p>
+  <div class="w1-ranklist" id="w1-ranks" data-testid="w1-ranks"></div>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A player can hit 240/240 exact refreshes and still look terrible if the clip or the display cadence is wrong.</li>
+    <li>Never rule out a simple pipeline (like AVPlayer) until you have verified the test file itself.</li>
+    <li>Keep one thing on screen at a time; comparing too many files and windows at once slows down human judgment.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>Figures Wallpaper: how it went</i>, Phase A through Phase F ([[pp. 2-3]]) and Section 5, "Why it was hard" ([[p. 3]]).</p>
+  <p class="src"><b>Open-source Mac live wallpapers checked in Phase C3.</b> <a href="https://github.com/Raunik2/LivePaper" target="_blank" rel="noopener">LivePaper</a> &middot; <a href="https://github.com/mufanq/wallpaperd" target="_blank" rel="noopener">wallpaperd</a> &middot; <a href="https://docs.rs/phonto" target="_blank" rel="noopener">Phonto</a> &middot; <a href="https://codeberg.org/sqmon/Macos-Wallpaper-Engine" target="_blank" rel="noopener">Macos-Wallpaper-Engine</a> ([[p. 5]]).</p>
+  <details class="w1-solid" data-testid="w1-solid">
+    <summary>How solid is this?</summary>
+    <p>Phase sequence, player log counts and clip facts are measured from the day's files; verdicts ("jitters", "worse", "best") are Key's own reported observations; compositor slipping and wallpaper-extension retiming remain hypotheses ([[pp. 1-3]]).</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper &middot; Lesson 1</footer>
+</div>
+<script>
+(function(){
+  var STOPS = [
+    {id:"A1", phase:"Phase A", title:"Dynamic HEIC wallpaper", cat:["macos"], tone:"bad", tag:"Not animated",
+     tried:"Packed 8 graded stills switched by sun position into a macOS Dynamic HEIC wallpaper ([[p. 2]]).",
+     verdict:"Reported: works as a shareable file, but does not move. Dynamic HEIC never plays motion.",
+     lesson:"Static time-of-day wallpapers cannot satisfy requirement 1 (moving video)."},
+    {id:"A2", phase:"Phase A", title:"Screen saver as wallpaper", cat:["macos"], tone:"bad", tag:"Frozen / laggy",
+     tried:"Built a 4K ping-pong screen saver with per-frame colour grading and ran it behind the desktop ([[p. 2]]).",
+     verdict:"Reported: \"laggy... looks frozen and then every few seconds it does something.\"",
+     lesson:"macOS treats a screen saver used as wallpaper as a mostly still picture."},
+    {id:"A3", phase:"Phase A", title:"Phosphene (Apple wallpaper pipeline)", cat:["macos"], tone:"bad", tag:"Jitters & freezes",
+     tried:"Plugged into Apple's own video-wallpaper extension system (the one behind Apple's aerials) via Phosphene ([[p. 2]]).",
+     verdict:"Reported: moved, but \"jitters... and also it freezes occasionally.\"",
+     lesson:"Hypothesis: Apple's wallpaper extension system retimes video on its own."},
+    {id:"B1", phase:"Phase B", title:"Our player: AVPlayer v1", cat:["player","turn"], tone:"turn", tag:"Ruled out early",
+     tried:"Borderless window per screen below desktop icons using Apple's AVPlayer, launched at login ([[p. 2]]).",
+     verdict:"Reported: \"jitters on all screens.\" Abandoned immediately.",
+     lesson:"Mistake found later: B1 was only tested on the jumpier trimmed clip, not the smooth original."},
+    {id:"B2", phase:"Phase B", title:"Display-link pacing", cat:["player"], tone:"bad", tag:"Still jitters",
+     tried:"Decoded frames ourselves and held each for whole refreshes: 5 at 120Hz, 3 at 75Hz (25fps on externals). Switched from elapsed time to counting refreshes ([[p. 2]]).",
+     verdict:"Measured: time-based spacing wandered 28-55ms with 3 screens awake; counting refreshes made the log say every frame was exact. Reported: still jitters.",
+     lesson:"Shared-thread time math wobbles across 3 displays, and even an \"exact\" log did not fix what Key saw."},
+    {id:"B3", phase:"Phase B", title:"The measurement was wrong", cat:["player","turn"], tone:"turn", tag:"Key insight",
+     tried:"Stopped trusting the player's own timer log ([[p. 2]]).",
+     verdict:"Realisation: logging when the player requested a frame proved nothing about when pixels reached the glass.",
+     lesson:"You have to measure actual presentation time on screen, not your own request loop."},
+    {id:"B4", phase:"Phase B", title:"Metal + CAMetalDisplayLink", cat:["player"], tone:"turn", tag:"240/240 exact",
+     tried:"One thread and CAMetalLayer per screen, full-rate display link to keep ProMotion steady, reading real presentedTime ([[p. 2]]).",
+     verdict:"Measured: GPU ready ~93ms early; final clean run 240/240 exact on both 75Hz screens and 238/240 on built-in. Reported: still \"constant fine judder\" plus a loop jump.",
+     lesson:"Even near-perfect GPU frame delivery did not remove the judder. Time to test outside our code."},
+    {id:"C1", phase:"Phase C", title:"QuickTime on the trimmed clip", cat:["turn","video"], tone:"turn", tag:"QT judders too",
+     tried:"Played the exact same trimmed 7.25s clip in Apple's QuickTime Player on the Mac ([[p. 2]]).",
+     verdict:"Reported: QuickTime plays it with judder too.",
+     lesson:"The judder was not invented by our player."},
+    {id:"C2", phase:"Phase C", title:"Frame comparison: two different renders", cat:["turn","video"], tone:"turn", tag:"Different clip",
+     tried:"Compared the trimmed 7.25s clip frame-by-frame against Key's smooth original 8.0s clip ([[pp. 1-2]]).",
+     verdict:"Measured: not a trim of the original. Trimmed clip has 11 uneven steps vs 7, and a 5.1x biggest jump vs 3.8x.",
+     lesson:"Hours of player work had been judged against a worse render."},
+    {id:"C3", phase:"Phase C", title:"Back to AVPlayer + AVPlayerLayer", cat:["player"], tone:"bad", tag:"Standard pipeline",
+     tried:"Checked four open-source Mac live wallpapers (all use AVPlayerLayer) and rebuilt FiguresWallpaper the same way ([[p. 2]]).",
+     verdict:"Reported: \"still worse\" on the 24fps clip.",
+     lesson:"Simpler, standard playback matches QuickTime, so any remaining judder comes from display cadence."},
+    {id:"C4", phase:"Phase C", title:"Original in QuickTime vs phone", cat:["turn","macos"], tone:"turn", tag:"Proof: the screens",
+     tried:"Played the untouched original 8s clip full-screen in QuickTime on the laptop, and compared to Key's phone ([[p. 2]]).",
+     verdict:"Reported: \"jitters\" on the laptop in QuickTime; smooth on the phone.",
+     lesson:"Conclusion: the original file is fine. The problem is how this Mac's screens display 24fps."},
+    {id:"D", phase:"Phase D", title:"The still and its fade point", cat:["video"], tone:"good", tag:"Solved",
+     tried:"Measured distance to still.jpg across all 192 frames. Moved fade from closest frame (166) to first frame within 3% of best match (frame 151, ~6.3s) ([[p. 2]]).",
+     verdict:"Measured: figures settle by frame 151 and only twitch afterwards. Restarting at frame 0 behind the 30s still also hides the loop jump.",
+     lesson:"For AI clips that twitch after settling, fade when the pose arrives, not at the mathematical minimum."},
+    {id:"E", phase:"Phase E", title:"Reshape the video per screen", cat:["video"], tone:"open", tag:"Awaiting verdict",
+     tried:"Tested 60fps minterpolate, 24fps synthetic blur, and RIFE v4.6 AI interpolation (120fps, 60fps, blur, HQ), ending with per-screen 120fps + 75fps files ([[p. 3]]).",
+     verdict:"Reported: 120fps RIFE was \"best\" (slight side-to-side sway); 24fps blur second best. Per-screen 120/75 installed last, not yet judged.",
+     lesson:"Giving each screen one unique frame per refresh eliminates 3-3-3-4 pull-down and keeps ProMotion out of uneven low-rate mode."},
+    {id:"F", phase:"Phase F", title:"Apple-side display settings", cat:["macos"], tone:"bad", tag:"Declined / none",
+     tried:"Checked macOS display refresh options and wallpaper settings ([[p. 3]]).",
+     verdict:"Laptop offers fixed 48Hz (exact 2x24), declined by Key (no laptop changes). Externals have no 24 multiple. macOS has no wallpaper smoothness settings.",
+     lesson:"Requirement 6 rules out changing the Mac's display mode, so the fix has to live in the video or a live renderer."}
+  ];
+
+  var RANKS = [
+    ["1","24fps does not fit these screens","On 75Hz external monitors, 24fps forces a 3-3-3-4 refresh cadence (~3 hitches/sec). On the ProMotion laptop, low frame rates drop into variable refresh, which macOS 27 paces unevenly. Key's phone has neither problem ([[p. 3]])."],
+    ["2","The content punishes judder","Dozens of small, sharp figures walking plus gentle camera sway make every uneven step obvious. AI video generators also produce uneven internal steps and twitch after settling ([[p. 3]])."],
+    ["3","Two clips were compared as one","The trimmed 7.25s clip was a separate, jumpier render (11 uneven steps vs 7), yet hours of player work were judged on it ([[pp. 2-3]])."],
+    ["4","Measuring the wrong thing","Logging request time only proved the loop fired on schedule. Only on-glass presentedTime and Key's eyes counted ([[pp. 2-3]])."],
+    ["5","A good approach was ruled out early","AVPlayer was dropped at B1 after failing on the bad clip, then rediscovered at C3 as the cleanest standard pipeline ([[pp. 2-3]])."],
+    ["6","System load and multiple screens","WindowServer hovered near 50% CPU with three different displays, and covered wallpaper windows stop drawing entirely ([[pp. 1, 3]])."],
+    ["7","Too many things to look at","Multiple test files, QuickTime windows, and placeholder commands created confusion. Showing one thing at a time and running the steps directly worked much better ([[p. 3]])."]
+  ];
+
+  var filter = "all", sel = 0;
+  var track = document.getElementById("w1-track"), detail = document.getElementById("w1-detail"), pos = document.getElementById("w1-pos");
+  function render(){
+    track.innerHTML = STOPS.map(function(s, i){
+      var match = filter === "all" || s.cat.indexOf(filter) >= 0;
+      return '<button type="button" class="w1-stop w1-v-' + s.tone + (match ? "" : " w1-dim") + '" data-idx="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="w1-stop-' + s.id.toLowerCase() + '">' +
+        '<b>' + s.id + ' &middot; ' + s.phase + '</b>' + s.title + '<br><i>' + s.tag + '</i></button>';
+    }).join("");
+    var cur = STOPS[sel];
+    detail.innerHTML = '<h3>' + cur.id + '. ' + cur.title + ' <span style="font-weight:600;color:var(--ink-mute);font-size:.86rem">(' + cur.phase + ')</span></h3>' +
+      '<div class="w1-dgrid">' +
+      '<div class="w1-dcell w1-t-tried"><b>What was tried</b>' + cur.tried + '</div>' +
+      '<div class="w1-dcell w1-t-verdict"><b>Measured / reported</b>' + cur.verdict + '</div>' +
+      '<div class="w1-dcell w1-t-lesson"><b>What it taught</b>' + cur.lesson + '</div>' +
+      '</div>';
+    if(window.hubCiteApply) window.hubCiteApply(detail);
+    pos.textContent = "Stop " + (sel + 1) + " of " + STOPS.length + " (" + cur.id + ")";
+    document.getElementById("w1-prev").disabled = sel === 0;
+    document.getElementById("w1-next").disabled = sel === STOPS.length - 1;
+  }
+  track.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-idx]"); if(!b) return;
+    sel = Number(b.getAttribute("data-idx")); render();
+  });
+  document.getElementById("w1-filters").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-filter]"); if(!b) return;
+    filter = b.getAttribute("data-filter");
+    document.querySelectorAll("[data-filter]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    var first = STOPS.findIndex(function(s){ return filter === "all" || s.cat.indexOf(filter) >= 0; });
+    if(first >= 0) sel = first;
+    render();
+  });
+  document.getElementById("w1-prev").addEventListener("click", function(){ if(sel > 0){ sel--; render(); } });
+  document.getElementById("w1-next").addEventListener("click", function(){ if(sel < STOPS.length - 1){ sel++; render(); } });
+  render();
+
+  var rbox = document.getElementById("w1-ranks");
+  var openSet = {"1":true};
+  function renderRanks(){
+    rbox.innerHTML = RANKS.map(function(r){
+      var on = !!openSet[r[0]];
+      return '<button type="button" class="w1-rankbtn" data-rank="' + r[0] + '" aria-pressed="' + on + '" data-testid="w1-rank-' + r[0] + '">' +
+        '<span class="w1-rankn">' + r[0] + '</span>' +
+        '<div><strong>' + r[1] + '</strong><div class="w1-rankbody">' + r[2] + '</div></div></button>';
+    }).join("");
+    if(window.hubCiteApply) window.hubCiteApply(rbox);
+  }
+  rbox.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-rank]"); if(!b) return;
+    var k = b.getAttribute("data-rank");
+    openSet[k] = !openSet[k]; renderRanks();
+  });
+  renderRanks();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

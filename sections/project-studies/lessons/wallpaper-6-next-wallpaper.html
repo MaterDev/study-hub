@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next live wallpaper</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .w6-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .w6-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .w6-here b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.w6-here{grid-template-columns:minmax(0,1fr);}}
+  .w6-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .w6-row{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; align-items:center;}
+  .w6-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .w6-btn:hover{border-color:var(--cobalt);}
+  .w6-btn[aria-pressed="true"]{border-color:var(--forest); background:var(--forest-soft);}
+  .w6-btn:focus-visible,.w6-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .w6-stage{position:relative; width:100%; height:210px; border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 65%,var(--forest-soft) 100%);}
+  .w6-stage svg{width:100%; height:100%; display:block;}
+  .w6-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.w6-two{grid-template-columns:minmax(0,1fr);}}
+  .w6-col{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .w6-col h3{margin:0 0 6px; font-size:1rem;}
+  .w6-col ul{margin:0; padding-left:1.25em; max-width:none;}
+  .w6-col li{margin-bottom:5px;}
+  .w6-col.w6-vid{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .w6-col.w6-live{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .w6-list{display:grid; gap:8px; margin:10px 0;}
+  .w6-chk{display:grid; grid-template-columns:22px minmax(0,1fr); gap:10px; align-items:start; border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem/1.4 var(--font-ui); cursor:pointer;}
+  .w6-chk.w6-done{background:var(--forest-soft); border-color:var(--forest);}
+  .w6-chk input{margin-top:4px; width:16px; height:16px; accent-color:var(--forest);}
+  .w6-chk b{display:block; font:800 .72rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .w6-bar{height:12px; border:2px solid var(--outline); border-radius:999px; background:var(--paper); overflow:hidden; margin:8px 0 12px;}
+  .w6-fill{height:100%; background:var(--forest); transition:width .2s;}
+  .w6-note{font:600 .82rem/1.45 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  details.w6-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.w6-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="w6-root">
+  <h1>6. The next live wallpaper</h1>
+  <p class="subtitle">Everything from Section 9 turned into a working checklist — plus the live-rendered alternative that eliminates 24fps judder and loop joins completely.</p>
+
+  <div class="w6-here" data-testid="w6-here">
+    <div><b>The project shows</b>Five durable rules from a day of testing video wallpapers on three mismatched displays.</div>
+    <div><b>You learn</b>When to generate smarter video, when to drop video for live layers, and how to test cleanly.</div>
+    <div><b>Next time you</b>Pick locked-camera content or render layers live at native Hz, and verify the clip before coding.</div>
+  </div>
+
+  <div class="toc" data-testid="w6-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Two paths: better video vs live-rendered layers</a></li>
+      <li><a href="#sec2">Toy preview: why live layers never judder</a></li>
+      <li><a href="#sec3">Checklist for the next live wallpaper</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Two paths: better video vs live-rendered layers</h2>
+  <p class="lead">If the goal is a tool that turns pictures or clips into stable, smooth live wallpapers on any Mac, you have two clean architectures — and both start by respecting the screen's refresh rate ([[pp. 1, 6]]).</p>
+  <div class="w6-two" data-testid="w6-paths">
+    <div class="w6-col w6-vid">
+      <h3>Path A: Video built for the screen</h3>
+      <ul>
+        <li><b>Choose forgiving motion:</b> slow continuous movement (clouds, grass, light) hides low frame rates; dozens of small walking figures expose every step ([[p. 6]]).</li>
+        <li><b>Lock the camera:</b> eliminate side-to-side sway before generation.</li>
+        <li><b>Generate the loop:</b> pass the same start and end frame (ideally the still itself), or make a cinemagraph with only a few moving regions ([[p. 6]]).</li>
+        <li><b>Highest native fps, then fit per screen:</b> pick the highest native frame rate the generator offers, then run <code>make-smooth.sh</code> (RIFE) for 120fps / 75fps / 60fps per monitor ([[p. 6]]).</li>
+      </ul>
+    </div>
+    <div class="w6-col w6-live">
+      <h3>Path B: Do not use video at all (render live)</h3>
+      <ul>
+        <li><b>Split one sharp picture into layers:</b> segmentation + depth map gives sky, clouds, hill, grass and foreground figures as separate planes ([[p. 6]]).</li>
+        <li><b>Animate each layer continuously:</b> drifting clouds, subtle grass wind, gently bobbing heads, slow parallax — computed fresh on every single display refresh.</li>
+        <li><b>Zero cadence judder:</b> a 120Hz laptop gets 120 smooth updates/s and a 75Hz external gets 75 smooth updates/s automatically.</li>
+        <li><b>No loop seam, tiny file:</b> built with Metal, SpriteKit, or Rive/Lottie for character idles — megabytes instead of per-screen H.264 exports ([[p. 6]]).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Toy preview: why live layers never judder</h2>
+  <p>Toggle individual layers below to see how one static scene split into planes creates living desktop motion directly at your display's own refresh rate — with no loop point to hide and no 24-into-75 remainder.</p>
+  <div class="w6-box" data-testid="w6-live-toy">
+    <div class="w6-row" role="group" aria-label="Toggle live wallpaper layers" data-testid="w6-layer-btns">
+      <button type="button" class="w6-btn" data-layer="clouds" aria-pressed="true" data-testid="w6-l-clouds">Drifting clouds</button>
+      <button type="button" class="w6-btn" data-layer="heads" aria-pressed="true" data-testid="w6-l-heads">Bobbing cloud heads</button>
+      <button type="button" class="w6-btn" data-layer="grass" aria-pressed="true" data-testid="w6-l-grass">Grass wind sway</button>
+      <button type="button" class="w6-btn" data-layer="still" aria-pressed="false" data-testid="w6-l-still">Pause (still hold)</button>
+    </div>
+    <div class="w6-stage" data-testid="w6-stage">
+      <svg viewBox="0 0 680 210" role="img" aria-label="Toy live-rendered layered hill scene">
+        <defs>
+          <linearGradient id="w6-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--cobalt)" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="var(--sky-2)" stop-opacity="0.25"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="680" height="210" fill="url(#w6-sky)"/>
+        <g id="w6-g-clouds">
+          <ellipse cx="140" cy="56" rx="56" ry="20" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
+          <ellipse cx="480" cy="48" rx="68" ry="22" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
+          <ellipse cx="320" cy="72" rx="46" ry="16" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
+        </g>
+        <g id="w6-g-heads">
+          <circle cx="140" cy="46" r="14" fill="var(--ochre-soft)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="320" cy="58" r="18" fill="var(--gold)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="480" cy="38" r="13" fill="var(--ochre-soft)" stroke="var(--outline)" stroke-width="2"/>
+        </g>
+        <path d="M0,150 Q340,104 680,150 L680,210 L0,210 Z" fill="var(--forest-soft)" stroke="var(--forest)" stroke-width="2.5"/>
+        <g id="w6-g-grass" stroke="var(--forest)" stroke-width="2.5" stroke-linecap="round"></g>
+        <g id="w6-g-figs" fill="var(--paper)" stroke="var(--outline)" stroke-width="2">
+          <rect x="170" y="128" width="12" height="28" rx="3"/><circle cx="176" cy="121" r="6"/>
+          <rect x="334" y="114" width="14" height="32" rx="3"/><circle cx="341" cy="106" r="7"/>
+          <rect x="502" y="128" width="12" height="28" rx="3"/><circle cx="508" cy="121" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <p class="w6-note">Illustrative toy running in <code>requestAnimationFrame</code>: each layer updates smoothly at whatever refresh rate your current display uses, with no video frames and no loop boundary.</p>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Checklist for the next live wallpaper</h2>
+  <p>Your ticks save locally in this browser so you can reuse this list the next time you build or test a wallpaper ([[p. 6]]).</p>
+  <div class="w6-box" data-testid="w6-checklist-box">
+    <div class="w6-row" style="justify-content:space-between">
+      <strong id="w6-prog" data-testid="w6-prog">0 of 8 checked</strong>
+      <button type="button" class="w6-btn" id="w6-reset" data-testid="w6-reset">Reset ticks</button>
+    </div>
+    <div class="w6-bar"><div class="w6-fill" id="w6-fill" style="width:0%"></div></div>
+    <div class="w6-list" id="w6-list" data-testid="w6-list"></div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Design content for a desktop background: locked camera, slow continuous motion, generated loop, highest native frame rate.</li>
+    <li>If using video on mixed-Hz displays, prepare one file per screen refresh rate (120fps / 75fps / 60fps).</li>
+    <li>When starting from a still picture, consider live layered rendering (Metal, SpriteKit, or Rive/Lottie) to eliminate judder and loop joins forever.</li>
+    <li>Always verify the clip in QuickTime and on a second device first, measure on-glass time, and show one candidate at a time.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>Figures Wallpaper: how it went</i>, §9 What to carry into the next one ([[p. 6]]), plus §5 ([[p. 3]]).</p>
+  <p class="src"><b>Related code &amp; references.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener">Figures Wallpaper code</a> (<code>FiguresWallpaper.swift</code>, <code>make-smooth.sh</code>) &middot; Apple <a href="https://developer.apple.com/videos/play/wwdc2022/110565/" target="_blank" rel="noopener">WWDC22: AVFoundation playback</a> &middot; <a href="https://zed.dev/blog/120fps" target="_blank" rel="noopener">Zed: 120fps Metal pipeline</a> ([[pp. 5-6]]).</p>
+  <details class="w6-solid" data-testid="w6-solid">
+    <summary>How solid is this?</summary>
+    <p>Every checklist item comes directly from Section 9 of the 15 December 2026 retrospective ([[p. 6]]). The live-rendered layered approach (Metal/SpriteKit or Rive/Lottie) is a recommended next-time direction that was not yet built during that day.</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper &middot; Lesson 6</footer>
+</div>
+<script>
+(function(){
+  /* Live layered toy */
+  var on = {clouds:true, heads:true, grass:true, still:false};
+  var gClouds = document.getElementById("w6-g-clouds");
+  var gHeads = document.getElementById("w6-g-heads");
+  var gGrass = document.getElementById("w6-g-grass");
+  var blades = [];
+  for(var i = 0; i < 32; i++){
+    var x = 18 + i * 21;
+    var y = 152 + Math.sin(i * 0.6) * 18 + (i % 3) * 12;
+    blades.push({x:x, y:y, h:12 + (i % 4) * 3, ph:i * 0.45});
+  }
+  document.getElementById("w6-layer-btns").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-layer]"); if(!b) return;
+    var k = b.getAttribute("data-layer");
+    on[k] = !on[k];
+    b.setAttribute("aria-pressed", String(on[k]));
+  });
+  var t = 0, last = performance.now();
+  function frame(now){
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if(!on.still) t += dt;
+    var cx = on.clouds ? Math.sin(t * 0.35) * 18 : 0;
+    var hy = on.heads ? Math.sin(t * 1.4) * 5 : 0;
+    gClouds.setAttribute("transform", "translate(" + cx.toFixed(2) + ",0)");
+    gHeads.setAttribute("transform", "translate(" + (cx * 0.5).toFixed(2) + "," + hy.toFixed(2) + ")");
+    gGrass.innerHTML = blades.map(function(b){
+      var sway = on.grass ? Math.sin(t * 2.1 + b.ph) * 5 : 0;
+      return '<line x1="' + b.x + '" y1="' + b.y.toFixed(1) + '" x2="' + (b.x + sway).toFixed(1) + '" y2="' + (b.y - b.h).toFixed(1) + '"/>';
+    }).join("");
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* Persistent checklist */
+  var KEY = "hub-fw-next-v1";
+  var ITEMS = [
+    ["c1","Content","Choose slow, continuous motion (clouds, grass, light) rather than many small sharp walking figures."],
+    ["c2","Content","Lock the camera so there is no side-to-side sway on a still desktop."],
+    ["c3","Loop","Generate the loop with matching start and end frames (ideally the still itself), or use a cinemagraph."],
+    ["c4","Source fps","Generate at the highest native frame rate the tool offers before relying on interpolation."],
+    ["c5","Screen fit","Match each display's refresh rate (120fps / 75fps / 60fps via make-smooth.sh) — or render layers live at native Hz."],
+    ["c6","Verify first","Check the untouched clip in QuickTime and on a second device, and chart step size + distance to still before touching player code."],
+    ["c7","Real meter","Measure actual on-glass presentedTime rather than request timestamps, with the desktop uncovered."],
+    ["c8","Clean review","Show one candidate on screen at a time and run steps directly instead of handing over placeholder commands."]
+  ];
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){ state = {}; }
+  var list = document.getElementById("w6-list"), prog = document.getElementById("w6-prog"), fill = document.getElementById("w6-fill");
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function renderList(){
+    var done = 0;
+    list.innerHTML = ITEMS.map(function(it){
+      var ck = !!state[it[0]]; if(ck) done++;
+      return '<label class="w6-chk' + (ck ? ' w6-done' : '') + '">' +
+        '<input type="checkbox" data-cid="' + it[0] + '"' + (ck ? ' checked' : '') + ' data-testid="w6-chk-' + it[0] + '">' +
+        '<div><b>' + it[1] + '</b>' + it[2] + '</div></label>';
+    }).join("");
+    prog.textContent = done + " of " + ITEMS.length + " checked";
+    fill.style.width = Math.round(done / ITEMS.length * 100) + "%";
+  }
+  list.addEventListener("change", function(ev){
+    var inp = ev.target.closest("[data-cid]"); if(!inp) return;
+    state[inp.getAttribute("data-cid")] = inp.checked;
+    save(); renderList();
+  });
+  document.getElementById("w6-reset").addEventListener("click", function(){
+    state = {}; save(); renderList();
+  });
+  renderList();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

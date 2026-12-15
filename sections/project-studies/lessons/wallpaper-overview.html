@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures Wallpaper</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .wrap :not(pre) > code{white-space:normal; overflow-wrap:anywhere;}
+  .wo-hero{margin:16px 0; border:3px solid var(--outline); border-radius:12px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow-sm);}
+  .wo-hero img{display:block; width:100%; height:auto;}
+  .wo-hero-cap{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px 14px; background:var(--paper); border-top:2px solid var(--outline); font:600 .84rem/1.4 var(--font-ui); color:var(--ink);}
+  .wo-hero-cap b{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute);}
+  @media(max-width:680px){.wo-hero-cap{grid-template-columns:minmax(0,1fr);}}
+  .wo-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:780px){.wo-grid{grid-template-columns:minmax(0,1fr);}}
+  .wo-box{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .wo-box b{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .wo-box.wo-goal{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .wo-box.wo-mac{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .wo-box.wo-out{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+  .wo-map{margin:16px 0; min-width:0;}
+  .wo-heads,.wo-row{display:grid; grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); gap:0; align-items:stretch;}
+  .wo-heads{margin-bottom:8px;}
+  .wo-h{border:3px solid var(--outline); border-radius:10px; padding:8px 12px; font:800 .78rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-align:center;}
+  .wo-h1{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .wo-h2{background:var(--ochre-soft); border-color:var(--ochre);}
+  .wo-h3{background:var(--forest-soft); border-color:var(--forest);}
+  .wo-row{margin-bottom:8px;}
+  .wo-cell{display:block; border:2px solid var(--outline); border-radius:10px; padding:9px 12px; color:var(--ink); text-decoration:none; font:600 .88rem/1.4 var(--font-ui); background:var(--paper); min-width:0; overflow-wrap:anywhere;}
+  .wo-cell:hover{box-shadow:var(--shadow-sm); transform:translateY(-1px);}
+  .wo-cell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .wo-c1{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .wo-c2{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .wo-c3{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .wo-cell b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .wo-arrow{display:flex; align-items:center; justify-content:center; font:800 1.25rem var(--font-ui); color:var(--ink-mute);}
+  .wo-arrow::before{content:"\2192";}
+  @media(max-width:760px){
+    .wo-heads{display:none;}
+    .wo-row{grid-template-columns:minmax(0,1fr); margin-bottom:16px;}
+    .wo-arrow{height:24px;} .wo-arrow::before{content:"\2193";}
+  }
+  .wo-specs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.wo-specs{grid-template-columns:minmax(0,1fr);}}
+  .wo-spec{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--surface); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .wo-spec h3{margin:0 0 6px; font-size:1rem;}
+  .wo-spec ul{margin:0; padding-left:1.25em; max-width:none;}
+  .wo-spec li{margin-bottom:4px;}
+  .wo-note{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:10px 14px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); margin:14px 0; max-width:none;}
+  .wo-order{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0;}
+  @media(max-width:780px){.wo-order{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .wo-tile{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); color:var(--ink); font:600 .82rem/1.35 var(--font-ui); min-width:0;}
+  .wo-tile img{display:block; width:100%; height:96px; object-fit:cover;}
+  .wo-tile div{padding:7px 9px;}
+  .wo-tile b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .wo-line{padding:14px 12px; min-height:7em; display:flex; flex-direction:column; justify-content:center; font:700 .92rem/1.4 var(--font-ui); border-left:6px solid var(--forest); background:var(--forest-soft);}
+  details.wo-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.wo-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="wo-root">
+  <h1>Figures Wallpaper</h1>
+  <p class="subtitle">A live macOS desktop wallpaper that would not play smoothly, taken apart so the next one is smooth by design.</p>
+
+  <div class="toc" data-testid="wo-toc">
+    <strong>In this module</strong>
+    <ol>
+      <li><a href="#sec1">The goal, the machine, and the outcome</a></li>
+      <li><a href="#sec2">The picture that anchors the study</a></li>
+      <li><a href="#sec3">The map</a></li>
+      <li><a href="#sec4">The four-picture order</a></li>
+      <li><a href="#sec5">Reading, data, and where the code lives</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The goal, the machine, and the outcome</h2>
+  <p class="lead">One day of work on 15 December 2026 tried six phases of fixes for a 24fps AI clip that looked smooth on a phone and jittered on a Mac's three screens ([[p. 1]]).</p>
+  <div class="wo-grid" data-testid="wo-summary">
+    <div class="wo-box wo-goal" data-testid="wo-goal">
+      <b>The goal</b>
+      Turn an AI clip of dozens of small copies of Key on a green hill under floating cloud heads into a smooth, looping macOS desktop wallpaper on all three screens, pausing on a still for about 30 seconds, with easy clip swaps and no changes to display settings ([[p. 1]]).
+    </div>
+    <div class="wo-box wo-mac" data-testid="wo-machine">
+      <b>The machine (measured)</b>
+      Apple M4 Max on macOS 27.2.1 (26B131). Built-in 3456&times;2234 ProMotion screen at 120Hz. Two external ASUS PA278CV monitors at 2560&times;1440 running 75Hz (only 30, 60 and 75Hz offered). <code>WindowServer</code> near 50% CPU under load ([[p. 1]]).
+    </div>
+    <div class="wo-box wo-out" data-testid="wo-outcome">
+      <b>The outcome (reported)</b>
+      Not solved to Key's satisfaction by end of day. Every earlier version was judged "still jitters" or "worse". The last installed version, per-screen RIFE videos at 120fps and 75fps, had not yet been judged when the notes closed ([[p. 1]]).
+    </div>
+  </div>
+  <p>What mattered most turned out not to be the player code at all. <b>24 does not divide 75</b>, and the built-in screen's variable refresh rate (ProMotion) paces low frame rates unevenly on macOS 27 ([[pp. 1-3]]). Even Apple's own QuickTime jittered when playing the untouched original clip on the laptop, while the same file looked smooth on Key's phone ([[p. 2]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> The picture that anchors the study</h2>
+  <p>Here is frame 151 of the original 8-second clip beside Key's <code>still.jpg</code>. Around 6.3 seconds, the figures have reached the still's pose; for the remaining second and a half they only twitch in place ([[pp. 2, 4]]). Fading into the still at frame 151 hides both the twitchy tail and the loop jump back to frame 0.</p>
+  <figure class="wo-hero" data-testid="wo-hero">
+    <img src="../readings/figures-wallpaper/media/frame-151-beside-still.jpg" alt="Frame 151 of the original clip on the left beside Key's still.jpg on the right">
+    <figcaption class="wo-hero-cap">
+      <div><b>Left: original clip, frame 151 (6.29s)</b>First frame within 3% of the closest match to the still. The fade starts here so the last 1.7 seconds of AI twitching never play.</div>
+      <div><b>Right: Key's still.jpg (2000&times;1125)</b>Held for about 30 seconds while the video resets quietly to frame 0 behind it, hiding the 2&times; loop-join jump.</div>
+    </figcaption>
+  </figure>
+
+  <h2 id="sec3"><span class="num">3</span> The map</h2>
+  <p>Six lessons in order. Read each row left to right: what the project shows, what you need to learn, and what you do differently on the next wallpaper. Click any cell to open its lesson.</p>
+  <div class="wo-map" data-testid="wo-map">
+    <div class="wo-heads" aria-hidden="true">
+      <div class="wo-h wo-h1">What the project shows</div><div></div>
+      <div class="wo-h wo-h2">What you need to learn</div><div></div>
+      <div class="wo-h wo-h3">What you do on the next one</div>
+    </div>
+    <div id="wo-rows"></div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> The four-picture order</h2>
+  <p>Like the Mandir study beside it, this review uses real frames and measured CSV data from the project itself, keeping labels honest: <b>measured</b> (log, probe or file), <b>reported</b> (Key's eyes), and <b>hypothesis</b> (reasoned, never proven) ([[p. 1]]).</p>
+  <div class="wo-order" data-testid="wo-order">
+    <div class="wo-tile" data-testid="wo-order-1"><img src="../readings/figures-wallpaper/media/frame-151-beside-still.jpg" alt="Frame 151 beside the still" loading="lazy"><div><b>1 The view</b>The scene and its still, side by side.</div></div>
+    <div class="wo-tile" data-testid="wo-order-2"><img src="../readings/figures-wallpaper/media/trimmed-clip-jumps-frames-126-129-and-135-138.jpg" alt="Trimmed clip frame jumps" loading="lazy"><div><b>2 The flaws</b>Two different renders, frame jumps and a twitchy tail.</div></div>
+    <div class="wo-tile" data-testid="wo-order-3"><img src="../readings/figures-wallpaper/media/original-loop-join-last-vs-first.jpg" alt="Last frame beside first frame" loading="lazy"><div><b>3 The join</b>Last frame vs first frame, and why the still hides it.</div></div>
+    <div class="wo-tile" data-testid="wo-order-4"><div class="wo-line"><b>4 The line</b>Choose content for the screen, or render it live at each screen's own rate.</div></div>
+  </div>
+
+  <h2 id="sec5"><span class="num">5</span> Reading, data, and where the code lives</h2>
+  <div class="wo-specs" data-testid="wo-specs">
+    <div class="wo-spec">
+      <h3>Attached reading &amp; data</h3>
+      <ul>
+        <li><b>How it went</b> (right-edge tab): the full retrospective of 15 December 2026, set as a 6-page PDF from <code>readings/figures-wallpaper/ANALYSIS.md</code>.</li>
+        <li><b>Motion CSVs</b>: <code>original-motion.csv</code> (192 frames) and <code>trimmed-7.2s-motion.csv</code> (174 frames), charting step size and distance to <code>still.jpg</code> ([[pp. 3-4]]).</li>
+        <li><b>Frame sheets</b>: four real frame comparisons in <code>readings/figures-wallpaper/media/</code> ([[p. 4]]).</li>
+      </ul>
+    </div>
+    <div class="wo-spec">
+      <h3>Project code</h3>
+      <ul>
+        <li>Code folder: <a href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener">figures-wallpaper</a> in <a href="https://github.com/MaterDev/study-hub_projects" target="_blank" rel="noopener">MaterDev/study-hub_projects</a> (sibling of <code>what-is-love</code> and <code>digital-mandir</code>) ([[p. 5]]).</li>
+        <li>Player: <code>FiguresWallpaper.swift</code> (AVPlayerLayer, per-refresh versions, still fade); Metal renderer archived in <code>archive/FiguresWallpaper-metal.swift</code>.</li>
+        <li>Scripts: <code>install.sh</code>, <code>make-smooth.sh</code> (RIFE per refresh rate), <code>use-video.sh</code>, and <code>tools/probe.swift</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wo-note" data-testid="wo-honesty"><b>Honest labels across all six lessons.</b> Every number taken from the player logs, <code>probe.swift</code>, or the two motion CSVs is labelled <b>measured</b>. Every visual judgement ("still jitters", "best", "worse") is labelled <b>reported</b>. Any untested cause (such as compositor slipping under load) is labelled <b>hypothesis</b> ([[p. 1]]).</div>
+
+  <h2 id="sec-src"><span class="num">6</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Verify the clip in a known-good player and on a second device before rebuilding the player.</li>
+    <li>Match frame rate to display refresh rate, or render gentle motion live at each screen's own rate.</li>
+    <li>Measure on-glass presentation time (<code>presentedTime</code>) and human eyes, not request timestamps.</li>
+    <li>Design wallpaper content for slow, locked-camera motion and a clean loop from the start.</li>
+  </ul>
+  <p class="src"><b>Project &amp; reading.</b> Key Clark, <a href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener">Figures Wallpaper</a> in <a href="https://github.com/MaterDev/study-hub_projects" target="_blank" rel="noopener">MaterDev/study-hub_projects</a>; retrospective reading <i>How it went</i> ([[pp. 1-6]]); measured motion CSVs in <code>sections/project-studies/readings/figures-wallpaper/data/</code>.</p>
+  <p class="src"><b>Key technical sources consulted during the build.</b> Apple <a href="https://developer.apple.com/videos/play/wwdc2021/10147/" target="_blank" rel="noopener">WWDC21: Optimize for variable refresh rate displays</a> &middot; Apple <a href="https://developer.apple.com/videos/play/wwdc2022/110565/" target="_blank" rel="noopener">WWDC22: EDR video with AVFoundation</a> &middot; Apple Developer Forums on <a href="https://developer.apple.com/forums/thread/840214" target="_blank" rel="noopener">macOS 27 ProMotion cadence</a> &middot; <a href="https://github.com/nihui/rife-ncnn-vulkan/releases" target="_blank" rel="noopener">rife-ncnn-vulkan</a> &middot; <a href="https://zed.dev/blog/120fps" target="_blank" rel="noopener">Zed: 120fps Metal pipeline</a> ([[pp. 5-6]]).</p>
+  <details class="wo-solid" data-testid="wo-solid">
+    <summary>How solid is this?</summary>
+    <p>This module is built from one day's working retrospective, real frame sheets, and two measured grayscale frame-difference CSVs. The final per-screen RIFE installation had not yet been judged by Key when the notes were written, so its outcome is left open rather than claimed as a win ([[p. 1]]).</p>
+  </details>
+  <footer>Project studies &middot; Figures Wallpaper</footer>
+</div>
+<script>
+(function(){
+  var L = [
+    ["wallpaper-1","1","wallpaper-1-how-it-went.html","Phases A to F: six ways we tried to stop the judder","How a debugging day loops when the cause is the screen, not the code","Test the clip in QuickTime and on a second device before rebuilding the player"],
+    ["wallpaper-2","2","wallpaper-2-cadence.html","24fps on 120Hz ProMotion and two 75Hz external screens","Refresh cadence math: 5-5-5, 3-3-3-4, variable refresh, and 1-to-1 pacing","Match every screen's refresh rate, or do not start from 24fps"],
+    ["wallpaper-3","3","wallpaper-3-measuring.html","\"Exact\" logs that still looked terrible on glass","Request time vs presentedTime, 93ms headroom, noisy capture, human eyes","Measure what reaches the glass and compare one thing at a time"],
+    ["wallpaper-4","4","wallpaper-4-reading-the-clip.html","Two clips compared as one, a twitchy tail, and a 2x loop join","Reading frame-to-frame motion and distance-to-still curves","Verify the clip's motion and settle point before blaming the player"],
+    ["wallpaper-5","5","wallpaper-5-fixing-the-video.html","Seven Phase E re-encodes plus Apple's display-side limits","Motion blur vs classic interpolation vs RIFE vs per-screen video files","When the screen will not bend, reshape the video for each panel"],
+    ["wallpaper-6","6","wallpaper-6-next-wallpaper.html","What works for a wallpaper vs what punishes 24fps","Content design, generated loops, and live-rendered layered scenes","Choose slow locked-camera motion, or render layers live at native Hz"]
+  ];
+  var rows = document.getElementById("wo-rows");
+  rows.innerHTML = L.map(function(x){
+    return '<div class="wo-row" data-testid="wo-row-' + x[1] + '">' +
+      '<a class="wo-cell wo-c1" data-open="' + x[0] + '" href="' + x[2] + '"><b>Lesson ' + x[1] + ' &middot; shows</b>' + x[3] + '</a>' +
+      '<div class="wo-arrow" aria-hidden="true"></div>' +
+      '<a class="wo-cell wo-c2" data-open="' + x[0] + '" href="' + x[2] + '"><b>Learn</b>' + x[4] + '</a>' +
+      '<div class="wo-arrow" aria-hidden="true"></div>' +
+      '<a class="wo-cell wo-c3" data-open="' + x[0] + '" href="' + x[2] + '"><b>Next time</b>' + x[5] + '</a>' +
+      '</div>';
+  }).join("");
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]");
+    if(!a) return;
+    if(window.parent && window.parent !== window){
+      ev.preventDefault();
+      window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*");
+    }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
