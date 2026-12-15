@@ -180,7 +180,7 @@
     if(metric === "step"){
       var jy = yOf(d.join);
       svg += '<line x1="' + pL + '" y1="' + jy.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + jy.toFixed(1) + '" stroke="var(--vermil)" stroke-width="1.5" stroke-dasharray="5 4"/>';
-      svg += '<text x="' + (W - pR - 4) + '" y="' + (jy - 4).toFixed(1) + '" text-anchor="end" fill="var(--vermil)" font-size="9.5" font-weight="800" font-family="var(--font-mono)">loop join = ' + d.join.toFixed(2) + '</text>';
+      svg += '<text x="' + (pL + 6) + '" y="' + (jy - 4).toFixed(1) + '" text-anchor="start" fill="var(--vermil)" font-size="9.5" font-weight="800" font-family="var(--font-mono)">loop join = ' + d.join.toFixed(2) + '</text>';
     }
     svg += '<polyline fill="none" stroke="' + (clip === "original" ? "var(--cobalt)" : "var(--vermil)") + '" stroke-width="2.2" points="' + pts + '"/>';
     /* cursor */

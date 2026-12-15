@@ -17,8 +17,8 @@
   .w1-btn:hover{border-color:var(--cobalt);}
   .w1-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
   .w1-btn:focus-visible,.w1-stop:focus-visible,.w1-rankbtn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
-  .w1-track{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:10px 0 14px;}
-  .w1-stop{border:2px solid var(--outline); border-radius:10px; padding:8px 9px; background:var(--paper); color:var(--ink); text-align:left; font:700 .78rem/1.25 var(--font-ui); cursor:pointer; transition:opacity .15s, transform .15s;}
+  .w1-track{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:8px; margin:10px 0 14px;}
+  .w1-stop{border:2px solid var(--outline); border-radius:10px; padding:8px 9px; background:var(--paper); color:var(--ink); text-align:left; font:700 .78rem/1.25 var(--font-ui); cursor:pointer; transition:opacity .15s, transform .15s; min-width:0; overflow-wrap:anywhere;}
   .w1-stop:hover{transform:translateY(-1px);}
   .w1-stop b{display:block; font:800 .7rem var(--font-mono); color:var(--ink-mute); margin-bottom:2px;}
   .w1-stop i{display:inline-block; margin-top:4px; font-style:normal; font:800 .64rem var(--font-ui); letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:999px; border:1px solid var(--outline); background:var(--surface);}
@@ -60,7 +60,7 @@
 <body>
 <div class="wrap" data-testid="w1-root">
   <h1>1. How it went</h1>
-  <p class="subtitle">One day of work, six phases (A to F), and how the team circled all the way back to AVPlayer after discovering the problem was the screens, not the player.</p>
+  <p class="subtitle">One day of work, six phases from A to F, and how the team circled all the way back to AVPlayer after discovering the problem was the screens, not the player.</p>
 
   <div class="w1-here" data-testid="w1-here">
     <div><b>The project shows</b>Six phases of trying to make a 24fps AI clip play smoothly on three Mac screens.</div>
@@ -167,7 +167,7 @@
      tried:"Stopped trusting the player's own timer log ([[p. 2]]).",
      verdict:"Realisation: logging when the player requested a frame proved nothing about when pixels reached the glass.",
      lesson:"You have to measure actual presentation time on screen, not your own request loop."},
-    {id:"B4", phase:"Phase B", title:"Metal + CAMetalDisplayLink", cat:["player"], tone:"turn", tag:"240/240 exact",
+    {id:"B4", phase:"Phase B", title:"Metal + CAMetalDisplayLink", short:"Metal + display link", cat:["player"], tone:"turn", tag:"240/240 exact",
      tried:"One thread and CAMetalLayer per screen, full-rate display link to keep ProMotion steady, reading real presentedTime ([[p. 2]]).",
      verdict:"Measured: GPU ready ~93ms early; final clean run 240/240 exact on both 75Hz screens and 238/240 on built-in. Reported: still \"constant fine judder\" plus a loop jump.",
      lesson:"Even near-perfect GPU frame delivery did not remove the judder. Time to test outside our code."},
@@ -217,7 +217,7 @@
     track.innerHTML = STOPS.map(function(s, i){
       var match = filter === "all" || s.cat.indexOf(filter) >= 0;
       return '<button type="button" class="w1-stop w1-v-' + s.tone + (match ? "" : " w1-dim") + '" data-idx="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="w1-stop-' + s.id.toLowerCase() + '">' +
-        '<b>' + s.id + ' &middot; ' + s.phase + '</b>' + s.title + '<br><i>' + s.tag + '</i></button>';
+        '<b>' + s.id + ' &middot; ' + s.phase + '</b>' + (s.short || s.title) + '<br><i>' + s.tag + '</i></button>';
     }).join("");
     var cur = STOPS[sel];
     detail.innerHTML = '<h3>' + cur.id + '. ' + cur.title + ' <span style="font-weight:600;color:var(--ink-mute);font-size:.86rem">(' + cur.phase + ')</span></h3>' +

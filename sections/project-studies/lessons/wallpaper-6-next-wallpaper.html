@@ -17,7 +17,7 @@
   .w6-btn:hover{border-color:var(--cobalt);}
   .w6-btn[aria-pressed="true"]{border-color:var(--forest); background:var(--forest-soft);}
   .w6-btn:focus-visible,.w6-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
-  .w6-stage{position:relative; width:100%; height:210px; border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 65%,var(--forest-soft) 100%);}
+  .w6-stage{position:relative; width:100%; aspect-ratio:680/210; max-height:260px; border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 65%,var(--forest-soft) 100%);}
   .w6-stage svg{width:100%; height:100%; display:block;}
   .w6-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
   @media(max-width:720px){.w6-two{grid-template-columns:minmax(0,1fr);}}
@@ -93,7 +93,7 @@
       <button type="button" class="w6-btn" data-layer="still" aria-pressed="false" data-testid="w6-l-still">Pause (still hold)</button>
     </div>
     <div class="w6-stage" data-testid="w6-stage">
-      <svg viewBox="0 0 680 210" role="img" aria-label="Toy live-rendered layered hill scene">
+      <svg viewBox="0 0 680 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Toy live-rendered layered hill scene">
         <defs>
           <linearGradient id="w6-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="var(--cobalt)" stop-opacity="0.55"/>
@@ -101,10 +101,10 @@
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="680" height="210" fill="url(#w6-sky)"/>
-        <g id="w6-g-clouds">
-          <ellipse cx="140" cy="56" rx="56" ry="20" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
-          <ellipse cx="480" cy="48" rx="68" ry="22" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
-          <ellipse cx="320" cy="72" rx="46" ry="16" fill="var(--surface)" stroke="var(--outline)" stroke-width="2"/>
+        <g id="w6-g-clouds" fill="var(--surface)" stroke="var(--outline)" stroke-width="2">
+          <path d="M90,72 Q84,54 104,50 Q114,34 136,38 Q154,34 164,50 Q186,52 182,72 Z"/>
+          <path d="M276,86 Q272,70 290,68 Q302,54 322,58 Q338,54 348,68 Q366,70 362,86 Z"/>
+          <path d="M430,66 Q424,48 446,46 Q458,28 484,32 Q506,28 518,46 Q542,48 536,66 Z"/>
         </g>
         <g id="w6-g-heads">
           <circle cx="140" cy="46" r="14" fill="var(--ochre-soft)" stroke="var(--outline)" stroke-width="2"/>
