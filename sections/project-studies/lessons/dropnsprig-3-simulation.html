@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Drop, Sprig, and emergent simulation</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d3-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d3-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d3-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d3-here{grid-template-columns:minmax(0,1fr);}}
+  .d3-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d3-forms{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:12px 0;}
+  @media(max-width:780px){.d3-forms{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:480px){.d3-forms{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .d3-fcard{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); color:var(--ink); padding:0; text-align:left; cursor:pointer; font:700 .78rem/1.25 var(--font-ui);}
+  .d3-fcard img{display:block; width:100%; height:88px; object-fit:cover;}
+  .d3-fcard span{display:block; padding:5px 7px;}
+  .d3-fcard[aria-pressed="true"]{border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt); background:var(--cobalt-soft);}
+  .d3-fcard:focus-visible,.d3-btn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d3-fdet{border:2px solid var(--outline); border-radius:10px; padding:11px 14px; background:var(--paper); font:600 .9rem/1.45 var(--font-ui); margin-top:8px;}
+  .d3-acts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0;}
+  @media(max-width:720px){.d3-acts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .d3-ac{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); font:700 .8rem var(--font-ui); color:var(--ink);}
+  .d3-ac img{display:block; width:100%; height:96px; object-fit:cover;}
+  .d3-ac div{padding:6px 8px;}
+  .d3-row{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; align-items:center;}
+  .d3-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .d3-btn:hover{border-color:var(--cobalt);}
+  .d3-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .d3-simgrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:14px; align-items:start;}
+  @media(max-width:740px){.d3-simgrid{grid-template-columns:minmax(0,1fr);}}
+  .d3-timepic{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper);}
+  .d3-timepic img{display:block; width:100%; height:auto;}
+  .d3-timepic figcaption{padding:7px 10px; font:600 .82rem var(--font-ui); color:var(--ink);}
+  .d3-bars{display:grid; gap:7px;}
+  .d3-bar-row{display:grid; grid-template-columns:86px minmax(0,1fr) 40px; gap:8px; align-items:center; font:700 .78rem var(--font-ui);}
+  .d3-track{height:12px; border:2px solid var(--outline); border-radius:999px; background:var(--paper); overflow:hidden;}
+  .d3-fill{height:100%; background:var(--cobalt); transition:width .2s;}
+  .d3-rules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0;}
+  @media(max-width:740px){.d3-rules{grid-template-columns:minmax(0,1fr);}}
+  .d3-rc{border:2px solid var(--outline); border-radius:10px; padding:11px 13px; background:var(--paper); font:600 .86rem/1.4 var(--font-ui); color:var(--ink);}
+  .d3-rc > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  details.d3-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d3-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d3-root">
+  <h1>3. Drop, Sprig, and emergent simulation</h1>
+  <p class="subtitle">How simple finite-state actions, four needs, Chao-inspired form affinities, and a hovering robot elf create the feeling of a living world.</p>
+
+  <div class="d3-here" data-testid="d3-here">
+    <div><b>The project shows</b>15 forms, 47 Drop actions, 4-drop splitting, and Sprig's battery &amp; rescue drone loop.</div>
+    <div><b>You learn</b>Finite-state machines, affinity-weighted random choice, and why characters need autonomous needs.</div>
+    <div><b>Next time you</b>Build small composable {start, update} acts and weight variety by state and history instead of fixed scripts.</div>
+  </div>
+
+  <div class="toc" data-testid="d3-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">All 15 forms: sweet, strange, and mischievous</a></li>
+      <li><a href="#sec2">Toy: how time &amp; mood shift Drop's form odds</a></li>
+      <li><a href="#sec3">Things they do: 47 finite-state acts</a></li>
+      <li><a href="#sec4">Splitting, Sprig's battery, and the rescue drone</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> All 15 forms: sweet, strange, and mischievous</h2>
+  <p class="lead">Key asked for diversity and balance — not only cute angelic forms, but impish, prickly, stormy, and ghostly ones too ([[pp. 4-5]]). Click any real render below to see what triggers it and what it changes in the shader.</p>
+  <div class="d3-box" data-testid="d3-forms-box">
+    <div class="d3-forms" id="d3-forms" role="group" aria-label="Drop's 15 forms" data-testid="d3-forms"></div>
+    <div class="d3-fdet" id="d3-fdet" data-testid="d3-fdet"></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Toy: how time &amp; mood shift Drop's form odds</h2>
+  <p>In <code>web/ocean.js</code>, <code>formWeights(aff)</code> combines the current clock period (morning, day, evening, night) with Drop's happiness, hunger, and accumulated activity affinities (inspired by Chao Garden, kept original) ([[pp. 4-5]]). Switch the time of day and mood below to watch the real weighting math shift which forms are likely next.</p>
+  <div class="d3-box" data-testid="d3-sim-box">
+    <div class="d3-row" id="d3-tods" role="group" aria-label="Time of day" data-testid="d3-tods">
+      <button type="button" class="d3-btn" data-tod="morning" aria-pressed="false" data-testid="d3-tod-morning">Morning</button>
+      <button type="button" class="d3-btn" data-tod="day" aria-pressed="true" data-testid="d3-tod-day">Day</button>
+      <button type="button" class="d3-btn" data-tod="evening" aria-pressed="false" data-testid="d3-tod-evening">Evening</button>
+      <button type="button" class="d3-btn" data-tod="night" aria-pressed="false" data-testid="d3-tod-night">Night</button>
+    </div>
+    <div class="d3-row" id="d3-moods" role="group" aria-label="Drop care state" data-testid="d3-moods">
+      <button type="button" class="d3-btn" data-mood="happy" aria-pressed="true" data-testid="d3-m-happy">Happy &amp; well-fed</button>
+      <button type="button" class="d3-btn" data-mood="hungry" aria-pressed="false" data-testid="d3-m-hungry">Hungry (0.85)</button>
+      <button type="button" class="d3-btn" data-mood="neglected" aria-pressed="false" data-testid="d3-m-neglected">Unhappy (0.25)</button>
+    </div>
+    <div class="d3-simgrid">
+      <figure class="d3-timepic" data-testid="d3-timepic">
+        <img id="d3-timg" src="../readings/drop-n-sprig/media/time/day.jpg" alt="Daytime view of the plaza">
+        <figcaption id="d3-tcap">Day: bright sky, rainbow/sugar/halo favoured when happy.</figcaption>
+      </figure>
+      <div>
+        <div class="d3-bars" id="d3-bars" data-testid="d3-bars"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Things they do: 47 finite-state acts</h2>
+  <p>Instead of one giant tangled update function, every behaviour in <code>ocean.js</code> is a small <b>finite-state machine</b> object: <code>{ start(a), update(a, dt) &rarr; done? }</code> ([[pp. 3-4]]). Drop has 47 verified acts in <code>LIB</code> (from <code>dance</code> and <code>buildSnowman</code> to <code>tossBattery</code> and <code>prank</code>), and Sprig has 14+ acts in <code>BOT</code>. Because every act shares the same tiny contract, adding eight new toy-box activities in one afternoon did not break existing sleep, feed, or battle code.</p>
+  <div class="d3-acts" data-testid="d3-acts">
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/dance.jpg" alt="Drop dancing"><div>Dance</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/fly.jpg" alt="Drop flying with wings"><div>Fly for joy</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/snowman.jpg" alt="Building a snowman"><div>Build a snowman</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/snow.jpg" alt="Catching snowflakes"><div>Catch snowflakes</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/split.jpg" alt="Split into tiny copies"><div>Split into copies</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/battle.jpg" alt="Battle Sprig"><div>Battle Sprig</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/stargaze.jpg" alt="Stargazing"><div>Stargaze</div></div>
+    <div class="d3-ac"><img src="../readings/drop-n-sprig/media/do/nap.jpg" alt="Sleeping in its nest"><div>Sleep in nest</div></div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Splitting, Sprig's battery, and the rescue drone</h2>
+  <p>Three emergent loops keep the plaza lively even when nobody clicks for hours ([[p. 4]]):</p>
+  <div class="d3-rules" data-testid="d3-rules">
+    <div class="d3-rc"><b>Splitting (up to 4 drops)</b>Splits into progressively smaller independent copies with their own blinks, forms, and collisions. Two minutes after splitting, each has a 1-in-3 chance to split again (capped at 4), then rejoins after 1.5–2 minutes. Split copies never nap.</div>
+    <div class="d3-rc"><b>Sprig's battery &amp; pad</b>Sprig drains its battery over ~2.5 minutes of work (cleaning, feeding, patrolling, guarding at night) and heads back to its charging pad before running empty. Drop avoids the charging corner while Sprig docks.</div>
+    <div class="d3-rc"><b>Two-tier rescue</b>If Sprig runs completely flat, Drop can hop over and toss it a spare battery — or an overhead rescue drone swoops in to lift Sprig back onto the charging pad (and rescues stuck characters too).</div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Small composable <code>{start, update}</code> acts let an emergent simulation grow to 47+ behaviours cleanly.</li>
+    <li>Combining time-of-day weights, current needs, and long-term affinities gives every install a distinct personality without scripted cutscenes.</li>
+    <li>Giving a helper its own limitation (battery drain) creates natural interaction loops (charging, battery toss, rescue drone).</li>
+  </ul>
+  <p class="src"><b>Retrospective &amp; code verified.</b> <i>DropNSprig: a complete retrospective</i>, Part 4.3–4.4 ([[p. 4]]) and Part 5 Day 2 ([[p. 5]]). Verified against <code>formWeights(aff)</code>, <code>MANI</code>, <code>LIB</code> (47 acts), and <code>BOT</code> in <code>projects/drop-n-sprig/web/ocean.js</code>.</p>
+  <p class="src"><b>Design &amp; engineering references.</b> <a href="https://gameprogrammingpatterns.com/state.html" target="_blank" rel="noopener">Game Programming Patterns: State (Finite State Machines)</a> &middot; <a href="https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Squash_and_stretch" target="_blank" rel="noopener">Squash and stretch</a>.</p>
+  <details class="d3-solid" data-testid="d3-solid">
+    <summary>How solid is this?</summary>
+    <p>All 15 form images and 8 activity images are real captures from DropNSprig's WebGPU shaders. The affinity-weight toy runs the exact formula from <code>formWeights(aff)</code> in <code>web/ocean.js</code> (lines 2605–2613) with zero affinities added so the base time + mood bias is clear.</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 3</footer>
+</div>
+<script>
+(function(){
+  var FORMS = [
+    ["wings","Wings","Mood form","Appears when Drop is overjoyed (happy > 0.88). Adds 3D feathered wings and lets Drop fly across the plaza."],
+    ["halo","Halo (Angelic)","Manifestation","Favoured when healthy (>0.85) and happy (>0.65) in daytime; floats lightly off the grass and sheds hearts."],
+    ["frost","Frost","Manifestation","Favoured on cold evenings and nights; wears an ice crown and bursts snow crystals where it lands."],
+    ["glow","Glow","Manifestation","Favoured in evenings and nights; lights up like a lantern so fireflies gather around it."],
+    ["sugar","Sugar rush","Manifestation","Triggered right after eating a treat (or daytime happiness); springy antennae, bigger hops (+35%), and frequent dancing."],
+    ["rainbow","Rainbow","Manifestation","Daytime form when happy; arches a tiny rainbow over Drop's head and sprouts flowers on landing."],
+    ["star","Star","Manifestation","Evenings and nights; reshapes Drop into five golden points that shine and leave sparkle trails."],
+    ["cube","Cube","Manifestation","Reshapes Drop into a rounded mint-jelly cube with heavier, shorter hops (-25% distance) and a solid thud."],
+    ["ghost","Ghost","Manifestation","Nighttime form; turns pale with a fluttering hem, floats silently, and plays 'boo' pranks."],
+    ["prickly","Prickly","Manifestation","Grows likely when hungry (>0.55); sprouts shader thorns all over so others keep their distance."],
+    ["imp","Imp","Manifestation","Grows likely when unhappy (<0.7); plum tint with little horns and an arrow tail — knocks down block towers and pulls pranks."],
+    ["devil","Devil","Mood form","Reddish body with devil horns when seriously upset; can trigger tantrums."],
+    ["stormy","Stormy","Manifestation","Sulky slate-grey drop under its own personal rain cloud that occasionally snaps a tiny lightning bolt."],
+    ["sick","Sick","State","Shows when health drops low; triggers feelSick animations until fed, cleaned, and cared for."],
+    ["sleepy","Sleepy","State","Appears when energy runs low (<0.25); sends Drop hopping back to the twig nest for a 30s–2min nap."]
+  ];
+  var fsel = 0, fbox = document.getElementById("d3-forms"), fdet = document.getElementById("d3-fdet");
+  function paintForms(){
+    fbox.innerHTML = FORMS.map(function(f, i){
+      return '<button type="button" class="d3-fcard" data-fi="' + i + '" aria-pressed="' + (i===fsel) + '" data-testid="d3-form-' + f[0] + '">' +
+        '<img src="../readings/drop-n-sprig/media/forms/' + f[0] + '.jpg" alt="' + f[1] + ' form">' +
+        '<span>' + f[1] + '</span></button>';
+    }).join("");
+    var c = FORMS[fsel];
+    fdet.innerHTML = '<b>' + c[1] + '</b> <span style="color:var(--ink-mute);font-size:.82rem">(' + c[2] + ')</span> &mdash; ' + c[3];
+  }
+  fbox.addEventListener("click", function(ev){ var b = ev.target.closest("[data-fi]"); if(!b) return; fsel = Number(b.getAttribute("data-fi")); paintForms(); });
+  paintForms();
+
+  /* Real formWeights(aff) simulator from ocean.js */
+  var tod = "day", mood = "happy";
+  var TCAPS = {
+    morning: "Morning (6:30–9:00): dreamy pastel haze, creeping frost, sparkles.",
+    day: "Day (10:30–16:30): clear ocean blue; rainbow, halo, sugar, and cube active.",
+    evening: "Evening (18:00–19:15): golden dusk; frost, glow, star, and stormy rise.",
+    night: "Night (20:30–5:00): eerie moon, storm clouds & lightning; ghost, glow, frost, and star lead."
+  };
+  function paintSim(){
+    var night = tod === "night", ev = tod === "evening", day = tod === "morning" || tod === "day";
+    var hp = mood === "happy" ? 0.85 : mood === "hungry" ? 0.55 : 0.25;
+    var hunger = mood === "hungry" ? 0.85 : mood === "neglected" ? 0.7 : 0.2;
+    var health = mood === "happy" ? 0.95 : 0.75;
+    var w = {
+      Halo: health > 0.85 && hp > 0.65 && !night ? 0.2 : 0,
+      Frost: night || ev ? 0.2 : 0,
+      Glow: night || ev ? 0.2 : 0,
+      Rainbow: day && hp > 0.5 ? 0.2 : 0,
+      Sugar: !night && hp > 0.6 ? 0.2 : 0,
+      Imp: (night ? 0.04 : 0.08) + 0.5 * Math.max(0, 0.7 - hp),
+      Prickly: 0.06 + 0.6 * Math.max(0, hunger - 0.55),
+      Stormy: 0.06 + 0.5 * Math.max(0, 0.6 - hp) + (ev ? 0.04 : 0),
+      Ghost: night ? 0.22 : ev ? 0.05 : 0,
+      Cube: night ? 0.03 : 0.14,
+      Star: night || ev ? 0.16 : 0.02
+    };
+    var tot = Object.values(w).reduce(function(a,b){return a+b;}, 0) || 1;
+    var sorted = Object.entries(w).sort(function(a,b){ return b[1] - a[1]; }).slice(0, 7);
+    document.getElementById("d3-timg").src = "../readings/drop-n-sprig/media/time/" + tod + ".jpg";
+    document.getElementById("d3-tcap").textContent = TCAPS[tod];
+    document.getElementById("d3-bars").innerHTML = sorted.map(function(e){
+      var pct = Math.round(e[1] / tot * 100);
+      return '<div class="d3-bar-row"><span>' + e[0] + '</span><div class="d3-track"><div class="d3-fill" style="width:' + Math.min(100, pct * 2.2) + '%"></div></div><span style="font-family:var(--font-mono)">' + pct + '%</span></div>';
+    }).join("");
+  }
+  document.getElementById("d3-tods").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-tod]"); if(!b) return;
+    tod = b.getAttribute("data-tod");
+    document.querySelectorAll("[data-tod]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    paintSim();
+  });
+  document.getElementById("d3-moods").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-mood]"); if(!b) return;
+    mood = b.getAttribute("data-mood");
+    document.querySelectorAll("[data-mood]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    paintSim();
+  });
+  paintSim();
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

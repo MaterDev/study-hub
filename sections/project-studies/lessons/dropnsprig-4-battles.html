@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Turn-based battles &amp; game math</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d4-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d4-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d4-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d4-here{grid-template-columns:minmax(0,1fr);}}
+  .d4-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d4-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0;}
+  @media(max-width:740px){.d4-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:480px){.d4-steps{grid-template-columns:minmax(0,1fr);}}
+  .d4-step{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); color:var(--ink); font:600 .82rem/1.35 var(--font-ui);}
+  .d4-step img{display:block; width:100%; height:118px; object-fit:cover;}
+  .d4-step div{padding:8px 10px;}
+  .d4-step > div > b:first-child{display:block; font:800 .72rem var(--font-ui); text-transform:uppercase; letter-spacing:.05em; color:var(--cobalt); margin-bottom:2px;}
+  .d4-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0;}
+  @media(max-width:720px){.d4-cols{grid-template-columns:minmax(0,1fr);}}
+  .d4-roster{border:2px solid var(--outline); border-radius:10px; padding:12px; background:var(--paper);}
+  .d4-roster h3{margin:0 0 8px; font:800 1rem var(--font-ui);}
+  .d4-mv{width:100%; display:flex; justify-content:space-between; gap:8px; align-items:center; border:2px solid var(--line-strong); border-radius:8px; padding:7px 10px; margin-bottom:6px; background:var(--surface); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer; text-align:left;}
+  .d4-mv[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .d4-mv:focus-visible,.d4-btn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d4-mv small{font:700 .74rem var(--font-mono); color:var(--ink-mute);}
+  .d4-math{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); margin-top:10px; font:600 .88rem/1.45 var(--font-ui);}
+  .d4-mgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:8px 0;}
+  @media(max-width:680px){.d4-mgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .d4-stat{border:2px solid var(--line-strong); border-radius:8px; padding:7px 9px; background:var(--surface);}
+  .d4-stat > b:first-child{display:block; font:800 .64rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute);}
+  .d4-stat span{font:800 1rem var(--font-mono); color:var(--ink);}
+  .d4-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 10px;}
+  .d4-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .d4-btn:hover{border-color:var(--cobalt);}
+  .d4-hpbar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:8px 0;}
+  .d4-hp{border:2px solid var(--outline); border-radius:10px; padding:9px 11px; background:var(--paper);}
+  .d4-track{height:12px; border:2px solid var(--outline); border-radius:999px; background:var(--surface); overflow:hidden; margin-top:5px;}
+  .d4-fill{height:100%; background:var(--forest); transition:width .25s;}
+  .d4-log{max-height:160px; overflow-y:auto; border:2px solid var(--line-strong); border-radius:8px; padding:8px 10px; background:var(--paper); font:600 .8rem/1.45 var(--font-mono); color:var(--ink);}
+  details.d4-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d4-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d4-root">
+  <h1>4. Turn-based battles &amp; game math</h1>
+  <p class="subtitle">How a ten-move Pokémon-style friendly bout fits cleanly into a desktop wallpaper — accuracy trade-offs, mutually exclusive bonus rolls, and six visual beats.</p>
+
+  <div class="d4-here" data-testid="d4-here">
+    <div><b>The project shows</b>Turn-based 30 HP friendly battles with 5 moves per character, status skips, and camera punch.</div>
+    <div><b>You learn</b>How expected damage balances risk vs accuracy, and how small probability rules shape pacing.</div>
+    <div><b>Next time you</b>Verify edge states before combat starts (like gathering split copies) and model expected bout length.</div>
+  </div>
+
+  <div class="toc" data-testid="d4-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The six beats of a battle</a></li>
+      <li><a href="#sec2">Inspect every move's real expected damage</a></li>
+      <li><a href="#sec3">Run a simulated bout with ocean.js's exact rules</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The six beats of a battle</h2>
+  <p class="lead">Battles start either from the menu ("Battle!") or spontaneously during the day at most once every four minutes — and if Drop is split into copies, they gather back into one whole droplet first (verified: 2.1 seconds from 4 drops) ([[pp. 4, 6]]).</p>
+  <div class="d4-steps" data-testid="d4-steps">
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/vs.jpg" alt="Battle start banner"><div><b>1. Battle starts</b>Both begin at 30 HP, camera leans in, and any split copies rejoin first.</div></div>
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/candy.jpg" alt="Candy Cannon firing"><div><b>2. Alternating turns</b>Each turn fires a move with accuracy, damage range, screen shake, and punch-zoom.</div></div>
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/charm.jpg" alt="Cute Charm blushing effect"><div><b>3. Status tricks</b>Cute Charm makes Sprig blush; Frost Breath has a 35% freeze chance; Jingle Shield heals 3 HP &amp; halves the next hit.</div></div>
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/cantmove.jpg" alt="Skipped turn"><div><b>4. Skipped turns</b>A charmed or frozen fighter loses its next turn cleanly.</div></div>
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/ko.jpg" alt="Knockout at 0 HP"><div><b>5. Knockout</b>First character down to 0 HP loses with a winner banner.</div></div>
+    <div class="d4-step"><img src="../readings/drop-n-sprig/media/battle/makeup.jpg" alt="Drop and Sprig making up"><div><b>6. Friends again</b>"Good game! They make up." Both gain happiness (+0.12) and return to normal play.</div></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Inspect every move's real expected damage</h2>
+  <p>Reading <code>web/ocean.js</code> directly revealed a subtle detail in the bonus-roll formula: <code>const crit = Math.random() &lt; 0.12, eff = !crit &amp;&amp; Math.random() &lt; 0.18;</code>. Critical hits (&times;1.5, rounded up) and super-effective hits (&times;1.3, rounded up) are <b>mutually exclusive</b> — you never stack both on one hit, so a single turn cannot accidentally one-shot a 30 HP fighter ([[p. 4]]). Click any move below to see its exact stats and expected damage per turn.</p>
+  <div class="d4-box" data-testid="d4-moves-box">
+    <div class="d4-cols">
+      <div class="d4-roster">
+        <h3>Drop's 5 moves</h3>
+        <div id="d4-dmoves" data-testid="d4-dmoves"></div>
+      </div>
+      <div class="d4-roster">
+        <h3>Sprig's 5 moves</h3>
+        <div id="d4-bmoves" data-testid="d4-bmoves"></div>
+      </div>
+    </div>
+    <div class="d4-math" id="d4-math" data-testid="d4-math"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Run a simulated bout with ocean.js's exact rules</h2>
+  <p>Step a bout turn by turn or run 100 bouts at once using the exact damage ranges, accuracy checks, 12% crit / 18% non-crit super-effective odds, Frost Breath 35% freeze, Cute Charm skip, and Jingle Shield rules from <code>web/ocean.js</code>.</p>
+  <div class="d4-box" data-testid="d4-sim">
+    <div class="d4-row">
+      <button type="button" class="d4-btn" id="d4-step" data-testid="d4-step">Next turn</button>
+      <button type="button" class="d4-btn" id="d4-reset" data-testid="d4-reset">New bout</button>
+      <button type="button" class="d4-btn" id="d4-100" data-testid="d4-100">Simulate 100 bouts</button>
+      <span id="d4-summary" style="font:700 .82rem var(--font-mono);color:var(--ink-mute)" data-testid="d4-summary"></span>
+    </div>
+    <div class="d4-hpbar">
+      <div class="d4-hp"><b id="d4-dhp-txt">Drop: 30 / 30 HP</b><div class="d4-track"><div class="d4-fill" id="d4-dhp" style="width:100%"></div></div></div>
+      <div class="d4-hp"><b id="d4-bhp-txt">Sprig: 30 / 30 HP</b><div class="d4-track"><div class="d4-fill" id="d4-bhp" style="width:100%"></div></div></div>
+    </div>
+    <div class="d4-log" id="d4-log" data-testid="d4-log">Press "Next turn" or "Simulate 100 bouts" to watch the real battle math play out.</div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>High-damage moves (Tidal Wave, Candy Cannon) trade accuracy for spectacle, keeping expected damage per turn close to reliable moves (Splash Tackle, Zap Spark).</li>
+    <li>Making criticals (12% &times;1.5) and super-effective hits (18% &times;1.3) mutually exclusive prevents runaway damage spikes in a 30 HP bout.</li>
+    <li>Checking preconditions (gathering split drops, refusing to wake a sleeping droplet) prevents jarring combat glitches.</li>
+  </ul>
+  <p class="src"><b>Retrospective &amp; code verified.</b> <i>DropNSprig: a complete retrospective</i>, Part 4.4 Battles ([[p. 4]]) and Part 6 Challenge 12 ([[p. 6]]). Verified directly in <code>projects/drop-n-sprig/web/ocean.js</code> (<code>battle</code>, <code>D_MOVES</code>, <code>B_MOVES</code>, crit/eff roll).</p>
+  <p class="src"><b>Related craft.</b> <a href="https://en.wikipedia.org/wiki/Expected_value" target="_blank" rel="noopener">Expected value in game balance</a> &middot; <a href="#/dropnsprig-3" data-open="dropnsprig-3">Lesson 3: Drop, Sprig, and emergent simulation</a>.</p>
+  <details class="d4-solid" data-testid="d4-solid">
+    <summary>How solid is this?</summary>
+    <p>Every move's accuracy, damage range, crit/super-effective formula, freeze chance, and shield effect was verified directly against <code>web/ocean.js</code>. The 100-bout simulator uses uniform random move choice (with no repeat of the exact previous move, matching <code>battle.last</code>) as an educational model of the real rules.</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 4</footer>
+</div>
+<script>
+(function(){
+  var MOVES = [
+    {who:"Drop", id:"splash", name:"Splash Tackle", acc:0.95, dmg:[5,8], note:"Reliable bread-and-butter hop attack. Rarely misses."},
+    {who:"Drop", id:"bubble", name:"Bubble Barrage", acc:0.90, dmg:[4,7], note:"Fires a 4-bubble volley across the plaza."},
+    {who:"Drop", id:"frost", name:"Frost Breath", acc:0.85, dmg:[3,6], status:"35% freeze (skips Sprig's next turn)", note:"Lighter damage traded for a 35% chance to freeze Sprig for 1 turn."},
+    {who:"Drop", id:"charm", name:"Cute Charm", acc:0.70, dmg:null, status:"100% skip on hit (blush)", note:"No direct damage, but denies Sprig's turn and gives Drop back-to-back pressure."},
+    {who:"Drop", id:"tidal", name:"Tidal Wave", acc:0.75, dmg:[7,11], note:"Drop's big finisher: huge damage ceiling with camera punch, balanced by 25% miss rate."},
+    {who:"Sprig", id:"zap", name:"Zap Spark", acc:0.90, dmg:[5,8], note:"Lightning arc from Sprig's arms; mirrors Splash Tackle's dependable role."},
+    {who:"Sprig", id:"snowball", name:"Snowball Toss", acc:0.85, dmg:[4,7], note:"Ballistic parabolic snowball arc with snow puff on impact."},
+    {who:"Sprig", id:"shield", name:"Jingle Shield", acc:1.00, dmg:null, status:"Heal +3 HP, halve next hit", note:"Always succeeds: restores 3 HP (capped at 30) and cuts Drop's next hit in half."},
+    {who:"Sprig", id:"spin", name:"Spin Sweep", acc:0.85, dmg:[6,9], note:"Sprig rushes in spinning, then backs cleanly to its battle mark."},
+    {who:"Sprig", id:"candy", name:"Candy Cannon", acc:0.80, dmg:[7,10], note:"Sprig's heavy hitter: fires a candy cane projectile with slightly higher accuracy than Tidal Wave."}
+  ];
+
+  function expectedDmg(m){
+    if(!m.dmg) return 0;
+    var lo = m.dmg[0], hi = m.dmg[1], sum = 0, cnt = hi - lo + 1;
+    for(var base = lo; base <= hi; base++){
+      var crit = Math.ceil(base * 1.5);
+      var eff = Math.ceil(base * 1.3);
+      // exact probabilities from ocean.js: pCrit=0.12, pEff=(1-0.12)*0.18=0.1584, pNorm=1-0.12-0.1584=0.7216
+      sum += 0.12 * crit + 0.1584 * eff + 0.7216 * base;
+    }
+    return m.acc * (sum / cnt);
+  }
+
+  var sel = 0;
+  function paintMoves(){
+    document.getElementById("d4-dmoves").innerHTML = MOVES.slice(0,5).map(function(m, i){
+      return '<button type="button" class="d4-mv" data-mi="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="d4-mv-' + m.id + '"><span>' + m.name + '</span><small>' + Math.round(m.acc*100) + '% &middot; ' + (m.dmg ? m.dmg[0]+'–'+m.dmg[1] : 'status') + '</small></button>';
+    }).join("");
+    document.getElementById("d4-bmoves").innerHTML = MOVES.slice(5).map(function(m, j){
+      var i = j + 5;
+      return '<button type="button" class="d4-mv" data-mi="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="d4-mv-' + m.id + '"><span>' + m.name + '</span><small>' + Math.round(m.acc*100) + '% &middot; ' + (m.dmg ? m.dmg[0]+'–'+m.dmg[1] : 'buff') + '</small></button>';
+    }).join("");
+    var m = MOVES[sel], ev = expectedDmg(m);
+    document.getElementById("d4-math").innerHTML =
+      '<b>' + m.who + ' &middot; ' + m.name + '</b>' +
+      '<div class="d4-mgrid">' +
+      '<div class="d4-stat"><b>Accuracy</b><span>' + Math.round(m.acc*100) + '%</span></div>' +
+      '<div class="d4-stat"><b>Base damage</b><span>' + (m.dmg ? m.dmg[0] + '–' + m.dmg[1] : '0 (effect)') + '</span></div>' +
+      '<div class="d4-stat"><b>Max crit (&times;1.5)</b><span>' + (m.dmg ? Math.ceil(m.dmg[1]*1.5) : '—') + '</span></div>' +
+      '<div class="d4-stat"><b>Expected / turn</b><span>' + (m.dmg ? ev.toFixed(2) + ' HP' : 'Tempo') + '</span></div></div>' +
+      '<div>' + m.note + (m.status ? ' <b>Effect:</b> ' + m.status + '.' : '') + '</div>';
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-mi]"); if(!b) return;
+    sel = Number(b.getAttribute("data-mi")); paintMoves();
+  });
+  paintMoves();
+
+  /* Battle simulator */
+  var S = null;
+  function newBout(){
+    S = { hp:{d:30, b:30}, turn:"d", skip:{d:false, b:false}, shield:false, last:{d:-1, b:-1}, turns:0, over:false, log:[] };
+    paintBout();
+  }
+  function rollTurn(st){
+    if(st.over) return;
+    st.turns++;
+    var atk = st.turn, def = atk === "d" ? "b" : "d";
+    var aname = atk === "d" ? "Drop" : "Sprig";
+    if(st.skip[atk]){
+      st.skip[atk] = false;
+      st.log.push("T" + st.turns + ": " + aname + " cannot move! (turn skipped)");
+      st.turn = def; return;
+    }
+    var pool = atk === "d" ? MOVES.slice(0,5) : MOVES.slice(5);
+    var idx;
+    do { idx = Math.floor(Math.random() * 5); } while (idx === st.last[atk]);
+    st.last[atk] = idx;
+    var m = pool[idx];
+    if(Math.random() > m.acc){
+      st.log.push("T" + st.turns + ": " + aname + " used " + m.name + " — missed!");
+      st.turn = def; return;
+    }
+    if(m.id === "shield"){
+      st.hp.b = Math.min(30, st.hp.b + 3); st.shield = true;
+      st.log.push("T" + st.turns + ": Sprig used Jingle Shield (+3 HP, next hit halved).");
+    } else if(m.id === "charm"){
+      st.skip.b = true;
+      st.log.push("T" + st.turns + ": Drop used Cute Charm! Sprig blushes and skips next turn.");
+    } else {
+      var dmg = m.dmg[0] + Math.floor(Math.random() * (m.dmg[1] - m.dmg[0] + 1));
+      var crit = Math.random() < 0.12, eff = !crit && Math.random() < 0.18;
+      if(crit) dmg = Math.ceil(dmg * 1.5);
+      if(eff) dmg = Math.ceil(dmg * 1.3);
+      var shNote = "";
+      if(def === "b" && st.shield){ dmg = Math.max(1, Math.floor(dmg / 2)); st.shield = false; shNote = " [halved by shield]"; }
+      st.hp[def] = Math.max(0, st.hp[def] - dmg);
+      var tag = crit ? " CRIT!" : eff ? " SUPER EFFECTIVE!" : "";
+      var frz = "";
+      if(m.id === "frost" && Math.random() < 0.35){ st.skip.b = true; frz = " + FROZEN!"; }
+      st.log.push("T" + st.turns + ": " + aname + " used " + m.name + " for " + dmg + " dmg" + tag + shNote + frz);
+    }
+    if(st.hp[def] <= 0){
+      st.over = true; st.winner = atk;
+      st.log.push("KO! " + aname + " wins in " + st.turns + " turns. Good game — they make up!");
+    } else st.turn = def;
+  }
+  function paintBout(){
+    document.getElementById("d4-dhp-txt").textContent = "Drop: " + S.hp.d + " / 30 HP";
+    document.getElementById("d4-bhp-txt").textContent = "Sprig: " + S.hp.b + " / 30 HP";
+    document.getElementById("d4-dhp").style.width = (S.hp.d / 30 * 100) + "%";
+    document.getElementById("d4-bhp").style.width = (S.hp.b / 30 * 100) + "%";
+    document.getElementById("d4-log").innerHTML = S.log.length ? S.log.join("<br>") : 'Press "Next turn" or "Simulate 100 bouts" to watch the real battle math play out.';
+    document.getElementById("d4-log").scrollTop = 99999;
+  }
+  document.getElementById("d4-step").addEventListener("click", function(){ if(S.over) newBout(); rollTurn(S); paintBout(); });
+  document.getElementById("d4-reset").addEventListener("click", newBout);
+  document.getElementById("d4-100").addEventListener("click", function(){
+    var dw = 0, bw = 0, turns = 0;
+    for(var k = 0; k < 100; k++){
+      var t = { hp:{d:30, b:30}, turn:"d", skip:{d:false, b:false}, shield:false, last:{d:-1, b:-1}, turns:0, over:false, log:[] };
+      while(!t.over && t.turns < 60) rollTurn(t);
+      if(t.winner === "d") dw++; else bw++;
+      turns += t.turns;
+    }
+    document.getElementById("d4-summary").textContent = "100 bouts: Drop " + dw + " wins, Sprig " + bw + " wins, avg " + (turns/100).toFixed(1) + " turns";
+  });
+  newBout();
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

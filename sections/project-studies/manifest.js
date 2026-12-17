@@ -2,7 +2,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-12-10",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "id": "project-studies",
   "order": 5,
   "band": "review",
@@ -1056,6 +1056,451 @@
             "basis": [
               "sections/project-studies/readings/figures-wallpaper/how-it-went.pdf (pp. 1, 3, 5-6)",
               "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "id": "drop-n-sprig-study",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "DropNSprig",
+      "summary": "From a juddering 24fps video wallpaper to a shipped zero-asset WebGPU virtual pet in 30 hours: ocean shaders, emergent simulation, battle math, visual verification, and building the exit first.",
+      "home": "sections/project-studies/lessons/dropnsprig-overview.html",
+      "pip": "#3f7eb3",
+      "throughline": "See how rendering live in procedural WebGPU solved display-cadence judder, how finite-state acts and affinities create an emergent pet world, and how deterministic visual verification and exit-first packaging make an experiment safe to ship.",
+      "readings": [
+        {
+          "id": "dropnsprig-retrospective",
+          "kind": "pdf",
+          "role": "summary",
+          "tab": "Retrospective",
+          "title": "DropNSprig: a complete retrospective",
+          "file": "sections/project-studies/readings/drop-n-sprig/retrospective.pdf",
+          "credit": "Rebuilt from 73 logged messages, 28 commits, and the DropNSprig codebase (15\u201316 Dec 2026; markdown in readings/drop-n-sprig/RETROSPECTIVE.md). Code constants re-verified against web/ocean.js and DropNSprig.swift."
+        }
+      ],
+      "source": {
+        "title": "DropNSprig",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig"
+      },
+      "dates": {
+        "created": "2026-12-16",
+        "updated": "2026-12-16",
+        "verified": "2026-12-16"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "note": "Opened the DropNSprig project study: overview plus seven interactive, picture-led lessons covering the 30-hour build, Gerstner waves & WebGPU loop, 15 forms & FSM simulation, battle probability math, visual verification & multi-cause debugging, exit-first macOS shipping, and the 10-rule playbook."
+        }
+      ],
+      "rebuild": {
+        "brief": "Project study module for DropNSprig beside A Digital Mandir and Figures Wallpaper: overview plus seven interactive lessons (dropnsprig-1 to dropnsprig-7), built from readings/drop-n-sprig/RETROSPECTIVE.md (typeset as retrospective.pdf), 35 real renders in readings/drop-n-sprig/media/, and verified constants from projects/drop-n-sprig/web/ocean.js and DropNSprig.swift.",
+        "basis": [
+          "sections/project-studies/readings/drop-n-sprig/RETROSPECTIVE.md and retrospective.pdf",
+          "sections/project-studies/readings/drop-n-sprig/media/ (35 real WebGPU renders)",
+          "https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig (web/ocean.js, DropNSprig.swift, web/web-ui.js)",
+          "https://github.com/MaterDev/DropNSprig (forked from jclarkfolklore/DropNSprig)"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "dropnsprig-1",
+          "standard": "v1",
+          "title": "1. From video judder to live WebGPU",
+          "pip": "#3f7eb3",
+          "blurb": "The 30-hour build from Figures Wallpaper's video impasse to Checker Water and five public DropNSprig releases, plus how feel-first direction worked.",
+          "tags": [
+            "project-study",
+            "process",
+            "webgpu"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-1-journey.html",
+          "anchors": [
+            {
+              "id": "d1-s1",
+              "title": "The pivot that started everything",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d1-s2",
+              "title": "Walk the 30-hour timeline",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d1-s3",
+              "title": "How the collaboration actually worked",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d1-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built 12-milestone interactive timeline from Figures Wallpaper prequel through DropNSprig v2.4 and collaboration breakdown."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive 12-milestone timeline with phase filters and collaboration breakdown.",
+            "basis": [
+              "retrospective.pdf (pp. 1-2, 5-6)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-2",
+          "standard": "v1",
+          "title": "2. How the WebGPU ocean & frame loop work",
+          "pip": "#3f7eb3",
+          "blurb": "Interactive Gerstner wave toy, the 7-stage GPU frame loop, Retina 0.62 render scale & integer refresh divisors, and procedural WebGPU vs Digital Mandir's GLBs.",
+          "tags": [
+            "project-study",
+            "webgpu",
+            "graphics",
+            "performance"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-2-engine.html",
+          "anchors": [
+            {
+              "id": "d2-s1",
+              "title": "Gerstner waves: why real ocean crests pinch sharply",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d2-s2",
+              "title": "The 7-stage frame loop in ocean.js",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d2-s3",
+              "title": "Three screens without lag: render scale & integer divisors",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d2-s4",
+              "title": "Digital Mandir vs DropNSprig: GLB assets vs procedural WebGPU",
+              "anchor": "sec4"
+            },
+            {
+              "id": "d2-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built interactive Gerstner wave visualiser, 7-stage GPU loop explorer, refresh-divisor notes, and Digital Mandir vs DropNSprig comparison."
+            }
+          ],
+          "rebuild": {
+            "brief": "Gerstner wave interactive toy, 7-stage WebGPU pipeline explorer, Retina 0.62 render scale + integer divisor math, and GLB vs procedural WebGPU comparison.",
+            "basis": [
+              "retrospective.pdf (pp. 3-5)",
+              "projects/drop-n-sprig/web/ocean.js (CFG, SC_FMT, MSAA, divisor)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-3",
+          "standard": "v1",
+          "title": "3. Drop, Sprig, and emergent simulation",
+          "pip": "#3f7eb3",
+          "blurb": "Real gallery of all 15 forms and 8 activities, live formWeights(aff) probability simulator, 47 finite-state acts, 4-drop splitting, and Sprig's battery/rescue loop.",
+          "tags": [
+            "project-study",
+            "simulation",
+            "fsm"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-3-simulation.html",
+          "anchors": [
+            {
+              "id": "d3-s1",
+              "title": "All 15 forms: sweet, strange, and mischievous",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d3-s2",
+              "title": "Toy: how time & mood shift Drop's form odds",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d3-s3",
+              "title": "Things they do: 47 finite-state acts",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d3-s4",
+              "title": "Splitting, Sprig's battery, and the rescue drone",
+              "anchor": "sec4"
+            },
+            {
+              "id": "d3-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built 15-form real render explorer, live formWeights simulator with day/night renders, 8-activity gallery, and splitting/battery rules."
+            }
+          ],
+          "rebuild": {
+            "brief": "15-form real render gallery, live formWeights(aff) simulator from ocean.js, FSM acts overview, splitting and rescue drone rules.",
+            "basis": [
+              "retrospective.pdf (pp. 4-5)",
+              "readings/drop-n-sprig/media/forms/, do/, time/",
+              "projects/drop-n-sprig/web/ocean.js (formWeights, LIB, BOT)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-4",
+          "standard": "v1",
+          "title": "4. Turn-based battles & game math",
+          "pip": "#3f7eb3",
+          "blurb": "Six-beat visual battle walkthrough, exact expected-damage calculator for all 10 moves, and a 100-bout simulator using ocean.js's real 30 HP rules.",
+          "tags": [
+            "project-study",
+            "game-math",
+            "probability"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-4-battles.html",
+          "anchors": [
+            {
+              "id": "d4-s1",
+              "title": "The six beats of a battle",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d4-s2",
+              "title": "Inspect every move's real expected damage",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d4-s3",
+              "title": "Run a simulated bout with ocean.js's exact rules",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d4-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built 6-beat battle gallery, exact expected-damage inspector for all 10 moves, and live 1-turn / 100-bout battle simulator."
+            }
+          ],
+          "rebuild": {
+            "brief": "6-beat visual walkthrough from media/battle/, expected-damage calculator verifying mutually exclusive 12% crit / 18% super-effective rolls, and interactive bout simulator.",
+            "basis": [
+              "retrospective.pdf (pp. 4, 6)",
+              "readings/drop-n-sprig/media/battle/",
+              "projects/drop-n-sprig/web/ocean.js (battle, D_MOVES, B_MOVES)"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-5",
+          "standard": "v1",
+          "title": "5. Visual verification & multi-cause bug hunting",
+          "pip": "#3f7eb3",
+          "blurb": "Four signature 3D debugging case studies (3-cause pink heart columns, clipping shields, stuck routes, 3-round still staging) and the 4-rung visual verification ladder.",
+          "tags": [
+            "project-study",
+            "debugging",
+            "testing"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-5-debugging.html",
+          "anchors": [
+            {
+              "id": "d5-s1",
+              "title": "Four signature bugs: problem, causes, fix, proof",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d5-s2",
+              "title": "The 4-rung visual verification ladder",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d5-s3",
+              "title": "Why a still wallpaper is composed, not captured",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d5-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built 4-case interactive bug explorer (hearts, shield/forms, sleepers/routes, still staging) and 4-rung verification ladder."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive 4-case debugging explorer, captureFrame(dt) + contact sheet verification ladder, and still composition lesson.",
+            "basis": [
+              "retrospective.pdf (pp. 5-6)",
+              "immersive-web-craft/learnings/visual-verification.md"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-6",
+          "standard": "v1",
+          "title": "6. Shipping a real Mac app & building the exit first",
+          "pip": "#3f7eb3",
+          "blurb": "Why taking over a user's desktop demands building the exit first: picture-change watcher, SMAppService vs LaunchAgent, DMG vs curl|zsh, HEIC h24, and the web port.",
+          "tags": [
+            "project-study",
+            "macos",
+            "packaging"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-6-shipping.html",
+          "anchors": [
+            {
+              "id": "d6-s1",
+              "title": "Rule 1: build the exit before strangers install it",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d6-s2",
+              "title": "How the never-trapped architecture works",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d6-s3",
+              "title": "DMG vs Terminal installer, and the Wallpaper list myth",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d6-s4",
+              "title": "Bringing it into Study Hub as a standalone web experience",
+              "anchor": "sec4"
+            },
+            {
+              "id": "d6-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built interactive host-safety explorer (picture watcher, SMAppService, 3-domain migration, HEIC h24), DMG vs curl breakdown, and standalone web-port summary."
+            }
+          ],
+          "rebuild": {
+            "brief": "Interactive explorer of DropNSprig.swift's exit-first architecture, macOS distribution trade-offs, WallpaperExtensionKit correction, and standalone web port.",
+            "basis": [
+              "retrospective.pdf (pp. 3, 5-6)",
+              "projects/drop-n-sprig/DropNSprig.swift, package.sh, install.sh, web/web-ui.js"
+            ]
+          }
+        },
+        {
+          "type": "lesson",
+          "id": "dropnsprig-7",
+          "standard": "v1",
+          "title": "7. The 10-rule playbook & glossary",
+          "pip": "#3f7eb3",
+          "blurb": "Persistent 10-rule reusable playbook checklist, honest ledger of what went well and open limits, and a searchable glossary of 15 technical terms.",
+          "tags": [
+            "project-study",
+            "playbook",
+            "glossary"
+          ],
+          "file": "sections/project-studies/lessons/dropnsprig-7-playbook.html",
+          "anchors": [
+            {
+              "id": "d7-s1",
+              "title": "The 10-rule reusable playbook",
+              "anchor": "sec1"
+            },
+            {
+              "id": "d7-s2",
+              "title": "Honest ledger: what went well vs open limits",
+              "anchor": "sec2"
+            },
+            {
+              "id": "d7-s3",
+              "title": "Searchable glossary of 15 terms",
+              "anchor": "sec3"
+            },
+            {
+              "id": "d7-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Built persistent 10-rule playbook checklist, honest trade-offs/limits ledger, and searchable 15-term glossary."
+            }
+          ],
+          "rebuild": {
+            "brief": "Persistent 10-rule checklist, honest ledger of successes/mistakes/limits, and searchable 15-term glossary from retrospective Parts 7-10.",
+            "basis": [
+              "retrospective.pdf (pp. 6-7)"
             ]
           }
         }

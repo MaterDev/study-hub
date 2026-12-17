@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropNSprig · Project Study</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .wrap :not(pre) > code{white-space:normal; overflow-wrap:anywhere;}
+  .do-hero{margin:16px 0; border:3px solid var(--outline); border-radius:12px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow-sm);}
+  .do-hero img{display:block; width:100%; height:auto;}
+  .do-hero figcaption{padding:10px 14px; background:var(--paper); border-top:2px solid var(--outline); font:600 .86rem/1.45 var(--font-ui); color:var(--ink);}
+  .do-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:780px){.do-grid{grid-template-columns:minmax(0,1fr);}}
+  .do-box{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .do-box > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .do-box.do-arc{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .do-box.do-num{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .do-box.do-ship{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .do-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0;}
+  @media(max-width:720px){.do-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .do-tile{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper); color:var(--ink); font:600 .82rem/1.35 var(--font-ui);}
+  .do-tile img{display:block; width:100%; height:104px; object-fit:cover;}
+  .do-tile div{padding:7px 9px;}
+  .do-tile b{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .do-map{margin:16px 0; min-width:0;}
+  .do-heads,.do-row{display:grid; grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr); gap:0; align-items:stretch;}
+  .do-heads{margin-bottom:8px;}
+  .do-h{border:3px solid var(--outline); border-radius:10px; padding:8px 10px; font:800 .76rem var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-align:center;}
+  .do-h1{background:var(--cobalt-soft); border-color:var(--cobalt);}
+  .do-h2{background:var(--ochre-soft); border-color:var(--ochre);}
+  .do-h3{background:var(--forest-soft); border-color:var(--forest);}
+  .do-row{margin-bottom:8px;}
+  .do-cell{display:block; border:2px solid var(--outline); border-radius:10px; padding:9px 11px; color:var(--ink); text-decoration:none; font:600 .86rem/1.4 var(--font-ui); background:var(--paper); min-width:0; overflow-wrap:anywhere;}
+  .do-cell:hover{box-shadow:var(--shadow-sm); transform:translateY(-1px);}
+  .do-cell:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .do-c1{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .do-c2{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .do-c3{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .do-cell > b:first-child{display:block; font:800 .66rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:2px;}
+  .do-arrow{display:flex; align-items:center; justify-content:center; font:800 1.2rem var(--font-ui); color:var(--ink-mute);}
+  .do-arrow::before{content:"\2192";}
+  @media(max-width:760px){
+    .do-heads{display:none;}
+    .do-row{grid-template-columns:minmax(0,1fr); margin-bottom:16px;}
+    .do-arrow{height:22px;} .do-arrow::before{content:"\2193";}
+  }
+  .do-note{border-left:5px solid var(--plum); background:var(--plum-soft); color:var(--ink); padding:10px 14px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); margin:14px 0; max-width:none;}
+  details.do-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.do-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="do-root">
+  <h1>DropNSprig</h1>
+  <p class="subtitle">From a juddering video wallpaper to a shipped WebGPU virtual pet — taken apart to show the graphics, simulation, debugging, and shipping craft behind it.</p>
+
+  <div class="toc" data-testid="do-toc">
+    <strong>In this module</strong>
+    <ol>
+      <li><a href="#sec1">The arc: three Study Hub studies connected</a></li>
+      <li><a href="#sec2">The world in four snapshots</a></li>
+      <li><a href="#sec3">The map: seven lessons in order</a></li>
+      <li><a href="#sec4">Where the code and reading live</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <figure class="do-hero" data-testid="do-hero">
+    <img src="../readings/drop-n-sprig/media/banner.jpg" alt="DropNSprig banner showing Drop the jelly droplet and Sprig the robot elf on a snowy grass plaza at sea">
+    <figcaption><b>DropNSprig (v2.4 banner):</b> Drop the wobbly jelly droplet and Sprig its robot-elf friend on a 13m &times; 13m floating snow plaza at sea — built in zero-asset WebGPU/WGSL over roughly 30 hours, 28 commits, and 5 public GitHub releases ([[p. 1]]).</figcaption>
+  </figure>
+
+  <h2 id="sec1"><span class="num">1</span> The arc: three Study Hub studies connected</h2>
+  <p class="lead">DropNSprig is the direct answer to <a href="#/figures-wallpaper" data-open="figures-wallpaper">Figures Wallpaper</a>, and the procedural WebGPU counterpart to <a href="#/digital-mandir" data-open="digital-mandir">A Digital Mandir</a> ([[pp. 1-2]]).</p>
+  <div class="do-grid" data-testid="do-summary">
+    <div class="do-box do-arc">
+      <b>Why it happened</b>
+      When 24fps AI video refused to play smoothly on 75Hz and ProMotion displays, the closing lesson of Figures Wallpaper was simple: stop playing video and draw every frame live. That same evening, a 20-minute WebGPU water test turned into DropNSprig ([[pp. 1-2]]).
+    </div>
+    <div class="do-box do-num">
+      <b>What is inside (verified)</b>
+      <code>web/ocean.js</code> (~4,900 lines, 412 KB total web bundle, zero libraries, zero external models), 48 Gerstner ocean waves, 6,000 snowflakes, 47 Drop actions, 15 forms, turn-based 30 HP battles, and a 516-line Swift host (<code>DropNSprig.swift</code>) ([[pp. 1, 3-4]]).
+    </div>
+    <div class="do-box do-ship">
+      <b>How it shipped</b>
+      Five GitHub releases (<code>v2.0</code>–<code>v2.4</code>), universal DMG + one-line Terminal installer, a never-trapped wallpaper exit watcher, an <code>h24</code> time-of-day still HEIC, and now a standalone browser port in <code>projects/drop-n-sprig</code> ([[pp. 1, 5]]).
+    </div>
+  </div>
+  <div class="do-note"><b>Three studies side by side:</b> <a href="#/digital-mandir" data-open="digital-mandir">A Digital Mandir</a> taught how 127 MB of downloaded 3D models stress a phone GPU; <a href="#/figures-wallpaper" data-open="figures-wallpaper">Figures Wallpaper</a> proved why mismatched display refresh rates defeat pre-rendered video; <b>DropNSprig</b> shows what happens when you draw everything live in procedural WebGPU and verify every look by capturing frames.</div>
+
+  <h2 id="sec2"><span class="num">2</span> The world in four snapshots</h2>
+  <p>Every picture below is a real render straight from DropNSprig's WebGPU shaders — no Blender files, no downloaded meshes, no pre-rendered video ([[pp. 3-4]]).</p>
+  <div class="do-strip" data-testid="do-strip">
+    <div class="do-tile"><img src="../readings/drop-n-sprig/media/meet.jpg" alt="Drop and Sprig side by side"><div><b>1 Meet them</b>Drop the jelly pet and Sprig the robot elf.</div></div>
+    <div class="do-tile"><img src="../readings/drop-n-sprig/media/time/evening.jpg" alt="Golden dusk lighting on the ocean plaza"><div><b>2 Live light</b>Four clock-blended looks from morning to stormy night.</div></div>
+    <div class="do-tile"><img src="../readings/drop-n-sprig/media/do/split.jpg" alt="Drop split into multiple small copies"><div><b>3 Emergent play</b>Splitting up to 4 drops, toys, snowmen, and 15 forms.</div></div>
+    <div class="do-tile"><img src="../readings/drop-n-sprig/media/battle/vs.jpg" alt="Drop and Sprig facing off in a battle"><div><b>4 Turn-based battle</b>30 HP bars, 5 moves each, critical hits and status tricks.</div></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> The map: seven lessons in order</h2>
+  <p>Click any cell to open that lesson. Each row moves from what happened in DropNSprig, to the underlying engineering concept, to what you do differently on the next project.</p>
+  <div class="do-map" data-testid="do-map">
+    <div class="do-heads" aria-hidden="true">
+      <div class="do-h do-h1">What the project shows</div><div></div>
+      <div class="do-h do-h2">What you learn</div><div></div>
+      <div class="do-h do-h3">What you carry forward</div>
+    </div>
+    <div id="do-rows"></div>
+  </div>
+
+  <h2 id="sec4"><span class="num">4</span> Where the code and reading live</h2>
+  <ul>
+    <li><b>Attached reading:</b> open the <b>Retrospective</b> tab on the right edge for the full 7-page source document (<code>readings/drop-n-sprig/retrospective.pdf</code>, markdown in <code>RETROSPECTIVE.md</code>).</li>
+    <li><b>Working code:</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener">drop-n-sprig in MaterDev/study-hub_projects</a> (standalone web version + original macOS Swift host), forked from <a href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener">MaterDev/DropNSprig</a> ([[p. 1]]).</li>
+    <li><b>Craft learnings updated:</b> durable takeaways from DropNSprig and Figures Wallpaper were also filed into the private <code>immersive-web-craft</code> repo under <code>learnings/visual-verification.md</code> and <code>learnings/procedural-webgpu-and-pacing.md</code>.</li>
+  </ul>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Rendering live in WebGPU with an integer refresh divisor solves multi-monitor judder that video players cannot fix.</li>
+    <li>Procedural zero-asset 3D fits an entire living world into ~412 KB, trading asset weight for a dense single file that eventually needs modular structure.</li>
+    <li>Visual verification (<code>captureFrame(dt)</code> + contact sheets + behavioural counts) catches real defects code review never spots.</li>
+    <li>Whenever software takes over something the user owns, design and test the exit before anyone installs it.</li>
+  </ul>
+  <p class="src"><b>Project &amp; reading.</b> Key Clark, <a href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener">DropNSprig</a> (<a href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener">MaterDev/DropNSprig</a>, forked from <a href="https://github.com/jclarkfolklore/DropNSprig" target="_blank" rel="noopener">jclarkfolklore/DropNSprig</a>); complete retrospective reading ([[pp. 1-7]]); verified directly against <code>web/ocean.js</code> and <code>DropNSprig.swift</code> on 16 December 2026.</p>
+  <p class="src"><b>Related studies in this hub.</b> <a href="#/figures-wallpaper" data-open="figures-wallpaper">Figures Wallpaper</a> (the video prequel) &middot; <a href="#/digital-mandir" data-open="digital-mandir">A Digital Mandir</a> (loaded-GLB Three.js counterpart) &middot; <a href="#/drop-n-sprig" data-open="drop-n-sprig">Projects: DropNSprig</a> (standalone web port notes).</p>
+  <details class="do-solid" data-testid="do-solid">
+    <summary>How solid is this?</summary>
+    <p>Every architectural constant, wave count, action list, battle formula, and Swift watcher detail was re-verified directly against <code>projects/drop-n-sprig/web/ocean.js</code> and <code>DropNSprig.swift</code>. Timeline metrics (fps logs, stuck-to-free times, heart counts, sleeper drift) come from the logged retrospective and are labelled measured; Key's visual judgements are labelled reported ([[p. 1]]).</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig</footer>
+</div>
+<script>
+(function(){
+  var L = [
+    ["dropnsprig-1","1","dropnsprig-1-journey.html","From a juddering 24fps clip to a 5-release WebGPU virtual pet in 30 hours","How a live-rendering pivot and feel-first direction turn into fast iteration","Pivot the medium when physics beats tweaks; direct by feel and symptoms"],
+    ["dropnsprig-2","2","dropnsprig-2-engine.html","48 Gerstner waves, 4x MSAA HDR, 0.62 render scale, zero external models","Gerstner wave math, deep-water dispersion, 7-stage GPU loop, refresh divisors","Match frame cadence by integer divisor and compare procedural vs GLB weight"],
+    ["dropnsprig-3","3","dropnsprig-3-simulation.html","47 Drop acts, 15 forms, affinities, splitting into 4, and Sprig's battery","Finite-state machines, emergent needs, squash-and-stretch surface attachment","Keep every act self-contained and attach props to the real deformed mesh"],
+    ["dropnsprig-4","4","dropnsprig-4-battles.html","Turn-based 30 HP friendly battles with crits, freezes, charms, and shields","Expected-damage math, accuracy trade-offs, status skips, and camera drama","Verify mutually exclusive roll rules and gather split states before combat"],
+    ["dropnsprig-5","5","dropnsprig-5-debugging.html","Pink heart columns, clipping shields, stuck routes, and 3 still-picture tries","Visual verification with captureFrame(dt), contact sheets, and multi-cause bugs","Count symptoms in loops and stage hero stills from a composition brief"],
+    ["dropnsprig-6","6","dropnsprig-6-shipping.html","Universal DMG, curl installer, picture watcher, HEIC still, and web port","Building the exit first, SMAppService vs LaunchAgent, Gatekeeper, WKWebView bridge","Design the off-switch and uninstall before anyone installs your app"],
+    ["dropnsprig-7","7","dropnsprig-7-playbook.html","Ten durable rules, honest mistakes owned, trade-offs, and 15 core terms","Turning one intense build into reusable habits and shared vocabulary","Keep a written playbook and feed proven craft into immersive-web-craft"]
+  ];
+  var rows = document.getElementById("do-rows");
+  rows.innerHTML = L.map(function(x){
+    return '<div class="do-row" data-testid="do-row-' + x[1] + '">' +
+      '<a class="do-cell do-c1" data-open="' + x[0] + '" href="' + x[2] + '"><b>Lesson ' + x[1] + ' &middot; shows</b>' + x[3] + '</a>' +
+      '<div class="do-arrow" aria-hidden="true"></div>' +
+      '<a class="do-cell do-c2" data-open="' + x[0] + '" href="' + x[2] + '"><b>Learn</b>' + x[4] + '</a>' +
+      '<div class="do-arrow" aria-hidden="true"></div>' +
+      '<a class="do-cell do-c3" data-open="' + x[0] + '" href="' + x[2] + '"><b>Next time</b>' + x[5] + '</a></div>';
+  }).join("");
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){
+      ev.preventDefault();
+      window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*");
+    }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

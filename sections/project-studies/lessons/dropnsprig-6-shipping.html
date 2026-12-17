@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Shipping a real Mac app &amp; building the exit first</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d6-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d6-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d6-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d6-here{grid-template-columns:minmax(0,1fr);}}
+  .d6-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d6-row{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px;}
+  .d6-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .d6-btn:hover{border-color:var(--cobalt);}
+  .d6-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .d6-btn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d6-out{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); font:600 .89rem/1.45 var(--font-ui);}
+  .d6-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0;}
+  @media(max-width:760px){.d6-grid{grid-template-columns:minmax(0,1fr);}}
+  .d6-card{border:2px solid var(--outline); border-radius:10px; padding:11px 13px; background:var(--paper); font:600 .86rem/1.4 var(--font-ui); color:var(--ink);}
+  .d6-card > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .d6-card.d6-a{border-left:5px solid var(--cobalt); background:var(--cobalt-soft);}
+  .d6-card.d6-b{border-left:5px solid var(--ochre); background:var(--ochre-soft);}
+  .d6-card.d6-c{border-left:5px solid var(--forest); background:var(--forest-soft);}
+  .d6-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.d6-two{grid-template-columns:minmax(0,1fr);}}
+  .d6-note{border-left:5px solid var(--vermil); background:var(--vermil-soft); color:var(--ink); padding:10px 14px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); margin:12px 0;}
+  details.d6-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d6-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d6-root">
+  <h1>6. Shipping a real Mac app &amp; building the exit first</h1>
+  <p class="subtitle">Why the single most important engineering decision before sharing DropNSprig was making sure no stranger could ever feel trapped behind it.</p>
+
+  <div class="d6-here" data-testid="d6-here">
+    <div><b>The project shows</b>A universal Mac app, DMG, curl installer, step-aside watcher, HEIC still, and standalone web port.</div>
+    <div><b>You learn</b>Why taking over a user's surface demands an exit first, plus real macOS packaging trade-offs.</div>
+    <div><b>Next time you</b>Build off-switch, migration, and clean uninstall before sharing, and verify every public release URL.</div>
+  </div>
+
+  <div class="toc" data-testid="d6-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Rule 1: build the exit before strangers install it</a></li>
+      <li><a href="#sec2">How the never-trapped architecture works</a></li>
+      <li><a href="#sec3">DMG vs Terminal installer, and the Wallpaper list myth</a></li>
+      <li><a href="#sec4">Bringing it into Study Hub as a standalone web experience</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Rule 1: build the exit before strangers install it</h2>
+  <p class="lead">Right before publishing DropNSprig on GitHub, Key stopped and caught the biggest product hazard in the entire build: a desktop-level window covers the user's real wallpaper, and v1.x's <code>LaunchAgent</code> relaunched the app even after Quit — strangers who tried picking another wallpaper in System Settings would think their Mac was stuck ([[pp. 5-6]]).</p>
+  <p>Version <code>2.0</code> delayed nothing else until five escape hatches existed together: a clean <b>Live Wallpaper</b> toggle, <b>Choose Another Wallpaper&hellip;</b>, <b>Quit that stays quit</b> (by replacing the persistent <code>LaunchAgent</code> with Apple's user-visible <code>SMAppService.mainApp</code> login item), a one-click <b>Uninstall DropNSprig&hellip;</b> menu item, and an automatic <b>picture-change watcher</b> that steps aside on its own ([[pp. 3, 6]]).</p>
+
+  <h2 id="sec2"><span class="num">2</span> How the never-trapped architecture works</h2>
+  <p>Click each piece of <code>DropNSprig.swift</code> to see how it handles upgrades, login items, wallpaper changes, and clean removal ([[pp. 3, 6]]).</p>
+  <div class="d6-box" data-testid="d6-arch">
+    <div class="d6-row" id="d6-parts" role="group" aria-label="Host app safety pieces" data-testid="d6-parts">
+      <button type="button" class="d6-btn" data-p="watcher" aria-pressed="true" data-testid="d6-p-watcher">Picture-change watcher</button>
+      <button type="button" class="d6-btn" data-p="login" aria-pressed="false" data-testid="d6-p-login">SMAppService vs LaunchAgent</button>
+      <button type="button" class="d6-btn" data-p="migrate" aria-pressed="false" data-testid="d6-p-migrate">3-domain migration</button>
+      <button type="button" class="d6-btn" data-p="heic" aria-pressed="false" data-testid="d6-p-heic">Time-of-day HEIC still</button>
+    </div>
+    <div class="d6-out" id="d6-out" data-testid="d6-out"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> DMG vs Terminal installer, and the Wallpaper list myth</h2>
+  <div class="d6-grid" data-testid="d6-dist">
+    <div class="d6-card d6-a">
+      <b>Route 1: DMG (ad-hoc signed)</b>
+      Free, universal binary (<code>arm64 + x86_64</code>) packed with <code>hdiutil UDZO</code>. Because it has no paid Apple Developer ID, Gatekeeper asks for a one-time "System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway" ([[pp. 3, 6]]).
+    </div>
+    <div class="d6-card d6-b">
+      <b>Route 2: One-line curl | zsh</b>
+      Downloads the latest GitHub Release zip, installs to <code>/Applications</code> (or <code>~/Applications</code>), clears quarantine, and removes older copies — skipping the Gatekeeper dialog for Terminal-comfortable users ([[p. 3]]).
+    </div>
+    <div class="d6-card d6-c">
+      <b>Release hygiene</b>
+      Five versioned releases (<code>v2.0</code>–<code>v2.4</code>) with stable <code>/releases/latest/download/</code> URLs. Curling every public URL for HTTP 200 after release caught a misnamed video upload before anyone clicked it ([[p. 6]]).
+    </div>
+  </div>
+  <div class="d6-note" data-testid="d6-myth"><b>Counter-example check (Part 6 #10):</b> Claude initially claimed macOS cannot list third-party apps inside System Settings &rarr; Wallpaper. Key's screenshot of Phosphene proved otherwise: Phosphene hooks Apple's private <code>com.apple.wallpaper</code> extension point (<code>WallpaperExtensionKit</code>) using reverse-engineered XPC layouts. The right engineering choice stayed the same — do not build on fragile private APIs, ship an honest menu-bar app plus a standard <code>h24</code> HEIC still — but the reason had to be true ([[p. 6]]).</div>
+
+  <h2 id="sec4"><span class="num">4</span> Bringing it into Study Hub as a standalone web experience</h2>
+  <p>Because DropNSprig already ran its entire 3D engine in standard WebGPU inside <code>WKWebView</code>, bringing it into <code>MaterDev/study-hub_projects</code> as a sibling of <code>digital-mandir</code> and <code>figures-wallpaper</code> required zero rewrite of the graphics core:</p>
+  <div class="d6-two" data-testid="d6-webport">
+    <div class="d6-card d6-a">
+      <b>What stayed untouched</b>
+      <code>DropNSprig.swift</code>, the 48-wave ocean, all 47 Drop acts, 15 forms, Sprig, battles, and refresh-divisor pacing still run identically if built for macOS.
+    </div>
+    <div class="d6-card d6-c">
+      <b>What the browser port added</b>
+      <code>web/web-ui.js</code> (inert when hosted in Swift) mounts a frosted-glass bottom dock for Feed, Pet, Clean, Battle, Activities, Forms, Styles, Time of Day, Pause, Hide UI, and Credits; <code>ocean.js</code> persists to <code>localStorage</code>; and <code>node serve.mjs</code> launches it locally on <code>localhost:4780</code> anytime.
+    </div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Build the off-switch, clean Quit, step-aside watcher, and uninstall before sharing any desktop-takeover software.</li>
+    <li>Prefer user-visible <code>SMAppService</code> over self-restarting <code>LaunchAgent</code> plists so users stay in control.</li>
+    <li>Before declaring a platform feature impossible, search for counter-examples.</li>
+    <li>Curl every public release asset URL after publishing — it catches filename mismatches in seconds.</li>
+  </ul>
+  <p class="src"><b>Retrospective &amp; code verified.</b> <i>DropNSprig: a complete retrospective</i>, Part 4.1 ([[p. 3]]), Part 6 Challenges 9–10 ([[p. 6]]), Part 8 ([[p. 6]]). Verified directly against <code>projects/drop-n-sprig/DropNSprig.swift</code>, <code>package.sh</code>, <code>install.sh</code>, and <code>serve.mjs</code>.</p>
+  <p class="src"><b>Apple platform references.</b> <a href="https://developer.apple.com/documentation/servicemanagement/smappservice" target="_blank" rel="noopener">Apple: SMAppService</a> &middot; <a href="https://developer.apple.com/documentation/appkit/nsworkspace/1532009-desktopimageurl" target="_blank" rel="noopener">Apple: NSWorkspace.desktopImageURL</a> &middot; <a href="#/drop-n-sprig" data-open="drop-n-sprig">Projects: DropNSprig</a>.</p>
+  <details class="d6-solid" data-testid="d6-solid">
+    <summary>How solid is this?</summary>
+    <p>Migration, login registration, quit behaviour, and multi-screen rendering were verified on Key's Mac via the public installer; Gatekeeper first-open on a completely clean Mac and the live step-aside alert in real use remain listed under known unverified items ([[p. 6]]).</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 6</footer>
+</div>
+<script>
+(function(){
+  var PARTS = {
+    watcher:"<b>Picture-change watcher (DropNSprig.swift):</b> Every 1 second, reads <code>NSWorkspace.shared.desktopImageURL(for:)</code> per screen. Whenever System Settings, Finder, Photos, Preview, Safari, or Wallpaper was frontmost within the last 15 seconds and the wallpaper path changes, DropNSprig automatically disables Live Wallpaper and pops an alert explaining how to re-enable it from the menu bar ([[p. 3]]).",
+    login:"<b>SMAppService vs LaunchAgent:</b> v1.x used a LaunchAgent plist (<code>local.checker-water</code>), which macOS respawned even after Quit. v2.0 boots out and deletes the legacy plist and registers via <code>SMAppService.mainApp</code> so 'Open at Login' appears transparently in System Settings and Quit actually stays quit ([[pp. 3, 6]]).",
+    migrate:"<b>3-domain UserDefaults migration:</b> Because the project evolved from Checker Water to DropNSprig, launch code migrates saved pets and styles automatically from three older domains (<code>io.github.jclarkfolklore.checker-water</code>, <code>local.checker-water</code>, <code>CheckerWater</code>) so existing owners never lose their droplet ([[p. 3]]).",
+    heic:"<b>Time-of-day HEIC still (tools/make-heic.swift):</b> Packs 12 staged frames with Apple's <code>apple_desktop:h24</code> ImageIO metadata. macOS rotates through the day natively at 0% CPU and lists it under System Settings -> Wallpaper -> Your Photos ([[pp. 3, 6]])."
+  };
+  var out = document.getElementById("d6-out");
+  function show(k){ out.innerHTML = PARTS[k]; if(window.hubCiteApply) window.hubCiteApply(out); }
+  document.getElementById("d6-parts").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-p]"); if(!b) return;
+    document.querySelectorAll("[data-p]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    show(b.getAttribute("data-p"));
+  });
+  show("watcher");
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

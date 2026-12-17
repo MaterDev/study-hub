@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Visual verification &amp; multi-cause bug hunting</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d5-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d5-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d5-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d5-here{grid-template-columns:minmax(0,1fr);}}
+  .d5-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d5-tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:14px;}
+  @media(max-width:760px){.d5-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .d5-tab{border:2px solid var(--outline); border-radius:10px; padding:9px 10px; background:var(--paper); color:var(--ink); text-align:left; font:700 .8rem/1.3 var(--font-ui); cursor:pointer;}
+  .d5-tab > b:first-child{display:block; font:800 .66rem var(--font-mono); color:var(--vermil); margin-bottom:2px;}
+  .d5-tab[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .d5-tab:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d5-panel{border:2px solid var(--outline); border-radius:12px; padding:14px 16px; background:var(--paper);}
+  .d5-panel h3{margin:0 0 8px; font:800 1.05rem var(--font-ui);}
+  .d5-pgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+  @media(max-width:740px){.d5-pgrid{grid-template-columns:minmax(0,1fr);}}
+  .d5-pc{border:2px solid var(--line-strong); border-radius:10px; padding:9px 11px; background:var(--surface); font:600 .85rem/1.4 var(--font-ui); min-width:0;}
+  .d5-pc > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  .d5-pc.d5-cause{border-left:5px solid var(--vermil);}
+  .d5-pc.d5-fix{border-left:5px solid var(--cobalt);}
+  .d5-pc.d5-proof{border-left:5px solid var(--forest);}
+  .d5-ladder{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0;}
+  @media(max-width:760px){.d5-ladder{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .d5-rung{border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .84rem/1.4 var(--font-ui);}
+  .d5-rung > b:first-child{display:block; font:800 .7rem var(--font-mono); color:var(--cobalt); margin-bottom:3px;}
+  .d5-fig{margin:14px 0; border:2px solid var(--outline); border-radius:12px; overflow:hidden; background:var(--surface);}
+  .d5-fig img{display:block; width:100%; height:auto;}
+  .d5-fig figcaption{padding:10px 14px; background:var(--paper); border-top:2px solid var(--outline); font:600 .86rem/1.45 var(--font-ui); color:var(--ink);}
+  details.d5-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d5-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d5-root">
+  <h1>5. Visual verification &amp; multi-cause bug hunting</h1>
+  <p class="subtitle">Why "the code looks right" failed repeatedly in 3D, how deterministic frame stepping and contact sheets caught real defects, and why one visible bug often hides three causes.</p>
+
+  <div class="d5-here" data-testid="d5-here">
+    <div><b>The project shows</b>Four real bugs — heart columns, clipping shields, stuck routes, and noisy stills — caught by looking.</div>
+    <div><b>You learn</b>Deterministic frame capture, contact-sheet review, and counting behavioural invariants in automated loops.</div>
+    <div><b>Next time you</b>Build captureFrame(dt) early, count symptoms before and after fixes, and stage hero stills from a brief.</div>
+  </div>
+
+  <div class="toc" data-testid="d5-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Four signature bugs: problem, causes, fix, proof</a></li>
+      <li><a href="#sec2">The 4-rung visual verification ladder</a></li>
+      <li><a href="#sec3">Why a still wallpaper is composed, not captured</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Four signature bugs: problem, causes, fix, proof</h2>
+  <p class="lead">Some of the best engineering lessons in DropNSprig came from Key pasting a screenshot and saying "you should actually look at what they look like" or "I don't know wtf this is" ([[pp. 5-6]]). Click each case study below.</p>
+  <div class="d5-box" data-testid="d5-cases">
+    <div class="d5-tabs" id="d5-tabs" role="group" aria-label="Debugging case studies" data-testid="d5-tabs">
+      <button type="button" class="d5-tab" data-ci="0" aria-pressed="true" data-testid="d5-c-hearts"><b>Case 1 · 3 causes</b>Pink heart columns</button>
+      <button type="button" class="d5-tab" data-ci="1" aria-pressed="false" data-testid="d5-c-geom"><b>Case 2 · Geometry</b>Clipping shield &amp; forms</button>
+      <button type="button" class="d5-tab" data-ci="2" aria-pressed="false" data-testid="d5-c-route"><b>Case 3 · Routes</b>Stuck &amp; shoved sleepers</button>
+      <button type="button" class="d5-tab" data-ci="3" aria-pressed="false" data-testid="d5-c-still"><b>Case 4 · 3 rounds</b>Still wallpaper staging</button>
+    </div>
+    <div class="d5-panel" id="d5-panel" data-testid="d5-panel"></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> The 4-rung visual verification ladder</h2>
+  <p>Code inspection alone missed detached accessories, 3 am lightning in a still batch, and Sprig floating at 4:30 pm. By v2.2, every visual or behavioural change passed through four concrete checks ([[p. 6]]):</p>
+  <div class="d5-ladder" data-testid="d5-ladder">
+    <div class="d5-rung"><b>1. Deterministic step</b><code>window.captureFrame(1/30)</code> advances the simulation by an exact <code>dt</code> and exports a 2&times; JPEG — zero real-time timing flakiness.</div>
+    <div class="d5-rung"><b>2. Forced states</b><code>window.droplet</code> and <code>window.__hour</code> jump straight to night, 4-way splits, battles, or specific forms on demand.</div>
+    <div class="d5-rung"><b>3. Contact sheets</b>Tile 12–30 stepped frames into one image (like the forms matrix or 12-hour still grid) so flaws jump out at a glance.</div>
+    <div class="d5-rung"><b>4. Count invariants</b>Run 50–60 second async loops and log hard numbers: max hearts, sleeper drift (0.000 m), seconds to start battle (2.1 s), stuck-to-free time (6 s).</div>
+  </div>
+  <p>These exact practices were distilled into our private craft repo at <code>immersive-web-craft/learnings/visual-verification.md</code> so every future 3D room inherits them automatically.</p>
+
+  <h2 id="sec3"><span class="num">3</span> Why a still wallpaper is composed, not captured</h2>
+  <p>Getting the time-of-day still HEIC right took three distinct iterations ([[p. 6]]). Round 1 captured 12 random live moments — and caught cut-off characters, hearts, frost overlays, a 3 am lightning bolt, and a 6 am shield. Round 2 locked the camera and stripped clutter one item at a time — yet Key still noticed it looked like a frozen animated frame rather than a real wallpaper. Round 3 (<code>v2.4</code>) finally solved it by writing a composition brief first: capture-only <code>pose</code> acts, snowfall turned off, pair framed in the lower-left third, leaving open sea and sky on the right for desktop icons and quiet top/bottom margins for the menu bar and Dock.</p>
+  <figure class="d5-fig" data-testid="d5-banner-fig">
+    <img src="../readings/drop-n-sprig/media/banner.jpg" alt="Staged DropNSprig composition with clear space around Drop and Sprig">
+    <figcaption><b>The v2.3/v2.4 lesson:</b> an image with a job (a desktop wallpaper, a GitHub banner, a share card) starts with a layout brief — what covers its edges, where icons sit, and what live effects must be turned off ([[p. 6]]).</figcaption>
+  </figure>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>One visible flaw often has multiple independent causes (e.g. three separate bugs behind the pink heart columns); count symptoms until the count truly drops.</li>
+    <li>Attach accessories to the real deformed surface and collision-check held solids every frame.</li>
+    <li>Build deterministic stepping (<code>captureFrame(dt)</code>) and contact sheets early — looking at tiled frames beats guessing from code.</li>
+    <li>Stage still images with a composition brief instead of hoping a live frame happens to look balanced.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>DropNSprig: a complete retrospective</i>, Part 6 Challenges 5–13 ([[pp. 5-6]]) and Part 7 testing method ([[p. 6]]).</p>
+  <p class="src"><b>Related craft &amp; hub lessons.</b> <code>immersive-web-craft/learnings/visual-verification.md</code> &middot; <a href="#/wallpaper-3" data-open="wallpaper-3">Figures Wallpaper: 3. Measuring the right thing</a> &middot; <a href="https://web.dev/articles/ta-visual-regression" target="_blank" rel="noopener">Visual testing concepts</a>.</p>
+  <details class="d5-solid" data-testid="d5-solid">
+    <summary>How solid is this?</summary>
+    <p>Every verification measurement cited here (peak 4 hearts on 10 pats, peak 6 hearts across 4 packed drops for 60 s, 0.000 m sleeper drift, ~40 s to ~6 s stuck recovery, 2.1 s split-to-battle gather) is marked measured in the session retrospective ([[pp. 5-6]]).</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 5</footer>
+</div>
+<script>
+(function(){
+  var CASES = [
+    {title:"Case 1: The pink checkered heart columns (3 bugs in 1)",
+     cause:"Key sent a screenshot of vertical pink-and-white columns rising across the plaza. Three separate bugs stacked together: (a) clicking Pet restarted 'petted' mid-act (spawning 8 hearts each click), (b) hearts had a white interior fill, and (c) adjacent split drops tagged each other back and forth every single frame, spawning hearts on every tag ([[p. 6]]).",
+     fix:"Blocked petting from restarting mid-act; capped heart rate to 1 per 0.32 s scaled by drop size; made hearts solid pink; added a 4 s tag cooldown, forbade tagging straight back, and sent the tagger running ~2.2 m away.",
+     proof:"Measured in automated loops: 10 pats in 3 s -> peak 4 hearts; 60 s at night with no input -> 0 hearts; 4 drops forced to chase packed together for 60 s -> max 6 hearts at once; 0 JS errors ([[p. 6]])."},
+    {title:"Case 2: Shield inside torso & forms detached in motion",
+     cause:"Sprig's guard shield sat on a fixed offset ~9 cm inside its own torso whenever the arm moved. Meanwhile, form accessories (crown, halo, horns, antennae) were placed using a rough guess of Drop's height, so they floated off whenever Drop squashed, leaned, or curled mid-hop ([[pp. 5-6]]).",
+     fix:"Mounted the shield on Sprig's fist and collision-checked it against body, helmet, and shoulders every frame with a joint limit. Attached Drop's accessories directly to the real deformed surface equations, and grounded the bubble wand sideways at the mouth / flat on the ground.",
+     proof:"Verified by capturing mid-hop frames across all 15 forms (the forms matrix) and inspecting them directly ([[p. 5]])."},
+    {title:"Case 3: Stuck behind tree, shoved sleepers & stalled split battles",
+     cause:"Route planning ignored the tree and charging Sprig; sleeping drops could be bumped around; split copies started napping; and clicking Battle while split into 4 drops did nothing ([[pp. 5-6]]).",
+     fix:"Added obstacle route planning around tree, nest, and charging Sprig plus an overhead rescue drone; made sleepers fixed obstacles; banned split copies from napping; made petBattle() gather splits first and wait until whole (40 s timeout).",
+     proof:"Measured: stuck-to-free time dropped from ~40 s to ~6 s; sleeper moved 0.000 m (closest approach 1.12 Drop / 0.82 Sprig); 50 s night split had 1 nap frame ended immediately; 4 drops gathered and started battle in 2.1 s ([[pp. 5-6]])."},
+    {title:"Case 4: The still wallpaper (3 iterations to learn composition)",
+     cause:"v1 grabbed 12 live moments (cut-off pets, lightning at 3 am, shield at 6 am). v2 fixed the camera and stripped clutter, yet still felt like an accidental paused frame ([[p. 6]]).",
+     fix:"v3 (v2.4) added capture-only pose acts, disabled snowfall and frost overlays, and staged the pair in the lower-left third with open sea/sky on the right for desktop icons and quiet top/bottom margins for menu bar and Dock.",
+     proof:"Shipped as Packaging/DropNSprig.heic in v2.4 and installed on Key's Mac under a fresh path (bypassing macOS path caching) ([[pp. 5-6]])."}
+  ];
+  var panel = document.getElementById("d5-panel");
+  function show(i){
+    var c = CASES[i];
+    panel.innerHTML = '<h3>' + c.title + '</h3><div class="d5-pgrid">' +
+      '<div class="d5-pc d5-cause"><b>What failed &amp; why</b>' + c.cause + '</div>' +
+      '<div class="d5-pc d5-fix"><b>The fix</b>' + c.fix + '</div>' +
+      '<div class="d5-pc d5-proof"><b>Measured proof</b>' + c.proof + '</div></div>';
+    if(window.hubCiteApply) window.hubCiteApply(panel);
+  }
+  document.getElementById("d5-tabs").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-ci]"); if(!b) return;
+    document.querySelectorAll("[data-ci]").forEach(function(el){ el.setAttribute("aria-pressed", String(el === b)); });
+    show(Number(b.getAttribute("data-ci")));
+  });
+  show(0);
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
