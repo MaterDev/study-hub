@@ -403,7 +403,10 @@
     }).join("");
     const repoBtn = repo ? '<a class="prj-act" href="' + esc(repo) + '" target="_blank" rel="noopener" data-testid="' + esc(tid + "-repo-open") + '">Repo</a>' : "";
     const kind = kindLabel(mod);
+    const cDate = createdKey(mod);
+    const cLabel = cDate && window.hubFmtDate ? window.hubFmtDate(cDate) : cDate;
     const chips = '<div class="prj-chips">' +
+      (cLabel ? '<span class="prj-chip" data-testid="' + tid + '-date">' + esc(cLabel) + '</span>' : '') +
       (kind ? '<span class="prj-chip" data-testid="' + tid + '-kind">' + esc(kind) + '</span>' : '') +
       '<span class="prj-chip status" data-testid="' + tid + '-status">' + esc(statusLabel(mod)) + '</span>' +
       (repo ? '<span class="prj-chip" data-testid="' + tid + '-repo">' + esc(repo.replace(/^https?:\/\/github\.com\//, "")) + '</span>' : '') +

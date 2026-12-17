@@ -52,7 +52,7 @@
         "url": "https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir"
       },
       "dates": {
-        "created": "2026-12-08",
+        "created": "2026-12-10",
         "updated": "2026-12-16",
         "verified": "2026-12-16"
       },
@@ -97,7 +97,7 @@
             }
           ],
           "dates": {
-            "created": "2026-12-08",
+            "created": "2026-12-10",
             "updated": "2026-12-16",
             "verified": "2026-12-16"
           },
