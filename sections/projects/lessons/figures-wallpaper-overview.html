@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures Wallpaper</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .fwp-plate{display:grid; grid-template-columns:minmax(140px,200px) minmax(0,1fr); gap:0; align-items:stretch; margin:4px 0 18px; background:var(--surface); border:3px solid var(--outline); border-radius:8px; box-shadow:4px 4px 0 rgba(86,98,138,.22); overflow:hidden;}
+  .fwp-cover-slot{position:relative; min-height:180px; background:#4a6fa8;}
+  .fwp-cover-slot .prj-art{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .fwp-facts{padding:14px 16px 16px; min-width:0; border-left:3px solid var(--outline);}
+  .fwp-kicker{font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.05em; color:var(--forest); margin-bottom:8px;}
+  .fwp-sum{margin:0; font:600 .95rem var(--font-ui); color:var(--ink-soft); line-height:1.45;}
+  .fwp-meta{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0;}
+  .fwp-label{font:700 .64rem var(--font-ui); color:var(--ink-mute); background:var(--sunken); border:0; border-radius:3px; padding:1px 6px;}
+  .fwp-doors{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px;}
+  .fwp-door{font:800 .78rem var(--font-ui); line-height:1; color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:0 12px; height:36px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; white-space:nowrap;}
+  .fwp-door.primary{background:var(--ochre); color:#1d2238;}
+  .fwp-door:active{transform:translateY(3px); box-shadow:none;}
+  .fwp-door:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .fwp-note{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:9px 13px; border-radius:0 8px 8px 0; font:600 .92rem/1.45 var(--font-ui); margin:12px 0;}
+  @media(max-width:560px){
+    .fwp-plate{grid-template-columns:1fr;}
+    .fwp-cover-slot{height:148px; min-height:0;}
+    .fwp-facts{border-left:0; border-top:3px solid var(--outline);}
+  }
+  html[data-theme="sega"] .fwp-plate{box-shadow:4px 4px 0 #000;}
+  html[data-theme="sega"] .fwp-door{box-shadow:0 3px 0 #000;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Figures Wallpaper</h1>
+  <p class="subtitle">A macOS live video wallpaper player built to smooth a 24fps AI clip across three screens — paused after proving why live rendering beats video.</p>
+  <figure class="fwp-plate" data-testid="fwp-overview-plate">
+    <div class="fwp-cover-slot" id="fwp-cover" data-testid="fwp-overview-cover"></div>
+    <figcaption class="fwp-facts">
+      <div class="fwp-kicker">THE PREQUEL</div>
+      <p class="fwp-sum" data-testid="fwp-overview-summary">A personal macOS live wallpaper player (AVPlayerLayer, per-refresh RIFE video exports, and an automatic still fade) that came right before DropNSprig. Kept on the shelf honestly: not solved to satisfaction, and the exact reason the next project switched to live WebGPU rendering.</p>
+      <p class="fwp-meta">
+        <span class="fwp-label" data-testid="fwp-overview-kind">Desktop tool</span>
+        <span class="fwp-label" data-testid="fwp-overview-status">Paused</span>
+      </p>
+      <div class="fwp-doors" data-testid="fwp-overview-doors">
+        <button type="button" class="fwp-door primary" data-open="figures-wallpaper" data-testid="fwp-door-study">Read the project study</button>
+        <button type="button" class="fwp-door" data-open="figures-wallpaper-scope" data-testid="fwp-door-scope">Scope &amp; status</button>
+        <button type="button" class="fwp-door" data-open="drop-n-sprig" data-testid="fwp-door-next">What followed: DropNSprig</button>
+        <a class="fwp-door" href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener" data-testid="fwp-door-repo">Code folder</a>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="objectives"><b>In this project.</b> What Figures Wallpaper tried to do, why it stays on the Projects shelf even though it did not reach a smooth win, and how it led directly into DropNSprig.</div>
+
+  <h2 id="sec1"><span class="num">1</span> What it set out to build</h2>
+  <p>Key had an 8-second AI-generated clip — dozens of tiny copies of himself waving and walking on a green hill under floating cloud heads — and wanted it running as a smooth, looping macOS desktop wallpaper across three displays (a 120Hz ProMotion laptop screen and two 75Hz ASUS external monitors), pausing on a still frame for 30 seconds without altering laptop display settings.</p>
+  <p>The working code lives in <code>/Users/key/Code/StudyHub/projects/figures-wallpaper</code> inside <a href="https://github.com/MaterDev/study-hub_projects" target="_blank" rel="noopener">MaterDev/study-hub_projects</a>: a Swift player (<code>FiguresWallpaper.swift</code>) built on <code>AVPlayer</code> + <code>AVPlayerLayer</code>, an archived Metal renderer (<code>archive/FiguresWallpaper-metal.swift</code>), a ScreenCaptureKit timing probe (<code>tools/probe.swift</code>), and <code>make-smooth.sh</code> to render 120fps and 75fps RIFE versions per screen.</p>
+
+  <h2 id="sec2"><span class="num">2</span> Why it belongs on the shelf</h2>
+  <p>Even though the video never looked as smooth on the Mac as it did on Key's phone, keeping failed or paused experiments on the Projects shelf keeps the lineage honest. Figures Wallpaper uncovered the display-cadence math (24 does not divide 75; low-rate ProMotion pacing on macOS 27), taught on-glass measurement, and produced the closing recommendation that sparked <a href="#/drop-n-sprig" data-open="drop-n-sprig">DropNSprig</a> later the same evening: <b>stop playing video and draw every frame live</b>.</p>
+  <p class="fwp-note">The complete breakdown — six phases, refresh cadence diagrams, real motion CSV charts, and the next-time checklist — lives in <a href="#/figures-wallpaper" data-open="figures-wallpaper">Project studies: Figures Wallpaper</a>.</p>
+
+  <h2 id="sec-src"><span class="num">3</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>A paused experiment that proves a physical limit is worth recording right beside the project that solved it.</li>
+    <li>Figures Wallpaper sits chronologically between What Is Love's charter and DropNSprig, and its code stays a sibling folder in <code>MaterDev/study-hub_projects</code>.</li>
+  </ul>
+  <p class="src"><b>Code &amp; study.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener">figures-wallpaper in MaterDev/study-hub_projects</a> &middot; <a href="#/figures-wallpaper" data-open="figures-wallpaper">Project studies: Figures Wallpaper</a> &middot; <a href="#/drop-n-sprig" data-open="drop-n-sprig">Projects: DropNSprig</a>.</p>
+  <footer>Projects &middot; Figures Wallpaper</footer>
+</div>
+<script src="../../../shared/project-covers.js"></script>
+<script>
+(function(){
+  var slot = document.getElementById("fwp-cover");
+  if(slot && window.hubProjectCover) slot.innerHTML = window.hubProjectCover("hill-still");
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-open]");
+    if(!b) return;
+    if(window.parent && window.parent !== window){
+      ev.preventDefault();
+      window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+    }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

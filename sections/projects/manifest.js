@@ -120,6 +120,91 @@
     {
       "type": "group",
       "kind": "module",
+      "id": "figures-wallpaper-project",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "Figures Wallpaper",
+      "summary": "A macOS live video wallpaper player (AVPlayerLayer, per-refresh RIFE exports, automatic still fade) built right before DropNSprig. Paused after proving why 24fps video fights 75Hz and ProMotion screens.",
+      "category": "desktop-tool",
+      "cover": "hill-still",
+      "buildStatus": "paused",
+      "home": "sections/projects/lessons/figures-wallpaper-overview.html",
+      "pip": "#2b6e68",
+      "throughline": "Record the video-wallpaper attempt honestly alongside the projects it preceded, linking straight to its code folder and full project study.",
+      "source": {
+        "title": "Figures Wallpaper",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper"
+      },
+      "dates": {
+        "created": "2026-12-15",
+        "updated": "2026-12-16",
+        "verified": "2026-12-16"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "note": "Added Figures Wallpaper to the Projects shelf ahead of DropNSprig, keeping the paused prequel alongside its Project Study and code folder."
+        }
+      ],
+      "rebuild": {
+        "brief": "Projects shelf entry (overview + scope/status) for Figures Wallpaper with drawn cover hill-still, ordered chronologically before DropNSprig.",
+        "basis": [
+          "https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper",
+          "sections/project-studies/readings/figures-wallpaper/ANALYSIS.md"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "figures-wallpaper-scope",
+          "standard": "v1",
+          "title": "Scope & status",
+          "file": "sections/projects/lessons/figures-wallpaper-scope.html",
+          "pip": "#2b6e68",
+          "blurb": "The six requirements from 15 December 2026, what the player met, and why work paused before pivoting to DropNSprig.",
+          "anchors": [
+            {
+              "id": "fws-1",
+              "title": "Original requirements",
+              "anchor": "sec1"
+            },
+            {
+              "id": "fws-2",
+              "title": "What works vs what stayed open",
+              "anchor": "sec2"
+            },
+            {
+              "id": "fws-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-15",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Recorded Figures Wallpaper requirements and paused status on the Projects shelf."
+            }
+          ],
+          "rebuild": {
+            "brief": "Short scope and status note summarizing Figures Wallpaper's six requirements and why it paused.",
+            "basis": [
+              "sections/project-studies/readings/figures-wallpaper/ANALYSIS.md",
+              "projects/figures-wallpaper/README.md"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
       "id": "drop-n-sprig",
       "label": "MODULE",
       "standard": "v1",

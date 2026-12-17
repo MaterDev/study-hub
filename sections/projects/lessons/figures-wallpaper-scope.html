@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope &amp; status · Figures Wallpaper</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .fws-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:700px){.fws-grid{grid-template-columns:minmax(0,1fr);}}
+  .fws-box{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui);}
+  .fws-box > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .fws-box.fws-yes{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .fws-box.fws-no{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Scope &amp; status</h1>
+  <p class="subtitle">The six requirements Key set on 15 December 2026, what the player actually met, and where work paused.</p>
+  <div class="objectives"><b>In this note.</b> The original requirements, what works in <code>projects/figures-wallpaper</code> today, and what stayed unsolved.</div>
+
+  <h2 id="sec1"><span class="num">1</span> Original requirements</h2>
+  <ol>
+    <li>It moves on the desktop — not a static time-of-day HEIC still.</li>
+    <li>It plays as smoothly on three Mac screens as it looks on Key's phone.</li>
+    <li>It loops without a visible jump.</li>
+    <li>It fades into Key's <code>still.jpg</code> where motion settles (~6.3s, frame 151) and holds for about 30 seconds.</li>
+    <li>New videos drop in via a single script (<code>./make-smooth.sh</code> or <code>./use-video.sh</code>) without rebuilding the app.</li>
+    <li>No changes to Key's laptop display settings.</li>
+  </ol>
+
+  <h2 id="sec2"><span class="num">2</span> What works vs what stayed open</h2>
+  <div class="fws-grid" data-testid="fws-status">
+    <div class="fws-box fws-yes">
+      <b>Met &amp; in the repo</b>
+      Borderless multi-screen <code>AVPlayerLayer</code> player, automatic login launch agent, 3% settle-threshold fade hiding the twitchy tail and loop seam, and <code>make-smooth.sh</code> generating per-screen 120fps &amp; 75fps RIFE clips.
+    </div>
+    <div class="fws-box fws-no">
+      <b>Why it paused</b>
+      Every earlier 24fps/60fps/120fps test was judged "still jitters" or "worse". The final per-screen 120/75 RIFE build was installed last and never judged before Key pivoted the same evening to live WebGPU rendering in <a href="#/drop-n-sprig" data-open="drop-n-sprig">DropNSprig</a>.
+    </div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">3</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The code remains runnable in <code>projects/figures-wallpaper</code> for any smoother, locked-camera source clip later.</li>
+    <li>For full measurements, motion CSV charts, and Phase A–F history, open <a href="#/figures-wallpaper" data-open="figures-wallpaper">Project studies: Figures Wallpaper</a>.</li>
+  </ul>
+  <p class="src"><b>Code &amp; study.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/figures-wallpaper" target="_blank" rel="noopener">figures-wallpaper in MaterDev/study-hub_projects</a> &middot; <a href="#/figures-wallpaper" data-open="figures-wallpaper">Project studies: Figures Wallpaper</a>.</p>
+  <footer>Projects &middot; Figures Wallpaper &middot; Scope &amp; status</footer>
+</div>
+<script>
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-open]");
+  if(!b) return;
+  if(window.parent && window.parent !== window){
+    ev.preventDefault();
+    window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+  }
+});
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
