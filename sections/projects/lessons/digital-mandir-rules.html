@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room rules &amp; credits · A Digital Mandir</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .dmr-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:700px){.dmr-grid{grid-template-columns:minmax(0,1fr);}}
+  .dmr-box{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui);}
+  .dmr-box > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .dmr-box.dmr-in{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .dmr-box.dmr-out{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Room rules &amp; credits</h1>
+  <p class="subtitle">The spatial rules that shaped the shrine, what was deliberately left out, and the full credits for its models, audio, and code.</p>
+  <div class="objectives"><b>In this note.</b> The layout rules of the room, what was removed during the build, and the credits kept with the project.</div>
+
+  <h2 id="sec1"><span class="num">1</span> The room's rules</h2>
+  <div class="dmr-grid" data-testid="dmr-rules">
+    <div class="dmr-box dmr-in">
+      <b>Kept in the room</b>
+      Lingam and yoni centred; facing the altar, Shakti on the viewer's right and Ganesha met first on the viewer's left; Vajrayana implements left, Shakta objects right; Sri Yantra upright, never underfoot; deities above a seated person's head; odd number of lamps; sacred objects off the bare floor; wooden walls, niches, shelves, dim ceiling + diya light; downloaded models for complex ritual objects.
+    </div>
+    <div class="dmr-box dmr-out">
+      <b>Left out on purpose</b>
+      The museum-style advertisement landing page, prayer flags, white cloth strips, the bull on the floor, the music stand, ceiling plants and ivy, a second lingam or floor journey button, and cloning the same three statues across shelves.
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Credits &amp; stack</h2>
+  <ul>
+    <li><b>Code &amp; graphics:</b> Static site using Three.js r0.152.2 and <code>GLTFLoader</code> (<code>index.html</code> + <code>shiva-shakti-assets/scene.js</code>).</li>
+    <li><b>3D models (CC BY):</b> Lingam by MiniPoly; Durga by Nioma van der Steen; Lakshmi by Baardus; Hanuman by Addere Creations; Saraswati by Francesco Coldesina; Krishna by Giravolt.</li>
+    <li><b>Audio (Pixabay):</b> Chant by RibhavAgrawal; journey music by Musinova.</li>
+    <li><b>Reference photographs:</b> <i>The Asian Galleries &middot; Minneapolis Institute of Art &middot; Key Clark</i>, kept in <code>projects/digital-mandir/docs/</code>.</li>
+  </ul>
+
+  <h2 id="sec-src"><span class="num">3</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Writing the room's spatial and cultural rules before placing models is lesson 1 carried into every later room.</li>
+    <li>A Digital Mandir's corner credit line became the template for Study Hub's quiet-credits standard across all projects.</li>
+  </ul>
+  <p class="src"><b>Sources.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir" target="_blank" rel="noopener">digital-mandir README &amp; code</a> &middot; <a href="https://a-digital-mandir.netlify.app/" target="_blank" rel="noopener">a-digital-mandir.netlify.app</a> &middot; <a href="#/digital-mandir" data-open="digital-mandir">Project studies: A Digital Mandir</a>.</p>
+  <footer>Projects &middot; A Digital Mandir &middot; Room rules &amp; credits</footer>
+</div>
+<script>
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-open]");
+  if(!b) return;
+  if(window.parent && window.parent !== window){
+    ev.preventDefault();
+    window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+  }
+});
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

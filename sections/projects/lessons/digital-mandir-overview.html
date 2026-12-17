@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Digital Mandir</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .dmp-plate{display:grid; grid-template-columns:minmax(140px,200px) minmax(0,1fr); gap:0; align-items:stretch; margin:4px 0 18px; background:var(--surface); border:3px solid var(--outline); border-radius:8px; box-shadow:4px 4px 0 rgba(86,98,138,.22); overflow:hidden;}
+  .dmp-cover-slot{position:relative; min-height:180px; background:#160e0b;}
+  .dmp-cover-slot .prj-art{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .dmp-facts{padding:14px 16px 16px; min-width:0; border-left:3px solid var(--outline);}
+  .dmp-kicker{font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.05em; color:var(--vermil); margin-bottom:8px;}
+  .dmp-sum{margin:0; font:600 .95rem var(--font-ui); color:var(--ink-soft); line-height:1.45;}
+  .dmp-meta{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0;}
+  .dmp-label{font:700 .64rem var(--font-ui); color:var(--ink-mute); background:var(--sunken); border:0; border-radius:3px; padding:1px 6px;}
+  .dmp-doors{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px;}
+  .dmp-door{font:800 .78rem var(--font-ui); line-height:1; color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:0 12px; height:36px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; white-space:nowrap;}
+  .dmp-door.primary{background:var(--ochre); color:#1d2238;}
+  .dmp-door:active{transform:translateY(3px); box-shadow:none;}
+  .dmp-door:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .dmp-note{border-left:5px solid var(--ochre); background:var(--ochre-soft); color:var(--ink); padding:9px 13px; border-radius:0 8px 8px 0; font:600 .92rem/1.45 var(--font-ui); margin:12px 0;}
+  @media(max-width:560px){
+    .dmp-plate{grid-template-columns:1fr;}
+    .dmp-cover-slot{height:148px; min-height:0;}
+    .dmp-facts{border-left:0; border-top:3px solid var(--outline);}
+  }
+  html[data-theme="sega"] .dmp-plate{box-shadow:4px 4px 0 #000;}
+  html[data-theme="sega"] .dmp-door{box-shadow:0 3px 0 #000;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>A Digital Mandir</h1>
+  <p class="subtitle">The first 3D room: a small, dim Shiva&ndash;Shakti shrine built in one evening, live on the web and studied so every room after it is built better.</p>
+  <figure class="dmp-plate" data-testid="dmp-overview-plate">
+    <div class="dmp-cover-slot" id="dmp-cover" data-testid="dmp-overview-cover"></div>
+    <figcaption class="dmp-facts">
+      <div class="dmp-kicker">THE FIRST ROOM</div>
+      <p class="dmp-sum" data-testid="dmp-overview-summary">A static Three.js r0.152.2 web experience of a dense, dimly lit Shiva&ndash;Shakti shrine inspired by an afternoon in the Asian galleries at the Minneapolis Institute of Art. Shipped live at a-digital-mandir.netlify.app; code kept in study-hub_projects.</p>
+      <p class="dmp-meta">
+        <span class="dmp-label" data-testid="dmp-overview-kind">Graphic experience</span>
+        <span class="dmp-label" data-testid="dmp-overview-status">Done</span>
+      </p>
+      <div class="dmp-doors" data-testid="dmp-overview-doors">
+        <button type="button" class="dmp-door primary" data-open="digital-mandir" data-testid="dmp-door-study">Read the project study</button>
+        <button type="button" class="dmp-door" data-open="digital-mandir-rules" data-testid="dmp-door-rules">Room rules &amp; credits</button>
+        <a class="dmp-door" href="https://a-digital-mandir.netlify.app/" target="_blank" rel="noopener" data-testid="dmp-door-live">Live shrine</a>
+        <a class="dmp-door" href="https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir" target="_blank" rel="noopener" data-testid="dmp-door-repo">Code folder</a>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="objectives"><b>In this project.</b> What A Digital Mandir is, where its live site and code live, and how it set the baseline for What Is Love, DropNSprig, and immersive-web-craft.</div>
+
+  <h2 id="sec1"><span class="num">1</span> What the room is</h2>
+  <p>A small, dim shrine to Shiva and Shakti on one static HTML page (<code>index.html</code> + <code>shiva-shakti-assets/scene.js</code>). The lingam sits at the centre of the altar, Ganesha sits to the viewer's left, an odd number of diya lamps line the shelf, and painted figures hang on the dark wooden walls. A chant starts inside a tap, and the lingam opens a timed camera journey.</p>
+  <p>The project followed an afternoon among stone, bronze, paint, gold, and the Tibetan Buddhist Shrine Room at the Minneapolis Institute of Art. It is an independent visual study by Key Clark — not the museum's site and not a consecrated shrine.</p>
+
+  <h2 id="sec2"><span class="num">2</span> What came after it</h2>
+  <p>A Digital Mandir was the starting point for Study Hub's entire visual-experience track. Taking it apart in <a href="#/digital-mandir" data-open="digital-mandir">Project studies: A Digital Mandir</a> produced the mobile-first performance lessons in the <a href="#/lab3d-1" data-open="lab3d-1">Immersive 3D Efficiency Lab</a>, seeded the private <code>immersive-web-craft</code> playbook, and set the size bar for <a href="#/what-is-love" data-open="what-is-love">What Is Love</a>.</p>
+  <p class="dmp-note">Its code now lives alongside every other Study Hub app at <code>/Users/key/Code/StudyHub/projects/digital-mandir</code> in <a href="https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir" target="_blank" rel="noopener">MaterDev/study-hub_projects</a>.</p>
+
+  <h2 id="sec-src"><span class="num">3</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The first shipped 3D room belongs at the front of the Projects shelf as the baseline that the later studies and rooms build from.</li>
+    <li>Open <a href="#/digital-mandir" data-open="digital-mandir">Project studies: A Digital Mandir</a> for the seven picture-led lessons covering its build, phone cuts, budgets, and next-room process.</li>
+  </ul>
+  <p class="src"><b>Live site, code &amp; study.</b> <a href="https://a-digital-mandir.netlify.app/" target="_blank" rel="noopener">a-digital-mandir.netlify.app</a> &middot; <a href="https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir" target="_blank" rel="noopener">digital-mandir in MaterDev/study-hub_projects</a> &middot; <a href="#/digital-mandir" data-open="digital-mandir">Project studies: A Digital Mandir</a>.</p>
+  <footer>Projects &middot; A Digital Mandir</footer>
+</div>
+<script src="../../../shared/project-covers.js"></script>
+<script>
+(function(){
+  var slot = document.getElementById("dmp-cover");
+  if(slot && window.hubProjectCover) slot.innerHTML = window.hubProjectCover("shrine-lamps");
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-open]");
+    if(!b) return;
+    if(window.parent && window.parent !== window){
+      ev.preventDefault();
+      window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+    }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

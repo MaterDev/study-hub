@@ -34,6 +34,92 @@
     {
       "type": "group",
       "kind": "module",
+      "id": "digital-mandir-project",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "A Digital Mandir",
+      "summary": "A small, dim 3D Shiva-Shakti shrine built in one evening with Three.js r0.152.2. Live at a-digital-mandir.netlify.app; the first room that seeded Study Hub's visual-experience work.",
+      "category": "graphic-experience",
+      "cover": "shrine-lamps",
+      "buildStatus": "done",
+      "home": "sections/projects/lessons/digital-mandir-overview.html",
+      "pip": "#8c4a32",
+      "throughline": "Anchor the Projects shelf with the first shipped 3D room, linking its live site, code folder, spatial rules, and seven-lesson project study.",
+      "source": {
+        "title": "A Digital Mandir",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir"
+      },
+      "dates": {
+        "created": "2026-12-08",
+        "updated": "2026-12-16",
+        "verified": "2026-12-16"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "note": "Added A Digital Mandir to the front of the Projects shelf alongside its code folder in study-hub_projects and its Project Study."
+        }
+      ],
+      "rebuild": {
+        "brief": "Projects shelf entry (overview + room rules & credits) for A Digital Mandir with drawn cover shrine-lamps, ordered first chronologically.",
+        "basis": [
+          "https://github.com/MaterDev/study-hub_projects/tree/main/digital-mandir",
+          "https://a-digital-mandir.netlify.app/",
+          "sections/project-studies/readings/how-it-was-made.pdf"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "digital-mandir-rules",
+          "standard": "v1",
+          "title": "Room rules & credits",
+          "file": "sections/projects/lessons/digital-mandir-rules.html",
+          "pip": "#8c4a32",
+          "blurb": "The spatial rules that shaped the shrine, what was left out on purpose, and full model and audio credits.",
+          "anchors": [
+            {
+              "id": "dmr-1",
+              "title": "The room's rules",
+              "anchor": "sec1"
+            },
+            {
+              "id": "dmr-2",
+              "title": "Credits & stack",
+              "anchor": "sec2"
+            },
+            {
+              "id": "dmr-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-08",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Recorded the shrine's room rules and full credits on the Projects shelf."
+            }
+          ],
+          "rebuild": {
+            "brief": "Room rules, exclusions, and full model/audio/library credits for A Digital Mandir.",
+            "basis": [
+              "projects/digital-mandir/README.md",
+              "hub/docs/handoff/mandir-history.md"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
       "id": "what-is-love",
       "label": "MODULE",
       "standard": "v1",
