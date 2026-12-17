@@ -438,7 +438,7 @@
   }
   function renderMods(mods){
     MODS = mods.map((m, i) => Object.assign({_i:i}, m));
-    MODS.sort((a, b) => createdKey(a).localeCompare(createdKey(b)) || a._i - b._i);
+    MODS.sort((a, b) => createdKey(b).localeCompare(createdKey(a)) || b._i - a._i);
     paintShelf();
   }
   document.addEventListener("click", ev => {

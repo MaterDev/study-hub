@@ -22,7 +22,7 @@ A license is copied from the page that states it. If that page does not state a 
 
 ## Where a graphic room also keeps it
 
-Immersive rooms record the same rule in `immersive-web-craft`, at `standards/credits.md`, so the next room inherits it. Study Hub remains the standard for every project. The craft copy is for the rooms.
+Immersive rooms record the same rule in `immersive-experience-craft`, at `standards/credits.md`, so the next room inherits it. Study Hub remains the standard for every project. The craft copy is for the rooms.
 
 What Is Love's own line is named in its scope: the music's composer, and that the full credits can be opened. The winter room does not carry the list.
 

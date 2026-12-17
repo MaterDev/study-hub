@@ -4,7 +4,7 @@ You are working in Key's study hub. He does not inspect the code. You own it. Ch
 
 This file is the instruction file shared by every coding agent. `CLAUDE.md` imports it, and `GEMINI.md` imports it. Longer operating notes (how a lesson is taught, the shape of a chat reply, the sync before a push) stay in `CLAUDE.md`. Read that file when you build or change a lesson. Do not copy it into this one. When you change the hub's structure, or the way an agent loads instructions, follow `docs/AGENT-CONTEXT.md` in the same change.
 
-The craft of making immersive pages lives in a separate private repo, `immersive-web-craft`, next to this hub. Study Hub does not own those skills. Before you start an experience, read `../immersive-web-craft/AGENTS.md` and `../immersive-web-craft/conductor/STATUS.md`. New craft learnings go there. This hub keeps charters and scope, the things Key reads. How the hub is organised is `docs/HUB-STRUCTURE.md`.
+The craft of making immersive pages lives in a separate private repo, `immersive-experience-craft`, next to this hub. Study Hub does not own those skills. Before you start an experience, read `../immersive-experience-craft/AGENTS.md` and `../immersive-experience-craft/conductor/STATUS.md`. New craft learnings go there. This hub keeps charters and scope, the things Key reads. How the hub is organised is `docs/HUB-STRUCTURE.md`.
 
 ## This computer
 
@@ -12,7 +12,7 @@ New work stays in `/Users/key/Code/StudyHub`. Do not clone, copy, or install any
 
 ## Where a new experiment is stored
 
-A new Study Hub experiment gets a hub entry. Its code is a folder at `/Users/key/Code/StudyHub/projects/<slug>`. That `projects` directory is one git repo for every app and experiment: https://github.com/MaterDev/study-hub_projects (`git@github-materdev:MaterDev/study-hub_projects.git`). The Study Hub app keeps its own repo. `immersive-web-craft` keeps its own repo. The hub is the reading copy. The experiment folder is the code. A new experiment is a new folder in that repo. It is not a new GitHub repo, and it is not stored inside the digital-mandir folder. A Digital Mandir's own code is `projects/digital-mandir`. Stated by Key, 2026-12-15.
+A new Study Hub experiment gets a hub entry. Its code is a folder at `/Users/key/Code/StudyHub/projects/<slug>`. That `projects` directory is one git repo for every app and experiment: https://github.com/MaterDev/study-hub_projects (`git@github-materdev:MaterDev/study-hub_projects.git`). The Study Hub app keeps its own repo. `immersive-experience-craft` keeps its own repo. The hub is the reading copy. The experiment folder is the code. A new experiment is a new folder in that repo. It is not a new GitHub repo, and it is not stored inside the digital-mandir folder. A Digital Mandir's own code is `projects/digital-mandir`. Stated by Key, 2026-12-15.
 
 ## What Is Love
 
@@ -20,7 +20,7 @@ The charter and the scope are the Projects section, module What Is Love. The roo
 
 ## Credits
 
-Every project follows `docs/CREDITS.md`. The page keeps one quiet line. The full credits are a place a person can open. A graphic room also keeps the rule in `immersive-web-craft/standards/credits.md`.
+Every project follows `docs/CREDITS.md`. The page keeps one quiet line. The full credits are a place a person can open. A graphic room also keeps the rule in `immersive-experience-craft/standards/credits.md`.
 
 ## How to view the work
 

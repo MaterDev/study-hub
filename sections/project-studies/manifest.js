@@ -1388,7 +1388,7 @@
             "brief": "Interactive 4-case debugging explorer, captureFrame(dt) + contact sheet verification ladder, and still composition lesson.",
             "basis": [
               "retrospective.pdf (pp. 5-6)",
-              "immersive-web-craft/learnings/visual-verification.md"
+              "immersive-experience-craft/learnings/visual-verification.md"
             ]
           }
         },

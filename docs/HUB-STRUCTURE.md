@@ -170,7 +170,7 @@ Every project module has one drawn cover. `cover` is a graphic id, not an image 
 
 ### Where experiment code lives
 
-The Projects section is the reading copy: a charter and a scope. The code for every app and experiment is a folder at `/Users/key/Code/StudyHub/projects/<slug>`, and that `projects` directory is one repo, https://github.com/MaterDev/study-hub_projects. A Digital Mandir is the `digital-mandir` folder there. The Study Hub app and immersive-web-craft stay their own repos. A new experiment is a new folder there. It is not a new GitHub repo, and it is not placed inside the digital-mandir folder.
+The Projects section is the reading copy: a charter and a scope. The code for every app and experiment is a folder at `/Users/key/Code/StudyHub/projects/<slug>`, and that `projects` directory is one repo, https://github.com/MaterDev/study-hub_projects. A Digital Mandir is the `digital-mandir` folder there. The Study Hub app and immersive-experience-craft stay their own repos. A new experiment is a new folder there. It is not a new GitHub repo, and it is not placed inside the digital-mandir folder.
 
 
 ## Notes

@@ -79,7 +79,7 @@
     <div class="d5-rung"><b>3. Contact sheets</b>Tile 12–30 stepped frames into one image (like the forms matrix or 12-hour still grid) so flaws jump out at a glance.</div>
     <div class="d5-rung"><b>4. Count invariants</b>Run 50–60 second async loops and log hard numbers: max hearts, sleeper drift (0.000 m), seconds to start battle (2.1 s), stuck-to-free time (6 s).</div>
   </div>
-  <p>These exact practices were distilled into our private craft repo at <code>immersive-web-craft/learnings/visual-verification.md</code> so every future 3D room inherits them automatically.</p>
+  <p>These exact practices were distilled into our private craft repo at <code>immersive-experience-craft/learnings/visual-verification.md</code> so every future 3D room inherits them automatically.</p>
 
   <h2 id="sec3"><span class="num">3</span> Why a still wallpaper is composed, not captured</h2>
   <p>Getting the time-of-day still HEIC right took three distinct iterations ([[p. 6]]). Round 1 captured 12 random live moments — and caught cut-off characters, hearts, frost overlays, a 3 am lightning bolt, and a 6 am shield. Round 2 locked the camera and stripped clutter one item at a time — yet Key still noticed it looked like a frozen animated frame rather than a real wallpaper. Round 3 (<code>v2.4</code>) finally solved it by writing a composition brief first: capture-only <code>pose</code> acts, snowfall turned off, pair framed in the lower-left third, leaving open sea and sky on the right for desktop icons and quiet top/bottom margins for the menu bar and Dock.</p>
@@ -96,7 +96,7 @@
     <li>Stage still images with a composition brief instead of hoping a live frame happens to look balanced.</li>
   </ul>
   <p class="src"><b>Retrospective reading.</b> <i>DropNSprig: a complete retrospective</i>, Part 6 Challenges 5–13 ([[pp. 5-6]]) and Part 7 testing method ([[p. 6]]).</p>
-  <p class="src"><b>Related craft &amp; hub lessons.</b> <code>immersive-web-craft/learnings/visual-verification.md</code> &middot; <a href="#/wallpaper-3" data-open="wallpaper-3">Figures Wallpaper: 3. Measuring the right thing</a> &middot; <a href="https://web.dev/articles/ta-visual-regression" target="_blank" rel="noopener">Visual testing concepts</a>.</p>
+  <p class="src"><b>Related craft &amp; hub lessons.</b> <code>immersive-experience-craft/learnings/visual-verification.md</code> &middot; <a href="#/wallpaper-3" data-open="wallpaper-3">Figures Wallpaper: 3. Measuring the right thing</a> &middot; <a href="https://web.dev/articles/ta-visual-regression" target="_blank" rel="noopener">Visual testing concepts</a>.</p>
   <details class="d5-solid" data-testid="d5-solid">
     <summary>How solid is this?</summary>
     <p>Every verification measurement cited here (peak 4 hearts on 10 pats, peak 6 hearts across 4 packed drops for 60 s, 0.000 m sleeper drift, ~40 s to ~6 s stuck recovery, 2.1 s split-to-battle gather) is marked measured in the session retrospective ([[pp. 5-6]]).</p>
