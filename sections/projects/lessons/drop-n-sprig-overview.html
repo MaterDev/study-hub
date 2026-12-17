@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropNSprig</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .dns-note{border-left:5px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:9px 13px; border-radius:0 8px 8px 0; font:600 .92rem/1.45 var(--font-ui); margin:12px 0;}
+  .dns-plate{display:grid; grid-template-columns:minmax(140px,200px) minmax(0,1fr); gap:0; align-items:stretch; margin:4px 0 18px; background:var(--surface); border:3px solid var(--outline); border-radius:8px; box-shadow:4px 4px 0 rgba(86,98,138,.22); overflow:hidden;}
+  .dns-cover-slot{position:relative; min-height:180px; background:#173854;}
+  .dns-cover-slot .prj-art{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .dns-facts{padding:14px 16px 16px; min-width:0; border-left:3px solid var(--outline);}
+  .dns-kicker{font-family:var(--font-pixel); font-size:.42rem; letter-spacing:.05em; color:var(--cobalt); margin-bottom:8px;}
+  .dns-sum{margin:0; font:600 .95rem var(--font-ui); color:var(--ink-soft); line-height:1.45;}
+  .dns-meta{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0;}
+  .dns-label{font:700 .64rem var(--font-ui); color:var(--ink-mute); background:var(--sunken); border:0; border-radius:3px; padding:1px 6px;}
+  .dns-doors{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px;}
+  .dns-door{font:800 .78rem var(--font-ui); line-height:1; color:var(--ink); background:var(--paper); border:3px solid var(--outline); border-radius:5px; padding:0 12px; height:36px; box-shadow:0 3px 0 var(--outline); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; white-space:nowrap;}
+  .dns-door.primary{background:var(--ochre); color:#1d2238;}
+  .dns-door:active{transform:translateY(3px); box-shadow:none;}
+  .dns-door:focus-visible{outline:2px solid var(--outline); outline-offset:2px;}
+  .dns-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0;}
+  @media(max-width:680px){.dns-two{grid-template-columns:minmax(0,1fr);}}
+  .dns-box{border:2px solid var(--outline); border-radius:10px; padding:11px 13px; background:var(--paper); color:var(--ink); font:600 .9rem/1.45 var(--font-ui);}
+  .dns-box > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  @media(max-width:560px){
+    .dns-plate{grid-template-columns:1fr;}
+    .dns-cover-slot{height:148px; min-height:0;}
+    .dns-facts{border-left:0; border-top:3px solid var(--outline);}
+  }
+  html[data-theme="sega"] .dns-plate{box-shadow:4px 4px 0 #000;}
+  html[data-theme="sega"] .dns-door{box-shadow:0 3px 0 #000;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DropNSprig</h1>
+  <p class="subtitle">A tiny jelly droplet and its robot-elf friend on a snowy plaza at sea, adapted to run standalone on the web.</p>
+  <figure class="dns-plate" data-testid="dns-overview-plate">
+    <div class="dns-cover-slot" id="dns-cover" data-testid="dns-overview-cover"></div>
+    <figcaption class="dns-facts">
+      <div class="dns-kicker">ON THE PLAZA</div>
+      <p class="dns-sum" data-testid="dns-overview-summary">A live WebGPU 3D ocean scene originally shipped as a macOS wallpaper app, brought into study-hub_projects as a standalone web experience with browser care, battle, form, style, and sky controls.</p>
+      <p class="dns-meta">
+        <span class="dns-label" data-testid="dns-overview-kind">Graphic experience</span>
+        <span class="dns-label" data-testid="dns-overview-status">Active</span>
+      </p>
+      <div class="dns-doors" data-testid="dns-overview-doors">
+        <button type="button" class="dns-door primary" data-open="drop-n-sprig-web" data-testid="dns-door-web">Web port &amp; running it</button>
+        <a class="dns-door" href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener" data-testid="dns-door-repo">Code folder</a>
+        <a class="dns-door" href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener" data-testid="dns-door-fork">MaterDev fork</a>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="objectives"><b>In this project.</b> What DropNSprig is, where the code lives alongside Digital Mandir and Figures Wallpaper, and how the standalone web port works.</div>
+
+  <h2 id="sec1"><span class="num">1</span> The world and the pair</h2>
+  <p>DropNSprig puts two characters on a small snowy plaza surrounded by sea and giant candy canes: <b>Drop</b>, a wobbly jelly droplet whose mood and activities shift it across fifteen forms, and <b>Sprig</b>, a small robot elf that looks after Drop, plays with it, battles it for fun, and recharges when its battery gets low.</p>
+  <div class="dns-two" data-testid="dns-characters">
+    <div class="dns-box"><b>Drop</b>Gets hungry, sleepy, playful, or sulky. Dances, flies, splits into copies, builds a snowman, catches snow, and shifts through forms such as Wings, Halo, Frost, Glow, Sugar, Rainbow, Imp, Prickly, Stormy, Ghost, Cube, and Star.</div>
+    <div class="dns-box"><b>Sprig</b>Hovers nearby, feeds and pets Drop, tidies toys, guards the nest, challenges Drop to turn-based 30 HP friendly battles, and heads to its dock to recharge when power runs low.</div>
+  </div>
+  <p>The entire 3D world — ocean waves, snow, grass, characters, lighting across morning, day, evening, and stormy night — is drawn with zero external libraries in pure WebGPU and WGSL shaders.</p>
+
+  <h2 id="sec2"><span class="num">2</span> How it fits into Study Hub</h2>
+  <p>Like A Digital Mandir and Figures Wallpaper, the app does not run inside Study Hub. Study Hub holds this reading copy; the working code lives as a sibling folder at <code>/Users/key/Code/StudyHub/projects/drop-n-sprig</code> inside <a href="https://github.com/MaterDev/study-hub_projects" target="_blank" rel="noopener">MaterDev/study-hub_projects</a>, extracted from the <a href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener">MaterDev/DropNSprig</a> fork.</p>
+  <p class="dns-note">Whenever we want to view DropNSprig and talk about it, run <code>node serve.mjs</code> inside <code>projects/drop-n-sprig</code> and open <code>http://localhost:4780/</code> in a WebGPU browser. See <a href="drop-n-sprig-web.html" data-open="drop-n-sprig-web">Web port &amp; running it</a> for what changed from the macOS wallpaper wrapper.</p>
+
+  <h2 id="sec-src"><span class="num">3</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The 3D scene was already web code (WebGPU + WGSL) hosted inside a macOS WKWebView wrapper, so converting it kept the rendering core intact.</li>
+    <li>Browser controls (<code>web/web-ui.js</code>) replace the macOS menu bar while staying inert when run inside <code>DropNSprig.swift</code>.</li>
+    <li>The code lives beside <code>digital-mandir</code>, <code>figures-wallpaper</code>, and <code>what-is-love</code> in <code>MaterDev/study-hub_projects</code>.</li>
+  </ul>
+  <p class="src"><b>Code &amp; fork.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener">drop-n-sprig in MaterDev/study-hub_projects</a> &middot; <a href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener">MaterDev/DropNSprig</a> (forked from <a href="https://github.com/jclarkfolklore/DropNSprig" target="_blank" rel="noopener">jclarkfolklore/DropNSprig</a>). Procedural 3D art, shaders, and web app by Key Clark; zero third-party runtime libraries.</p>
+  <footer>Projects &middot; DropNSprig</footer>
+</div>
+<script src="../../../shared/project-covers.js"></script>
+<script>
+(function(){
+  var slot = document.getElementById("dns-cover");
+  if(slot && window.hubProjectCover) slot.innerHTML = window.hubProjectCover("plaza-at-sea");
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-open]");
+    if(!b) return;
+    if(window.parent && window.parent !== window){
+      ev.preventDefault();
+      window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+    }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

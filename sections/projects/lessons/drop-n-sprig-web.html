@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web port &amp; running it · DropNSprig</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<style>
+  .dw-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:700px){.dw-grid{grid-template-columns:minmax(0,1fr);}}
+  .dw-box{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui); min-width:0;}
+  .dw-box > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:4px;}
+  .dw-box.dw-mac{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .dw-box.dw-web{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .dw-cmd{background:var(--surface); border:2px solid var(--outline); border-radius:10px; padding:12px 14px; font:600 .88rem/1.5 var(--font-mono); color:var(--ink); margin:12px 0; overflow-x:auto;}
+  .dw-note{border-left:5px solid var(--cobalt); background:var(--cobalt-soft); color:var(--ink); padding:9px 13px; border-radius:0 8px 8px 0; font:600 .9rem/1.45 var(--font-ui); margin:12px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Web port &amp; running it</h1>
+  <p class="subtitle">How DropNSprig moved from a macOS WKWebView wallpaper into a standalone browser experience without breaking the original Mac app.</p>
+  <div class="objectives"><b>In this note.</b> What changed between the macOS host and the browser build, what controls live in <code>web/web-ui.js</code>, and how to launch it locally anytime.</div>
+
+  <h2 id="sec1"><span class="num">1</span> What moved from Swift to the browser</h2>
+  <p>Inside <code>DropNSprig.swift</code>, the macOS app rendered the entire 3D plaza inside a transparent borderless <code>WKWebView</code> loading <code>web/index.html</code>, then used a menu-bar droplet to call <code>window.*</code> functions on the page. Because the graphics engine (<code>web/ocean.js</code>, <code>web/water.js</code>, <code>web/styles.js</code>) already ran in WebGPU, only the host bridge needed a browser counterpart.</p>
+  <div class="dw-grid" data-testid="dw-bridge-cmp">
+    <div class="dw-box dw-mac">
+      <b>macOS host (DropNSprig.swift)</b>
+      Menu-bar droplet triggers Feed, Pet, Clean, Battle, and style switches. Saves pet state through <code>webkit.messageHandlers.droplet</code> into UserDefaults. Still untouched and functional if rebuilt for macOS.
+    </div>
+    <div class="dw-box dw-web">
+      <b>Standalone web (web/web-ui.js + ocean.js)</b>
+      Detects when no Swift host is present and mounts a frosted-glass bottom dock with Care, Battle, Actions, Forms, Styles, Time of Day, Pause, Hide UI (<code>H</code>), and Credits. Persists pet state to <code>localStorage</code> (<code>dropnsprig-pet-v1</code>).
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Running it locally (or deploying it)</h2>
+  <p>The web folder has zero build step and zero external dependencies. To open it whenever we want to inspect or discuss it:</p>
+  <div class="dw-cmd" data-testid="dw-cmd">cd /Users/key/Code/StudyHub/projects/drop-n-sprig<br>node serve.mjs</div>
+  <p>Then open <code>http://localhost:4780/</code> in a WebGPU-capable browser (Chrome 113+, Edge 113+, or Safari 26+). You can also jump straight to a lighting mood with <code>?tod=morning</code>, <code>?tod=day</code>, <code>?tod=evening</code>, or <code>?tod=night</code>. If a browser lacks WebGPU, the page shows a clean fallback card with the banner image instead of a blank screen.</p>
+  <div class="dw-note">Because everything in <code>projects/drop-n-sprig/web/</code> is plain static HTML and JavaScript, it can also be published directly to Cloudflare Pages or GitHub Pages with no server.</div>
+
+  <h2 id="sec3"><span class="num">3</span> Credits &amp; browser behaviour</h2>
+  <ul>
+    <li><b>Canvas interactions:</b> click anywhere on the snowy plaza to hop there, click Drop to pet it, or click the sun or moon in the sky.</li>
+    <li><b>Refresh pacing:</b> <code>ocean.js</code> measures the display's refresh rate on boot and picks an integer frame divisor so cadence divides the screen evenly — the exact lesson studied in <a href="#/figures-wallpaper" data-open="figures-wallpaper">Figures Wallpaper</a>.</li>
+    <li><b>Quiet credits:</b> a dim corner credit line opens the full credits modal, following Study Hub's credits rule.</li>
+  </ul>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Keep the macOS host intact while gating browser UI behind <code>!hosted</code> so both targets share one codebase.</li>
+    <li><code>node serve.mjs</code> gives any future session a one-command way to view and inspect DropNSprig without embedding it inside Study Hub.</li>
+  </ul>
+  <p class="src"><b>Code.</b> <a href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener">drop-n-sprig in MaterDev/study-hub_projects</a> (<code>web/ocean.js</code>, <code>web/web-ui.js</code>, <code>serve.mjs</code>) &middot; <a href="https://github.com/MaterDev/DropNSprig" target="_blank" rel="noopener">MaterDev/DropNSprig</a> fork.</p>
+  <footer>Projects &middot; DropNSprig &middot; Web port</footer>
+</div>
+<script>
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-open]");
+  if(!b) return;
+  if(window.parent && window.parent !== window){
+    ev.preventDefault();
+    window.parent.postMessage({hub:"open", id:b.getAttribute("data-open")}, "*");
+  }
+});
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

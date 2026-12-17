@@ -2,7 +2,7 @@
 (window.HUB_SECTIONS = window.HUB_SECTIONS || []).push({
   "schema": "hub-section/1",
   "created": "2026-12-11",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "id": "projects",
   "order": 4.5,
   "title": "Projects",
@@ -113,6 +113,97 @@
           "rebuild": {
             "brief": "The visitor's minute, the music and the credits line, the stages of the work, the later films, and the left-out list.",
             "basis": ["Key's brief, 11 December 2026", "A Digital Mandir, as the earlier room, not as a duration"]
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "id": "drop-n-sprig",
+      "label": "MODULE",
+      "standard": "v1",
+      "title": "DropNSprig",
+      "summary": "A tiny jelly droplet and its robot-elf friend on a snowy plaza at sea, forked to MaterDev and adapted in study-hub_projects to run standalone on the web via WebGPU.",
+      "category": "graphic-experience",
+      "cover": "plaza-at-sea",
+      "buildStatus": "active",
+      "home": "sections/projects/lessons/drop-n-sprig-overview.html",
+      "pip": "#3f7eb3",
+      "throughline": "Keep DropNSprig alongside the other Study Hub apps as an easy-to-run standalone WebGPU web experience while leaving the original macOS wallpaper host intact.",
+      "source": {
+        "title": "DropNSprig",
+        "author": "Key Clark",
+        "year": 2026,
+        "url": "https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig"
+      },
+      "dates": {
+        "created": "2026-12-16",
+        "updated": "2026-12-16",
+        "verified": "2026-12-16"
+      },
+      "history": [
+        {
+          "date": "2026-12-16",
+          "note": "Brought DropNSprig into the fold: forked jclarkfolklore/DropNSprig to MaterDev/DropNSprig, added drop-n-sprig as a sibling folder in study-hub_projects, and adapted its WebGPU scene for standalone browser play."
+        }
+      ],
+      "rebuild": {
+        "brief": "Project overview and web-port note for DropNSprig, matching the Projects shelf pattern with drawn cover plaza-at-sea and pointing to projects/drop-n-sprig in study-hub_projects.",
+        "basis": [
+          "https://github.com/MaterDev/DropNSprig (forked from jclarkfolklore/DropNSprig)",
+          "https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig (web/ocean.js, web/web-ui.js, serve.mjs)"
+        ]
+      },
+      "children": [
+        {
+          "type": "lesson",
+          "id": "drop-n-sprig-web",
+          "standard": "v1",
+          "title": "Web port & running it",
+          "file": "sections/projects/lessons/drop-n-sprig-web.html",
+          "pip": "#3f7eb3",
+          "blurb": "What moved from DropNSprig.swift into web/web-ui.js, how browser persistence works, and how to run node serve.mjs locally.",
+          "anchors": [
+            {
+              "id": "dns-web-1",
+              "title": "What moved from Swift to the browser",
+              "anchor": "sec1"
+            },
+            {
+              "id": "dns-web-2",
+              "title": "Running it locally (or deploying it)",
+              "anchor": "sec2"
+            },
+            {
+              "id": "dns-web-3",
+              "title": "Credits & browser behaviour",
+              "anchor": "sec3"
+            },
+            {
+              "id": "dns-web-src",
+              "title": "Takeaways & sources",
+              "anchor": "sec-src"
+            }
+          ],
+          "dates": {
+            "created": "2026-12-16",
+            "updated": "2026-12-16",
+            "verified": "2026-12-16"
+          },
+          "history": [
+            {
+              "date": "2026-12-16",
+              "note": "Documented the browser conversion (web-ui.js, localStorage persistence, WebGPU fallback, serve.mjs)."
+            }
+          ],
+          "rebuild": {
+            "brief": "Explain how DropNSprig's WKWebView scene was adapted to run standalone in any WebGPU browser and how to launch it locally.",
+            "basis": [
+              "projects/drop-n-sprig/DropNSprig.swift",
+              "projects/drop-n-sprig/web/ocean.js and web/web-ui.js",
+              "projects/drop-n-sprig/serve.mjs"
+            ]
           }
         }
       ]
