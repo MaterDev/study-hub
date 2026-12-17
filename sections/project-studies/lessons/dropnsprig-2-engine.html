@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. How the WebGPU ocean &amp; frame loop work</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d2-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d2-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d2-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d2-here{grid-template-columns:minmax(0,1fr);}}
+  .d2-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d2-controls{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 12px;}
+  @media(max-width:720px){.d2-controls{grid-template-columns:minmax(0,1fr);}}
+  .d2-ctl{border:2px solid var(--line-strong); border-radius:10px; padding:8px 10px; background:var(--paper); font:700 .8rem var(--font-ui);}
+  .d2-ctl label{display:flex; justify-content:space-between; margin-bottom:4px; color:var(--ink);}
+  .d2-ctl input{width:100%; accent-color:var(--cobalt);}
+  .d2-wavewrap{border:2px solid var(--outline); border-radius:10px; overflow:hidden; background:var(--paper);}
+  .d2-wavewrap svg{display:block; width:100%; height:auto;}
+  .d2-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0; align-items:center;}
+  .d2-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .d2-btn:hover{border-color:var(--cobalt);}
+  .d2-btn[aria-pressed="true"]{border-color:var(--cobalt); background:var(--cobalt-soft);}
+  .d2-btn:focus-visible,.d2-stagebtn:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d2-stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin-bottom:12px;}
+  .d2-stagebtn{border:2px solid var(--outline); border-radius:10px; padding:8px 9px; background:var(--paper); color:var(--ink); text-align:left; font:700 .78rem/1.3 var(--font-ui); cursor:pointer;}
+  .d2-stagebtn > b:first-child{display:block; font:800 .66rem var(--font-mono); color:var(--cobalt); margin-bottom:2px;}
+  .d2-stagebtn[aria-pressed="true"]{background:var(--cobalt-soft); border-color:var(--cobalt); box-shadow:0 3px 0 var(--cobalt);}
+  .d2-stagedet{border:2px solid var(--outline); border-radius:10px; padding:12px 14px; background:var(--paper); font:600 .9rem/1.45 var(--font-ui);}
+  .d2-cmp{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.d2-cmp{grid-template-columns:minmax(0,1fr);}}
+  .d2-col{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .88rem/1.45 var(--font-ui);}
+  .d2-col > b:first-child{display:block; font:800 .72rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:5px;}
+  .d2-col.d2-a{border-left:6px solid var(--ochre); background:var(--ochre-soft);}
+  .d2-col.d2-b{border-left:6px solid var(--cobalt); background:var(--cobalt-soft);}
+  .d2-col ul{margin:0; padding-left:1.25em; max-width:none;}
+  .d2-col li{margin-bottom:4px;}
+  .d2-note{font:600 .82rem/1.45 var(--font-ui); color:var(--ink-mute); margin:8px 0 0; max-width:none;}
+  details.d2-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d2-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d2-root">
+  <h1>2. How the WebGPU ocean &amp; frame loop work</h1>
+  <p class="subtitle">Zero downloaded meshes, 48 trochoidal waves, an HDR post-processing pass, and an integer refresh divisor that ended multi-monitor judder.</p>
+
+  <div class="d2-here" data-testid="d2-here">
+    <div><b>The project shows</b>A 412 KB procedural WebGPU engine drawing ocean, snow, plaza, and pets across three screens.</div>
+    <div><b>You learn</b>Gerstner wave physics, 7-stage GPU rendering, Retina render scale, and integer frame pacing.</div>
+    <div><b>Next time you</b>Budget pixels first with render scale and integer refresh divisors, and weigh procedural vs GLB assets early.</div>
+  </div>
+
+  <div class="toc" data-testid="d2-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">Gerstner waves: why real ocean crests pinch sharply</a></li>
+      <li><a href="#sec2">The 7-stage frame loop in ocean.js</a></li>
+      <li><a href="#sec3">Three screens without lag: render scale &amp; integer divisors</a></li>
+      <li><a href="#sec4">Digital Mandir vs DropNSprig: GLB assets vs procedural WebGPU</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> Gerstner waves: why real ocean crests pinch sharply</h2>
+  <p class="lead">A plain sine wave moves water straight up and down and looks like rippled plastic. DropNSprig's ocean sums <b>48 Gerstner (trochoidal) waves</b> where each surface point orbits in a circle, pinching crests sharper and widening troughs naturally ([[p. 3]]).</p>
+  <p>In <code>web/ocean.js</code>, waves <code>0..31</code> displace the 3D ocean vertex mesh, while waves <code>32..47</code> run inside the fragment shader to add crisp per-pixel normal ripples without adding triangles. Wave speed follows deep-water dispersion (<code>&omega;&sup2; = g &middot; k</code>, with <code>g = 9.81</code>), so longer waves automatically outrun short choppy ones. Play with steepness <code>Q</code> below to see how circular orbits sharpen crests — and what breaks if steepness goes too high (loops!).</p>
+  <div class="d2-box" data-testid="d2-wave-toy">
+    <div class="d2-controls">
+      <div class="d2-ctl">
+        <label for="d2-q"><span>Steepness (Q)</span><span id="d2-qv">0.55</span></label>
+        <input type="range" id="d2-q" min="0" max="1.25" step="0.05" value="0.55" data-testid="d2-q">
+      </div>
+      <div class="d2-ctl">
+        <label for="d2-wl"><span>Wavelength</span><span id="d2-wlv">160 px</span></label>
+        <input type="range" id="d2-wl" min="90" max="260" step="10" value="160" data-testid="d2-wl">
+      </div>
+      <div class="d2-ctl">
+        <label for="d2-n"><span>Summed waves</span><span id="d2-nv">3 waves</span></label>
+        <input type="range" id="d2-n" min="1" max="5" step="1" value="3" data-testid="d2-n">
+      </div>
+    </div>
+    <div class="d2-wavewrap" data-testid="d2-wavesvg">
+      <svg viewBox="0 0 680 190" role="img" aria-label="Interactive Gerstner wave and circular particle orbits">
+        <path id="d2-fill" fill="var(--cobalt-soft)" stroke="none"/>
+        <path id="d2-line" fill="none" stroke="var(--cobalt)" stroke-width="3"/>
+        <g id="d2-orbits"></g>
+      </svg>
+    </div>
+    <div class="d2-row">
+      <button type="button" class="d2-btn" id="d2-pause" aria-pressed="false" data-testid="d2-pause">Pause waves</button>
+      <span class="d2-note" id="d2-wnote" style="margin:0">Q = 0 is a plain sine wave; Q around 0.5–0.85 pinches realistic ocean crests; Q &gt; 1 folds the crest into a loop (DropNSprig keeps sum k&middot;A &approx; 1 so crests stay sharp without breaking).</span>
+    </div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> The 7-stage frame loop in ocean.js</h2>
+  <p>Every animation frame runs seven ordered steps inside one pure-JS file before submitting a single GPU command buffer ([[pp. 3-4]]). Click each stage to inspect what it updates or draws.</p>
+  <div class="d2-box" data-testid="d2-pipeline">
+    <div class="d2-stages" id="d2-stages" role="group" aria-label="Frame loop stages" data-testid="d2-stages"></div>
+    <div class="d2-stagedet" id="d2-stagedet" data-testid="d2-stagedet"></div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Three screens without lag: render scale &amp; integer divisors</h2>
+  <p>Right after the 3D ocean landed on Monday afternoon, full Retina 4&times; MSAA at 120 Hz on three displays caused noticeable system lag ([[p. 5]]). Four concrete GPU knobs solved it without throwing away visual quality — directly applying the pixel-budget principles from <a href="#/lab3d-2" data-open="lab3d-2">Immersive 3D Efficiency Lab: 2. Pixels</a> and <a href="#/wallpaper-2" data-open="wallpaper-2">Figures Wallpaper: 2. Why 24 doesn't fit</a>:</p>
+  <ul>
+    <li><b>Render scale 0.62 on Retina (0.8 otherwise):</b> drawing at 62% width and 62% height cuts fragment shader pixel work to <code>0.62&sup2; = 38.4%</code> before upscaling, saving over 60% of GPU fill rate while keeping 4&times; MSAA edges smooth ([[p. 4]]).</li>
+    <li><b>Integer refresh divisor:</b> on boot, <code>ocean.js</code> measures <code>screenHz</code> over 60 frames and computes <code>divisor = Math.max(1, Math.round(screenHz / target))</code> (<code>targetFps = 60</code> on the droplet screen, <code>idleFps = 30</code> on secondary screens). A 120 Hz ProMotion panel draws every 2nd refresh (60 fps exact); a 75 Hz monitor draws every refresh (75 fps) or every 2nd/3rd refresh on idle screens — never uneven pull-down ([[pp. 4-5]]).</li>
+    <li><b>Pause when invisible:</b> covered, sleeping, or screen-locked windows pause completely (`window.setPaused(true)`), and Low Power Mode or thermal pressure triggers `setSaver(true)` to halve the rate ([[p. 4]]).</li>
+    <li><b>Instanced rendering:</b> character accessories, particles, grass tufts, and 6,000 snowflakes draw in GPU-instanced batches instead of thousands of separate draw calls ([[p. 4]]).</li>
+  </ul>
+
+  <h2 id="sec4"><span class="num">4</span> Digital Mandir vs DropNSprig: GLB assets vs procedural WebGPU</h2>
+  <p>Study Hub now holds two complete 3D builds on opposite ends of the architecture spectrum. Comparing them makes the trade-off unmistakable:</p>
+  <div class="d2-cmp" data-testid="d2-arch-cmp">
+    <div class="d2-col d2-a">
+      <b>A Digital Mandir (Three.js + downloaded GLBs)</b>
+      <ul>
+        <li><b>Bundle weight:</b> ~127 MB (18+ statue/plant GLBs, 1K textures, 20 MB audio).</li>
+        <li><b>Strengths:</b> Rich sculptural detail (carved murtis, framed art, real photographs) that code cannot hand-author.</li>
+        <li><b>Costs:</b> Heavy downloads, high GPU texture memory, static meshes whose leaves or parts could not easily deform or be posed.</li>
+      </ul>
+    </div>
+    <div class="d2-col d2-b">
+      <b>DropNSprig (Procedural WebGPU + WGSL)</b>
+      <ul>
+        <li><b>Bundle weight:</b> ~412 KB for the entire <code>web/</code> folder (zero external libraries, zero model files, zero textures).</li>
+        <li><b>Strengths:</b> Instant loads, 8-minute iteration loops, silky squash-and-stretch body deformation, 48-wave GPU ocean, 15 dynamic shader forms.</li>
+        <li><b>Costs:</b> Stylised geometric look; <code>web/ocean.js</code> reached ~4,900 dense lines in one file, making future edits riskier without splitting modules ([[p. 6]]).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">5</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>Splitting 48 Gerstner waves into 32 vertex waves + 16 fragment-shader detail waves buys rich water without blowing up triangle count.</li>
+    <li>Drawing at 0.62&times; linear Retina scale slashes fragment shading work by ~62% while preserving clean MSAA silhouettes.</li>
+    <li>Measuring display Hz and drawing on an integer divisor keeps live scenes judder-free on 60 Hz, 75 Hz, and 120 Hz monitors alike.</li>
+    <li>Procedural WebGPU wins on weight, deformability, and iteration speed; downloaded GLBs win on sculptural realism.</li>
+  </ul>
+  <p class="src"><b>Retrospective &amp; code verified.</b> <i>DropNSprig: a complete retrospective</i>, Part 3 &amp; Part 4.2, 4.5 ([[pp. 3-4]]) and Part 6 Challenge 1 ([[p. 5]]). Constants verified directly in <code>projects/drop-n-sprig/web/ocean.js</code> (<code>CFG</code>, <code>SC_FMT = 'rgba16float'</code>, <code>MSAA = 4</code>, <code>scale = 0.62</code>, <code>divisor</code>).</p>
+  <p class="src"><b>Outside &amp; hub references.</b> <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API" target="_blank" rel="noopener">MDN: WebGPU API</a> &middot; <a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models" target="_blank" rel="noopener">GPU Gems Ch. 1: Gerstner waves</a> &middot; <a href="#/lab3d-1" data-open="lab3d-1">Immersive 3D Lab: 1. Draw less</a> &middot; <a href="#/lab3d-2" data-open="lab3d-2">2. Pixels</a>.</p>
+  <details class="d2-solid" data-testid="d2-solid">
+    <summary>How solid is this?</summary>
+    <p>Every shader constant (48 waves, 32 vertex / 16 pixel split, g = 9.81, steep = 0.017, 6,000 snowflakes, 4&times; MSAA, rgba16float, 0.62 scale, 60/30 target fps) was read directly from <code>web/ocean.js</code>. The Gerstner wave widget is an illustrative 2D cross-section toy, not a WebGPU shader capture.</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 2</footer>
+</div>
+<script>
+(function(){
+  /* Gerstner wave toy */
+  var qEl = document.getElementById("d2-q"), wlEl = document.getElementById("d2-wl"), nEl = document.getElementById("d2-n");
+  var qv = document.getElementById("d2-qv"), wlv = document.getElementById("d2-wlv"), nv = document.getElementById("d2-nv");
+  var line = document.getElementById("d2-line"), fill = document.getElementById("d2-fill"), orbs = document.getElementById("d2-orbits");
+  var wnote = document.getElementById("d2-wnote"), pauseBtn = document.getElementById("d2-pause");
+  var paused = false, t = 0, last = performance.now();
+  pauseBtn.addEventListener("click", function(){
+    paused = !paused; pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Resume waves" : "Pause waves";
+  });
+  function drawWave(){
+    var Q = Number(qEl.value), L = Number(wlEl.value), N = Number(nEl.value);
+    qv.textContent = Q.toFixed(2); wlv.textContent = L + " px"; nv.textContent = N + (N===1 ? " wave" : " waves");
+    wnote.textContent = Q === 0 ? "Q = 0: pure vertical sine wave — particles bob straight up and down." :
+      Q > 1 ? "Q > 1: crest folds over itself into a loop! DropNSprig keeps sum(k*A) near 1 so crests stay sharp without breaking." :
+      "Circular trochoid orbits pinch crests sharper and flatten troughs; longer waves travel faster via deep-water dispersion (w^2 = g*k).";
+    var waves = [];
+    for(var j = 0; j < N; j++){
+      var lj = L / (1 + j * 0.55);
+      var k = 2 * Math.PI / lj;
+      var amp = (24 / Math.pow(1.45, j)) / Math.sqrt(N);
+      var w = Math.sqrt(9.81 * k * 45);
+      var qj = Math.min(0.95 / (k * amp * N), Q / (k * amp * N));
+      waves.push({k:k, a:amp, w:w, q:Q / N, dir: j % 2 === 0 ? 1 : -0.7});
+    }
+    function sample(x0){
+      var x = x0, y = 102;
+      for(var j = 0; j < waves.length; j++){
+        var W = waves[j], ph = W.k * x0 * W.dir - W.w * t;
+        x -= (W.q / W.k) * Math.sin(ph) * 0.9;
+        y -= W.a * Math.cos(ph);
+      }
+      return [x, y];
+    }
+    var pts = [];
+    for(var x0 = -20; x0 <= 700; x0 += 4) pts.push(sample(x0));
+    var d = "M" + pts.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
+    line.setAttribute("d", d);
+    fill.setAttribute("d", d + " L700,190 L-20,190 Z");
+    var oh = "";
+    for(var cx = 65; cx <= 620; cx += 110){
+      var p = sample(cx);
+      var r = Math.min(34, (Q * 22 + 8));
+      oh += '<circle cx="' + cx + '" cy="102" r="' + (r * 0.65).toFixed(1) + '" fill="none" stroke="var(--line-strong)" stroke-dasharray="3 3" stroke-width="1.5"/>';
+      oh += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="var(--ochre)" stroke="var(--outline)" stroke-width="2"/>';
+    }
+    orbs.innerHTML = oh;
+  }
+  function tick(now){
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if(!paused) t += dt;
+    drawWave();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* 7-stage frame loop explorer */
+  var STAGES = [
+    ["1. Time & Sky","Reads real clock (or window.__hour) and blends four LOOKS — dreamy morning (frost + glow), normal day, golden dusk, eerie night (lightning + moon phase) ([[p. 3]])."],
+    ["2. Camera","Applies slow yaw drift + cursor parallax, leans in smoothly during battles, or locks to window.__still for composed still shots ([[p. 3]])."],
+    ["3. Needs & Affinities","Updates Drop's hunger, happiness, energy, health, poop timer, and form affinities; ticks Sprig's battery drain (~2.5 min work cycle) ([[pp. 3-4]])."],
+    ["4. FSM Actions","Ticks Drop's current LIB act (47 acts) and Sprig's BOT act (14+ acts), each a clean {start, update} state machine ([[pp. 3-4]])."],
+    ["5. Physics & Routes","Runs ballistic hops, squash-and-stretch springs, obstacle collision settle, invisible water fence, fixed sleeper obstacles, and tree/charger pathing ([[p. 4]])."],
+    ["6. Particle FX","Updates hearts, sparkles, splash bursts, rings, zap beams, plus battle camera shake, punch-zoom, and letterbox bars ([[p. 4]])."],
+    ["7. WebGPU Draw & Post","Renders sky, 48-wave ocean (4x MSAA rgba16float), 13m plaza + grass tufts, instanced character parts, 6,000 snowflakes, then HDR composite post-pass (tint, glow, grain, frost, chromatic aberration) ([[p. 4]])."]
+  ];
+  var sel = 0, box = document.getElementById("d2-stages"), det = document.getElementById("d2-stagedet");
+  function paintStages(){
+    box.innerHTML = STAGES.map(function(s, i){
+      return '<button type="button" class="d2-stagebtn" data-si="' + i + '" aria-pressed="' + (i===sel) + '" data-testid="d2-st-' + (i+1) + '"><b>Stage ' + (i+1) + '</b>' + s[0].replace(/^\d+\.\s*/, '') + '</button>';
+    }).join("");
+    det.innerHTML = '<b>' + STAGES[sel][0] + ':</b> ' + STAGES[sel][1];
+    if(window.hubCiteApply) window.hubCiteApply(det);
+  }
+  box.addEventListener("click", function(ev){ var b = ev.target.closest("[data-si]"); if(!b) return; sel = Number(b.getAttribute("data-si")); paintStages(); });
+  paintStages();
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>

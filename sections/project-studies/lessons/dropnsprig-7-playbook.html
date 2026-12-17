@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. The 10-rule playbook &amp; glossary</title>
+<link rel="stylesheet" href="../../../shared/theme.css">
+<script src="../../../shared/hub-cite.js"></script>
+<style>
+  .d7-here{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;}
+  .d7-here div{border:2px solid var(--outline); border-radius:10px; background:var(--surface); color:var(--ink); padding:9px 12px; font:600 .86rem/1.35 var(--font-ui); min-width:0;}
+  .d7-here > div > b:first-child{display:block; font:800 .68rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:3px;}
+  @media(max-width:700px){.d7-here{grid-template-columns:minmax(0,1fr);}}
+  .d7-box{background:var(--surface); border:2px solid var(--outline); border-radius:12px; padding:16px; margin:16px 0; box-shadow:var(--shadow-sm); color:var(--ink); font-family:var(--font-ui); min-width:0;}
+  .d7-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .d7-btn{border:2px solid var(--line-strong); border-radius:10px; padding:6px 12px; background:var(--paper); color:var(--ink); font:700 .82rem var(--font-ui); cursor:pointer;}
+  .d7-btn:hover{border-color:var(--cobalt);}
+  .d7-btn:focus-visible,.d7-search:focus-visible,.d7-chk input:focus-visible{outline:3px solid var(--plum); outline-offset:2px;}
+  .d7-bar{height:12px; border:2px solid var(--outline); border-radius:999px; background:var(--paper); overflow:hidden; margin-bottom:12px;}
+  .d7-fill{height:100%; background:var(--forest); transition:width .2s;}
+  .d7-list{display:grid; gap:8px;}
+  .d7-chk{display:grid; grid-template-columns:22px minmax(0,1fr); gap:10px; align-items:start; border:2px solid var(--outline); border-radius:10px; padding:10px 12px; background:var(--paper); color:var(--ink); font:600 .88rem/1.4 var(--font-ui); cursor:pointer;}
+  .d7-chk.d7-done{background:var(--forest-soft); border-color:var(--forest);}
+  .d7-chk input{margin-top:4px; width:16px; height:16px; accent-color:var(--forest);}
+  .d7-chk b{display:block; font:800 .72rem var(--font-mono); color:var(--cobalt); margin-bottom:2px;}
+  .d7-two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0;}
+  @media(max-width:720px){.d7-two{grid-template-columns:minmax(0,1fr);}}
+  .d7-col{border:2px solid var(--outline); border-radius:12px; padding:12px 14px; background:var(--paper); color:var(--ink); font:600 .86rem/1.45 var(--font-ui);}
+  .d7-col > b:first-child{display:block; font:800 .7rem var(--font-ui); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:5px;}
+  .d7-col.d7-good{border-left:6px solid var(--forest); background:var(--forest-soft);}
+  .d7-col.d7-bad{border-left:6px solid var(--vermil); background:var(--vermil-soft);}
+  .d7-col ul{margin:0; padding-left:1.25em; max-width:none;}
+  .d7-col li{margin-bottom:4px;}
+  .d7-search{width:100%; border:2px solid var(--outline); border-radius:10px; padding:8px 12px; background:var(--paper); color:var(--ink); font:600 .9rem var(--font-ui); margin-bottom:12px;}
+  .d7-gloss{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+  @media(max-width:680px){.d7-gloss{grid-template-columns:minmax(0,1fr);}}
+  .d7-term{border:2px solid var(--line-strong); border-radius:10px; padding:9px 11px; background:var(--paper); font:600 .84rem/1.4 var(--font-ui); color:var(--ink);}
+  .d7-term > b:first-child{display:block; font:800 .86rem var(--font-mono); color:var(--cobalt); margin-bottom:2px;}
+  details.d7-solid{border:2px solid var(--outline); border-radius:12px; padding:10px 14px; background:var(--surface); color:var(--ink); margin:14px 0; font:600 .9rem/1.45 var(--font-ui);}
+  details.d7-solid summary{cursor:pointer; font-weight:800;}
+</style>
+</head>
+<body>
+<div class="wrap" data-testid="d7-root">
+  <h1>7. The 10-rule playbook &amp; glossary</h1>
+  <p class="subtitle">Ten durable rules earned across Figures Wallpaper and DropNSprig, an honest ledger of trade-offs and open limits, and a searchable glossary of every term used in the build.</p>
+
+  <div class="d7-here" data-testid="d7-here">
+    <div><b>The project shows</b>Ten repeatable engineering habits plus the honest trade-offs of a 30-hour solo+agent build.</div>
+    <div><b>You learn</b>How to turn a fast experimental build into durable craft rules and clean shared vocabulary.</div>
+    <div><b>Next time you</b>Run this 10-rule checklist before shipping any interactive graphic or desktop experience.</div>
+  </div>
+
+  <div class="toc" data-testid="d7-toc">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#sec1">The 10-rule reusable playbook</a></li>
+      <li><a href="#sec2">Honest ledger: what went well vs open limits</a></li>
+      <li><a href="#sec3">Searchable glossary of 15 terms</a></li>
+      <li><a href="#sec-src">Takeaways &amp; sources</a></li>
+    </ol>
+  </div>
+
+  <h2 id="sec1"><span class="num">1</span> The 10-rule reusable playbook</h2>
+  <p class="lead">Every rule below came directly from something that either saved DropNSprig or bit us during the build ([[pp. 6-7]]). Your ticks persist in this browser so you can reuse the list on the next project.</p>
+  <div class="d7-box" data-testid="d7-playbox">
+    <div class="d7-row">
+      <strong id="d7-prog" data-testid="d7-prog">0 of 10 checked</strong>
+      <button type="button" class="d7-btn" id="d7-reset" data-testid="d7-reset">Reset ticks</button>
+    </div>
+    <div class="d7-bar"><div class="d7-fill" id="d7-fill" style="width:0%"></div></div>
+    <div class="d7-list" id="d7-list" data-testid="d7-list"></div>
+  </div>
+
+  <h2 id="sec2"><span class="num">2</span> Honest ledger: what went well vs open limits</h2>
+  <div class="d7-two" data-testid="d7-ledger">
+    <div class="d7-col d7-good">
+      <b>What went well</b>
+      <ul>
+        <li>Blank folder to a documented, 5-release virtual pet app in ~30 hours ([[p. 1]]).</li>
+        <li>Visual verification caught defects code review never spotted ([[p. 6]]).</li>
+        <li>Exit path designed before strangers installed it ([[p. 6]]).</li>
+        <li>Clean versioned releases, URL curl checks, legacy migration, and one-line installer.</li>
+        <li>Key's boundaries (laptop settings, public approvals, original design) respected throughout.</li>
+      </ul>
+    </div>
+    <div class="d7-col d7-bad">
+      <b>Trade-offs &amp; known open limits</b>
+      <ul>
+        <li><code>web/ocean.js</code> reached ~4,900 lines in one file — future edits need modular structure ([[p. 6]]).</li>
+        <li>Gatekeeper first-open on a clean Mac and live step-aside alert were not hand-verified end-to-end ([[p. 6]]).</li>
+        <li>62% Retina render scale is slightly softer; night is very dark by design ([[p. 6]]).</li>
+        <li>In staged shots Sprig looks toward Drop rather than the camera; native app requires macOS 26+ (web port needs WebGPU).</li>
+        <li>Mistakes owned: wrong Wallpaper-list claim, capturing before staging stills, unverified Slack video upload, misnamed release asset ([[p. 6]]).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="sec3"><span class="num">3</span> Searchable glossary of 15 terms</h2>
+  <p>Filter any term from DropNSprig or its Figures Wallpaper prequel ([[p. 7]]).</p>
+  <div class="d7-box" data-testid="d7-glossbox">
+    <input type="search" class="d7-search" id="d7-search" placeholder="Filter glossary (e.g. WebGPU, Gerstner, MSAA, HEIC, SMAppService…)" aria-label="Filter glossary terms" data-testid="d7-search">
+    <div class="d7-gloss" id="d7-gloss" data-testid="d7-gloss"></div>
+  </div>
+
+  <h2 id="sec-src"><span class="num">4</span> Takeaways &amp; sources</h2>
+  <ul>
+    <li>The same build that solved video judder also yielded ten general rules for interactive graphics, verification, and shipping.</li>
+    <li>Durable craft learnings now live in <code>immersive-web-craft/learnings/</code> (<code>visual-verification.md</code> and <code>procedural-webgpu-and-pacing.md</code>) so What Is Love and later rooms start from them automatically.</li>
+  </ul>
+  <p class="src"><b>Retrospective reading.</b> <i>DropNSprig: a complete retrospective</i>, Parts 7–10 ([[pp. 6-7]]).</p>
+  <p class="src"><b>Related studies &amp; craft.</b> <a href="#/figures-wallpaper" data-open="figures-wallpaper">Figures Wallpaper</a> &middot; <a href="#/digital-mandir" data-open="digital-mandir">A Digital Mandir</a> &middot; <a href="#/what-is-love" data-open="what-is-love">What Is Love</a> &middot; <a href="https://github.com/MaterDev/study-hub_projects/tree/main/drop-n-sprig" target="_blank" rel="noopener">drop-n-sprig code</a>.</p>
+  <details class="d7-solid" data-testid="d7-solid">
+    <summary>How solid is this?</summary>
+    <p>The 10 rules, known limits, mistakes owned, and glossary come directly from Parts 7–10 of the 15–16 December 2026 retrospective ([[pp. 6-7]]).</p>
+  </details>
+  <footer>Project studies &middot; DropNSprig &middot; Lesson 7</footer>
+</div>
+<script>
+(function(){
+  var KEY = "hub-dns-playbook-v1";
+  var RULES = [
+    ["Rule 1","If it takes over something the user owns, build the exit first."],
+    ["Rule 2","Judge visuals by looking. Build a way to step frames and tile them into contact sheets."],
+    ["Rule 3","Measure what reaches the user, not what the program intended."],
+    ["Rule 4","Before claiming something is impossible, search for a counter-example."],
+    ["Rule 5","For an image with a job (wallpaper, banner, share card), write the composition brief first: where it sits, what covers it, what must stay clear."],
+    ["Rule 6","Count symptoms in automated loops; one visible bug can hide three separate causes."],
+    ["Rule 7","Verify where the result actually lands: the channel, the public URL, the installed app."],
+    ["Rule 8","Keep test-only hooks clearly named and isolated so they never affect live play."],
+    ["Rule 9","Let the person set the taste and boundaries; own the root causes."],
+    ["Rule 10","Ship small, versioned releases with notes, and curl every public link after each."]
+  ];
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){ state = {}; }
+  var list = document.getElementById("d7-list"), prog = document.getElementById("d7-prog"), fill = document.getElementById("d7-fill");
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function paintRules(){
+    var done = 0;
+    list.innerHTML = RULES.map(function(r, i){
+      var k = "r" + (i+1), ck = !!state[k]; if(ck) done++;
+      return '<label class="d7-chk' + (ck ? ' d7-done' : '') + '">' +
+        '<input type="checkbox" data-rk="' + k + '"' + (ck ? ' checked' : '') + ' data-testid="d7-' + k + '">' +
+        '<div><b>' + r[0] + '</b>' + r[1] + '</div></label>';
+    }).join("");
+    prog.textContent = done + " of " + RULES.length + " checked";
+    fill.style.width = Math.round(done / RULES.length * 100) + "%";
+  }
+  list.addEventListener("change", function(ev){ var inp = ev.target.closest("[data-rk]"); if(!inp) return; state[inp.getAttribute("data-rk")] = inp.checked; save(); paintRules(); });
+  document.getElementById("d7-reset").addEventListener("click", function(){ state = {}; save(); paintRules(); });
+  paintRules();
+
+  var TERMS = [
+    ["WebGPU / WGSL","Modern browser GPU API and its shading language; powers DropNSprig's entire ocean, plaza, snow, and post-processing pipeline."],
+    ["WKWebView","Apple's embeddable web view running the WebGPU scene inside DropNSprig.swift without opening a browser."],
+    ["Gerstner wave","Trochoidal wave model where water points orbit in circles with deep-water dispersion (w^2 = g*k), pinching realistic crests cheaply."],
+    ["MSAA","Multi-sample anti-aliasing (4x here) that smooths jagged triangle edges in the HDR offscreen target."],
+    ["Render scale","Drawing at a fraction of native pixels (0.62 on Retina = 38.4% fill work) and upscaling to keep GPU cost low."],
+    ["Squash-and-stretch","Classic animation principle deforming Drop's jelly body on jumps and landings while preserving volume."],
+    ["Act / action","Small finite-state behaviour object with start() and update() — 47 acts drive Drop and 14+ drive Sprig."],
+    ["Affinity","Persistent saved weight pulling Drop toward forms matching what it has been doing (Chao-inspired, original)."],
+    ["HEIC apple_desktop:h24","Multi-frame Apple still picture that macOS swaps automatically by time of day at 0% CPU."],
+    ["SMAppService","Modern macOS API for user-visible login items that replaced the older persistent LaunchAgent plist."],
+    ["Ad-hoc signing","Code signature without a paid Apple Developer ID; works for free with a one-time Gatekeeper 'Open Anyway' (or curl|zsh)."],
+    ["DMG / UDZO","Compressed macOS disk image format built by package.sh via hdiutil."],
+    ["RIFE","Local AI frame-interpolation model tested in the Figures Wallpaper prequel to generate 120fps / 75fps video."],
+    ["CAMetalDisplayLink","Per-display frame-pacing link on macOS explored during Figures Wallpaper to read real on-glass presentedTime."],
+    ["AVPlayer","Apple's standard video player pipeline (same as QuickTime), used by open-source Mac video wallpapers."]
+  ];
+  var gbox = document.getElementById("d7-gloss"), srch = document.getElementById("d7-search");
+  function paintGloss(){
+    var q = srch.value.trim().toLowerCase();
+    var hits = TERMS.filter(function(t){ return !q || (t[0] + " " + t[1]).toLowerCase().indexOf(q) >= 0; });
+    gbox.innerHTML = hits.length ? hits.map(function(t){
+      return '<div class="d7-term"><b>' + t[0] + '</b>' + t[1] + '</div>';
+    }).join("") : '<p style="margin:0;color:var(--ink-mute)">No matching terms.</p>';
+  }
+  srch.addEventListener("input", paintGloss);
+  paintGloss();
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-open]"); if(!a) return;
+    if(window.parent && window.parent !== window){ ev.preventDefault(); window.parent.postMessage({hub:"open", id:a.getAttribute("data-open")}, "*"); }
+  });
+})();
+</script>
+<script src="../../registry.js"></script>
+<script src="../../../shared/lesson-meta.js"></script>
+</body>
+</html>
