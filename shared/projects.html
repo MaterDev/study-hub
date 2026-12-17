@@ -379,8 +379,9 @@
   }
   function coverSlot(mod, tid){
     const id = (typeof mod.cover === "string" && !/\.(png|jpe?g|gif|webp|svg)$/i.test(mod.cover)) ? mod.cover : "";
+    const drawn = id && window.hubProjectCover ? window.hubProjectCover(id) : "";
     const winter = id === "winter-question";
-    const art = winter ? winterArt() : plainArt(mod.id || id);
+    const art = drawn || plainArt(mod.id || id);
     return '<div class="prj-cover-slot' + (winter ? " is-winter" : "") + '" data-testid="' + tid + '-cover">' + art + '</div>';
   }
   function rowHtml(mod){
