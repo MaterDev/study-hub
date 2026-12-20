@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Study Hub" width="100%">
+  <img src="assets/banner.png" alt="Study Hub, a learning app: over 100 interactive lessons" width="100%">
 </p>
 
 # Study Hub
