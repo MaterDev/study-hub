@@ -57,10 +57,10 @@ When explaining educational content in chat, combine formatting with text-to-spe
 
 ## Git
 - Commit locally when work is done. No conversation links or session ids in commit messages.
-- **Before every push, run `npm run sync-data`** and commit `study-data/study-data.json` if it changed (message such as
-  "Sync study data"). This keeps the repo copy of Key's progress, highlights and notes current. It is a machine setting
-  (the DATA panel, or `.hub-data/settings.json`), on by default here, and it skips itself when off or when there is no data.
-  The website never publishes the file (`_config.yml` excludes it), and a fresh clone is unaffected.
+- **Key's progress, highlights and notes are never committed.** `study-data/study-data.json` is git-ignored and stays on
+  this machine (the repo is public). Don't run `npm run sync-data` before a push, and never force-add the file. Each
+  visitor makes their own highlights and notes in their own browser. Syncing between Key's computers is not settled yet.
+  Stated by Key, 2026-12-20.
 - **Never exclude readings from a commit or push.** Every PDF in a module's `readings`, supplied books included, is tracked and pushed, because Key runs the hub from clones on other computers. Key handles repository visibility and anything else about who can see them. Stated by Key, 2026-12-01.
 - **Ask before pushing**, every time: Key has been answering "push it" per change. The repo is public
   (`MaterDev/study-hub`, MIT license); `.hub-data/` (reading progress) and `matrix-concept-art-app-stitch-project.md` stay untracked.
