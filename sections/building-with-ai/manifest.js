@@ -1308,6 +1308,105 @@
           "credit": "Chip Huyen, AI Engineering: Building Applications with Foundation Models (O'Reilly, 2025), 991 pages, the copy Key supplied. Page numbers are the pages of this file. Copyright remains with the author and publisher."
         }
       ]
+    },
+    {
+      "type": "group",
+      "kind": "module",
+      "label": "MODULE",
+      "id": "atc",
+      "title": "Paper: How AI agents spend your money",
+      "summary": "Bai et al. (2026) on where coding agents spend tokens, how much the same task varies run to run, and whether cost can be predicted before the agent starts.",
+      "home": "shared/outline.html?id=atc",
+      "pip": "#2f7d6b",
+      "standard": "v1",
+      "dates": {
+        "created": "2026-12-22",
+        "updated": "2026-12-22",
+        "verified": "2026-12-22"
+      },
+      "history": [
+        {
+          "date": "2026-12-22",
+          "note": "Planned: the paper attached as the module's reading, with one stub lesson. Picked up while building a personal estimate of agent time and token cost."
+        }
+      ],
+      "rebuild": {
+        "brief": "Lessons built in order from Bai et al., How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks (arXiv 2604.22750). The attached paper is cited with [[p. N]] markers (load shared/hub-cite.js).",
+        "basis": [
+          "Bai et al. 2026: the attached PDF, sections/building-with-ai/readings/agent-token-consumption.pdf"
+        ]
+      },
+      "source": "Longju Bai, Zhemin Huang, Huimin Zeng, Xingyao Wang, Jiao Sun, Kai-Wei Chang, Rada Mihalcea, Erik Brynjolfsson, Alex Pentland and Jiaxin Pei, How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks (arXiv 2604.22750, 2026)",
+      "children": [
+        {
+          "type": "lesson",
+          "id": "atc-1",
+          "title": "1. Where agent tokens go, and can we predict them",
+          "pip": "#2f7d6b",
+          "blurb": "Why agentic coding costs so much, why the same task can cost very different amounts, and how a budget alert can flag a run before it starts.",
+          "tags": [
+            "agent-cost"
+          ],
+          "plan": {
+            "goals": [
+              "Explain why input tokens, not output, drive the cost of agentic coding",
+              "Describe how much token use varies on the same task, and why more tokens do not mean better results",
+              "Compare the ways of predicting cost before a run, and how a budget alert works"
+            ],
+            "concepts": [
+              "Input versus output tokens, and context re-reading",
+              "Run-to-run variance on one task",
+              "Model and harness effects on token efficiency",
+              "Human-rated difficulty versus actual spend",
+              "Pre-execution prediction and budget alerts"
+            ],
+            "takeaways": [
+              "One run tells you little about the next; budget with ranges",
+              "The harness can matter as much as the model",
+              "Letting the agent explore the repository before it predicts gives the best estimate"
+            ],
+            "connections": [
+              "Relates to Cybernetics 3: signal in noise, filtering and prediction",
+              "Relates to Key's personal development analytics: estimating agent hours and token cost from past work"
+            ],
+            "build": "A cost explorer: pick a task and a model, see the spread of token use across repeated runs, set a budget and watch which runs the alert would have stopped",
+            "notes": [
+              "Whole paper, 44 pages."
+            ]
+          },
+          "status": "stub",
+          "file": "shared/outline.html?id=atc-1",
+          "anchors": [],
+          "dates": {
+            "planned": "2026-12-22"
+          },
+          "history": [
+            {
+              "date": "2026-12-22",
+              "note": "Planned (stub)"
+            }
+          ],
+          "rebuild": {
+            "brief": "Build this lesson from its plan. Short and teaching-first: explain what the paper says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached paper is cited with [[p. N]] markers (load shared/hub-cite.js).",
+            "basis": [
+              "Bai et al. 2026: the attached PDF, sections/building-with-ai/readings/agent-token-consumption.pdf"
+            ]
+          },
+          "standard": "v1"
+        }
+      ],
+      "readings": [
+        {
+          "id": "agent-token-consumption",
+          "kind": "pdf",
+          "role": "paper",
+          "tab": "The paper",
+          "title": "Bai et al.: How Do AI Agents Spend Your Money?",
+          "file": "sections/building-with-ai/readings/agent-token-consumption.pdf",
+          "url": "https://arxiv.org/abs/2604.22750",
+          "credit": "Longju Bai et al., How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks, arXiv 2604.22750 (2026), 44 pages. Licensed CC BY 4.0. Page numbers are the pages of this file."
+        }
+      ]
     }
   ]
 });
