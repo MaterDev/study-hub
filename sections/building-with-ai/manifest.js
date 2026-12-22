@@ -1314,8 +1314,8 @@
       "kind": "module",
       "label": "MODULE",
       "id": "atc",
-      "title": "Paper: How AI agents spend your money",
-      "summary": "Bai et al. (2026) on where coding agents spend tokens, how much the same task varies run to run, and whether cost can be predicted before the agent starts.",
+      "title": "Papers: Predicting what AI agents cost",
+      "summary": "Three 2026 papers read together: Bai et al. on where coding agents spend tokens and whether cost can be predicted before a run, TokenCast on forecasting tokens while the agent runs, and Smékal on how the task specification changes spend.",
       "home": "shared/outline.html?id=atc",
       "pip": "#2f7d6b",
       "standard": "v1",
@@ -1327,23 +1327,29 @@
       "history": [
         {
           "date": "2026-12-22",
+          "note": "Added two companion papers to read alongside it: TokenCast (forecasting during execution) and Smékal (task specifications and token spend)"
+        },
+        {
+          "date": "2026-12-22",
           "note": "Planned: the paper attached as the module's reading, with one stub lesson. Picked up while building a personal estimate of agent time and token cost."
         }
       ],
       "rebuild": {
-        "brief": "Lessons built in order from Bai et al., How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks (arXiv 2604.22750). The attached paper is cited with [[p. N]] markers (load shared/hub-cite.js).",
+        "brief": "Lessons built in order from three papers studied together: Bai et al., How Do AI Agents Spend Your Money? (arXiv 2604.22750); Ouyang et al., TokenCast (arXiv 2609.35760); Smékal, Can your AI agent be cheaper? (arXiv 2608.25399). The attached papers are cited with [[p. N]] markers (load shared/hub-cite.js), naming which paper.",
         "basis": [
-          "Bai et al. 2026: the attached PDF, sections/building-with-ai/readings/agent-token-consumption.pdf"
+          "Bai et al. 2026: sections/building-with-ai/readings/agent-token-consumption.pdf",
+          "Ouyang et al. 2026 (TokenCast): sections/building-with-ai/readings/tokencast.pdf",
+          "Smékal 2026: sections/building-with-ai/readings/task-spec-token-spend.pdf"
         ]
       },
-      "source": "Longju Bai, Zhemin Huang, Huimin Zeng, Xingyao Wang, Jiao Sun, Kai-Wei Chang, Rada Mihalcea, Erik Brynjolfsson, Alex Pentland and Jiaxin Pei, How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks (arXiv 2604.22750, 2026)",
+      "source": "Main paper: Longju Bai, Zhemin Huang, Huimin Zeng, Xingyao Wang, Jiao Sun, Kai-Wei Chang, Rada Mihalcea, Erik Brynjolfsson, Alex Pentland and Jiaxin Pei, How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks (arXiv 2604.22750, 2026)",
       "children": [
         {
           "type": "lesson",
           "id": "atc-1",
-          "title": "1. Where agent tokens go, and can we predict them",
+          "title": "1. Where agent tokens go, and how to predict them",
           "pip": "#2f7d6b",
-          "blurb": "Why agentic coding costs so much, why the same task can cost very different amounts, and how a budget alert can flag a run before it starts.",
+          "blurb": "Why agentic coding costs so much, why the same task varies run to run, and three ways to predict cost: before the run, during it, and by writing a better task.",
           "tags": [
             "agent-cost"
           ],
@@ -1351,14 +1357,19 @@
             "goals": [
               "Explain why input tokens, not output, drive the cost of agentic coding",
               "Describe how much token use varies on the same task, and why more tokens do not mean better results",
-              "Compare the ways of predicting cost before a run, and how a budget alert works"
+              "Compare the ways of predicting cost before a run, and how a budget alert works",
+              "Explain how TokenCast forecasts the remaining tokens while an agent is running",
+              "Describe how the task specification changes token spend, and why one measured probe run improves prediction"
             ],
             "concepts": [
               "Input versus output tokens, and context re-reading",
               "Run-to-run variance on one task",
               "Model and harness effects on token efficiency",
               "Human-rated difficulty versus actual spend",
-              "Pre-execution prediction and budget alerts"
+              "Pre-execution prediction and budget alerts",
+              "Forecasting during execution, phase by phase",
+              "Task specifications as a cost lever",
+              "Calibrating with a probe run"
             ],
             "takeaways": [
               "One run tells you little about the next; budget with ranges",
@@ -1371,7 +1382,7 @@
             ],
             "build": "A cost explorer: pick a task and a model, see the spread of token use across repeated runs, set a budget and watch which runs the alert would have stopped",
             "notes": [
-              "Whole paper, 44 pages."
+              "Read together: Bai et al. (44 pages), TokenCast (39 pages), Smékal (19 pages)."
             ]
           },
           "status": "stub",
@@ -1389,7 +1400,9 @@
           "rebuild": {
             "brief": "Build this lesson from its plan. Short and teaching-first: explain what the paper says, define each term on first use, give a plain example, show how it works; one short collapsed 'How solid is this' note at most. The attached paper is cited with [[p. N]] markers (load shared/hub-cite.js).",
             "basis": [
-              "Bai et al. 2026: the attached PDF, sections/building-with-ai/readings/agent-token-consumption.pdf"
+              "Bai et al. 2026: sections/building-with-ai/readings/agent-token-consumption.pdf",
+              "Ouyang et al. 2026 (TokenCast): sections/building-with-ai/readings/tokencast.pdf",
+              "Smékal 2026: sections/building-with-ai/readings/task-spec-token-spend.pdf"
             ]
           },
           "standard": "v1"
@@ -1400,11 +1413,31 @@
           "id": "agent-token-consumption",
           "kind": "pdf",
           "role": "paper",
-          "tab": "The paper",
+          "tab": "Bai et al.",
           "title": "Bai et al.: How Do AI Agents Spend Your Money?",
           "file": "sections/building-with-ai/readings/agent-token-consumption.pdf",
           "url": "https://arxiv.org/abs/2604.22750",
           "credit": "Longju Bai et al., How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks, arXiv 2604.22750 (2026), 44 pages. Licensed CC BY 4.0. Page numbers are the pages of this file."
+        },
+        {
+          "id": "tokencast",
+          "kind": "pdf",
+          "role": "paper",
+          "tab": "TokenCast",
+          "title": "Ouyang et al.: TokenCast",
+          "file": "sections/building-with-ai/readings/tokencast.pdf",
+          "url": "https://arxiv.org/abs/2609.35760",
+          "credit": "Chaoqian Ouyang et al., TokenCast: Forecasting Token Consumption During LLM Agent Execution, arXiv 2609.35760 (2026), 39 pages. Distributed under arXiv's non-exclusive licence; copyright remains with the authors. Page numbers are the pages of this file."
+        },
+        {
+          "id": "task-spec-token-spend",
+          "kind": "pdf",
+          "role": "paper",
+          "tab": "Task specs",
+          "title": "Smékal: Can your AI agent be cheaper?",
+          "file": "sections/building-with-ai/readings/task-spec-token-spend.pdf",
+          "url": "https://arxiv.org/abs/2608.25399",
+          "credit": "Jakub Smékal, Can your AI agent be cheaper? Investigating the effects of task specifications on token spend in agentic coding tasks, arXiv 2608.25399 (2026), 19 pages. Licensed CC BY 4.0. Page numbers are the pages of this file."
         }
       ]
     }
