@@ -77,6 +77,28 @@
 
   <h2 id="sec2"><span class="num">2</span> Signal in noise: filtering and prediction</h2>
   <p>Wiener describes the wave-filter problem in words before any algebra. We have a message and a noise combined in some way into a corrupted message, and we know the past of the corrupted message. We also know the joint statistics of message and noise. We then ask for an operator on that past which gives the best estimate of the true message at some chosen time, past, present or future, in a chosen statistical sense such as least mean-square error ([[pp. 97-98]]). <span class="cy3-tag w">Wiener</span></p>
+  <p data-testid="cy3-wt-intro"><b>What "least mean-square error" means.</b> A filter's guess is a weighted average of past readings. Each reading gets a weight, readings with bigger weights pull the guess harder, and the weights add up to 100 percent. To judge one set of weights, run it over many moments and note each <b>miss</b>, the gap between the guess and the true value. <b>Square</b> each miss, so a miss below counts the same as a miss above, and a big miss counts far more than a small one. Then take the <b>average</b> of those squares: that is the mean-square error. <b>Least</b> means picking the weights that make it as small as possible. Wiener's theory works those weights out exactly from the statistics. In the figure you search by hand, and the button searches for you. <span class="cy3-tag m">Mine</span></p>
+  <div class="cy3-stage" data-testid="cy3-wt">
+    <canvas class="cy3-cv" id="cy3-wt-cv" width="640" height="250" role="img" aria-label="A noisy record and the hidden clean signal. The most recent readings before the chosen moment are shaded, each with a bar showing its weight, and a dot shows the weighted-average guess." data-testid="cy3-wt-canvas"></canvas>
+    <div class="cy3-legend"><span><i class="cy3-dot" style="background:var(--ink)"></i>clean signal (hidden)</span><span><i class="cy3-dot" style="background:var(--ink-faint)"></i>noisy readings</span><span><i class="cy3-dot" style="background:var(--cobalt)"></i>weight each reading gets</span><span><i class="cy3-dot" style="background:var(--vermil)"></i>the guess</span></div>
+    <div class="cy3-row">
+      <label class="cy3-ctl">How many past readings: <span id="cy3-wt-k-val" data-testid="cy3-wt-k-val"></span>
+        <input type="range" id="cy3-wt-k" min="1" max="20" value="6" step="1" data-testid="cy3-wt-k"></label>
+      <label class="cy3-ctl">How fast older readings fade: <span id="cy3-wt-f-val" data-testid="cy3-wt-f-val"></span>
+        <input type="range" id="cy3-wt-f" min="0" max="10" value="0" step="1" data-testid="cy3-wt-f"></label>
+      <label class="cy3-ctl">Which moment is "now": <span id="cy3-wt-t-val" data-testid="cy3-wt-t-val"></span>
+        <input type="range" id="cy3-wt-t" min="40" max="199" value="120" step="1" data-testid="cy3-wt-t"></label>
+    </div>
+    <div class="cy3-read" id="cy3-wt-read" data-testid="cy3-wt-read" aria-live="polite"></div>
+    <p class="cy3-small" style="margin:10px 0 2px" data-testid="cy3-wt-miss-caption">Every moment's miss with these weights. Bars above the line guessed too high, bars below too low; the ringed bar is "now". Square them all and average: that is the score to make as small as possible.</p>
+    <canvas class="cy3-cv" id="cy3-wt-miss" width="640" height="120" role="img" aria-label="The miss at every moment for the current weights, as bars above and below a zero line." data-testid="cy3-wt-miss"></canvas>
+    <div class="cy3-row">
+      <button type="button" class="cy3-btn" id="cy3-wt-best" data-testid="cy3-wt-best">Find the lowest score</button>
+      <button type="button" class="cy3-btn sec" id="cy3-wt-equal" data-testid="cy3-wt-equal">Back to equal weights</button>
+    </div>
+    <div class="cy3-read" id="cy3-wt-score" data-testid="cy3-wt-score" aria-live="polite"></div>
+  </div>
+  <p class="cy3-small" data-testid="cy3-wt-note">Illustrative simulation: a made-up signal and fixed random noise. Here the weights follow one simple recipe, set by the two sliders. Wiener's filter is free to give every past reading its own weight, so its best score is at least as low as anything found here.</p>
   <p>Prediction is the same machinery with the target moved forward. Given only the past of a series, the best prediction of a future value is computed from the series' statistics, and the error of the best possible prediction is itself a random quantity with a known spread ([[pp. 97, 113-114]]). The filter that gets the message from the corrupted message has a lag, which may be positive or negative; a negative lag is a lead ([[p. 117]]). <span class="cy3-tag w">Wiener</span></p>
   <p>The lab below is a toy version. It is <b>not</b> Wiener's optimal filter: his design uses the known statistics of message and noise and works in the frequency domain, whereas this lab uses the simplest smoother there is, a moving average. <span class="cy3-tag m">Mine</span> It still shows the trade-off his theory settles exactly. A short window leaves noise in; a long window blurs the signal away. The <b>target offset</b> slider is the lag from the chapter: zero asks for the present value, negative asks for a value from the past, positive asks the filter to predict ahead. In <b>causal</b> mode the estimate may use only samples up to now, as a real-time filter must. In <b>centred</b> mode it may also look at later samples, which is possible only when the record already exists, as in the discrete statistical procedures the chapter mentions at the end of its filtering discussion ([[p. 124]]).</p>
   <div class="cy3-stage" data-testid="cy3-lab">
@@ -294,6 +316,53 @@ if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').ad
   g('cy3-m-causal').onclick=function(){ setMode('causal'); };
   g('cy3-m-centre').onclick=function(){ setMode('centre'); };
   regen(); draw(); redraws.push(draw);
+})();
+
+/* ---------- 1a. weighted past and least mean-square ---------- */
+(function(){
+  const N=200, T0=25, KMAX=20;
+  const cv=g('cy3-wt-cv'), ctx=cv.getContext('2d'), cm=g('cy3-wt-miss'), cmx=cm.getContext('2d');
+  function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  const r=mulberry(11), C=[], Y=[];
+  for(let i=0;i<N;i++){ const c=Math.sin(2*Math.PI*i/60)+0.5*Math.sin(2*Math.PI*i/23+1); const u=r()||1e-9, v=r(); C.push(c); Y.push(c+0.8*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)); }
+  function weights(k,f){ const q=1-f*0.06, w=[]; let s=0; for(let j=0;j<k;j++){ const x=Math.pow(q,j); w.push(x); s+=x; } return w.map(function(x){return x/s;}); }
+  function guess(t,w){ let s=0; for(let j=0;j<w.length;j++) s+=w[j]*Y[t-j]; return s; }
+  function score(w){ let s=0,c=0; for(let t=T0;t<N;t++){ const d=guess(t,w)-C[t]; s+=d*d; c++; } return s/c; }
+  let best=null;
+  function findBest(){ if(best) return best; best={e:1e9,k:1,f:0}; for(let k=1;k<=KMAX;k++) for(let f=0;f<=10;f++){ const e=score(weights(k,f)); if(e<best.e) best={e:e,k:k,f:f}; } return best; }
+  function draw(){
+    const P=pal(), k=+g('cy3-wt-k').value, f=+g('cy3-wt-f').value, now=+g('cy3-wt-t').value, w=weights(k,f);
+    g('cy3-wt-k-val').textContent=k; g('cy3-wt-f-val').textContent=f===0?'not at all (all equal)':f; g('cy3-wt-t-val').textContent=now;
+    const W=cv.width, H=cv.height, top=H*0.64, X=function(t){return 12+(t-T0)/(N-1-T0)*(W-24);}, Yp=function(v){return 10+(2.9-v)/5.8*(top-16);};
+    ctx.fillStyle=P.surface; ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=0.12; ctx.fillStyle=P.cobalt; ctx.fillRect(X(now-k+1)-4,4,X(now)-X(now-k+1)+8,H-8); ctx.globalAlpha=1;
+    ctx.strokeStyle=P.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,Yp(0)); ctx.lineTo(W,Yp(0)); ctx.moveTo(0,H-16); ctx.lineTo(W,H-16); ctx.stroke();
+    function line(arr,col,lw){ ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); for(let t=T0;t<N;t++){ const px=X(t), py=Yp(arr[t]); if(t===T0) ctx.moveTo(px,py); else ctx.lineTo(px,py); } ctx.stroke(); }
+    line(Y,P.faint,1); line(C,P.ink,2.5);
+    ctx.fillStyle=P.mute; for(let j=0;j<k;j++){ ctx.beginPath(); ctx.arc(X(now-j),Yp(Y[now-j]),2.5,0,Math.PI*2); ctx.fill(); }
+    const mw=Math.max.apply(null,w), bh=H-16-(top+18), bw=Math.max(3,(W-24)/(N-T0)*0.7);
+    ctx.fillStyle=P.cobalt; for(let j=0;j<k;j++){ const h=w[j]/mw*bh; ctx.fillRect(X(now-j)-bw/2,H-16-h,bw,h); }
+    ctx.fillStyle=P.mute; ctx.font='12px sans-serif'; ctx.fillText('weights (they add up to 100%)',14,top+12); ctx.textAlign='center'; ctx.fillText('now',X(now),H-3); ctx.textAlign='left';
+    const gs=guess(now,w), miss=gs-C[now];
+    ctx.strokeStyle=P.vermil; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(now),Yp(gs)); ctx.lineTo(X(now),Yp(C[now])); ctx.stroke();
+    ctx.fillStyle=P.vermil; ctx.strokeStyle=P.surface; ctx.beginPath(); ctx.arc(X(now),Yp(gs),6,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    const pct=w.slice(0,Math.min(3,k)).map(function(x){return Math.round(x*100)+'%';}).join(', ');
+    g('cy3-wt-read').innerHTML='<b>Weights, newest first:</b> '+esc(pct)+(k>3?', and so on':'')+'. <b>Guess now:</b> '+gs.toFixed(2)+'. <b>True value:</b> '+C[now].toFixed(2)+'. <b>Miss:</b> '+(miss>=0?'+':'')+miss.toFixed(2)+' (red line). <b>Its square:</b> '+(miss*miss).toFixed(2)+'.';
+    const MW=cm.width, MH=cm.height, mid=MH/2, sc=(MH/2-8)/2.2;
+    cmx.fillStyle=P.surface; cmx.fillRect(0,0,MW,MH);
+    cmx.strokeStyle=P.line; cmx.lineWidth=1; cmx.beginPath(); cmx.moveTo(0,mid); cmx.lineTo(MW,mid); cmx.stroke();
+    const mbw=Math.max(1.5,(MW-24)/(N-T0)*0.75);
+    for(let t=T0;t<N;t++){ const d=Math.max(-2.2,Math.min(2.2,guess(t,w)-C[t])); cmx.fillStyle=t===now?P.ink:P.vermil; const x=12+(t-T0)/(N-1-T0)*(MW-24); cmx.fillRect(x-mbw/2,d>0?mid-d*sc:mid,mbw,Math.abs(d)*sc); }
+    const xn=12+(now-T0)/(N-1-T0)*(MW-24); cmx.strokeStyle=P.ink; cmx.lineWidth=2; cmx.beginPath(); cmx.arc(xn,mid,9,0,Math.PI*2); cmx.stroke();
+    const e=score(w), b=findBest(), raw=score([1]);
+    let s='<b>Score for these weights (average squared miss):</b> '+e.toFixed(3)+'. <b>Using only the latest reading:</b> '+raw.toFixed(3)+'. <b>Lowest score these sliders can reach:</b> '+b.e.toFixed(3)+', with '+b.k+' readings and fade '+b.f+'.';
+    if(Math.abs(e-b.e)<1e-9) s+=' You are on it: this is the least mean-square setting here.';
+    g('cy3-wt-score').innerHTML=s;
+  }
+  ['cy3-wt-k','cy3-wt-f','cy3-wt-t'].forEach(function(id){ g(id).oninput=draw; });
+  g('cy3-wt-best').onclick=function(){ const b=findBest(); g('cy3-wt-k').value=b.k; g('cy3-wt-f').value=b.f; draw(); };
+  g('cy3-wt-equal').onclick=function(){ g('cy3-wt-f').value=0; draw(); };
+  draw(); redraws.push(draw);
 })();
 
 /* ---------- 2. narrowing ---------- */
