@@ -47,6 +47,10 @@
   .cy3-tag{display:inline-block; font-family:var(--font-ui); font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:6px; border:2px solid var(--line-strong); margin-right:6px; color:var(--ink);}
   .cy3-tag.w{border-color:var(--cobalt); background:var(--cobalt-soft);} .cy3-tag.l{border-color:var(--ochre); background:var(--ochre-soft);} .cy3-tag.m{border-color:var(--plum); background:var(--plum-soft);}
   .cy3-formula{font-family:var(--font-mono); background:var(--paper-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:10px 0; overflow-x:auto; max-width:100%;}
+  .cy3-aside{float:right; width:min(270px,42%); margin:4px 0 12px 22px; padding:10px 14px; border-left:4px solid var(--plum); border-radius:0; background:var(--plum-soft); font-family:var(--font-ui); font-size:.8rem; line-height:1.45; color:var(--ink);}
+  .cy3-aside p{margin:0 0 6px; max-width:none;} .cy3-aside-h{font-weight:800; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-mute);} .cy3-aside-f{margin:8px 0 0 !important; color:var(--ink-soft);}
+  @media(max-width:620px){.cy3-aside{float:none; width:auto; margin:10px 0;}}
+  [data-testid="cy3-wt"]{clear:both;}
 </style>
 </head>
 <body>
@@ -76,8 +80,15 @@
   <p>The chapter then asks the question the rest of it answers: what is the information that such series record, preserve and transmit, and how is it measured ([[p. 86]])? Three jobs follow. First, <b>separating</b> a wanted message from noise, which is filtering. Second, <b>guessing</b> what comes next from the past, which is prediction. Third, <b>counting</b> how much the message tells you, which is the measure of information.</p>
 
   <h2 id="sec2"><span class="num">2</span> Signal in noise: filtering and prediction</h2>
+  <aside class="cy3-aside" data-testid="cy3-wt-aside" aria-label="Least mean-square error in short">
+    <p class="cy3-aside-h" data-testid="cy3-wt-aside-title">Least mean-square error, in short</p>
+    <p><b>Miss:</b> the gap between a guess and the true value.</p>
+    <p><b>Square</b> each miss. Misses high or low both count, and big ones count far more.</p>
+    <p><b>Mean:</b> average those squares over many moments.</p>
+    <p><b>Least:</b> choose the weights that make that average smallest.</p>
+    <p class="cy3-aside-f">The figure below lets you search for them. <span class="cy3-tag m">Mine</span></p>
+  </aside>
   <p>Wiener describes the wave-filter problem in words before any algebra. We have a message and a noise combined in some way into a corrupted message, and we know the past of the corrupted message. We also know the joint statistics of message and noise. We then ask for an operator on that past which gives the best estimate of the true message at some chosen time, past, present or future, in a chosen statistical sense such as least mean-square error ([[pp. 97-98]]). <span class="cy3-tag w">Wiener</span></p>
-  <p data-testid="cy3-wt-intro"><b>What "least mean-square error" means.</b> A filter's guess is a weighted average of past readings. Each reading gets a weight, readings with bigger weights pull the guess harder, and the weights add up to 100 percent. To judge one set of weights, run it over many moments and note each <b>miss</b>, the gap between the guess and the true value. <b>Square</b> each miss, so a miss below counts the same as a miss above, and a big miss counts far more than a small one. Then take the <b>average</b> of those squares: that is the mean-square error. <b>Least</b> means picking the weights that make it as small as possible. Wiener's theory works those weights out exactly from the statistics. In the figure you search by hand, and the button searches for you. <span class="cy3-tag m">Mine</span></p>
   <div class="cy3-stage" data-testid="cy3-wt">
     <canvas class="cy3-cv" id="cy3-wt-cv" width="640" height="250" role="img" aria-label="A noisy record and the hidden clean signal. The most recent readings before the chosen moment are shaded, each with a bar showing its weight, and a dot shows the weighted-average guess." data-testid="cy3-wt-canvas"></canvas>
     <div class="cy3-legend"><span><i class="cy3-dot" style="background:var(--ink)"></i>clean signal (hidden)</span><span><i class="cy3-dot" style="background:var(--ink-faint)"></i>noisy readings</span><span><i class="cy3-dot" style="background:var(--cobalt)"></i>weight each reading gets</span><span><i class="cy3-dot" style="background:var(--vermil)"></i>the guess</span></div>
