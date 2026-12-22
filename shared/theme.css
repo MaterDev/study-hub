@@ -23,6 +23,7 @@
   --forest:#437a58;  --forest-soft:rgba(67,122,88,.13);
   --plum:#7d68b3;    --plum-soft:rgba(125,104,179,.14);  --plum-deep:#5b4a94;
   --gold:#f6dc8a;
+  --hl-yellow:#ffe14a; --hl-green:#5dce86; --hl-blue:#6ea4ef;
 
   --accent:var(--cobalt); --accent-soft:var(--cobalt-soft); --accent-ink:#fff;
   --accent-text:color-mix(in srgb, var(--accent) 60%, #1e2440);          /* pages with a light accent override this */

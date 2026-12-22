@@ -117,12 +117,13 @@
   function ensureStyle(doc){
     if(doc.getElementById("hub-hl-style")) return;
     var st = doc.createElement("style"); st.id = "hub-hl-style";
-    var base = {yellow:"--ochre", green:"--forest", blue:"--cobalt"}, out = "mark.hub-hl{color:inherit; border-radius:2px; padding:0; cursor:pointer;}";
+    var base = {yellow:"--hl-yellow", green:"--hl-green", blue:"--hl-blue"}, out = "mark.hub-hl{color:inherit; border-radius:2px; padding:0; cursor:pointer;}";
     Object.keys(base).forEach(function(k){
-      out += 'mark.hub-hl[data-c="'+k+'"]{background:color-mix(in srgb, var('+base[k]+') 42%, transparent);}' +
-             'html[data-theme="sega"] mark.hub-hl[data-c="'+k+'"]{background:color-mix(in srgb, var('+base[k]+') 34%, transparent);}';
+      out += 'mark.hub-hl[data-c="'+k+'"]{background:color-mix(in srgb, var('+base[k]+') 82%, transparent);}' +
+             'html[data-theme="sega"] mark.hub-hl[data-c="'+k+'"]{background:color-mix(in srgb, var('+base[k]+') 58%, transparent); color:#10182f;}';
     });
-    out += 'mark.hub-hl:not([data-c="green"]):not([data-c="blue"]){background:color-mix(in srgb, var(--ochre) 42%, transparent);}' +
+    out += 'mark.hub-hl:not([data-c="green"]):not([data-c="blue"]){background:color-mix(in srgb, var(--hl-yellow) 82%, transparent);}' +
+           'html[data-theme="sega"] mark.hub-hl:not([data-c="green"]):not([data-c="blue"]){background:color-mix(in srgb, var(--hl-yellow) 58%, transparent); color:#10182f;}' +
       "mark.hub-hl[data-note]{border-bottom:2px dotted var(--ink,#2a3150);} mark.hub-hl[data-note]::after{content:'\\270E'; font-size:.72em; vertical-align:super; margin-left:2px; color:var(--ink,#2a3150);}" +
       "mark.hub-hl.hub-flash{outline:3px solid var(--ink,#2a3150); outline-offset:1px;}";
     /* card-style controls are buttons, whose text browsers will not let you drag-select; allow it so they can be highlighted */

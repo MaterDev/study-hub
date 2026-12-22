@@ -18,6 +18,7 @@ html[data-theme="sega"]{
   --forest:#18b26b;  --forest-soft:rgba(24,178,107,.18);
   --plum:#8a6bff;    --plum-soft:rgba(138,107,255,.2);  --plum-deep:#b9a4ff;
   --gold:#ffd200;
+  --hl-yellow:#ffe14a; --hl-green:#3ee08a; --hl-blue:#6aa8ff;
 
   --accent-text:color-mix(in srgb, var(--accent) 55%, #ffffff);
   --link:#74b4ff;
